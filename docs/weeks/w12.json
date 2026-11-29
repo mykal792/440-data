@@ -1,19 +1,19 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T20:10:25Z",
+  "updated": "2026-11-29T20:15:22Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 68.46,
+        "score": 69.26,
         "projected": 124.01
       },
       "away": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 107.04,
+        "score": 107.64,
         "projected": 123.89
       }
     },
@@ -21,13 +21,13 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 75.7,
+        "score": 79.2,
         "projected": 117.76
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 42.32,
+        "score": 42.92,
         "projected": 117.61
       }
     },
@@ -35,7 +35,7 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 74.48,
+        "score": 79.28,
         "projected": 113.04
       },
       "away": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 97.6,
+        "score": 99.28,
         "projected": 107.8
       }
     },
@@ -122,14 +122,14 @@
           "rank": 2,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "107.04",
+          "value": "107.64",
           "detail": "2 to play"
         },
         {
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "97.60",
+          "value": "99.28",
           "detail": "1 to play"
         }
       ]
@@ -316,11 +316,11 @@
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 21.7,
+      "points": 22.98,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 155
+          "value": 187
         },
         {
           "stat": "RUSH YD",
@@ -373,6 +373,24 @@
         {
           "stat": "TD",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Carnell Tate",
+      "position": "WR",
+      "team": "Ten",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 20.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 141
+        },
+        {
+          "stat": "REC",
+          "value": 8
         }
       ]
     },
@@ -491,20 +509,46 @@
       ]
     },
     {
-      "name": "Carnell Tate",
+      "name": "Zay Flowers",
       "position": "WR",
-      "team": "Ten",
-      "manager": "greg",
-      "manager_display": "GREG",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
       "points": 15.4,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 109
+          "value": 79
         },
         {
           "stat": "REC",
-          "value": 5
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 14.56,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 124
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 36
+        },
+        {
+          "stat": "TD",
+          "value": 1
         }
       ]
     },
@@ -523,28 +567,6 @@
         {
           "stat": "REC",
           "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Zay Flowers",
-      "position": "WR",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 14.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 75
-        },
-        {
-          "stat": "REC",
-          "value": 2
         },
         {
           "stat": "TD",
@@ -593,28 +615,6 @@
         {
           "stat": "RUSH YD",
           "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 13.76,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 124
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 28
         },
         {
           "stat": "TD",
@@ -925,34 +925,16 @@
       "stats": []
     },
     {
-      "name": "Cairo Santos",
-      "position": "K",
-      "team": "Chi",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 8.0,
-      "stats": []
-    },
-    {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 8.0,
-      "stats": []
-    },
-    {
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 7.8,
+      "points": 8.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 67
+          "value": 71
         },
         {
           "stat": "REC YD",
@@ -965,6 +947,42 @@
       ]
     },
     {
+      "name": "Cairo Santos",
+      "position": "K",
+      "team": "Chi",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 8.0,
+      "stats": []
+    },
+    {
+      "name": "Malik Nabers",
+      "position": "WR",
+      "team": "NYG",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 8.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 65
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 8.0,
+      "stats": []
+    },
+    {
       "name": "Evan McPherson",
       "position": "K",
       "team": "Cin",
@@ -974,20 +992,24 @@
       "stats": []
     },
     {
-      "name": "Malik Nabers",
-      "position": "WR",
+      "name": "Cam Skattebo",
+      "position": "RB",
       "team": "NYG",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 7.4,
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 6.3,
       "stats": [
         {
+          "stat": "RUSH YD",
+          "value": 48
+        },
+        {
           "stat": "REC YD",
-          "value": 64
+          "value": 10
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 1
         }
       ]
     },
@@ -1023,24 +1045,16 @@
       ]
     },
     {
-      "name": "Cam Skattebo",
+      "name": "Derrick Henry",
       "position": "RB",
-      "team": "NYG",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
       "points": 5.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 42
-        },
-        {
-          "stat": "REC YD",
-          "value": 10
-        },
-        {
-          "stat": "REC",
-          "value": 1
+          "value": 57
         }
       ]
     },
@@ -1201,20 +1215,6 @@
       ]
     },
     {
-      "name": "Derrick Henry",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 3.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 31
-        }
-      ]
-    },
-    {
       "name": "Texans",
       "position": "DEF",
       "team": "Hou",
@@ -1247,11 +1247,11 @@
       "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 2.0,
+      "points": 2.1,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 20
+          "value": 21
         }
       ]
     },
