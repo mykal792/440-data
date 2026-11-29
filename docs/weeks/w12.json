@@ -1,19 +1,19 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T21:00:28Z",
+  "updated": "2026-11-29T21:05:26Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 85.04,
+        "score": 84.94,
         "projected": 124.2
       },
       "away": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 110.84,
+        "score": 112.84,
         "projected": 123.89
       }
     },
@@ -21,7 +21,7 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 101.32,
+        "score": 102.32,
         "projected": 123.78
       },
       "away": {
@@ -35,7 +35,7 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 94.66,
+        "score": 95.16,
         "projected": 113.02
       },
       "away": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 111.68,
+        "score": 113.52,
         "projected": 107.8
       }
     },
@@ -122,14 +122,14 @@
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "111.68",
+          "value": "113.52",
           "detail": "1 to play"
         },
         {
           "rank": 3,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "110.84",
+          "value": "112.84",
           "detail": "2 to play"
         }
       ]
@@ -290,7 +290,7 @@
       "team": "Hou",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 28.36,
+      "points": 28.86,
       "stats": [
         {
           "stat": "PASS YD",
@@ -298,7 +298,7 @@
         },
         {
           "stat": "RUSH YD",
-          "value": 22
+          "value": 27
         },
         {
           "stat": "TD",
@@ -338,11 +338,11 @@
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 25.58,
+      "points": 26.42,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 232
+          "value": 253
         },
         {
           "stat": "RUSH YD",
@@ -409,7 +409,7 @@
       "team": "Cin",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 21.24,
+      "points": 21.14,
       "stats": [
         {
           "stat": "PASS YD",
@@ -417,7 +417,7 @@
         },
         {
           "stat": "RUSH YD",
-          "value": 36
+          "value": 35
         },
         {
           "stat": "TD",
@@ -765,6 +765,28 @@
       "stats": []
     },
     {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 11.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 75
+        },
+        {
+          "stat": "REC YD",
+          "value": 17
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
+    },
+    {
       "name": "Justin Jefferson",
       "position": "WR",
       "team": "Min",
@@ -849,28 +871,6 @@
       ]
     },
     {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 10.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 75
-        },
-        {
-          "stat": "REC YD",
-          "value": 12
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
-    },
-    {
       "name": "Jordan Love",
       "position": "QB",
       "team": "GB",
@@ -895,6 +895,15 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "Jaguars",
+      "position": "DEF",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 10.0,
+      "stats": []
     },
     {
       "name": "Brandon Aubrey",
@@ -1060,15 +1069,6 @@
           "value": 4
         }
       ]
-    },
-    {
-      "name": "Jaguars",
-      "position": "DEF",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 9.0,
-      "stats": []
     },
     {
       "name": "Evan McPherson",
@@ -1258,6 +1258,15 @@
       ]
     },
     {
+      "name": "Texans",
+      "position": "DEF",
+      "team": "Hou",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 3.0,
+      "stats": []
+    },
+    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -1306,15 +1315,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Texans",
-      "position": "DEF",
-      "team": "Hou",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.0,
-      "stats": []
     },
     {
       "name": "Saquon Barkley",
