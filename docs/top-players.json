@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T18:10:25Z",
+  "updated": "2026-11-29T18:15:27Z",
   "players": [
     {
       "name": "Jahmyr Gibbs",
@@ -249,7 +249,7 @@
       "team": "Min",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 16.0,
+      "points": 17.0,
       "stats": []
     },
     {
@@ -398,6 +398,15 @@
       ]
     },
     {
+      "name": "Jaguars",
+      "position": "DEF",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 11.0,
+      "stats": []
+    },
+    {
       "name": "Jordan Love",
       "position": "QB",
       "team": "GB",
@@ -429,15 +438,6 @@
       "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 10.0,
-      "stats": []
-    },
-    {
-      "name": "Jaguars",
-      "position": "DEF",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
       "points": 10.0,
       "stats": []
     },
@@ -512,6 +512,28 @@
       "manager_display": "GRAHAM",
       "points": 8.4,
       "stats": []
+    },
+    {
+      "name": "Cam Ward",
+      "position": "QB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 8.12,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 13
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 16
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Cairo Santos",
@@ -621,6 +643,20 @@
       ]
     },
     {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 3.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 35
+        }
+      ]
+    },
+    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -644,11 +680,25 @@
       "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 2.0,
+      "points": 2.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 20
+          "value": 27
+        }
+      ]
+    },
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 2.12,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 53
         }
       ]
     },
@@ -671,20 +721,6 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 1.8,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 45
-        }
-      ]
-    },
-    {
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "Hou",
@@ -695,20 +731,6 @@
         {
           "stat": "PASS YD",
           "value": 45
-        }
-      ]
-    },
-    {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 1.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 15
         }
       ]
     },
@@ -740,24 +762,6 @@
       "stats": []
     },
     {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.92,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 13
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 4
-        }
-      ]
-    },
-    {
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "Phi",
@@ -777,11 +781,11 @@
       "team": "NYG",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 0.5,
+      "points": 0.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 5
+          "value": 6
         }
       ]
     },
