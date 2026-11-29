@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T23:45:27Z",
+  "updated": "2026-11-29T23:50:25Z",
   "matchups": [
     {
       "home": {
@@ -27,7 +27,7 @@
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 122.72,
+        "score": 125.92,
         "projected": 117.19
       }
     },
@@ -35,7 +35,7 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 120.24,
+        "score": 128.24,
         "projected": 112.94
       },
       "away": {
@@ -93,7 +93,7 @@
           "rank": 2,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "46.70",
+          "value": "49.90",
           "detail": "Rhamondre Stevenson + Zach Charbonnet"
         },
         {
@@ -120,17 +120,17 @@
         },
         {
           "rank": 2,
-          "manager": "SCOTTY",
-          "face": "scotty",
-          "value": "122.72",
-          "detail": "All played"
+          "manager": "GREG",
+          "face": "greg",
+          "value": "128.24",
+          "detail": "1 to play"
         },
         {
           "rank": 3,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "120.24",
-          "detail": "1 to play"
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "125.92",
+          "detail": "All played"
         }
       ]
     }
@@ -163,6 +163,32 @@
       ]
     },
     {
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 42.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 109
+        },
+        {
+          "stat": "REC YD",
+          "value": 31
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "DeVonta Smith",
       "position": "WR",
       "team": "Phi",
@@ -181,32 +207,6 @@
         {
           "stat": "TD",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 38.8,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 97
-        },
-        {
-          "stat": "REC YD",
-          "value": 31
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 4
         }
       ]
     },
@@ -498,6 +498,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Commanders",
+      "position": "DEF",
+      "team": "Was",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 21.0,
+      "stats": []
     },
     {
       "name": "Carnell Tate",
@@ -824,15 +833,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Commanders",
-      "position": "DEF",
-      "team": "Was",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 13.0,
-      "stats": []
     },
     {
       "name": "George Kittle",
