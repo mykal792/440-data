@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T19:45:27Z",
+  "updated": "2026-11-29T19:50:21Z",
   "players": [
     {
       "name": "Jahmyr Gibbs",
@@ -131,11 +131,11 @@
       "team": "Ind",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 27.1,
+      "points": 28.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 105
+          "value": 119
         },
         {
           "stat": "REC YD",
@@ -157,11 +157,11 @@
       "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 25.1,
+      "points": 25.3,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 143
+          "value": 145
         },
         {
           "stat": "REC YD",
@@ -336,6 +336,28 @@
       ]
     },
     {
+      "name": "Zay Flowers",
+      "position": "WR",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 14.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 75
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Kyren Williams",
       "position": "RB",
       "team": "LAR",
@@ -362,13 +384,26 @@
       ]
     },
     {
-      "name": "Vikings",
-      "position": "DEF",
-      "team": "Min",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 14.0,
-      "stats": []
+      "name": "Trevor Lawrence",
+      "position": "QB",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 13.64,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 186
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Cam Ward",
@@ -385,28 +420,6 @@
         {
           "stat": "RUSH YD",
           "value": 35
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Trevor Lawrence",
-      "position": "QB",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 12.88,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 167
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 2
         },
         {
           "stat": "TD",
@@ -465,6 +478,15 @@
       "manager": "greg",
       "manager_display": "GREG",
       "points": 12.1,
+      "stats": []
+    },
+    {
+      "name": "Vikings",
+      "position": "DEF",
+      "team": "Min",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 12.0,
       "stats": []
     },
     {
@@ -846,15 +868,6 @@
       ]
     },
     {
-      "name": "Texans",
-      "position": "DEF",
-      "team": "Hou",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 5.0,
-      "stats": []
-    },
-    {
       "name": "Cowboys",
       "position": "DEF",
       "team": "Dal",
@@ -1016,6 +1029,15 @@
       ]
     },
     {
+      "name": "Texans",
+      "position": "DEF",
+      "team": "Hou",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 3.0,
+      "stats": []
+    },
+    {
       "name": "Giants",
       "position": "DEF",
       "team": "NYG",
@@ -1102,6 +1124,20 @@
       ]
     },
     {
+      "name": "Chase Brown",
+      "position": "RB",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 1.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 11
+        }
+      ]
+    },
+    {
       "name": "Breece Hall",
       "position": "RB",
       "team": "NYJ",
@@ -1116,20 +1152,6 @@
       ]
     },
     {
-      "name": "Chase Brown",
-      "position": "RB",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 1.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 10
-        }
-      ]
-    },
-    {
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "Phi",
@@ -1140,20 +1162,6 @@
         {
           "stat": "RUSH YD",
           "value": 7
-        }
-      ]
-    },
-    {
-      "name": "Zay Flowers",
-      "position": "WR",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.5,
-      "stats": [
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
