@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T22:50:31Z",
+  "updated": "2026-11-29T22:55:23Z",
   "matchups": [
     {
       "home": {
@@ -27,7 +27,7 @@
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 101.72,
+        "score": 112.22,
         "projected": 117.56
       }
     },
@@ -69,7 +69,7 @@
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 141.0,
+        "score": 139.0,
         "projected": 114.1
       }
     }
@@ -98,10 +98,10 @@
         },
         {
           "rank": 3,
-          "manager": "GANGUS",
-          "face": "gangus",
-          "value": "34.50",
-          "detail": "Javonte Williams + Saquon Barkley"
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "36.20",
+          "detail": "Rhamondre Stevenson + Zach Charbonnet"
         }
       ]
     },
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "141.00",
+          "value": "139.00",
           "detail": "2 to play"
         },
         {
@@ -233,6 +233,32 @@
         {
           "stat": "TD",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 31.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 92
+        },
+        {
+          "stat": "REC YD",
+          "value": 28
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 3
         }
       ]
     },
@@ -470,32 +496,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 21.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 47
-        },
-        {
-          "stat": "REC YD",
-          "value": 28
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 2
         }
       ]
     },
@@ -1310,15 +1310,6 @@
       ]
     },
     {
-      "name": "Chargers",
-      "position": "DEF",
-      "team": "LAC",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 5.0,
-      "stats": []
-    },
-    {
       "name": "Cowboys",
       "position": "DEF",
       "team": "Dal",
@@ -1417,6 +1408,15 @@
       "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
+      "points": 3.0,
+      "stats": []
+    },
+    {
+      "name": "Chargers",
+      "position": "DEF",
+      "team": "LAC",
+      "manager": "coyne",
+      "manager_display": "COYNE",
       "points": 3.0,
       "stats": []
     },
