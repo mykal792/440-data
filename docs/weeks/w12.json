@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T19:15:23Z",
+  "updated": "2026-11-29T19:20:24Z",
   "matchups": [
     {
       "home": {
@@ -13,7 +13,7 @@
       "away": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 97.94,
+        "score": 98.54,
         "projected": 123.89
       }
     },
@@ -21,13 +21,13 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 47.52,
+        "score": 49.08,
         "projected": 117.76
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 40.26,
+        "score": 38.26,
         "projected": 117.61
       }
     },
@@ -49,7 +49,7 @@
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 45.94,
+        "score": 45.04,
         "projected": 118.93
       },
       "away": {
@@ -63,13 +63,13 @@
       "home": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 64.82,
+        "score": 65.02,
         "projected": 116.25
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 109.9,
+        "score": 123.7,
         "projected": 114.11
       }
     }
@@ -115,14 +115,14 @@
           "rank": 1,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "109.90",
+          "value": "123.70",
           "detail": "3 to play"
         },
         {
           "rank": 2,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "97.94",
+          "value": "98.54",
           "detail": "2 to play"
         },
         {
@@ -255,6 +255,32 @@
         {
           "stat": "INT",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jonathan Taylor",
+      "position": "RB",
+      "team": "Ind",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 26.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 105
+        },
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 2
         }
       ]
     },
@@ -461,32 +487,6 @@
         {
           "stat": "REC",
           "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jonathan Taylor",
-      "position": "RB",
-      "team": "Ind",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 12.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 47
-        },
-        {
-          "stat": "REC YD",
-          "value": 13
-        },
-        {
-          "stat": "REC",
-          "value": 1
         },
         {
           "stat": "TD",
@@ -801,29 +801,34 @@
       ]
     },
     {
-      "name": "Giants",
-      "position": "DEF",
-      "team": "NYG",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 7.0,
-      "stats": []
-    },
-    {
       "name": "Justin Jefferson",
       "position": "WR",
       "team": "Min",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 7.0,
+      "points": 7.2,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 50
+          "value": 47
         },
         {
           "stat": "REC",
-          "value": 4
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Trevor Lawrence",
+      "position": "QB",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 6.68,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 167
         }
       ]
     },
@@ -890,20 +895,6 @@
       ]
     },
     {
-      "name": "Trevor Lawrence",
-      "position": "QB",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 5.32,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 133
-        }
-      ]
-    },
-    {
       "name": "Jaylen Warren",
       "position": "RB",
       "team": "Pit",
@@ -931,6 +922,15 @@
       "stats": []
     },
     {
+      "name": "Giants",
+      "position": "DEF",
+      "team": "NYG",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 5.0,
+      "stats": []
+    },
+    {
       "name": "Cowboys",
       "position": "DEF",
       "team": "Dal",
@@ -950,24 +950,6 @@
         {
           "stat": "PASS YD",
           "value": 96
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 11
-        }
-      ]
-    },
-    {
-      "name": "Tyler Shough",
-      "position": "QB",
-      "team": "NO",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 4.46,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 84
         },
         {
           "stat": "RUSH YD",
@@ -1029,6 +1011,38 @@
       ]
     },
     {
+      "name": "Josh Cameron",
+      "position": "WR",
+      "team": "Jax",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 4.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Cam Skattebo",
+      "position": "RB",
+      "team": "NYG",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 3.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 38
+        }
+      ]
+    },
+    {
       "name": "Nico Collins",
       "position": "WR",
       "team": "Hou",
@@ -1065,20 +1079,6 @@
         {
           "stat": "INT",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Cam Skattebo",
-      "position": "RB",
-      "team": "NYG",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 3.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 32
         }
       ]
     },
@@ -1128,34 +1128,16 @@
       ]
     },
     {
-      "name": "Josh Cameron",
-      "position": "WR",
-      "team": "Jax",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 2.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 24
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Derrick Henry",
       "position": "RB",
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 2.6,
+      "points": 2.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 26
+          "value": 28
         }
       ]
     },
@@ -1174,6 +1156,28 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Tyler Shough",
+      "position": "QB",
+      "team": "NO",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 2.46,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 84
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 11
+        },
+        {
+          "stat": "INT",
+          "value": 1
         }
       ]
     },
