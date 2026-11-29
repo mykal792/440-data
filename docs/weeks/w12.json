@@ -1,13 +1,13 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T18:45:23Z",
+  "updated": "2026-11-29T18:50:24Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 56.52,
+        "score": 60.0,
         "projected": 124.01
       },
       "away": {
@@ -21,13 +21,13 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 40.82,
+        "score": 42.32,
         "projected": 123.81
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 37.04,
+        "score": 39.04,
         "projected": 117.61
       }
     },
@@ -35,7 +35,7 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 38.78,
+        "score": 39.18,
         "projected": 113.03
       },
       "away": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 56.04,
+        "score": 58.88,
         "projected": 107.76
       }
     },
@@ -69,7 +69,7 @@
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 108.6,
+        "score": 109.4,
         "projected": 113.5
       }
     }
@@ -100,7 +100,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "24.00",
+          "value": "26.60",
           "detail": "Bijan Robinson + Jonah Coleman"
         }
       ]
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "108.60",
+          "value": "109.40",
           "detail": "3 to play"
         },
         {
@@ -377,6 +377,32 @@
       ]
     },
     {
+      "name": "Bijan Robinson",
+      "position": "RB",
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 15.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 66
+        },
+        {
+          "stat": "REC YD",
+          "value": 23
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Christian Watson",
       "position": "WR",
       "team": "GB",
@@ -443,32 +469,6 @@
       ]
     },
     {
-      "name": "Bijan Robinson",
-      "position": "RB",
-      "team": "Atl",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 12.8,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 40
-        },
-        {
-          "stat": "REC YD",
-          "value": 23
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Sam LaPorta",
       "position": "TE",
       "team": "Det",
@@ -483,6 +483,28 @@
         {
           "stat": "REC",
           "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 12.1,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 110
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 17
         },
         {
           "stat": "TD",
@@ -514,11 +536,11 @@
       "team": "Ind",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 11.2,
+      "points": 12.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 34
+          "value": 42
         },
         {
           "stat": "REC YD",
@@ -699,37 +721,15 @@
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 8.64,
+      "points": 8.88,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 26
+          "value": 32
         },
         {
           "stat": "RUSH YD",
           "value": 16
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 8.62,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 53
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 5
         },
         {
           "stat": "TD",
@@ -744,6 +744,15 @@
       "manager": "graham",
       "manager_display": "GRAHAM",
       "points": 8.4,
+      "stats": []
+    },
+    {
+      "name": "Jaguars",
+      "position": "DEF",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.0,
       "stats": []
     },
     {
@@ -781,15 +790,6 @@
           "value": 2
         }
       ]
-    },
-    {
-      "name": "Jaguars",
-      "position": "DEF",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 7.0,
-      "stats": []
     },
     {
       "name": "Giants",
@@ -1114,6 +1114,24 @@
       "stats": []
     },
     {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 2.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Cam Skattebo",
       "position": "RB",
       "team": "NYG",
@@ -1146,6 +1164,20 @@
       ]
     },
     {
+      "name": "Derrick Henry",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 1.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        }
+      ]
+    },
+    {
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "Phi",
@@ -1160,30 +1192,16 @@
       ]
     },
     {
-      "name": "Derrick Henry",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 5
-        }
-      ]
-    },
-    {
       "name": "Chase Brown",
       "position": "RB",
       "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 0.2,
+      "points": 0.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 2
+          "value": 6
         }
       ]
     },
@@ -1425,15 +1443,6 @@
       "name": "Rhamondre Stevenson",
       "position": "RB",
       "team": "NE",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
       "manager": "scotty",
       "manager_display": "SCOTTY",
       "points": 0.0,
