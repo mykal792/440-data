@@ -1,14 +1,14 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T20:25:24Z",
+  "updated": "2026-11-29T20:30:29Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 71.9,
-        "projected": 124.01
+        "score": 77.94,
+        "projected": 124.2
       },
       "away": {
         "name": "GARRETT",
@@ -21,7 +21,7 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 82.2,
+        "score": 82.66,
         "projected": 117.76
       },
       "away": {
@@ -35,27 +35,27 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 80.08,
-        "projected": 113.04
+        "score": 83.66,
+        "projected": 113.0
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
         "score": 73.42,
-        "projected": 119.76
+        "projected": 119.71
       }
     },
     {
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 45.04,
-        "projected": 118.93
+        "score": 45.74,
+        "projected": 119.34
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 101.88,
+        "score": 102.88,
         "projected": 107.8
       }
     },
@@ -64,7 +64,7 @@
         "name": "GRAHAM",
         "face": "graham",
         "score": 67.12,
-        "projected": 116.25
+        "projected": 116.63
       },
       "away": {
         "name": "COYNE",
@@ -129,7 +129,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "101.88",
+          "value": "102.88",
           "detail": "1 to play"
         }
       ]
@@ -338,15 +338,37 @@
       "team": "Jax",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 21.2,
+      "points": 21.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 32
+          "value": 35
         },
         {
           "stat": "TD",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 21.24,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 141
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 36
+        },
+        {
+          "stat": "TD",
+          "value": 2
         }
       ]
     },
@@ -461,6 +483,28 @@
       ]
     },
     {
+      "name": "C.J. Stroud",
+      "position": "QB",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 17.96,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 244
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 22
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Emmett Johnson",
       "position": "RB",
       "team": "KC",
@@ -513,50 +557,6 @@
       ]
     },
     {
-      "name": "C.J. Stroud",
-      "position": "QB",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 15.48,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 182
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 22
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 15.2,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 140
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 36
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Vikings",
       "position": "DEF",
       "team": "Min",
@@ -564,6 +564,28 @@
       "manager_display": "SCHILLING",
       "points": 15.0,
       "stats": []
+    },
+    {
+      "name": "Trevor Lawrence",
+      "position": "QB",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 14.56,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 209
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Christian Watson",
@@ -606,28 +628,6 @@
         {
           "stat": "REC",
           "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Trevor Lawrence",
-      "position": "QB",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 14.0,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 195
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 2
         },
         {
           "stat": "TD",
@@ -808,6 +808,24 @@
       "stats": []
     },
     {
+      "name": "Nico Collins",
+      "position": "WR",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 9.6,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 71
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
+    },
+    {
       "name": "Cam Little",
       "position": "K",
       "team": "Jax",
@@ -893,22 +911,13 @@
       ]
     },
     {
-      "name": "Nico Collins",
-      "position": "WR",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
+      "name": "Evan McPherson",
+      "position": "K",
+      "team": "Cin",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
       "points": 8.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 65
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
+      "stats": []
     },
     {
       "name": "Jake Bates",
@@ -987,25 +996,16 @@
       "stats": []
     },
     {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 7.5,
-      "stats": []
-    },
-    {
       "name": "Derrick Henry",
       "position": "RB",
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 6.5,
+      "points": 6.4,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 57
+          "value": 56
         },
         {
           "stat": "REC YD",
@@ -1089,6 +1089,24 @@
       ]
     },
     {
+      "name": "Josh Cameron",
+      "position": "WR",
+      "team": "Jax",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 5.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 39
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Jaylen Warren",
       "position": "RB",
       "team": "Pit",
@@ -1160,33 +1178,6 @@
       ]
     },
     {
-      "name": "Josh Cameron",
-      "position": "WR",
-      "team": "Jax",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 4.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 30
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Giants",
-      "position": "DEF",
-      "team": "NYG",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 4.0,
-      "stats": []
-    },
-    {
       "name": "Chris Olave",
       "position": "WR",
       "team": "NO",
@@ -1225,6 +1216,15 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "Will Reichard",
+      "position": "K",
+      "team": "Min",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 3.0,
+      "stats": []
     },
     {
       "name": "Rashee Rice",
@@ -1267,9 +1267,9 @@
       ]
     },
     {
-      "name": "Will Reichard",
-      "position": "K",
-      "team": "Min",
+      "name": "Giants",
+      "position": "DEF",
+      "team": "NYG",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
       "points": 2.0,
