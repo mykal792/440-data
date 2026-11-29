@@ -1,13 +1,13 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T23:05:21Z",
+  "updated": "2026-11-29T23:10:28Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 98.44,
+        "score": 98.54,
         "projected": 124.15
       },
       "away": {
@@ -27,7 +27,7 @@
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 112.22,
+        "score": 113.22,
         "projected": 117.19
       }
     },
@@ -35,13 +35,13 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 114.04,
+        "score": 116.04,
         "projected": 112.94
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 85.62,
+        "score": 87.12,
         "projected": 119.59
       }
     },
@@ -49,7 +49,7 @@
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 78.64,
+        "score": 79.04,
         "projected": 119.25
       },
       "away": {
@@ -100,7 +100,7 @@
           "rank": 3,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "36.20",
+          "value": "37.20",
           "detail": "Rhamondre Stevenson + Zach Charbonnet"
         }
       ]
@@ -127,10 +127,10 @@
         },
         {
           "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "115.62",
-          "detail": "All played"
+          "manager": "GREG",
+          "face": "greg",
+          "value": "116.04",
+          "detail": "1 to play"
         }
       ]
     }
@@ -390,6 +390,28 @@
       "stats": []
     },
     {
+      "name": "Jaxon Smith-Njigba",
+      "position": "WR",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 21.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 109
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Chris Rodriguez Jr.",
       "position": "RB",
       "team": "Jax",
@@ -413,28 +435,6 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 21.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 110
-        },
-        {
-          "stat": "REC",
-          "value": 5
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jaxon Smith-Njigba",
-      "position": "WR",
-      "team": "Sea",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
       "points": 21.5,
       "stats": [
         {
@@ -800,6 +800,15 @@
       ]
     },
     {
+      "name": "Commanders",
+      "position": "DEF",
+      "team": "Was",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 13.0,
+      "stats": []
+    },
+    {
       "name": "Sam LaPorta",
       "position": "TE",
       "team": "Det",
@@ -935,15 +944,6 @@
           "value": 6
         }
       ]
-    },
-    {
-      "name": "Commanders",
-      "position": "DEF",
-      "team": "Was",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 11.0,
-      "stats": []
     },
     {
       "name": "Patriots",
@@ -1292,6 +1292,28 @@
       ]
     },
     {
+      "name": "Zach Charbonnet",
+      "position": "RB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 5.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 41
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Jaylen Warren",
       "position": "RB",
       "team": "Pit",
@@ -1319,28 +1341,6 @@
       "stats": []
     },
     {
-      "name": "Zach Charbonnet",
-      "position": "RB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 4.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 31
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Will Reichard",
       "position": "K",
       "team": "Min",
@@ -1357,6 +1357,24 @@
       "manager_display": "GARRETT",
       "points": 3.8,
       "stats": []
+    },
+    {
+      "name": "Trey McBride",
+      "position": "TE",
+      "team": "Ari",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 3.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 23
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
     },
     {
       "name": "Josh Allen",
@@ -1449,24 +1467,6 @@
         {
           "stat": "RUSH YD",
           "value": 23
-        }
-      ]
-    },
-    {
-      "name": "Trey McBride",
-      "position": "TE",
-      "team": "Ari",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 2.3,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 13
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
