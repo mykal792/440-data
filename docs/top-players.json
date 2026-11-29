@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-11-29T20:40:23Z",
+  "updated": "2026-11-29T20:45:27Z",
   "players": [
     {
       "name": "Jahmyr Gibbs",
@@ -157,7 +157,7 @@
       "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 25.9,
+      "points": 27.3,
       "stats": [
         {
           "stat": "RUSH YD",
@@ -165,11 +165,11 @@
         },
         {
           "stat": "REC YD",
-          "value": 23
+          "value": 32
         },
         {
           "stat": "REC",
-          "value": 1
+          "value": 2
         },
         {
           "stat": "TD",
@@ -183,11 +183,11 @@
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 24.06,
+      "points": 24.26,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 194
+          "value": 199
         },
         {
           "stat": "RUSH YD",
@@ -332,6 +332,15 @@
       ]
     },
     {
+      "name": "Vikings",
+      "position": "DEF",
+      "team": "Min",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 19.0,
+      "stats": []
+    },
+    {
       "name": "CeeDee Lamb",
       "position": "WR",
       "team": "Dal",
@@ -350,25 +359,16 @@
       ]
     },
     {
-      "name": "Vikings",
-      "position": "DEF",
-      "team": "Min",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 18.0,
-      "stats": []
-    },
-    {
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "Hou",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 17.96,
+      "points": 18.48,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 244
+          "value": 257
         },
         {
           "stat": "RUSH YD",
@@ -537,6 +537,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Cam Little",
+      "position": "K",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 13.2,
+      "stats": []
     },
     {
       "name": "Sam LaPorta",
@@ -734,15 +743,6 @@
       ]
     },
     {
-      "name": "Cam Little",
-      "position": "K",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 9.5,
-      "stats": []
-    },
-    {
       "name": "Travis Etienne Jr.",
       "position": "RB",
       "team": "NO",
@@ -761,6 +761,24 @@
         {
           "stat": "REC",
           "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Tyler Warren",
+      "position": "TE",
+      "team": "Ind",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 9.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 63
+        },
+        {
+          "stat": "REC",
+          "value": 6
         }
       ]
     },
@@ -841,6 +859,15 @@
       "stats": []
     },
     {
+      "name": "Giants",
+      "position": "DEF",
+      "team": "NYG",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 8.0,
+      "stats": []
+    },
+    {
       "name": "Cairo Santos",
       "position": "K",
       "team": "Chi",
@@ -882,11 +909,11 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 7.3,
+      "points": 7.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 65
+          "value": 68
         },
         {
           "stat": "REC YD",
@@ -970,24 +997,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Tyler Warren",
-      "position": "TE",
-      "team": "Ind",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 6.3,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 43
-        },
-        {
-          "stat": "REC",
-          "value": 4
         }
       ]
     },
@@ -1090,6 +1099,28 @@
       ]
     },
     {
+      "name": "Chase Brown",
+      "position": "RB",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 3.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 22
+        },
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -1106,37 +1137,6 @@
           "value": 2
         }
       ]
-    },
-    {
-      "name": "Chase Brown",
-      "position": "RB",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 2.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 21
-        },
-        {
-          "stat": "REC YD",
-          "value": 3
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Giants",
-      "position": "DEF",
-      "team": "NYG",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 2.0,
-      "stats": []
     },
     {
       "name": "Ja'Marr Chase",
