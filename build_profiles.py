@@ -36,6 +36,7 @@ Only rewrites a file when something other than its timestamp changed, so the liv
 workflow doesn't commit an identical file every five minutes.
 """
 
+import re
 import argparse
 import json
 import sys
@@ -153,6 +154,30 @@ def award_group(b):
     if "thanksgiving" in t: return "thanksgiving"
     if "draft" in t or "dk" in t.split(): return "draftkings"
     return "playoffs"
+
+
+LEDGER_AWARDS = None
+def award_row(b, m):
+    """A ledger award as the page draws it: Turkey DK (with its place),
+    Squid Game, the week-18 DraftKings or a playoff payout. The week comes
+    from bank-ledger.json's awards when the season feed leaves it out."""
+    global LEDGER_AWARDS
+    if LEDGER_AWARDS is None:
+        led = load(REPO / "bank-ledger.json", {})
+        LEDGER_AWARDS = [a for y, v in led.items() if isinstance(v, dict) for a in v.get("awards", [])]
+    week = b.get("week")
+    if week is None:
+        for a in LEDGER_AWARDS:
+            if a.get("manager", "").lower() == m and a.get("label") == b.get("label"):
+                week = a.get("week")
+    grp = award_group(b)
+    kind = {"thanksgiving": "turkey", "draftkings": "dk", "squid_game": "squid"}.get(grp, "playoff")
+    place = b.get("place")
+    if place is None:
+        hit = re.search(r"\b([123])(?:st|nd|rd)\b", (b.get("label") or "").lower())
+        place = int(hit.group(1)) if hit else None
+    return {"week": week, "type": kind, "place": place, "pos": None,
+            "label": b.get("label"), "amount": b.get("amount", 0)}
 
 
 def build():
@@ -360,7 +385,8 @@ def build():
                             for pos in ("QB", "RB", "WR", "TE")},
             # each dot: week, position, the player, his points, NFL team and stat line
             "dot_list": dot_list(dots_feed, m),
-            "bonuses": [{"week": b.get("week"), "type": b.get("type"),
+            "bonuses": [award_row(b, m) if b.get("type") == "award" else
+                        {"week": b.get("week"), "type": b.get("type"),
                          "pos": b.get("pos"), "label": b.get("label"),
                          "amount": b.get("amount", 0)}
                         for b in bonuses.get(m, [])],
