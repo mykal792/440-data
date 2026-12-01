@@ -1,11 +1,11 @@
 {
   "season": 2026,
-  "updated": "2026-12-01T06:55:22Z",
+  "updated": "2026-12-01T12:00:42Z",
   "pot": {
     "total": 300,
     "dot_value": 5,
-    "paid_out": 220,
-    "remaining": 80
+    "paid_out": 240,
+    "remaining": 60
   },
   "totals": {
     "schilling": {
@@ -16,7 +16,7 @@
     },
     "garrett": {
       "QB": 1,
-      "RB": 2,
+      "RB": 3,
       "WR": 0,
       "TE": 0
     },
@@ -24,7 +24,7 @@
       "QB": 1,
       "RB": 5,
       "WR": 0,
-      "TE": 4
+      "TE": 5
     },
     "greg": {
       "QB": 1,
@@ -51,16 +51,16 @@
       "TE": 2
     },
     "coyne": {
-      "QB": 1,
+      "QB": 2,
       "RB": 1,
-      "WR": 0,
+      "WR": 1,
       "TE": 0
     },
     "scotty": {
       "QB": 0,
       "RB": 0,
       "WR": 2,
-      "TE": 0
+      "TE": 1
     },
     "anthony": {
       "QB": 2,
@@ -518,6 +518,48 @@
           ],
           "value": "22.40",
           "detail": "Travis Kelce"
+        }
+      }
+    },
+    {
+      "week": 12,
+      "positions": {
+        "QB": {
+          "manager": "coyne",
+          "manager_display": "COYNE",
+          "managers": [
+            "COYNE"
+          ],
+          "value": "31.30",
+          "detail": "Caleb Williams"
+        },
+        "RB": {
+          "manager": "garrett",
+          "manager_display": "GARRETT",
+          "managers": [
+            "GARRETT"
+          ],
+          "value": "49.70",
+          "detail": "Jahmyr Gibbs"
+        },
+        "WR": {
+          "manager": "coyne",
+          "manager_display": "COYNE",
+          "managers": [
+            "COYNE"
+          ],
+          "value": "41.50",
+          "detail": "DeVonta Smith"
+        },
+        "TE": {
+          "manager": "hayden",
+          "manager_display": "HAYDEN",
+          "managers": [
+            "HAYDEN",
+            "SCOTTY"
+          ],
+          "value": "15.80",
+          "detail": "Michael Mayer"
         }
       }
     }
