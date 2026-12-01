@@ -177,7 +177,8 @@ def settle(week, yf_dir=None, apply_it=False, force=False):
                      meta.get("category_amount", 25)))
 
     print("\n  DOT POT  ($%d/dot)" % yc.DOT_VALUE)
-    dot_by_pos = yc.top_scorers_by_position(rosters)
+    dot_by_pos = yc.top_scorers_by_position(
+        rosters, team_scores=yc.team_scores_from_matchups(matchups))
     dots_entry = {}
     for pos in yc.DOT_POSITIONS:
         leaders = dot_by_pos.get(pos) or []
@@ -189,6 +190,8 @@ def settle(week, yf_dir=None, apply_it=False, force=False):
         print("     %-3s  %-12s %8s   %s"
               % (pos, pos_winners[0]["manager"], pos_winners[0]["value"],
                  pos_winners[0]["detail"]))
+        if pos_winners[0].get("tiebreak"):
+            print("          (tie broken by higher team score)")
         if len(pos_winners) > 1:
             print("          !! tie between %s - the $%d dot is split"
                   % (", ".join(w["manager"] for w in pos_winners), yc.DOT_VALUE))

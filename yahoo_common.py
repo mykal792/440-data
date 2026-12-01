@@ -722,7 +722,18 @@ def _starting(p):
     return p["slot"] in STARTING_SLOTS
 
 
-def top_scorers_by_position(rosters, positions=DOT_POSITIONS):
+def team_scores_from_matchups(matchups):
+    """-> {manager_key: that manager's total team score this week}."""
+    out = {}
+    for m in matchups:
+        for side in ("home", "away"):
+            mgr, score = m[side][0], m[side][1]
+            out[mgr] = score
+    return out
+
+
+def top_scorers_by_position(rosters, positions=DOT_POSITIONS,
+                            team_scores=None):
     """The starting lineup's highest scorer at each of `positions` this
     week, across every manager - the Dot Pot candidates.
 
@@ -738,7 +749,18 @@ def top_scorers_by_position(rosters, positions=DOT_POSITIONS):
         rows = _best_player(
             rosters,
             lambda p, pos=pos: _starting(p) and p["display_position"] == pos)
-        out[pos] = rank_rows(rows, limit=1)
+        leaders = rank_rows(rows, limit=1)
+        # Tiebreak: higher total TEAM score that week takes the dot. If the
+        # tied managers' team scores are also identical, they stay tied and
+        # the dot is split as before.
+        if team_scores and len(leaders) > 1:
+            best = max(team_scores.get(l["face"], 0) for l in leaders)
+            kept = [l for l in leaders if team_scores.get(l["face"], 0) == best]
+            if len(kept) < len(leaders):
+                for l in kept:
+                    l["tiebreak"] = "team score"
+                leaders = kept
+        out[pos] = leaders
     return out
 
 
