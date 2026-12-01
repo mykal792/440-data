@@ -7,7 +7,7 @@
 <style>
 /* ============================================================
    440 & Friends — SQUID GAME HQ
-   Built 2026-11-24 11:07 by build_squid_game.py — do not hand-edit.
+   Built 2026-12-01 09:12 by build_squid_game.py — do not hand-edit.
    Artboard: 1043 desktop / 640 mobile.
    Every length is a multiple of --u. Never introduce a fixed px.
    Radii are offset curves: --r-out = --r-in + --pad at every nesting level.
@@ -352,6 +352,40 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
 .vsmid.belt-mid[data-final="1"] .belt {
   filter: drop-shadow(0 0 calc(9 * var(--u)) rgba(233, 184, 48, .38));
 }
+
+/* ---------- champion: the season is over, show the winner ----------
+   One wide inset card: avatar left, name and score beside it, belt anchoring
+   the right edge. Nothing is centred, because a centred stack leaves most of
+   963u empty. The gold ring is on the card, not the avatar — a ring on .av
+   would trace the crop box, which carries headroom for hair above the mint
+   card and so would not hug the artwork. */
+.champ-row { display: flex; align-items: center; gap: calc(22 * var(--u));
+  margin-top: calc(16 * var(--u)); background: var(--inset); border-radius: var(--r-in);
+  padding: var(--pad2); min-width: 0; }
+.champ-av { width: calc(180 * var(--u)); flex: none; }
+.champ-meta { flex: 1; min-width: 0; }
+.champ-meta .role { display: block; display: flex; align-items: center; gap: calc(7 * var(--u));
+  font-size: calc(10 * var(--u)); font-weight: 800; letter-spacing: calc(1.2 * var(--u));
+  color: var(--gold); text-transform: uppercase; }
+.champ-meta .role::before { content: ''; width: calc(6 * var(--u)); height: calc(6 * var(--u));
+  border-radius: 50%; background: var(--gold); flex: none; }
+.champ-meta .nm { display: block; font-family: var(--display); font-weight: 900;
+  font-size: calc(48 * var(--u)); line-height: 1; text-transform: uppercase;
+  margin-top: calc(10 * var(--u)); overflow-wrap: anywhere; }
+.champ-meta .pts { display: block; font-family: var(--display); font-weight: 900;
+  font-size: calc(40 * var(--u)); line-height: 1.1; color: var(--mint); margin-top: calc(6 * var(--u)); }
+.champ-meta .beat { display: block; font-size: calc(10 * var(--u)); font-weight: 800;
+  letter-spacing: calc(.8 * var(--u)); color: var(--g2); text-transform: uppercase;
+  margin-top: calc(9 * var(--u)); }
+.champ-belt { width: calc(240 * var(--u)); flex: none; margin-right: calc(44 * var(--u));
+  filter: drop-shadow(0 0 calc(12 * var(--u)) rgba(233, 184, 48, .45)); }
+/* commish:start */
+/* while the result is only derived from the scores, say so — to the commissioner only */
+.champ-note { display: flex; align-items: center; gap: calc(8 * var(--u));
+  margin-top: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u));
+  background: var(--sunk); border-radius: var(--r-in); font-size: calc(11 * var(--u));
+  color: var(--gold); }
+/* commish:end */
 /* the one section that earns a centred hero */
 .finals-top { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .finals-top h2 { margin: 0; font-family: var(--display); font-weight: 900;
@@ -399,6 +433,8 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
 .fp .nm { font-family: var(--display); font-weight: 900; font-size: calc(15 * var(--u)); text-transform: uppercase; margin-top: calc(7 * var(--u)); text-align: center; white-space: nowrap; line-height: 1; }
 .fp .st { font-size: calc(9.5 * var(--u)); font-weight: 800; letter-spacing: calc(.6 * var(--u)); text-transform: uppercase; margin-top: calc(4 * var(--u)); color: var(--g2); line-height: 1; }
 .fp[data-alive="1"] .st { color: var(--mint); }
+/* mint has meant alive all season; the one who is left is not alive, he won */
+.fp[data-won="1"] .st { color: var(--gold); }
 .fp[data-alive="0"] .nm { color: var(--g2); }
 
 /* ============================================================
@@ -469,6 +505,14 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
   letter-spacing: calc(1 * var(--u)); color: var(--g3); text-transform: uppercase; margin-bottom: calc(7 * var(--u)); }
 .tokrow select { margin-bottom: calc(6 * var(--u)); }
 .tokrow select:last-child { margin-bottom: 0; }
+/* eliminations: one line per record, player / week / reason. Setting the
+   player back to "none" is how a row is removed, so there is no second
+   control to explain. */
+.elimrows { display: flex; flex-direction: column; gap: calc(8 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+.elimrow { display: grid; grid-template-columns: 1.5fr .7fr 1.1fr; gap: calc(8 * var(--u));
+  background: var(--inset); border-radius: calc(8 * var(--u)); padding: calc(8 * var(--u)); align-items: center; }
+.elimrow.add { box-shadow: inset 0 0 0 calc(1.4 * var(--u)) var(--rule); background: transparent; }
+.elimrow select, .elimrow input { margin: 0; }
 
 /* ---------- commissioner overlay ---------- */
 /* in the flow, at the end of the status line — it used to sit absolute and
@@ -585,6 +629,18 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
   /* .vsbody.finals outranks .vsbody on specificity, so the stack has to be
      restated here or the championship keeps three columns on a phone */
   .vsbody.finals { grid-template-columns: 1fr; }
+  /* champion on a phone: one centred column — avatar, then the name and
+     score under it, then the belt */
+  .champ-row { flex-direction: column; align-items: center; text-align: center;
+    gap: calc(12 * var(--u)); padding: calc(13 * var(--u)); }
+  .champ-av { width: calc(186 * var(--u)); }
+  .champ-meta { flex: none; width: 100%; }
+  .champ-meta .role { justify-content: center; }
+  .champ-meta .nm { font-size: calc(34 * var(--u)); margin-top: calc(7 * var(--u)); }
+  .champ-meta .pts { font-size: calc(28 * var(--u)); }
+  .champ-meta .beat { font-size: calc(9.5 * var(--u)); margin-top: calc(7 * var(--u)); }
+  .champ-belt { flex: none; width: calc(188 * var(--u)); max-width: 100%;
+    margin: calc(2 * var(--u)) auto 0; }
   /* stacked, the belt is the divider, so VS would just repeat it and cost a
      line of height — drop VS and let the belt separate the two cards */
   .vsmid.belt-mid .belt { order: 2; justify-self: center; width: calc(132 * var(--u)); }
@@ -608,6 +664,7 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
   /* commish-css:start */
   .commish .fields { grid-template-columns: 1fr 1fr; }
   .tokrows { grid-template-columns: 1fr; }
+  .elimrow { grid-template-columns: 1fr; }
   /* commish-css:end */
 }
 </style>
@@ -677,13 +734,22 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
       </div>
 
       <div class="tokedit">
-        <label>Duel tokens \u2014 record the week\u2019s high scorer before the feed rolls over</label>
+        <label>Duel tokens &#8212; record the week&#8217;s high scorer before the feed rolls over</label>
         <div class="tokrows" id="cTokens"></div>
         <div class="btns">
           <button class="act" id="cAward" type="button">Award this week to the leader</button>
           <button class="act ghost" id="cSaveTokens" type="button">Save tokens</button>
         </div>
         <p class="hint" id="cAwardHint"></p>
+      </div>
+      <div class="tokedit elimedit">
+        <label>Eliminations — set the player and the reason, then save. Nothing is recorded until you do.</label>
+        <div class="elimrows" id="cElims"></div>
+        <div class="btns">
+          <button class="act" id="cElimSuggest" type="button">Fill in this week</button>
+          <button class="act ghost" id="cSaveElims" type="button">Save eliminations</button>
+        </div>
+        <p class="hint" id="cElimHint"></p>
       </div>
       <div>
         <label for="cJson">Week data — edit and apply, or copy into squid_game.json</label>
@@ -901,6 +967,16 @@ var SORT_KEYS = {
   proj: function (p) { return proj(p.id); },
   pts:  function (p) { return score(p.id); }
 };
+/* Who the champion beat. The week-12 entry is the answer when it exists;
+   otherwise fall back to the latest elimination on the board. */
+function lastOutId(list) {
+  var best = null, i;
+  for (i = 0; i < list.length; i++) {
+    if (list[i].how === 'final') return list[i].id;
+    if (!best || (list[i].week || 0) >= (best.week || 0)) best = list[i];
+  }
+  return best ? best.id : null;
+}
 function derive(d) {
   var byId = {}, i;
   for (i = 0; i < d.players.length; i++) byId[d.players[i].id] = d.players[i];
@@ -908,6 +984,35 @@ function derive(d) {
   for (i = 0; i < outList.length; i++) outIds[outList[i].id] = outList[i];
 
   var active = d.players.filter(function (p) { return !outIds[p.id]; });
+
+  /* ---------- the champion ----------
+     One truth: the eliminated list. Nine of ten out means the tenth has won,
+     so nothing has to agree with anything else for that to hold.
+     Before the commissioner records it, week 12 going final already settles
+     the result, so the champion is derived from the scores and the runner-up
+     is folded in as a display-only elimination — otherwise the card would
+     crown somebody the field still shows as alive. That entry is marked
+     virtual and never leaves the page: pushState sends BASE, and outList is
+     rebuilt here rather than pushed into, because d.eliminated IS
+     BASE.eliminated (merged() copies the object, not the arrays under it). */
+  var champ = null, sa, sb, win, lose;
+  if (active.length === 1) {
+    champ = { id: active[0].id, runnerUp: lastOutId(outList), recorded: true };
+  } else if (d.week >= 12 && !!d.final && active.length === 2) {
+    sa = d.scores[active[0].id] || 0;
+    sb = d.scores[active[1].id] || 0;
+    /* a tie is not a result — leave the match up and let the commissioner settle it */
+    if (sa !== sb) {
+      win  = sa > sb ? active[0] : active[1];
+      lose = sa > sb ? active[1] : active[0];
+      champ = { id: win.id, runnerUp: lose.id, recorded: false };
+      outList = outList.concat([{ id: lose.id, week: d.week, how: 'final', virtual: true }]);
+      outIds = {};
+      for (i = 0; i < outList.length; i++) outIds[outList[i].id] = outList[i];
+      active = [win];
+    }
+  }
+
   var duel = d.duel && d.duel.challenger && d.duel.challenged ? d.duel : null;
 
   var ppp = d.pointsPerPlayer > 0 ? d.pointsPerPlayer : 11;
@@ -927,12 +1032,13 @@ function derive(d) {
      team with five starters left is not in the trouble its raw score suggests. */
   var ranked = field.slice().sort(function (a, b) { return projOf(a.id) - projOf(b.id); });
 
-  var phase = d.week < 1 ? 'pre'
+  var phase = champ ? 'done'
+            : (d.week < 1 ? 'pre'
             : (d.week <= 3 ? 'earn'
-            : (d.week >= 12 || active.length <= 2 ? 'finals' : 'elim'));
+            : (d.week >= 12 || active.length <= 2 ? 'finals' : 'elim')));
 
   S = { d: d, byId: byId, out: outIds, outList: outList, active: active,
-        ranked: ranked, duel: duel, swapped: swapped, phase: phase };
+        ranked: ranked, duel: duel, swapped: swapped, phase: phase, champ: champ };
   S.odds = survival(ranked);
   return S;
 }
@@ -1119,9 +1225,11 @@ function renderTokenStrip() {
   var live = (S.d.tokens || []).filter(tokenIsLive).length;
   var h = el('div', 'head');
   h.innerHTML = '<h3>DUEL TOKENS</h3><span class="dashrule"></span><span class="cnt">' +
-    (tokensDead() ? 'EXPIRED AT THE FINAL THREE' : live + ' STILL IN PLAY') + '</span>';
+    (S.champ ? 'SEASON OVER' : tokensDead() ? 'EXPIRED AT THE FINAL THREE' : live + ' STILL IN PLAY') + '</span>';
   b.appendChild(h);
-  if (tokensDead()) {
+  if (S.champ) {
+    b.appendChild(el('p', 'sub', 'How the season\u2019s tokens were used.'));
+  } else if (tokensDead()) {
     b.appendChild(el('p', 'sub', 'Down to <b>' + S.active.length + '</b>. Unspent tokens are dead \u2014 a challenge now would drop a team into the championship, so none can be played.'));
   }
 
@@ -1344,6 +1452,43 @@ function meter(a, b) {
 }
 
 /* ---------- finals ---------- */
+/* ---------- champion ---------- */
+function renderChampion() {
+  var c = S.champ, wrap = el('div', 'board spot');
+  wrap.setAttribute('data-acc', 'gold');
+
+  var h = el('div', 'head');
+  h.innerHTML = '<h2>CHAMPION</h2><span class="dashrule"></span>' +
+    '<span class="cnt">WEEK ' + S.d.week + ' · <b style="color:var(--gold)">FINAL</b></span>';
+  wrap.appendChild(h);
+
+  var sc = score(c.id);
+  var line = '';
+  if (c.runnerUp) {
+    line = '<span class="beat">BEAT ' + esc(nameOf(c.runnerUp)) + ' ' + fmt(score(c.runnerUp)) +
+      ' · +' + fmt(sc - score(c.runnerUp)) + '</span>';
+  }
+
+  var row = el('div', 'champ-row');
+  row.innerHTML = av(c.id, 'champ-av') +
+    '<span class="champ-meta"><span class="role">SQUID GAME CHAMPION</span>' +
+    '<span class="nm">' + esc(nameOf(c.id)) + '</span>' +
+    '<span class="pts num">' + fmt(sc) + '</span>' + line + '</span>' +
+    '<svg class="belt champ-belt" viewBox="' + BELT_VIEWBOX + '" role="img" ' +
+    'aria-label="Squid Game champion belt"><use href="#sg-belt"/></svg>';
+  wrap.appendChild(row);
+
+  /* commish:start */
+  if (!c.recorded) {
+    var note = el('div', 'champ-note');
+    note.innerHTML = 'Read from the week ' + S.d.week + ' scores. Record the elimination below ' +
+      'so it survives the feed rolling over.';
+    wrap.appendChild(note);
+  }
+  /* commish:end */
+  return wrap;
+}
+
 function renderFinals() {
   var two = S.active.slice().sort(function (a, b) { return score(b.id) - score(a.id); });
   var wrap = el('div', 'board spot');
@@ -1393,18 +1538,22 @@ function renderField() {
   var h = el('div', 'head');
   h.innerHTML = '<h3>THE FIELD</h3><span class="dashrule"></span><span class="cnt">' +
     (S.phase === 'pre' ? S.active.length + ' TEAMS \u00B7 NOBODY OUT YET'
-                       : S.active.length + ' ALIVE \u00B7 ' + S.outList.length + ' ELIMINATED') + '</span>';
+     : S.champ ? 'CHAMPION CROWNED \u00B7 ' + S.outList.length + ' ELIMINATED'
+               : S.active.length + ' ALIVE \u00B7 ' + S.outList.length + ' ELIMINATED') + '</span>';
   b.appendChild(h);
 
   var g = el('div', 'field-grid');
   for (var i = 0; i < S.d.players.length; i++) {
     var p = S.d.players[i], o = S.out[p.id], alive = !o;
+    var won = !!(S.champ && S.champ.id === p.id);
     var c = el('div', 'fp');
     c.setAttribute('data-alive', alive ? '1' : '0');
+    if (won) c.setAttribute('data-won', '1');
     c.innerHTML = av(p.id, alive ? '' : 'out', alive ? '' : '<span class="badge">W' + o.week + '</span>') +
       '<span class="nm">' + esc(p.name) + '</span>' +
-      '<span class="st">' + (alive ? (S.phase === 'pre' ? 'IN' : 'ALIVE')
-                                    : (o.how === 'duel' ? 'LOST DUEL' : 'LOW SCORE')) + '</span>';
+      '<span class="st">' + (alive ? (won ? 'CHAMPION' : (S.phase === 'pre' ? 'IN' : 'ALIVE'))
+                                    : (o.how === 'final' ? 'RUNNER-UP'
+                                    : (o.how === 'duel' ? 'LOST DUEL' : 'LOW SCORE'))) + '</span>';
     g.appendChild(c);
   }
   b.appendChild(g);
@@ -1462,7 +1611,11 @@ function render() {
   stage.style.flexDirection = 'column';
   stage.style.gap = 'var(--gap)';
 
-  if (S.phase === 'pre' || S.phase === 'earn') {
+  if (S.phase === 'done') {
+    stage.appendChild(renderChampion());
+    stage.appendChild(renderField());
+    stage.appendChild(renderTokenStrip());
+  } else if (S.phase === 'pre' || S.phase === 'earn') {
     stage.appendChild(renderTokenBoard());
     stage.appendChild(renderField());
   } else if (S.phase === 'finals') {
@@ -1548,6 +1701,11 @@ function syncCommish() {
   if (S.duel) { ch.value = S.duel.challenger; cd.value = S.duel.challenged; }
   $('#cJson').value = JSON.stringify(BASE, null, 2);
   tokenRows();
+  elimRows();
+  var eb = document.getElementById('cElimSuggest');
+  if (eb) {
+    eb.textContent = (S.champ && !S.champ.recorded) ? 'Crown the champion' : 'Fill in this week';
+  }
   var fh = document.getElementById('feedHint');
   if (fh) {
     fh.innerHTML = FEED
@@ -1643,6 +1801,120 @@ function collectTokens() {
   }
   return out;
 }
+
+/* ---------- eliminations ----------
+   The board has always shown who is going home without ever writing it down,
+   which is how Week 1's token ended up unrecorded. This writes it down. It
+   suggests and never decides: a duel can turn up in any week, so the
+   commissioner picks the player and the reason and presses save. */
+var ELIM_HOW = ['low', 'duel', 'final'];
+var ELIM_LABEL = { low: 'Low score', duel: 'Lost duel', final: 'Runner-up (week 12)' };
+
+function elimRows() {
+  var wrap = $('#cElims');
+  if (!wrap) return;
+  /* only real records — a derived week-12 runner-up is not saved yet */
+  var list = (BASE.eliminated || []).slice();
+  wrap.innerHTML = '';
+  var n = list.length, i, k;
+
+  for (k = 0; k <= n; k++) {
+    var e = k < n ? list[k] : null;
+    var row = el('div', 'elimrow' + (e ? '' : ' add'));
+
+    var who = document.createElement('select');
+    who.id = 'elimWho' + k;
+    who.appendChild(new Option(e ? '— remove —' : '— add a player —', ''));
+    for (i = 0; i < BASE.players.length; i++) {
+      who.appendChild(new Option(BASE.players[i].name, BASE.players[i].id));
+    }
+    who.value = e ? e.id : '';
+
+    var wk = document.createElement('input');
+    wk.id = 'elimWk' + k;
+    wk.type = 'number'; wk.min = '1'; wk.max = '12'; wk.step = '1';
+    wk.value = e ? e.week : BASE.week;
+
+    var how = document.createElement('select');
+    how.id = 'elimHow' + k;
+    for (i = 0; i < ELIM_HOW.length; i++) {
+      how.appendChild(new Option(ELIM_LABEL[ELIM_HOW[i]], ELIM_HOW[i]));
+    }
+    how.value = e && e.how ? e.how : 'low';
+
+    row.appendChild(who); row.appendChild(wk); row.appendChild(how);
+    wrap.appendChild(row);
+  }
+}
+
+function collectElims() {
+  var out = [], k = 0, who, wk, how, w;
+  while (document.getElementById('elimWho' + k)) {
+    who = document.getElementById('elimWho' + k);
+    wk  = document.getElementById('elimWk' + k);
+    how = document.getElementById('elimHow' + k);
+    k++;
+    if (!who.value) continue;
+    w = parseInt(wk.value, 10);
+    if (isNaN(w) || w < 1 || w > 12) w = BASE.week;
+    out.push({ id: who.value, week: w, how: how ? how.value : 'low' });
+  }
+  out.sort(function (a, b) { return a.week - b.week; });
+  return out;
+}
+
+/* What the board is currently saying goes home, so the button agrees with the
+   screen the commissioner is looking at. */
+function suggestOut() {
+  if (S.champ && S.champ.runnerUp && !S.champ.recorded) {
+    return { id: S.champ.runnerUp, how: 'final', why: 'lost the championship' };
+  }
+  var d = S.duel;
+  if (d && (d.week || S.d.week) === S.d.week && S.d.final && !S.out[d.challenger] && !S.out[d.challenged]) {
+    var sc = score(d.challenger), sd = score(d.challenged);
+    if (sc !== sd) {
+      return { id: sc > sd ? d.challenged : d.challenger, how: 'duel', why: 'lost the duel' };
+    }
+  }
+  var list = S.active.slice();
+  if (list.length < 2) return null;
+  if (S.d.final) {
+    list.sort(function (a, b) { return score(a.id) - score(b.id); });
+    return { id: list[0].id, how: 'low', why: 'lowest score, ' + fmt(score(list[0].id)) };
+  }
+  if (!S.ranked.length) return null;
+  return { id: S.ranked[0].id, how: 'low', why: 'projected low — the week is not final yet' };
+}
+
+function elimNote(msg) {
+  var n = $('#cElimHint');
+  if (n) n.innerHTML = msg;
+}
+
+$('#cSaveElims').addEventListener('click', function () {
+  BASE.eliminated = collectElims();
+  apply();
+  pushState();
+  elimNote('Saved. ' + BASE.eliminated.length + ' elimination' +
+    (BASE.eliminated.length === 1 ? '' : 's') + ' recorded.');
+});
+
+$('#cElimSuggest').addEventListener('click', function () {
+  var s = suggestOut();
+  if (!s) { elimNote('Nothing to fill in — there is nobody left to eliminate.'); return; }
+  /* the add row is the last one elimRows() built */
+  var k = 0;
+  while (document.getElementById('elimWho' + (k + 1))) k++;
+  var who = document.getElementById('elimWho' + k);
+  var wk = document.getElementById('elimWk' + k);
+  var how = document.getElementById('elimHow' + k);
+  if (who.value) { elimNote('The last row is already filled in — save it first.'); return; }
+  who.value = s.id;
+  wk.value = BASE.week;
+  how.value = s.how;
+  elimNote('Filled in <b>' + esc(nameOf(s.id)) + '</b> for week ' + BASE.week + ' (' + s.why +
+    '). Change it if that is wrong, then press <b>Save eliminations</b>.');
+});
 
 function tokenNote(msg) {
   var n = $('#cAwardHint');

@@ -135,6 +135,17 @@ html, body { margin: 0; padding: 0; background: transparent; }
 .champ .mid .verdict { margin-top: calc(12 * var(--u)); }
 .verdict b.gold, .cap.gold { color: var(--gold); } .cap.gold i { background: var(--gold); }
 
+/* ---------- champion (week 12 settled): the winner, nobody else ----------
+   Same geometry as the chopping-block row so it lands inside the fixed box:
+   avatar left, name and score beside it, belt anchoring the right edge. */
+.champrow { align-items: center; margin-top: calc(14 * var(--u)); }
+.champrow > .av { width: calc(140 * var(--u)); margin-left: calc(0.5 * var(--u)); }
+.champrow .who { flex: 1; min-width: 0; margin-left: calc(18 * var(--u)); padding-bottom: 0; }
+.champrow .nm { margin-top: calc(7 * var(--u)); font-size: calc(36 * var(--u)); }
+.champrow .pts { margin-top: calc(5 * var(--u)); font-size: calc(32 * var(--u)); color: var(--green); }
+.champrow .belt { width: calc(196 * var(--u)); flex: none;
+  filter: drop-shadow(0 0 calc(9 * var(--u)) rgba(233, 184, 48, .85)); }
+
 /* ---------- nothing to show (weeks 1-3) ---------- */
 .empty { flex: 1; display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--u)); padding-bottom: calc(24 * var(--u));
   font-family: var(--body); font-weight: 500; font-size: calc(15 * var(--u)); color: var(--muted); }
@@ -185,6 +196,17 @@ html, body { margin: 0; padding: 0; background: transparent; }
   .flg strong { font-size: calc(15 * var(--u)); }
   .flg .c { font-size: calc(7.5 * var(--u)); }
   .champ .mid { width: calc(84 * var(--u)); margin: 0 calc(2 * var(--u)); padding: calc(18 * var(--u)) 0 0; }
+  /* avatar and name stay side by side; the belt drops under them */
+  .champrow { flex-wrap: wrap; margin-top: calc(16 * var(--u)); }
+  .champrow > .av { width: calc(104 * var(--u)); margin-left: 0; }
+  .champrow .who { margin-left: calc(13 * var(--u)); }
+  .champrow .nm { font-size: calc(23 * var(--u)); margin-top: calc(6 * var(--u)); }
+  .champrow .pts { font-size: calc(26 * var(--u)); margin-top: calc(4 * var(--u)); }
+  /* flex-basis 100% is what wraps it onto its own line, so the span must be
+     full width and the artwork sized inside it, not by the span */
+  .champrow .belt { flex: 0 0 100%; width: 100%; display: flex; justify-content: center;
+    margin: calc(14 * var(--u)) 0 0; }
+  .champrow .belt svg { width: calc(142 * var(--u)); }
   .belt { width: calc(80 * var(--u)); }
   .fver { display: block; margin-top: calc(18 * var(--u)); text-align: center; }
   .fver span { display: block; font-weight: 800; font-size: calc(8.5 * var(--u)); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
@@ -346,9 +368,40 @@ function champHead(wk, mode) {
   return '<div class="top"><span class="wk">WEEK ' + esc(wk) + '</span>' + tag + '</div>' +
     '<div class="ttl center"><span class="dash l"></span><h2>Championship</h2><span class="dash"></span></div>';
 }
+/* Who has won, if anyone. Same rule as HQ: one team left is the answer, and
+   before that is recorded, week 12 going final settles it on the scores. A
+   tie settles nothing, so the match stays up. */
+function champWinner(d, H) {
+  var out = {}; (d.eliminated || []).forEach(function (e) { out[e.id] = 1; });
+  var alive = (d.players || []).filter(function (p) { return !out[p.id]; });
+  if (alive.length === 1) {
+    var ru = null, best = null;
+    (d.eliminated || []).forEach(function (e) {
+      if (e.how === 'final') ru = e.id;
+      if (!best || (e.week || 0) >= (best.week || 0)) best = e;
+    });
+    return { id: alive[0].id, runnerUp: ru || (best ? best.id : null) };
+  }
+  if (alive.length === 2 && d.final) {
+    var a = alive[0].id, b = alive[1].id, sa = H.score(a), sb = H.score(b);
+    if (sa !== sb) return { id: sa > sb ? a : b, runnerUp: sa > sb ? b : a };
+  }
+  return null;
+}
+function winnerCard(d, H, w) {
+  return champHead(d.week, 'final') +
+    '<div class="row champrow">' + avatar(w.id, false) +
+      '<div class="who"><span class="cap gold"><i></i>Squid Game champion</span>' +
+        '<span class="nm">' + esc(H.name(w.id)) + '</span>' +
+        '<span class="pts">' + fmt(H.score(w.id)) + '</span></div>' +
+      belt() +
+    '</div>' + hqLink();
+}
 function champCard(d, H) {
   var out = {}; (d.eliminated || []).forEach(function (e) { out[e.id] = 1; });
   var alive = (d.players || []).filter(function (p) { return !out[p.id]; });
+  var won = champWinner(d, H);
+  if (won) return winnerCard(d, H, won);
   if (alive.length !== 2) {
     return champHead(d.week, '') + '<div class="empty">' + belt() + '<span>The finalists are set once the last elimination is recorded.</span></div>' + hqLink();
   }
@@ -381,7 +434,8 @@ function render() {
   var duel = d.duel && d.duel.challenger && d.duel.challenged ? d.duel : null;
   var last = !duel && d.lastDuel && d.lastDuel.challenger && d.week - d.lastDuel.week <= 1 ? d.lastDuel : null;
   var html = null;
-  if (d.week >= 12) html = champCard(d, H);
+  var aliveN = (d.players || []).length - (d.eliminated || []).length;
+  if (d.week >= 12 || aliveN <= 1) html = champCard(d, H);
   else if (duel) html = duelCard(d, H, duel, null);
   else {
     var outN = (d.eliminated || []).length, actN = (d.players || []).length - outN;
@@ -394,7 +448,7 @@ function render() {
       '<div class="empty"><span class="coin live"></span><span>No duel this week.' + (held ? ' <b>' + held + ' duel token' + (held > 1 ? 's' : '') + '</b> still in hand.' : '') + '</span></div>' + hqLink();
   }
   w.innerHTML = html;
-  w.classList.toggle('champ', d.week >= 12);
+  w.classList.toggle('champ', d.week >= 12 && !document.querySelector('.champrow'));
   post();
 }
 
