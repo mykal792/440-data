@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-12-01T03:20:31Z",
+  "updated": "2026-12-01T03:25:24Z",
   "matchups": [
     {
       "home": {
@@ -41,7 +41,7 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 117.82,
+        "score": 117.12,
         "projected": 120.86
       }
     },
@@ -63,13 +63,13 @@
       "home": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 117.72,
+        "score": 119.42,
         "projected": 116.88
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 168.5,
+        "score": 176.5,
         "projected": 113.89
       }
     }
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "168.50",
+          "value": "176.50",
           "detail": "All played"
         },
         {
@@ -307,6 +307,32 @@
       ]
     },
     {
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 30.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 121
+        },
+        {
+          "stat": "REC YD",
+          "value": 22
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Dak Prescott",
       "position": "QB",
       "team": "Dal",
@@ -333,32 +359,6 @@
       ]
     },
     {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 28.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 104
-        },
-        {
-          "stat": "REC YD",
-          "value": 22
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Bijan Robinson",
       "position": "RB",
       "team": "Atl",
@@ -377,6 +377,28 @@
         {
           "stat": "REC",
           "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jalen Coker",
+      "position": "WR",
+      "team": "Car",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 27.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 162
+        },
+        {
+          "stat": "REC",
+          "value": 6
         },
         {
           "stat": "TD",
@@ -615,24 +637,6 @@
         {
           "stat": "INT",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jalen Coker",
-      "position": "WR",
-      "team": "Car",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 19.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 147
-        },
-        {
-          "stat": "REC",
-          "value": 5
         }
       ]
     },
@@ -1241,6 +1245,24 @@
       ]
     },
     {
+      "name": "Tetairoa McMillan",
+      "position": "WR",
+      "team": "Car",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 9.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 70
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
+    },
+    {
       "name": "Travis Etienne Jr.",
       "position": "RB",
       "team": "NO",
@@ -1415,24 +1437,6 @@
         {
           "stat": "REC",
           "value": 5
-        }
-      ]
-    },
-    {
-      "name": "Tetairoa McMillan",
-      "position": "WR",
-      "team": "Car",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 8.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 62
-        },
-        {
-          "stat": "REC",
-          "value": 4
         }
       ]
     },
@@ -1704,15 +1708,6 @@
       "stats": []
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 3.0,
-      "stats": []
-    },
-    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -1768,6 +1763,15 @@
       "team": "TB",
       "manager": "schilling",
       "manager_display": "SCHILLING",
+      "points": 1.0,
+      "stats": []
+    },
+    {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
       "points": 1.0,
       "stats": []
     },
