@@ -7,7 +7,7 @@
 <style>
 /* ============================================================
    440 & Friends — SQUID GAME HQ
-   Built 2026-12-01 09:28 by build_squid_game.py — do not hand-edit.
+   Built 2026-12-01 09:41 by build_squid_game.py — do not hand-edit.
    Artboard: 1043 desktop / 640 mobile.
    Every length is a multiple of --u. Never introduce a fixed px.
    Radii are offset curves: --r-out = --r-in + --pad at every nesting level.
@@ -513,6 +513,15 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
   background: var(--inset); border-radius: calc(8 * var(--u)); padding: calc(8 * var(--u)); align-items: center; }
 .elimrow.add { box-shadow: inset 0 0 0 calc(1.4 * var(--u)) var(--rule); background: transparent; }
 .elimrow select, .elimrow input { margin: 0; }
+/* the championship scores, on the row that records them, because the feed
+   stops carrying them the moment it rolls past week 12 */
+.elimscores { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 1fr;
+  gap: calc(8 * var(--u)); align-items: center; margin-top: calc(9 * var(--u));
+  padding-top: calc(9 * var(--u)); border-top: calc(1.4 * var(--u)) solid var(--rule); }
+.elimscores > span { font-family: var(--ui); font-size: calc(10 * var(--u)); font-weight: 800;
+  letter-spacing: calc(.8 * var(--u)); color: var(--gold); text-transform: uppercase; white-space: nowrap; }
+.elimscores label { display: flex; align-items: center; gap: calc(7 * var(--u)); margin: 0; }
+.elimscores label span { flex: none; margin: 0; color: var(--g3); white-space: nowrap; }
 
 /* ---------- commissioner overlay ---------- */
 /* in the flow, at the end of the status line — it used to sit absolute and
@@ -665,6 +674,7 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
   .commish .fields { grid-template-columns: 1fr 1fr; }
   .tokrows { grid-template-columns: 1fr; }
   .elimrow { grid-template-columns: 1fr; }
+  .elimscores { grid-template-columns: 1fr; }
   /* commish-css:end */
 }
 </style>
@@ -743,7 +753,7 @@ body { background: #191919; -webkit-font-smoothing: antialiased; }
         <p class="hint" id="cAwardHint"></p>
       </div>
       <div class="tokedit elimedit">
-        <label>Eliminations — set the player and the reason, then save. Nothing is recorded until you do.</label>
+        <label>Eliminations &mdash; set the player, the reason and, for week 12, the two final scores. Nothing is recorded until you save.</label>
         <div class="elimrows" id="cElims"></div>
         <div class="btns">
           <button class="act" id="cElimSuggest" type="button">Fill in this week</button>
@@ -1840,14 +1850,20 @@ function collectTokens() {
    suggests and never decides: a duel can turn up in any week, so the
    commissioner picks the player and the reason and presses save. */
 var ELIM_HOW = ['low', 'duel', 'final'];
-var PENDING_FINAL = null;
 var ELIM_LABEL = { low: 'Low score', duel: 'Lost duel', final: 'Runner-up (week 12)' };
 
-function elimRows() {
+/* The other finalist, so the two score boxes can be labelled and keyed. */
+function champForFinal(loserId) {
+  if (S.champ) return S.champ.id === loserId ? null : S.champ.id;
+  var rest = S.active.filter(function (p) { return p.id !== loserId; });
+  return rest.length === 1 ? rest[0].id : null;
+}
+
+function elimRows(list) {
   var wrap = $('#cElims');
   if (!wrap) return;
-  /* only real records — a derived week-12 runner-up is not saved yet */
-  var list = (BASE.eliminated || []).slice();
+  /* pass a list to keep edits that are on screen but not saved */
+  list = list || (BASE.eliminated || []).slice();
   wrap.innerHTML = '';
   var n = list.length, i, k;
 
@@ -1866,7 +1882,7 @@ function elimRows() {
     var wk = document.createElement('input');
     wk.id = 'elimWk' + k;
     wk.type = 'number'; wk.min = '1'; wk.max = '12'; wk.step = '1';
-    wk.value = e ? e.week : BASE.week;
+    wk.value = e ? e.week : Math.min(12, Math.max(1, BASE.week || 1));
 
     var how = document.createElement('select');
     how.id = 'elimHow' + k;
@@ -1876,12 +1892,34 @@ function elimRows() {
     how.value = e && e.how ? e.how : 'low';
 
     row.appendChild(who); row.appendChild(wk); row.appendChild(how);
+
+    if (how.value === 'final') {
+      var other = champForFinal(who.value);
+      if (other) {
+        var sc = el('div', 'elimscores');
+        sc.innerHTML = 'Final scores' +
+          '<label><span>' + esc(nameOf(other)) + '</span>' +
+          '<input id="elimScA' + k + '" type="number" step="0.01" placeholder="0.00"></label>' +
+          '<label><span>' + esc(nameOf(who.value)) + '</span>' +
+          '<input id="elimScB' + k + '" type="number" step="0.01" placeholder="0.00"></label>';
+        row.appendChild(sc);
+        if (e && e.scores) {
+          if (typeof e.scores[other] === 'number') sc.querySelector('#elimScA' + k).value = e.scores[other];
+          if (typeof e.scores[who.value] === 'number') sc.querySelector('#elimScB' + k).value = e.scores[who.value];
+        }
+      }
+    }
+    /* changing the reason or the player changes which boxes belong on the row,
+       so redraw from what is on screen rather than from what was saved */
+    how.addEventListener('change', function () { elimRows(collectElims()); });
+    who.addEventListener('change', function () { elimRows(collectElims()); });
+
     wrap.appendChild(row);
   }
 }
 
 function collectElims() {
-  var out = [], k = 0, who, wk, how, w, rec, prev;
+  var out = [], k = 0, who, wk, how, w, rec, other, a, b, na, nb;
   while (document.getElementById('elimWho' + k)) {
     who = document.getElementById('elimWho' + k);
     wk  = document.getElementById('elimWk' + k);
@@ -1889,13 +1927,28 @@ function collectElims() {
     k++;
     if (!who.value) continue;
     w = parseInt(wk.value, 10);
-    if (isNaN(w) || w < 1 || w > 12) w = BASE.week;
+    /* the season is 12 weeks; clamping back to BASE.week would store 13 once
+       the feed has rolled on */
+    if (isNaN(w) || w < 1 || w > 12) w = Math.min(12, Math.max(1, BASE.week || 1));
     rec = { id: who.value, week: w, how: how ? how.value : 'low' };
     if (rec.how === 'final') {
-      prev = null;
-      (BASE.eliminated || []).forEach(function (e) { if (e.id === rec.id && e.scores) prev = e.scores; });
-      if (PENDING_FINAL) rec.scores = PENDING_FINAL;
-      else if (prev) rec.scores = prev;
+      other = champForFinal(rec.id);
+      a = document.getElementById('elimScA' + (k - 1));
+      b = document.getElementById('elimScB' + (k - 1));
+      if (other && a && b && a.value !== '' && b.value !== '') {
+        na = parseFloat(a.value); nb = parseFloat(b.value);
+        if (isFinite(na) && isFinite(nb)) {
+          rec.scores = {};
+          rec.scores[other] = na;
+          rec.scores[rec.id] = nb;
+        }
+      }
+      if (!rec.scores) {
+        /* keep anything already saved rather than wiping it on an unrelated edit */
+        (BASE.eliminated || []).forEach(function (e) {
+          if (e.id === rec.id && e.how === 'final' && e.scores) rec.scores = e.scores;
+        });
+      }
     }
     out.push(rec);
   }
@@ -1933,7 +1986,6 @@ function elimNote(msg) {
 
 $('#cSaveElims').addEventListener('click', function () {
   BASE.eliminated = collectElims();
-  PENDING_FINAL = null;
   apply();
   pushState();
   elimNote('Saved. ' + BASE.eliminated.length + ' elimination' +
@@ -1953,17 +2005,31 @@ $('#cElimSuggest').addEventListener('click', function () {
   who.value = s.id;
   wk.value = s.how === 'final' ? 12 : BASE.week;
   how.value = s.how;
-  /* Capture the two scores now. Once the feed rolls past week 12 they are gone
-     and the champion's number can never be recovered from the board. */
-  PENDING_FINAL = null;
-  if (s.how === 'final' && S.champ) {
-    PENDING_FINAL = {};
-    PENDING_FINAL[S.champ.id] = score(S.champ.id);
-    PENDING_FINAL[s.id] = score(s.id);
+  var filled = '';
+  if (s.how === 'final') {
+    /* Redraw so the score boxes exist, then put this week's numbers in them.
+       They are only right while the feed is still on week 12, so they go in
+       as a suggestion the commissioner can correct, not as a hidden value. */
+    var other = champForFinal(s.id);
+    elimRows(collectElims());
+    var j = 0, hit = -1;
+    while (document.getElementById('elimWho' + j)) {
+      if (document.getElementById('elimWho' + j).value === s.id &&
+          document.getElementById('elimHow' + j).value === 'final') { hit = j; break; }
+      j++;
+    }
+    var a = hit < 0 ? null : document.getElementById('elimScA' + hit);
+    var b2 = hit < 0 ? null : document.getElementById('elimScB' + hit);
+    if (a && b2 && other && S.d.week <= 12) {
+      a.value = fmt(score(other));
+      b2.value = fmt(score(s.id));
+      filled = ' Championship scores filled in from this week \u2014 check them.';
+    } else if (a && b2) {
+      filled = ' Type the week 12 scores into the two boxes \u2014 the feed no longer has them.';
+    }
   }
   elimNote('Filled in <b>' + esc(nameOf(s.id)) + '</b> for week ' + wk.value + ' (' + s.why + ').' +
-    (PENDING_FINAL ? ' The championship scores will be saved with it.' : '') +
-    ' Change it if that is wrong, then press <b>Save eliminations</b>.');
+    filled + ' Change anything that is wrong, then press <b>Save eliminations</b>.');
 });
 
 function tokenNote(msg) {
