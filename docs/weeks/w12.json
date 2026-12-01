@@ -1,7 +1,7 @@
 {
   "week": 12,
   "status": "live",
-  "updated": "2026-12-01T03:40:26Z",
+  "updated": "2026-12-01T03:45:29Z",
   "matchups": [
     {
       "home": {
@@ -41,7 +41,7 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 119.12,
+        "score": 117.12,
         "projected": 120.86
       }
     },
@@ -63,7 +63,7 @@
       "home": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 119.42,
+        "score": 132.62,
         "projected": 116.88
       },
       "away": {
@@ -84,24 +84,24 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "58.00",
+          "detail": "Chuba Hubbard + Kyren Williams"
+        },
+        {
+          "rank": 2,
           "manager": "GARRETT",
           "face": "garrett",
           "value": "54.80",
           "detail": "Jahmyr Gibbs + Jaylen Warren"
         },
         {
-          "rank": 2,
+          "rank": 3,
           "manager": "SCOTTY",
           "face": "scotty",
           "value": "50.50",
           "detail": "Rhamondre Stevenson + Zach Charbonnet"
-        },
-        {
-          "rank": 3,
-          "manager": "COYNE",
-          "face": "coyne",
-          "value": "45.70",
-          "detail": "Jonathan Taylor + Ashton Jeanty"
         }
       ]
     },
@@ -155,6 +155,32 @@
         {
           "stat": "REC",
           "value": 5
+        },
+        {
+          "stat": "TD",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 43.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 193
+        },
+        {
+          "stat": "REC YD",
+          "value": 22
+        },
+        {
+          "stat": "REC",
+          "value": 4
         },
         {
           "stat": "TD",
@@ -299,32 +325,6 @@
         {
           "stat": "RUSH YD",
           "value": 27
-        },
-        {
-          "stat": "TD",
-          "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 30.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 121
-        },
-        {
-          "stat": "REC YD",
-          "value": 22
-        },
-        {
-          "stat": "REC",
-          "value": 4
         },
         {
           "stat": "TD",
@@ -1716,15 +1716,6 @@
       "stats": []
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 3.0,
-      "stats": []
-    },
-    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -1780,6 +1771,15 @@
       "team": "TB",
       "manager": "schilling",
       "manager_display": "SCHILLING",
+      "points": 1.0,
+      "stats": []
+    },
+    {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
       "points": 1.0,
       "stats": []
     },
