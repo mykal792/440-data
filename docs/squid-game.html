@@ -7,7 +7,7 @@
 <style>
 /* ============================================================
    440 & Friends — SQUID GAME HQ
-   Built 2026-12-01 09:12 by build_squid_game.py — do not hand-edit.
+   Built 2026-12-01 09:28 by build_squid_game.py — do not hand-edit.
    Artboard: 1043 desktop / 640 mobile.
    Every length is a multiple of --u. Never introduce a fixed px.
    Radii are offset curves: --r-out = --r-in + --pad at every nesting level.
@@ -864,6 +864,17 @@ function lastOutId(list) {
   }
   return best ? best.id : null;
 }
+/* the scores stored alongside the week-12 elimination, if they were captured */
+function finalScores(list, champId, ruId) {
+  var i, e;
+  for (i = 0; i < list.length; i++) {
+    e = list[i];
+    if (e.how !== 'final' || !e.scores) continue;
+    if (typeof e.scores[champId] !== 'number' || typeof e.scores[ruId] !== 'number') continue;
+    return { win: e.scores[champId], lose: e.scores[ruId] };
+  }
+  return null;
+}
 function derive(d) {
   var byId = {}, i;
   for (i = 0; i < d.players.length; i++) byId[d.players[i].id] = d.players[i];
@@ -885,6 +896,16 @@ function derive(d) {
   var champ = null, sa, sb, win, lose;
   if (active.length === 1) {
     champ = { id: active[0].id, runnerUp: lastOutId(outList), recorded: true };
+    /* The feed only ever holds the current week, so by the time anyone looks
+       at this the championship scores are long gone from it. They are captured
+       onto the week-12 record when the champion is crowned; read them back
+       from there, and show no number rather than whatever this week says. */
+    champ.finals = finalScores(outList, champ.id, champ.runnerUp);
+    /* just crowned and the feed has not moved on yet: the live scores still
+       are week 12's, so use them rather than showing nothing */
+    if (!champ.finals && d.week <= 12 && !!d.final && champ.runnerUp) {
+      champ.finals = { win: d.scores[champ.id] || 0, lose: d.scores[champ.runnerUp] || 0 };
+    }
   } else if (d.week >= 12 && !!d.final && active.length === 2) {
     sa = d.scores[active[0].id] || 0;
     sb = d.scores[active[1].id] || 0;
@@ -892,7 +913,9 @@ function derive(d) {
     if (sa !== sb) {
       win  = sa > sb ? active[0] : active[1];
       lose = sa > sb ? active[1] : active[0];
-      champ = { id: win.id, runnerUp: lose.id, recorded: false };
+      /* still week 12, so the live scores are the right ones */
+      champ = { id: win.id, runnerUp: lose.id, recorded: false,
+                finals: { win: sa > sb ? sa : sb, lose: sa > sb ? sb : sa } };
       outList = outList.concat([{ id: lose.id, week: d.week, how: 'final', virtual: true }]);
       outIds = {};
       for (i = 0; i < outList.length; i++) outIds[outList[i].id] = outList[i];
@@ -983,20 +1006,25 @@ function oddsTxt(id) { return S.odds[id] == null ? '' : pct(S.odds[id]); }
 /* ---------- top ---------- */
 function renderTop() {
   var d = S.d;
-  $('#weekPill').textContent = S.phase === 'pre' ? 'PRESEASON' : 'WEEK ' + d.week;
+  $('#weekPill').textContent = S.champ ? (d.season ? d.season + ' SEASON' : 'SEASON COMPLETE')
+    : S.phase === 'pre' ? 'PRESEASON' : 'WEEK ' + d.week;
   /* pills are direct children of the meta row so mobile can spread them
      evenly and drop the timestamp onto its own line */
   var r = $('#sgMeta');
   var extra = r.querySelectorAll('.meta-state, .meta-prize, .sg-upd'), i;
   for (i = 0; i < extra.length; i++) extra[i].parentNode.removeChild(extra[i]);
-  if (d.live && !d.final) {
+  if (S.champ) {
+    r.appendChild(el('span', 'metaitem meta-state', 'COMPLETE'));
+  } else if (d.live && !d.final) {
     var l = el('span', 'metaitem on meta-state');
     l.innerHTML = '<span class="livedot"></span>LIVE';
     r.appendChild(l);
+  } else if (d.final) {
+    r.appendChild(el('span', 'metaitem meta-state', 'FINAL'));
   }
-  if (d.final) r.appendChild(el('span', 'metaitem meta-state', 'FINAL'));
   if (d.prize) r.appendChild(el('span', 'metaitem on meta-prize', esc(d.prize)));
-  if (d.updated) r.appendChild(el('span', 'metaitem sg-upd', 'UPD ' + esc(d.updated)));
+  /* a feed timestamp on a finished season is just noise */
+  if (d.updated && !S.champ) r.appendChild(el('span', 'metaitem sg-upd', 'UPD ' + esc(d.updated)));
   /* the spacer sat before these, which shoved the whole status run to the
      right edge — it belongs after them, holding only the gear out there */
   var sp = r.querySelector('.spacer');
@@ -1005,7 +1033,7 @@ function renderTop() {
   if (pl) r.appendChild(pl);
   var cg = document.getElementById('cog');
   if (cg) r.appendChild(cg);
-  $('#sg').setAttribute('data-live', d.live && !d.final ? '1' : '0');
+  $('#sg').setAttribute('data-live', !S.champ && d.live && !d.final ? '1' : '0');
 }
 
 /* ---------- tokens ---------- */
@@ -1345,22 +1373,26 @@ function renderChampion() {
   wrap.setAttribute('data-acc', 'gold');
 
   var h = el('div', 'head');
-  h.innerHTML = '<h2>CHAMPION</h2><span class="dashrule"></span>' +
-    '<span class="cnt">WEEK ' + S.d.week + ' · <b style="color:var(--gold)">FINAL</b></span>';
+  h.innerHTML = '<h2>CHAMPION</h2><span class="dashrule"></span><span class="cnt">' +
+    (S.d.season ? S.d.season + ' \u00B7 ' : '') +
+    '<b style="color:var(--gold)">SEASON COMPLETE</b></span>';
   wrap.appendChild(h);
 
-  var sc = score(c.id);
-  var line = '';
-  if (c.runnerUp) {
-    line = '<span class="beat">BEAT ' + esc(nameOf(c.runnerUp)) + ' ' + fmt(score(c.runnerUp)) +
-      ' · +' + fmt(sc - score(c.runnerUp)) + '</span>';
+  var f = c.finals, pts = '', line = '';
+  if (f) {
+    pts = '<span class="pts num">' + fmt(f.win) + '</span>';
+    if (c.runnerUp) {
+      line = '<span class="beat">BEAT ' + esc(nameOf(c.runnerUp)) + ' ' + fmt(f.lose) +
+        ' \u00B7 +' + fmt(f.win - f.lose) + '</span>';
+    }
+  } else if (c.runnerUp) {
+    line = '<span class="beat">BEAT ' + esc(nameOf(c.runnerUp)) + '</span>';
   }
 
   var row = el('div', 'champ-row');
   row.innerHTML = av(c.id, 'champ-av') +
     '<span class="champ-meta"><span class="role">SQUID GAME CHAMPION</span>' +
-    '<span class="nm">' + esc(nameOf(c.id)) + '</span>' +
-    '<span class="pts num">' + fmt(sc) + '</span>' + line + '</span>' +
+    '<span class="nm">' + esc(nameOf(c.id)) + '</span>' + pts + line + '</span>' +
     '<svg class="belt champ-belt" viewBox="' + BELT_VIEWBOX + '" role="img" ' +
     'aria-label="Squid Game champion belt"><use href="#sg-belt"/></svg>';
   wrap.appendChild(row);

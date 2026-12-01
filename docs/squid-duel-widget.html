@@ -375,25 +375,48 @@ function champWinner(d, H) {
   var out = {}; (d.eliminated || []).forEach(function (e) { out[e.id] = 1; });
   var alive = (d.players || []).filter(function (p) { return !out[p.id]; });
   if (alive.length === 1) {
-    var ru = null, best = null;
+    var ru = null, best = null, fin = null;
     (d.eliminated || []).forEach(function (e) {
       if (e.how === 'final') ru = e.id;
       if (!best || (e.week || 0) >= (best.week || 0)) best = e;
     });
-    return { id: alive[0].id, runnerUp: ru || (best ? best.id : null) };
+    ru = ru || (best ? best.id : null);
+    /* The feed carries the current week only, so by now week 12's scores are
+       gone from it. They are captured onto the week-12 elimination when the
+       champion is crowned in HQ; read them back, and show no number at all
+       rather than whatever this week happens to say. */
+    (d.eliminated || []).forEach(function (e) {
+      if (e.how !== 'final' || !e.scores) return;
+      if (typeof e.scores[alive[0].id] !== 'number' || typeof e.scores[ru] !== 'number') return;
+      fin = { win: e.scores[alive[0].id], lose: e.scores[ru] };
+    });
+    /* just crowned and the feed has not moved on: live scores are still
+       week 12's, so use them rather than showing nothing */
+    if (!fin && d.week <= 12 && d.final && ru) {
+      fin = { win: H.score(alive[0].id), lose: H.score(ru) };
+    }
+    return { id: alive[0].id, runnerUp: ru, finals: fin };
   }
   if (alive.length === 2 && d.final) {
     var a = alive[0].id, b = alive[1].id, sa = H.score(a), sb = H.score(b);
-    if (sa !== sb) return { id: sa > sb ? a : b, runnerUp: sa > sb ? b : a };
+    /* still week 12, so the live scores are the right ones */
+    if (sa !== sb) return { id: sa > sb ? a : b, runnerUp: sa > sb ? b : a,
+      finals: { win: sa > sb ? sa : sb, lose: sa > sb ? sb : sa } };
   }
   return null;
 }
+/* the season is over, so the week number means nothing here */
+function winnerHead(d) {
+  return '<div class="top"><span class="wk">' + (d.season ? esc(d.season) + ' SEASON' : 'SEASON') +
+    '</span><span class="tag final"><i></i>COMPLETE</span></div>' +
+    '<div class="ttl center"><span class="dash l"></span><h2>Championship</h2><span class="dash"></span></div>';
+}
 function winnerCard(d, H, w) {
-  return champHead(d.week, 'final') +
+  return winnerHead(d) +
     '<div class="row champrow">' + avatar(w.id, false) +
       '<div class="who"><span class="cap gold"><i></i>Squid Game champion</span>' +
         '<span class="nm">' + esc(H.name(w.id)) + '</span>' +
-        '<span class="pts">' + fmt(H.score(w.id)) + '</span></div>' +
+        (w.finals ? '<span class="pts">' + fmt(w.finals.win) + '</span>' : '') + '</div>' +
       belt() +
     '</div>' + hqLink();
 }
