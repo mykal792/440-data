@@ -13,3 +13,8 @@ Squid Game pink #FB287E (Squid Game only). Win/gain = green, loss/drop = red.
 Never white text on mint/green/orange. Artwork keeps its own colors (avatars, Squid Game art,
 the DraftKings logo, NFL team colors). Switches slide, never jump. Reactions are the site's own
 drawings (src/lib/updates/reactions.js there), never stock emoji.
+
+## Touchdown Syndicate
+`pull_td.py` (a step in live-update.yml) writes `docs/td/` - the week's Sunday-only player board
+(nflverse), FanDuel anytime-TD odds (The Odds API, `ODDS_API_KEY` secret, throttled to ~6 pulls a
+week) and live rushing + receiving TDs (ESPN box scores). Picks are in Supabase (`td_picks`), not here.

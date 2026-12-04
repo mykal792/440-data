@@ -109,6 +109,16 @@ jobs:
         continue-on-error: true
         run: python pull_boxscores.py
 
+      - name: Touchdown Syndicate board
+        # docs/td/current.json + docs/td/wN.json + docs/td/index.json: this week's
+        # Sunday players, FanDuel anytime-TD odds (ODDS_API_KEY secret, at most once
+        # a day Wed-Sat and twice Sunday morning) and live touchdowns from ESPN on
+        # Sundays. No Yahoo calls. The picks live in Supabase, not here.
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python pull_td.py
+
       - name: Publish if changed
         # EVERY file a step above writes must be listed here. A file written
         # but not listed is generated on the runner and thrown away, and the
@@ -118,7 +128,7 @@ jobs:
         # which is also why "docs/weeks" (a DIRECTORY, staged whole) is here.
         if: always()
         run: |
-          FILES="docs/scoreboard.json docs/bonus.json docs/top-players.json docs/weeks docs/dots.json docs/dk.json docs/squid-scores.json docs/season.json bank-ledger.json docs/history docs/profiles docs/records.json docs/boxscores"
+          FILES="docs/scoreboard.json docs/bonus.json docs/top-players.json docs/weeks docs/dots.json docs/dk.json docs/squid-scores.json docs/season.json bank-ledger.json docs/history docs/profiles docs/records.json docs/boxscores docs/td"
           # Stage first, THEN compare. "git diff" alone can't see files that
           # have never been committed, so a brand-new output (dots.json in
           # week 2) was written every run and silently discarded as "no change"

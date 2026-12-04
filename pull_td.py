@@ -1,0 +1,436 @@
+#!/usr/bin/env python3
+"""
+pull_td.py - the Touchdown Syndicate board (anytime-TD picks, Sunday games only).
+
+Writes:
+    docs/td/current.json    this week's board: Sunday games, the players to pick
+                            from, FanDuel anytime-TD odds, and live touchdowns
+    docs/td/w<N>.json       the same file, kept for every week (Results tab)
+    docs/td/index.json      list of weeks with a file
+
+The site (440andfriends, /td-syndicate) reads these. The PICKS themselves live in
+Supabase (td_picks, migration 015) - this script never sees them and needs no
+database key. It tracks touchdowns for every player on the board instead.
+
+Sources:
+  - nflverse (free CSVs on GitHub): the schedule, every player's weekly stats
+    (to rank who goes on the board) and the injury report.
+  - The Odds API (the-odds-api.com, key in the ODDS_API_KEY secret): FanDuel's
+    anytime-TD odds. Pulled at most once a day Wednesday to Saturday (after 9 AM
+    ET) and twice on Sunday morning (9 AM and 11 AM), about 12 credits a pull,
+    roughly 300 credits a month. Skipped when fewer than 30 credits are left.
+  - ESPN's public scoreboard + box scores (no key): game clock, score and each
+    player's rushing + receiving touchdowns, during and after the games.
+
+The week: the board is the week whose Sunday games come next. It moves to the
+following week 6 hours after the Sunday night game kicks off. Picks lock
+Sunday 12:00 PM ET. Thursday, Saturday and Monday games are left out on purpose.
+
+Runs inside the Live scoring workflow every 10 minutes. Most runs only refresh
+the live part (and only on Sundays); the board is rebuilt every 3 hours until
+the lock and then frozen.
+
+    python3 pull_td.py                  # normal run
+    python3 pull_td.py --dry-run        # print a summary, write nothing
+    python3 pull_td.py --week 13        # force a week (testing)
+"""
+
+import argparse
+import csv
+import io
+import json
+import os
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+REPO = Path(__file__).resolve().parent
+OUT = REPO / "docs" / "td"
+CACHE = Path("/tmp/nflverse")
+NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download/"
+ODDS_API = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/"
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/"
+ET = ZoneInfo("America/New_York")
+UTC = timezone.utc
+
+SHOW = {"QB": 1, "RB": 2, "WR": 3, "TE": 1}      # on the board, per team
+MORE = {"QB": 0, "RB": 2, "WR": 2, "TE": 1}      # extra names, found by search only
+RECENT_WEEKS = 4                                 # board ranking: points over the team's last 4 games
+BOARD_EVERY = timedelta(hours=3)
+MIN_CREDITS = 30
+
+# ESPN / The Odds API team names -> nflverse codes
+ESPN_FIX = {"WSH": "WAS", "LAR": "LA", "JAC": "JAX"}
+FULL = {
+    "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
+    "Carolina Panthers": "CAR", "Chicago Bears": "CHI", "Cincinnati Bengals": "CIN", "Cleveland Browns": "CLE",
+    "Dallas Cowboys": "DAL", "Denver Broncos": "DEN", "Detroit Lions": "DET", "Green Bay Packers": "GB",
+    "Houston Texans": "HOU", "Indianapolis Colts": "IND", "Jacksonville Jaguars": "JAX", "Kansas City Chiefs": "KC",
+    "Las Vegas Raiders": "LV", "Los Angeles Chargers": "LAC", "Los Angeles Rams": "LA", "Miami Dolphins": "MIA",
+    "Minnesota Vikings": "MIN", "New England Patriots": "NE", "New Orleans Saints": "NO", "New York Giants": "NYG",
+    "New York Jets": "NYJ", "Philadelphia Eagles": "PHI", "Pittsburgh Steelers": "PIT", "San Francisco 49ers": "SF",
+    "Seattle Seahawks": "SEA", "Tampa Bay Buccaneers": "TB", "Tennessee Titans": "TEN", "Washington Commanders": "WAS",
+}
+
+
+def log(*a):
+    print("[td]", *a, flush=True)
+
+
+def norm(name):
+    """'Amon-Ra St. Brown Jr.' -> 'amonra st brown'  (for matching across sources)"""
+    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[.'`’]", "", s).replace("-", " ")
+    s = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def get(url, timeout=30, headers=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "440-data league bot", **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(), dict(r.headers)
+
+
+def get_json(url, timeout=30):
+    body, headers = get(url, timeout)
+    return json.loads(body), headers
+
+
+def nflverse_csv(rel, max_age_hours=3):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / rel.replace("/", "__")
+    fresh = path.exists() and (datetime.now().timestamp() - path.stat().st_mtime) < max_age_hours * 3600
+    if not fresh:
+        body, _ = get(NFLVERSE + rel, timeout=90)
+        path.write_bytes(body)
+    return list(csv.DictReader(io.StringIO(path.read_text())))
+
+
+def kickoff(g):
+    """nflverse gameday + gametime (ET) -> aware UTC datetime"""
+    t = datetime.strptime(g["gameday"] + " " + (g["gametime"] or "13:00"), "%Y-%m-%d %H:%M")
+    return t.replace(tzinfo=ET).astimezone(UTC)
+
+
+def iso(dt):
+    return dt.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None
+
+
+def parse_iso(s):
+    return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC) if s else None
+
+
+def pick_week(games, season, now, force=None):
+    """-> (week, [sunday games], [other games that week])"""
+    by_week = defaultdict(list)
+    for g in games:
+        if g["season"] == str(season) and g["game_type"] == "REG":
+            by_week[int(g["week"])].append(g)
+    for w in sorted(by_week):
+        if force and w != force:
+            continue
+        sun = [g for g in by_week[w] if datetime.strptime(g["gameday"], "%Y-%m-%d").weekday() == 6]
+        if not sun:
+            continue
+        last = max(kickoff(g) for g in sun)
+        if force or now < last + timedelta(hours=6):
+            other = [g for g in by_week[w] if g not in sun]
+            return w, sorted(sun, key=lambda g: (kickoff(g), g["away_team"])), other
+    return None, [], []
+
+
+def lock_time(sun_games):
+    d = datetime.strptime(min(g["gameday"] for g in sun_games), "%Y-%m-%d")
+    return datetime(d.year, d.month, d.day, 12, 0, tzinfo=ET).astimezone(UTC)
+
+
+# --- the board ---------------------------------------------------------------
+
+def build_board(season, week, sun_games):
+    stats = nflverse_csv("stats_player/stats_player_week_%d.csv" % season)
+    try:
+        injuries = nflverse_csv("injuries/injuries_%d.csv" % season)
+    except Exception as e:                       # the injury report is a bonus, never a blocker
+        log("injury report skipped:", e)
+        injuries = []
+    teams = {g["away_team"] for g in sun_games} | {g["home_team"] for g in sun_games}
+
+    team_weeks = defaultdict(set)                # weeks each team has played
+    latest = {}                                  # player -> their latest row (current team)
+    rows = defaultdict(list)
+    for r in stats:
+        if r["season_type"] != "REG" or int(r["week"]) >= week:
+            continue
+        team_weeks[r["team"]].add(int(r["week"]))
+        rows[r["player_id"]].append(r)
+        if r["player_id"] not in latest or int(r["week"]) > int(latest[r["player_id"]]["week"]):
+            latest[r["player_id"]] = r
+
+    status = {}
+    for r in injuries:
+        if r.get("week") == str(week) and r.get("report_status"):
+            status[r["gsis_id"]] = r["report_status"]
+
+    def f(r, k):
+        try:
+            return float(r.get(k) or 0)
+        except ValueError:
+            return 0.0
+
+    cands = defaultdict(list)                    # (team, pos) -> [(score, season pts, player)]
+    for pid, last in latest.items():
+        pos, team = last["position"], last["team"]
+        if pos not in SHOW or team not in teams:
+            continue
+        recent = sorted(team_weeks[team])[-RECENT_WEEKS:]
+        mine = rows[pid]
+        score = sum(f(r, "fantasy_points_ppr") for r in mine if int(r["week"]) in recent and r["team"] == team)
+        total = sum(f(r, "fantasy_points_ppr") for r in mine)
+        tds = int(sum(f(r, "rushing_tds") + f(r, "receiving_tds") for r in mine))
+        cands[(team, pos)].append((score, total, {
+            "id": pid, "n": last["player_display_name"], "p": pos, "t": team, "td": tds}))
+
+    players = {}
+    for (team, pos), lst in cands.items():
+        lst.sort(key=lambda x: (-x[0], -x[1]))
+        out = [c for c in lst if status.get(c[2]["id"]) != "Out"]
+        for i, (_, _, p) in enumerate(out[: SHOW[pos] + MORE[pos]]):
+            p["r"] = i
+            if i >= SHOW[pos]:
+                p["x"] = 1                       # search-only
+            if status.get(p["id"]) in ("Questionable", "Doubtful"):
+                p["inj"] = status[p["id"]][0]    # Q / D
+            players[p["id"]] = p
+    log("board: %d players for %d teams" % (len(players), len(teams)))
+    return players, latest
+
+
+# --- odds ----------------------------------------------------------------------
+
+def odds_due(state, lock, now):
+    if now >= lock:
+        return False
+    et = now.astimezone(ET)
+    last = parse_iso(state.get("odds_updated"))
+    last_et = last.astimezone(ET) if last else None
+    if et.weekday() == 6:                         # Sunday: 9 AM and 11 AM
+        for h in (11, 9):
+            if et.hour >= h:
+                slot = et.replace(hour=h, minute=0, second=0, microsecond=0)
+                return not last_et or last_et < slot
+        return False
+    if et.weekday() in (2, 3, 4, 5) and et.hour >= 9:   # Wed-Sat after 9 AM, once a day
+        return not last_et or last_et.date() != et.date()
+    return False
+
+
+def pull_odds(key, sun_games, players, latest):
+    """-> ({player_id: '+120'}, credits_left, extra players found only in the odds)"""
+    events, _ = get_json(ODDS_API + "events?" + urllib.parse.urlencode({"apiKey": key, "dateFormat": "iso"}))
+    want = {(g["away_team"], g["home_team"]): g for g in sun_games}
+    by_team = defaultdict(dict)                   # team -> {norm name: player}
+    for p in players.values():
+        by_team[p["t"]][norm(p["n"])] = p
+    pool = defaultdict(dict)                      # every player with stats this season, for names off the board
+    for pid, r in latest.items():
+        if r["position"] in SHOW:
+            pool[r["team"]][norm(r["player_display_name"])] = r
+
+    odds, extra, left = {}, {}, None
+    for ev in events:
+        a, h = FULL.get(ev.get("away_team")), FULL.get(ev.get("home_team"))
+        if (a, h) not in want:
+            continue
+        url = ODDS_API + "events/%s/odds?%s" % (ev["id"], urllib.parse.urlencode({
+            "apiKey": key, "bookmakers": "fanduel", "markets": "player_anytime_td", "oddsFormat": "american"}))
+        try:
+            data, headers = get_json(url)
+        except Exception as e:
+            log("odds failed for %s @ %s: %s" % (a, h, e))
+            continue
+        left = headers.get("x-requests-remaining", headers.get("X-Requests-Remaining", left))
+        for bk in data.get("bookmakers", []):
+            for mk in bk.get("markets", []):
+                if mk.get("key") != "player_anytime_td":
+                    continue
+                for o in mk.get("outcomes", []):
+                    name = o.get("description") or o.get("name")
+                    if o.get("description") and str(o.get("name", "")).lower() == "no":
+                        continue
+                    price = o.get("price")
+                    if price is None:
+                        continue
+                    nm = norm(name)
+                    hit = by_team[a].get(nm) or by_team[h].get(nm)
+                    if not hit:
+                        r = pool[a].get(nm) or pool[h].get(nm)
+                        if r:                     # posted by FanDuel but not on the board: searchable extra
+                            hit = {"id": r["player_id"], "n": r["player_display_name"], "p": r["position"],
+                                   "t": r["team"], "td": 0, "x": 1, "r": 9}
+                            extra[hit["id"]] = hit
+                    if hit:
+                        odds[hit["id"]] = ("+%d" % price) if price > 0 else str(int(price))
+        log("odds %s @ %s: %d players so far" % (a, h, len(odds)))
+    return odds, left, extra
+
+
+# --- live ------------------------------------------------------------------------
+
+def espn_live(sun_games, players):
+    """-> ({game_id: {state, clock, as, hs}}, {player_id: tds})"""
+    dates = sorted({g["gameday"].replace("-", "") for g in sun_games})
+    by_espn = {g["espn"]: g for g in sun_games if g.get("espn")}
+    by_teams = {(g["away_team"], g["home_team"]): g for g in sun_games}
+    status, tds = {}, {}
+    idx = defaultdict(dict)
+    for p in players.values():
+        idx[p["t"]][norm(p["n"])] = p["id"]
+    for d in dates:
+        sb, _ = get_json(ESPN + "scoreboard?dates=" + d)
+        for ev in sb.get("events", []):
+            comp = (ev.get("competitions") or [{}])[0]
+            side = {c.get("homeAway"): c for c in comp.get("competitors", [])}
+            ab = lambda c: ESPN_FIX.get(c["team"]["abbreviation"], c["team"]["abbreviation"])
+            if "home" not in side or "away" not in side:
+                continue
+            g = by_espn.get(str(ev.get("id"))) or by_teams.get((ab(side["away"]), ab(side["home"])))
+            if not g:
+                continue
+            st = (ev.get("status") or {}).get("type", {})
+            state = st.get("state", "pre")
+            status[g["game_id"]] = {"state": state, "clock": st.get("shortDetail", ""),
+                                    "as": side["away"].get("score"), "hs": side["home"].get("score")}
+            if state == "pre":
+                continue
+            summ, _ = get_json(ESPN + "summary?event=" + str(ev["id"]))
+            for tb in (summ.get("boxscore") or {}).get("players", []):
+                team = ESPN_FIX.get(tb["team"]["abbreviation"], tb["team"]["abbreviation"])
+                for grp in tb.get("statistics", []):
+                    keys = grp.get("keys") or []
+                    col = next((i for i, k in enumerate(keys) if k in ("rushingTouchdowns", "receivingTouchdowns")), None)
+                    if col is None:
+                        continue
+                    for a in grp.get("athletes", []):
+                        pid = idx[team].get(norm(a["athlete"]["displayName"]))
+                        if not pid:
+                            continue
+                        try:
+                            n = int(float(a["stats"][col]))
+                        except (ValueError, IndexError, TypeError):
+                            n = 0
+                        tds[pid] = tds.get(pid, 0) + n
+            # every board player whose game has started gets a number (0 until he scores)
+            for p in players.values():
+                if p["t"] in (g["away_team"], g["home_team"]):
+                    tds.setdefault(p["id"], 0)
+    return status, tds
+
+
+# --- main --------------------------------------------------------------------------
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--week", type=int)
+    ap.add_argument("--season", type=int)
+    ap.add_argument("--force-odds", action="store_true", help="pull odds now (spends credits)")
+    args = ap.parse_args()
+
+    now = datetime.now(UTC)
+    season = args.season or (now.year if now.month >= 3 else now.year - 1)
+    games = nflverse_csv("schedules/games.csv")
+    week, sun, other = pick_week(games, season, now, args.week)
+    if not week:
+        log("no Sunday games left this season"); return
+    lock = lock_time(sun)
+    path = OUT / ("w%d.json" % week)
+    state = json.loads(path.read_text()) if path.exists() else {}
+    log("week %d, %d Sunday games, lock %s" % (week, len(sun), iso(lock)))
+
+    # 1. the board: rebuilt every 3 hours until the lock, then frozen
+    built = parse_iso(state.get("board_updated"))
+    if not state.get("players") or (now < lock and (not built or now - built > BOARD_EVERY)):
+        players, latest = build_board(season, week, sun)
+        # keep odds already pulled, and any odds-only extras
+        for pid, p in (state.get("players") or {}).items():
+            if pid in players and p.get("o"):
+                players[pid]["o"] = p["o"]
+            elif pid not in players and p.get("o") and p.get("x"):
+                players[pid] = p
+        state["players"] = players
+        state["board_updated"] = iso(now)
+    else:
+        latest = None
+    players = state["players"]
+
+    # 2. FanDuel odds
+    key = os.environ.get("ODDS_API_KEY", "").strip()
+    credits = state.get("odds_credits_left")
+    if key and (args.force_odds or odds_due(state, lock, now)) and (credits is None or int(credits) >= MIN_CREDITS):
+        if latest is None:
+            _, latest = build_board(season, week, sun)
+        try:
+            odds, left, extra = pull_odds(key, sun, players, latest)
+            for pid, p in extra.items():
+                players.setdefault(pid, p)
+            for pid, o in odds.items():
+                players[pid]["o"] = o
+            if odds:
+                state["odds_updated"] = iso(now)
+            state["odds_credits_left"] = int(left) if left not in (None, "") else credits
+            log("odds: %d players priced, %s credits left" % (len(odds), state["odds_credits_left"]))
+        except Exception as e:
+            log("odds pull failed:", e)
+    elif not key:
+        log("no ODDS_API_KEY - odds skipped")
+
+    # 3. live touchdowns (from 10 minutes before the first kickoff)
+    first = min(kickoff(g) for g in sun)
+    live = {}
+    if now >= first - timedelta(minutes=10) and not state.get("final"):
+        try:
+            live, tds = espn_live(sun, players)
+            for p in players.values():
+                if p["id"] in tds:
+                    p["s"] = tds[p["id"]]
+            if live and all(v["state"] == "post" for v in live.values()) and len(live) == len(sun):
+                state["final"] = True
+            log("live: %d games, %d players with a touchdown" % (len(live), sum(1 for v in tds.values() if v)))
+        except Exception as e:
+            log("live pull failed:", e)
+    prev = {g["id"]: g for g in state.get("games", [])}
+
+    state.update({
+        "season": season, "week": week, "lock": iso(lock), "updated": iso(now),
+        "games": [{
+            "id": g["game_id"], "a": g["away_team"], "h": g["home_team"], "kick": iso(kickoff(g)),
+            **{k: v for k, v in (live.get(g["game_id"]) or prev.get(g["game_id"], {})).items()
+               if k in ("state", "clock", "as", "hs")},
+        } for g in sun],
+        "left_out": ["%s @ %s (%s)" % (g["away_team"], g["home_team"], g["weekday"][:3]) for g in other],
+    })
+    playing = {g["away_team"] for g in games if g["season"] == str(season) and g["week"] == str(week)} | \
+              {g["home_team"] for g in games if g["season"] == str(season) and g["week"] == str(week)}
+    state["byes"] = sorted(set(FULL.values()) - playing)
+
+    if args.dry_run:
+        shown = [p for p in players.values() if not p.get("x")]
+        log("dry run: %d on the board, %d with odds, final=%s" % (len(shown), sum(1 for p in players.values() if p.get("o")), state.get("final")))
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(state, separators=(",", ":"), sort_keys=True)
+    path.write_text(text + "\n")
+    (OUT / "current.json").write_text(text + "\n")
+    weeks = sorted(int(p.stem[1:]) for p in OUT.glob("w*.json"))
+    (OUT / "index.json").write_text(json.dumps({"season": season, "weeks": weeks, "current": week}) + "\n")
+    log("wrote", path.name)
+
+
+if __name__ == "__main__":
+    main()
