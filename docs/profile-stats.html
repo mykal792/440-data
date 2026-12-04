@@ -805,7 +805,7 @@ var HDR = {
   // avatar scaled 1.4319 so its frame lands on the mobile art's frame (58.11, 73.02)
   mob:  {k: 1.4319, ox: 58.11 - 21.93 * 1.4319, oy: 73.02 - 20.27 * 1.4319, arc: true,
          teamX: 125.78, teamY: 231.02, teamA: "m", teamSty: "ribbon", room: [44, 208],
-         card: [16.15, 18.51, 219.26, 235.71], play: [214.5, 40.5, 0.72], songLab: [214.5, 56.4, 5.6, 6.0], songSize: 8}        // TEAM over SONG
+         card: [16.15, 18.51, 219.26, 235.71], play: [214.5, 40.5, 0.72], songLab: [214.5, 56.4, 5.6, 6.0], songSize: 8, songDy: -5}        // TEAM over SONG
 };
 function arcName(g, label){
   // the name sits on a shallow arc (radius 482) peaking at x 125.68, baseline 49.1
@@ -1041,10 +1041,10 @@ var PBTN_ICONS = {"shelf": "<svg viewBox=\"0 0 46.03 52.65\" xmlns=\"http://www.
 var PBTN_LIST = [["shelf", "SHELF"], ["draft", "DRAFT"], ["rivalry", "RIVALRY"], ["medals", "MEDALS"]];
 // desk: one row of square tiles, label under each. mob: 2 x 2, label inside, where the
 // Wix page had them (measured off the old phone page; the band the art left for them)
-var PBTN = {desk: {x0: 133.28, x1: 348.5, y: 57, gap: 10, lab: 6.2, labDy: 9.6},
+var PBTN = {desk: {x0: 132.0, x1: 383.2, y: 60.2, h: 53, gap: 10.8, r: 10.8, icY: 12.1, icH: 28.8, lab: 7.05, labDy: 14.4},
             mob:  {cols: 2, x0: 29.8, w: 87.2, h: 70, gap: 19.5, gapY: 19.6, y: 274, icY: 10.5, icH: 31, lab: 11.5, labY: 58.6}};
 function drawButtons(svg, g, who, B){
-  var cols = B.cols || 4, w = B.w || (B.x1 - B.x0 - 3 * B.gap) / 4, h = B.h || w, R = Math.min(w, h) * 0.144, uid = "pb" + Math.random().toString(36).slice(2, 7);
+  var cols = B.cols || 4, w = B.w || (B.x1 - B.x0 - 3 * B.gap) / 4, h = B.h || w, R = B.r || Math.min(w, h) * 0.144, uid = "pb" + Math.random().toString(36).slice(2, 7);
   var defs = el("defs", {}, svg);
   var fl = el("filter", {id: uid + "s", x: "-30%", y: "-30%", width: "170%", height: "170%"}, defs);
   el("feDropShadow", {dx: w * 0.045, dy: w * 0.045, stdDeviation: w * 0.06, "flood-color": "#000", "flood-opacity": 0.15}, fl);
@@ -1091,25 +1091,50 @@ function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl
   if (SITE_SONG_OFF) SITE_SONG_OFF();                     // a redraw: the old drawing stops listening
   var show = function(on){ play.setAttribute("display", on ? "none" : "inline"); pause.setAttribute("display", on ? "inline" : "none"); };
   btn.addEventListener("click", function(){ S.toggle(who); });
-  // the track: the rule itself, or a new one under the ribbon
-  var tr = null;
+  // the track: the rule itself, or a new one where the ribbon was (phones)
+  var tr = null, drag = null;
   var track = function(){
     if (tr) return tr;
-    var x1, x2, y, sw = 2;
+    var x1, x2, y, sw = 2, bw = 14;
     if (ruleEl) { x1 = +ruleEl.getAttribute("x1"); x2 = +ruleEl.getAttribute("x2"); y = +ruleEl.getAttribute("y1"); }
-    else if (ribbonEl) { var b = ribbonEl.getBBox(); x1 = b.x + b.width * 0.12; x2 = b.x + b.width * 0.88; y = b.y + b.height - 1; sw = 1.6; }
+    else if (ribbonEl) { var b = ribbonEl.getBBox(); x1 = b.x + 6; x2 = b.x + b.width - 6; y = b.y + b.height - 3.5; sw = 2.4; bw = 16; }
     else return null;
-    var k = sw / 2, gr = el("g", {opacity: 0, style: "transition:opacity .35s"}, g);
+    var gr = el("g", {"class": "s4trk", opacity: 0, "pointer-events": "none", style: "transition:opacity .35s;touch-action:none;cursor:pointer"}, g);
     var base = ruleEl ? null : el("line", {x1: x1, x2: x2, y1: y, y2: y, stroke: "#bababa", "stroke-width": sw, "stroke-linecap": "round"}, gr);
     var fill = el("line", {x1: x1, x2: x1, y1: y, y2: y, stroke: "#333", "stroke-width": sw * 1.3, "stroke-linecap": "round"}, gr);
-    // the football: charcoal, white laces, a little tumble as it goes
-    var ball = el("g", {}, gr), s = 1.75 * k;
-    el("ellipse", {cx: 0, cy: 0, rx: 4.4 * s, ry: 2.7 * s, fill: "#333"}, ball);
-    el("line", {x1: -1.5 * s, x2: 1.5 * s, y1: 0, y2: 0, stroke: "#fff", "stroke-width": 0.45 * s, "stroke-linecap": "round"}, ball);
-    [-0.9, 0, 0.9].forEach(function(dx){ el("line", {x1: dx * s, x2: dx * s, y1: -0.7 * s, y2: 0.7 * s, stroke: "#fff", "stroke-width": 0.4 * s, "stroke-linecap": "round"}, ball); });
-    var time = txt(gr, "lab", x2, y + (ruleEl ? 8.2 : 7.6), "e", "0:00", {"font-size": ruleEl ? 5.6 : 4.6, fill: "#6f6f6c"});
-    tr = {gr: gr, fill: fill, ball: ball, time: time, x1: x1, x2: x2, y: y, k: s};
+    // a wide, invisible strip over the line: tap anywhere on it, or drag the ball
+    el("rect", {x: x1 - 6, y: y - 9, width: x2 - x1 + 12, height: 18, fill: "#fff", "fill-opacity": 0}, gr);
+    var time = txt(gr, "lab", x2, y + (ruleEl ? 9.6 : 10.2), "e", "0:00", {"font-size": ruleEl ? 5.6 : 5.4, fill: "#6f6f6c"});
+    // the owner's football (Football_small.svg), lying flat, centred on the line
+    var ball = el("g", {"class": "s4ball", style: "cursor:grab"}, gr), bh = bw * 125.54 / 204.91;
+    var art = el("g", {transform: "translate(" + (-bw / 2) + "," + (-bh / 2) + ") scale(" + (bw / 204.91) + ")"}, ball);
+    el("path", {d: "M204.91,62.75c0-.09,0-.17,0-.26C204.91,39.92,158.07-.01,100.63,0,43.18.01,0,45.15,0,62.53c0,.09,0,.17,0,.26h0c0,.09,0,.17,0,.26,0,22.57,46.84,62.5,104.28,62.49,57.44-.01,100.63-45.15,100.63-62.53,0-.09,0-.17,0-.26h0Z", fill: "#754c29"}, art);
+    [[47.19, 62.38, 157.73, 62.38], [66.1, 49.49, 66.1, 76.05], [90.34, 49.49, 90.34, 76.05], [114.57, 49.49, 114.57, 76.05], [138.81, 49.49, 138.81, 76.05]]
+      .forEach(function(l){ el("line", {x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: "#fff", "stroke-width": 9.03}, art); });
+    tr = {gr: gr, fill: fill, ball: ball, time: time, x1: x1, x2: x2, y: y};
+    // scrubbing: drag the ball (or tap the line); the song jumps there on release
+    var at = function(e){
+      var m = gr.getScreenCTM(); if (!m) return 0;
+      var pt = gr.ownerSVGElement.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      return Math.max(0, Math.min(1, (pt.matrixTransform(m.inverse()).x - x1) / (x2 - x1)));
+    };
+    gr.addEventListener("pointerdown", function(e){
+      if (!S.state().dur) return;
+      e.preventDefault(); e.stopPropagation();
+      try { gr.setPointerCapture(e.pointerId); } catch (x) {}
+      drag = at(e); ball.style.cursor = "grabbing"; place(drag, drag * S.state().dur, S.state().dur);
+    });
+    gr.addEventListener("pointermove", function(e){ if (drag === null) return; drag = at(e); place(drag, drag * S.state().dur, S.state().dur); });
+    var end = function(){ if (drag === null) return; var f = drag; drag = null; ball.style.cursor = "grab"; S.seek(who, f * S.state().dur); };
+    gr.addEventListener("pointerup", end); gr.addEventListener("pointercancel", end); gr.addEventListener("lostpointercapture", end);
+    window.addEventListener("pointerup", end);
     return tr;
+  };
+  var place = function(f, t, dur){
+    var x = tr.x1 + (tr.x2 - tr.x1) * f;
+    tr.fill.setAttribute("x2", x);
+    tr.ball.setAttribute("transform", "translate(" + x + "," + tr.y + ")");
+    tr.time.textContent = mm(t) + (dur ? " / " + mm(dur) : "");
   };
   var mm = function(t){ t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); };
   var was = null;
@@ -1127,11 +1152,9 @@ function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl
     var T = vis ? track() : tr;
     if (!T) return;
     T.gr.setAttribute("opacity", vis ? 1 : 0);
-    if (!mine) return;
-    var f = st.dur ? Math.min(1, st.t / st.dur) : 0, x = T.x1 + (T.x2 - T.x1) * f;
-    T.fill.setAttribute("x2", x);
-    T.ball.setAttribute("transform", "translate(" + x + "," + (T.y - 2.7 * T.k - 0.6) + ") rotate(" + (Math.sin(st.t * 2.2) * 12) + ")");
-    T.time.textContent = mm(st.t) + (st.dur ? " / " + mm(st.dur) : "");
+    T.gr.setAttribute("pointer-events", vis ? "all" : "none");
+    if (!mine || drag !== null) return;                    // while dragging, the ball follows the finger
+    place(st.dur ? Math.min(1, st.t / st.dur) : 0, st.t, st.dur);
   });
 }
 // ---- the site-wide player channel (see site-player.html) ---------------------
@@ -1277,11 +1300,11 @@ function id3(url){
 function songTicker(g, H, teamEl){
   // smaller than the team name, centred on the same line
   var sty = STY[H.teamSty], x0 = H.room[0], w = H.room[1] - H.room[0];
-  var fs = H.songSize || sty.size, sy = H.teamY - 0.35 * (sty.size - fs);
+  var fs = H.songSize || sty.size, sy = H.teamY - 0.35 * (sty.size - fs) + (H.songDy || 0);
   var opt = {"font-size": fs, "letter-spacing": sty.ls * fs / sty.size};
   var id = "song" + Math.random().toString(36).slice(2, 8), raf = null;
   // a mask rather than a clip, so a scrolling title fades in and out at the edges
-  var ry = H.teamY - sty.size * 1.05, rh = sty.size * 1.45, f = Math.min(0.08, 10 / w);
+  var ry = H.teamY - sty.size * 1.05 + (H.songDy || 0), rh = sty.size * 1.45, f = Math.min(0.08, 10 / w);
   var gr = el("linearGradient", {id: id + "g", gradientUnits: "userSpaceOnUse", x1: x0, x2: x0 + w, y1: 0, y2: 0}, g);
   [[0, 0], [f, 1], [1 - f, 1], [1, 0]].forEach(function(s){ el("stop", {offset: s[0], "stop-color": "#fff", "stop-opacity": s[1]}, gr); });
   var mk = el("mask", {id: id, maskUnits: "userSpaceOnUse", x: x0, y: ry, width: w, height: rh}, g);
