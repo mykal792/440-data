@@ -1,0 +1,32 @@
+name: Probe TD Syndicate (Yahoo)
+
+# Manual only. Matches the Touchdown Syndicate board to Yahoo player keys and prints
+# a finished week's Yahoo stats for those players (touchdowns, games played, status),
+# to check pull_td.py's Yahoo touchdowns before a Sunday. Writes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'A finished week to read (e.g. 12)'
+        required: true
+        default: '12'
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install 'yahoofantasy==1.4.9'
+      - name: Restore Yahoo token
+        env:
+          YAHOO_TOKEN_B64: ${{ secrets.YAHOO_TOKEN_B64 }}
+        run: |
+          echo "$YAHOO_TOKEN_B64" | tr -d '[:space:]' | base64 -d > "$GITHUB_WORKSPACE/.yahoofantasy"
+      - name: Probe
+        run: python pull_td.py --yahoo-probe ${{ inputs.week }}

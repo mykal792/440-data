@@ -19,8 +19,11 @@ Sources:
     anytime-TD odds. Pulled at most once a day Wednesday to Saturday (after 9 AM
     ET) and twice on Sunday morning (9 AM and 11 AM), about 12 credits a pull,
     roughly 300 credits a month. Skipped when fewer than 30 credits are left.
-  - ESPN's public scoreboard + box scores (no key): game clock, score and each
-    player's rushing + receiving touchdowns, during and after the games.
+  - Yahoo Fantasy (the league's own token, like every other script here): each
+    player's rushing + receiving touchdowns, live, and whether he played at all.
+    A player who didn't play (ruled out, inactive) gets "out": 1 and his pick
+    doesn't count: no parlay leg, no $0.50, not on the leaderboard.
+  - ESPN's public scoreboard (no key): game clock and score for the Live tab only.
 
 The week: the board is the week whose Sunday games come next. It moves to the
 following week 6 hours after the Sunday night game kicks off. Picks lock
@@ -200,6 +203,10 @@ def build_board(season, week, sun_games):
     for (team, pos), lst in cands.items():
         lst.sort(key=lambda x: (-x[0], -x[1]))
         out = [c for c in lst if status.get(c[2]["id"]) != "Out"]
+        for _, _, p in lst[: SHOW[pos] + MORE[pos]]:
+            if status.get(p["id"]) == "Out":     # kept so a pick on him is still tracked; not pickable
+                p.update(r=99, x=1, inj="O")
+                players[p["id"]] = p
         for i, (_, _, p) in enumerate(out[: SHOW[pos] + MORE[pos]]):
             p["r"] = i
             if i >= SHOW[pos]:
@@ -283,7 +290,7 @@ def pull_odds(key, sun_games, players, latest):
 # --- live ------------------------------------------------------------------------
 
 def espn_live(sun_games, players):
-    """-> ({game_id: {state, clock, as, hs}}, {player_id: tds})"""
+    """-> ({game_id: {state, clock, as, hs}}, {}) - game clock and score only"""
     dates = sorted({g["gameday"].replace("-", "") for g in sun_games})
     by_espn = {g["espn"]: g for g in sun_games if g.get("espn")}
     by_teams = {(g["away_team"], g["home_team"]): g for g in sun_games}
@@ -306,30 +313,189 @@ def espn_live(sun_games, players):
             state = st.get("state", "pre")
             status[g["game_id"]] = {"state": state, "clock": st.get("shortDetail", ""),
                                     "as": side["away"].get("score"), "hs": side["home"].get("score")}
-            if state == "pre":
-                continue
-            summ, _ = get_json(ESPN + "summary?event=" + str(ev["id"]))
-            for tb in (summ.get("boxscore") or {}).get("players", []):
-                team = ESPN_FIX.get(tb["team"]["abbreviation"], tb["team"]["abbreviation"])
-                for grp in tb.get("statistics", []):
-                    keys = grp.get("keys") or []
-                    col = next((i for i, k in enumerate(keys) if k in ("rushingTouchdowns", "receivingTouchdowns")), None)
-                    if col is None:
-                        continue
-                    for a in grp.get("athletes", []):
-                        pid = idx[team].get(norm(a["athlete"]["displayName"]))
-                        if not pid:
-                            continue
-                        try:
-                            n = int(float(a["stats"][col]))
-                        except (ValueError, IndexError, TypeError):
-                            n = 0
-                        tds[pid] = tds.get(pid, 0) + n
-            # every board player whose game has started gets a number (0 until he scores)
-            for p in players.values():
-                if p["t"] in (g["away_team"], g["home_team"]):
-                    tds.setdefault(p["id"], 0)
     return status, tds
+
+
+# --- Yahoo: touchdowns (the same Yahoo feed the rest of the league data uses) -----
+# Each board player is matched to his Yahoo player key once (docs/td/yahoo-ids.json):
+# first from the DynastyProcess id table (nflverse id -> Yahoo id), then by a Yahoo
+# name search for anyone missing (rookies), matched on name + team.
+# Stats: league/<key>/players;player_keys=.../stats;type=week;week=N, 25 players a call,
+# only for games that have kicked off. Rushing TD = stat 10, receiving TD = stat 13.
+# Didn't play (ruled out / inactive): Yahoo's games-played stat (0) is 0 once his game
+# is over, or Yahoo lists him Out after the lock -> "out": 1, and the pick doesn't count.
+
+IDMAP = OUT / "yahoo-ids.json"
+DP_IDS = "https://raw.githubusercontent.com/dynastyprocess/data/master/files/db_playerids.csv"
+YAHOO_TEAM_FIX = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
+OUT_STATUS = {"O", "IR", "IR-R", "PUP-P", "PUP-R", "NFI-A", "NFI-R", "SUSP", "NA", "DNR", "COVID-19"}
+SEARCH_CAP = 60                                  # Yahoo name searches per run, at most
+GAME_LENGTH = timedelta(hours=4, minutes=30)     # "over" by the clock if ESPN can't say
+
+
+def yahoo_token():
+    import yahoo_common as yc
+    here = os.getcwd()
+    try:
+        return yc.get_token(os.environ.get("YF_DIR") or str(REPO))
+    finally:
+        os.chdir(here)
+
+
+def yahoo_fetch(path, token):
+    import yahoo_common as yc
+    try:
+        return yc.fetch(path, token)
+    except SystemExit as e:                      # yc.fetch exits on errors; don't take the run down
+        raise RuntimeError(str(e)[:300])
+
+
+def yahoo_players(payload):
+    """-> [(meta dict, {stat_id: value} or None)] from any league/.../players response"""
+    import yahoo_common as yc
+    league = payload.get("fantasy_content", {}).get("league") or []
+    box = yc.find_key(league[1:] if isinstance(league, list) else [league], "players") or {}
+    out = []
+    for item in yc.numbered(box):
+        pl = item.get("player") or []
+        meta = yc.merge_meta(pl[0] if pl else [])
+        stats = None
+        for part in pl[1:]:
+            if isinstance(part, dict) and "player_stats" in part:
+                stats = yc._parse_stat_block(part["player_stats"])
+        out.append((meta, stats))
+    return out
+
+
+def yteam(meta):
+    t = (meta.get("editorial_team_abbr") or "").upper()
+    return YAHOO_TEAM_FIX.get(t, t)
+
+
+def yahoo_map(token, players, now):
+    """Fill docs/td/yahoo-ids.json for every board player. -> {gsis_id: player_key}"""
+    import yahoo_common as yc
+    gk = yc.game_key()
+    m = json.loads(IDMAP.read_text()) if IDMAP.exists() else {}
+    keys, miss = m.setdefault("keys", {}), m.setdefault("miss", {})
+    need = [p for p in players.values() if p["id"] not in keys]
+    if need:
+        try:
+            body, _ = get(DP_IDS, timeout=60)
+            dp = {r["gsis_id"]: r["yahoo_id"] for r in csv.DictReader(io.StringIO(body.decode()))
+                  if r.get("gsis_id") not in (None, "", "NA") and r.get("yahoo_id") not in (None, "", "NA")}
+            for p in need:
+                if p["id"] in dp:
+                    keys[p["id"]] = "%s.p.%s" % (gk, dp[p["id"]].split(".")[0])
+        except Exception as e:
+            log("id table skipped:", e)
+    searched = 0
+    for p in players.values():
+        if p["id"] in keys or searched >= SEARCH_CAP:
+            continue
+        tried = parse_iso(miss.get(p["id"]))
+        if tried and now - tried < timedelta(hours=20):
+            continue
+        words = [w for w in norm(p["n"]).split() if w]
+        if not words:
+            continue
+        searched += 1
+        try:
+            found = yahoo_players(yahoo_fetch("league/%s/players;search=%s" % (
+                yc.LEAGUE_KEY, urllib.parse.quote(words[-1])), token))
+        except Exception as e:
+            log("yahoo search failed:", p["n"], e); continue
+        same = [mt for mt, _ in found if norm((mt.get("name") or {}).get("full", "")) == norm(p["n"])]
+        hit = [mt for mt in same if yteam(mt) == p["t"]] or (same if len(same) == 1 else [])
+        if hit:
+            keys[p["id"]] = hit[0]["player_key"]; miss.pop(p["id"], None)
+        else:
+            miss[p["id"]] = iso(now)
+    left = [p["n"] for p in players.values() if p["id"] not in keys]
+    log("yahoo ids: %d of %d matched, %d searches%s" % (len(players) - len(left), len(players), searched,
+        (", unmatched: " + ", ".join(left[:12])) if left else ""))
+    OUT.mkdir(parents=True, exist_ok=True)
+    IDMAP.write_text(json.dumps(m, indent=0, sort_keys=True) + "\n")
+    return keys
+
+
+def yahoo_stats(token, keys, pids, week):
+    """-> {gsis_id: (meta, stats)} for the given board players"""
+    import yahoo_common as yc
+    back = {keys[i]: i for i in pids if keys.get(i)}
+    ks, res = list(back), {}
+    for i in range(0, len(ks), 25):
+        payload = yahoo_fetch("league/%s/players;player_keys=%s/stats;type=week;week=%d"
+                              % (yc.LEAGUE_KEY, ",".join(ks[i:i + 25]), week), token)
+        for meta, stats in yahoo_players(payload):
+            if meta.get("player_key") in back:
+                res[back[meta["player_key"]]] = (meta, stats or {})
+    return res
+
+
+def did_not_play(stats):
+    """True / False / None (can't tell) from one player's Yahoo week stats"""
+    if "0" in stats and stats["0"] not in (None, "", "-"):
+        try:
+            return float(stats["0"]) == 0
+        except ValueError:
+            return None
+    vals = [v for v in stats.values()]
+    if vals and all(v in (None, "", "-") for v in vals):
+        return True
+    return None
+
+
+def yahoo_live(token, players, sun_games, live, week, now, lock):
+    """Sets p["s"] (rushing + receiving TDs) and p["out"] on board players whose game started."""
+    keys = yahoo_map(token, players, now)
+    game_of = {}
+    for g in sun_games:
+        for t in (g["away_team"], g["home_team"]):
+            game_of[t] = g
+    started = [p["id"] for p in players.values() if p["t"] in game_of and now >= kickoff(game_of[p["t"]])]
+    if not started:
+        return 0
+    got = yahoo_stats(token, keys, started, week)
+    for pid in started:
+        p, g = players[pid], game_of[players[pid]["t"]]
+        if pid not in got:
+            continue
+        meta, st = got[pid]
+        def n(k):
+            try:
+                return int(float(st.get(k) or 0))
+            except ValueError:
+                return 0
+        p["s"] = n("10") + n("13")
+        over = (live.get(g["game_id"]) or {}).get("state") == "post" or now >= kickoff(g) + GAME_LENGTH
+        dnp = did_not_play(st) if over else None
+        if p["s"] == 0 and (dnp or (now >= lock and (meta.get("status") or "") in OUT_STATUS)):
+            p["out"] = 1
+        else:
+            p.pop("out", None)
+    return len(got)
+
+
+def yahoo_probe(week, players):
+    """--yahoo-probe N: match ids and print week N's Yahoo stats for the board. Writes nothing."""
+    token = yahoo_token()
+    now = datetime.now(UTC)
+    keys = yahoo_map(token, players, now)
+    got = yahoo_stats(token, keys, list(players), week)
+    seen = defaultdict(int)
+    for _, st in got.values():
+        for k in st:
+            seen[k] += 1
+    log("probe week %d: stats for %d of %d players; stat ids seen: %s" % (week, len(got), len(players), dict(sorted(seen.items(), key=lambda x: int(x[0]) if x[0].isdigit() else 999))))
+    for pid, (meta, st) in list(got.items())[:2]:
+        log("sample", players[pid]["n"], json.dumps(meta)[:300], json.dumps(st))
+    for pid, (meta, st) in got.items():
+        p = players[pid]
+        td = sum(int(float(st.get(k) or 0)) for k in ("10", "13") if (st.get(k) or "-") != "-")
+        dnp = did_not_play(st)
+        if td or dnp or meta.get("status"):
+            log("  %-26s %-3s td=%d gp=%s dnp=%s status=%s" % (p["n"], p["t"], td, st.get("0"), dnp, meta.get("status", "")))
 
 
 # --- main --------------------------------------------------------------------------
@@ -340,6 +506,7 @@ def main():
     ap.add_argument("--week", type=int)
     ap.add_argument("--season", type=int)
     ap.add_argument("--force-odds", action="store_true", help="pull odds now (spends credits)")
+    ap.add_argument("--yahoo-probe", type=int, metavar="WEEK", help="test: print Yahoo stats for WEEK, write nothing")
     args = ap.parse_args()
 
     now = datetime.now(UTC)
@@ -369,6 +536,9 @@ def main():
         latest = None
     players = state["players"]
 
+    if args.yahoo_probe:
+        yahoo_probe(args.yahoo_probe, players); return
+
     # 2. FanDuel odds
     key = os.environ.get("ODDS_API_KEY", "").strip()
     credits = state.get("odds_credits_left")
@@ -395,15 +565,19 @@ def main():
     live = {}
     if now >= first - timedelta(minutes=10) and not state.get("final"):
         try:
-            live, tds = espn_live(sun, players)
-            for p in players.values():
-                if p["id"] in tds:
-                    p["s"] = tds[p["id"]]
-            if live and all(v["state"] == "post" for v in live.values()) and len(live) == len(sun):
-                state["final"] = True
-            log("live: %d games, %d players with a touchdown" % (len(live), sum(1 for v in tds.values() if v)))
+            live, _ = espn_live(sun, players)
         except Exception as e:
-            log("live pull failed:", e)
+            log("ESPN scoreboard skipped (clock/score only):", e)
+        try:
+            n = yahoo_live(yahoo_token(), players, sun, live, week, now, lock)
+            log("yahoo: stats for %d players, %d with a touchdown, %d didn't play" % (
+                n, sum(1 for p in players.values() if p.get("s")), sum(1 for p in players.values() if p.get("out"))))
+        except Exception as e:
+            log("yahoo touchdowns failed:", e)
+        last_kick = max(kickoff(g) for g in sun)
+        done = lambda g: (live.get(g["game_id"]) or {}).get("state") == "post"
+        if all(done(g) for g in sun) or now >= last_kick + timedelta(hours=6):
+            state["final"] = True
     prev = {g["id"]: g for g in state.get("games", [])}
 
     state.update({
