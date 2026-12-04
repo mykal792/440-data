@@ -347,7 +347,8 @@ def yahoo_fetch(path, token):
     try:
         return yc.fetch(path, token)
     except SystemExit as e:                      # yc.fetch exits on errors; don't take the run down
-        raise RuntimeError(str(e)[:300])
+        msg = str(e)
+        raise RuntimeError(msg[:120] + ' ... ' + msg[-400:] if len(msg) > 520 else msg)
 
 
 def yahoo_players(payload):
@@ -405,6 +406,8 @@ def yahoo_map(token, players, now):
                 yc.LEAGUE_KEY, urllib.parse.quote(words[-1])), token))
         except Exception as e:
             log("yahoo search failed:", p["n"], e); continue
+        if searched <= 2:
+            log("search %r -> %s" % (words[-1], [((mt.get("name") or {}).get("full"), mt.get("editorial_team_abbr")) for mt, _ in found][:8]))
         same = [mt for mt, _ in found if norm((mt.get("name") or {}).get("full", "")) == norm(p["n"])]
         hit = [mt for mt in same if yteam(mt) == p["t"]] or (same if len(same) == 1 else [])
         if hit:
@@ -419,17 +422,38 @@ def yahoo_map(token, players, now):
     return keys
 
 
+players_name = {}
+
+
 def yahoo_stats(token, keys, pids, week):
     """-> {gsis_id: (meta, stats)} for the given board players"""
     import yahoo_common as yc
     back = {keys[i]: i for i in pids if keys.get(i)}
-    ks, res = list(back), {}
-    for i in range(0, len(ks), 25):
-        payload = yahoo_fetch("league/%s/players;player_keys=%s/stats;type=week;week=%d"
-                              % (yc.LEAGUE_KEY, ",".join(ks[i:i + 25]), week), token)
+    bad = []
+    res = {}
+
+    def batch(ks):
+        try:
+            payload = yahoo_fetch("league/%s/players;player_keys=%s/stats;type=week;week=%d"
+                                  % (yc.LEAGUE_KEY, ",".join(ks), week), token)
+        except RuntimeError as e:
+            if len(ks) == 1:                     # a key Yahoo won't take: forget it, search again later
+                log("yahoo key refused:", ks[0], players_name.get(back[ks[0]], ""), str(e)[-160:])
+                bad.append(back[ks[0]]); return
+            h = len(ks) // 2
+            batch(ks[:h]); batch(ks[h:]); return
         for meta, stats in yahoo_players(payload):
             if meta.get("player_key") in back:
                 res[back[meta["player_key"]]] = (meta, stats or {})
+
+    ks = list(back)
+    for i in range(0, len(ks), 25):
+        batch(ks[i:i + 25])
+    if bad and IDMAP.exists():
+        m = json.loads(IDMAP.read_text())
+        for pid in bad:
+            m.get("keys", {}).pop(pid, None)
+        IDMAP.write_text(json.dumps(m, indent=0, sort_keys=True) + "\n")
     return res
 
 
@@ -481,6 +505,9 @@ def yahoo_probe(week, players):
     """--yahoo-probe N: match ids and print week N's Yahoo stats for the board. Writes nothing."""
     token = yahoo_token()
     now = datetime.now(UTC)
+    players_name.update({k: p["n"] for k, p in players.items()})
+    raw = yahoo_fetch("league/%s/players;search=burden" % __import__("yahoo_common").LEAGUE_KEY, token)
+    log("raw search:", json.dumps(raw)[:700])
     keys = yahoo_map(token, players, now)
     got = yahoo_stats(token, keys, list(players), week)
     seen = defaultdict(int)
