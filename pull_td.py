@@ -522,6 +522,48 @@ def yahoo_probe(week, players):
             log("  %-26s %-3s td=%d gp=%s dnp=%s status=%s" % (p["n"], p["t"], td, st.get("0"), dnp, meta.get("status", "")))
 
 
+def settle_weeks(season):
+    """Finished weeks get a final check against nflverse's official weekly stats
+    (posted a day or two after the games): touchdowns, and who actually played.
+    Fixes the rare Yahoo call where a player got on the field without a touch."""
+    todo = []
+    for f in sorted(OUT.glob("w*.json")):
+        d = json.loads(f.read_text())
+        if d.get("final") and not d.get("settled") and d.get("season") == season:
+            todo.append((f, d))
+    if not todo:
+        return
+    stats = nflverse_csv("stats_player/stats_player_week_%d.csv" % season)
+    for f, d in todo:
+        rows = {r["player_id"]: r for r in stats if r["week"] == str(d["week"]) and r["season_type"] == "REG"}
+        if not rows:
+            continue
+        def n(r, k):
+            try:
+                return int(float(r.get(k) or 0))
+            except ValueError:
+                return 0
+        fixed = 0
+        for pid, p in d["players"].items():
+            r = rows.get(pid)
+            s = n(r, "rushing_tds") + n(r, "receiving_tds") if r else 0
+            out = r is None
+            if p.get("s") != s or bool(p.get("out")) != out:
+                fixed += 1
+            p["s"] = s
+            if out:
+                p["out"] = 1
+            else:
+                p.pop("out", None)
+        d["settled"] = True
+        text = json.dumps(d, separators=(",", ":"), sort_keys=True) + "\n"
+        f.write_text(text)
+        cur = OUT / "current.json"
+        if cur.exists() and json.loads(cur.read_text()).get("week") == d["week"]:
+            cur.write_text(text)
+        log("settled week %d from nflverse (%d players changed)" % (d["week"], fixed))
+
+
 # --- main --------------------------------------------------------------------------
 
 def main():
@@ -536,6 +578,11 @@ def main():
     now = datetime.now(UTC)
     season = args.season or (now.year if now.month >= 3 else now.year - 1)
     games = nflverse_csv("schedules/games.csv")
+    if not args.dry_run and not args.yahoo_probe:
+        try:
+            settle_weeks(season)
+        except Exception as e:
+            log("settle skipped:", e)
     week, sun, other = pick_week(games, season, now, args.week)
     if not week:
         log("no Sunday games left this season"); return
