@@ -603,6 +603,11 @@ def main():
                 players[pid] = p
         state["players"] = players
         state["board_updated"] = iso(now)
+        if not args.dry_run and not args.yahoo_probe:
+            try:                                 # match Yahoo ids now, so Sunday's first run is quick
+                yahoo_map(yahoo_token(), players, now)
+            except Exception as e:
+                log("yahoo ids skipped:", e)
     else:
         latest = None
     players = state["players"]
