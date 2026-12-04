@@ -2166,8 +2166,10 @@ function poRound(x){
 function gameTag(x){ return x.champ ? "CHAMP" : x.type === "playoff" ? poRound(x) : x.type === "consolation" ? "CONSOLATION" : "WK " + x.week; }
 
 // JUMP TO PROFILE: on the league site, a pill per manager (window.S4_MEMBERS, set by the
-// profile page: [{k, n, href}]) under the heading, 5 a row on desktop, 2 a row on phones.
-// This player's own pill is charcoal. On Wix the page drew its own buttons there.
+// profile page: [{k, n, href}]) under the heading, in two rows on desktop (5 + 5, 6 + 6)
+// and 2 or 3 a row on phones, every row the same count. One text size for all the pills,
+// shrunk if the longest name needs it. This player's own pill is charcoal. On Wix the
+// page drew its own buttons there.
 function jumpPills(g, X, CW, jy, mobile, me){
   var M = window.S4_MEMBERS; if (!M || !M.length) return;
   if (!document.getElementById("jpill-css")) {
@@ -2175,14 +2177,20 @@ function jumpPills(g, X, CW, jy, mobile, me){
     st.textContent = ".jpill rect{transition:fill .2s}@media (hover:hover){.jpill:not(.me):hover rect{fill:#8aebc1}}.jpill:focus-visible rect{stroke:#333;stroke-width:1.5}";
     document.head.appendChild(st);
   }
-  var cols = mobile ? 2 : 5, gp = mobile ? 8 : 8.3, w = (CW - (cols - 1) * gp) / cols, h = mobile ? 17 : 20.1, fs = mobile ? 7 : 8.3;
+  var n = M.length, cols = mobile ? (n > 10 ? 3 : 2) : Math.ceil(n / 2);
+  var gp = mobile ? 8 : 8.3, w = (CW - (cols - 1) * gp) / cols, h = mobile ? 17 : 20.1, fs = mobile ? 7 : 8.3;
   var y0 = jy + (mobile ? 18 : 30) - h / 2, pitch = mobile ? 24 : 36.2;
-  M.forEach(function(m, i){
+  var labs = M.map(function(m, i){
     var x = X + (i % cols) * (w + gp), y = y0 + Math.floor(i / cols) * pitch, mine = m.k === me;
     var a = el("a", {href: m.href, "class": "jpill" + (mine ? " me" : ""), "aria-label": m.n + " profile"}, g);
     el("rect", {x: x, y: y, width: w, height: h, rx: h / 2, fill: mine ? "#333" : "#bababa"}, a);
-    txt(a, "lab", x + w / 2, y + h / 2 + fs * 0.35, "m", String(m.n).toUpperCase(), {"font-size": fs, fill: mine ? "#fff" : "#333"});
+    return txt(a, "lab", x + w / 2, y + h / 2 + fs * 0.35, "m", String(m.n).toUpperCase(), {"font-size": fs, fill: mine ? "#fff" : "#333"});
   });
+  var widest = Math.max.apply(null, labs.map(function(t){ return t ? t.getComputedTextLength() : 0; })), room = w - h * 0.5;
+  if (widest > room) {
+    var k = room / widest;
+    labs.forEach(function(t){ if (!t) return; t.setAttribute("font-size", fs * k); t.setAttribute("y", +t.getAttribute("y") - fs * 0.35 * (1 - k)); });
+  }
 }
 function drawVersus(root, p, mobile){
   var list = p.versus || [], me = p.key || (p.name || "").toLowerCase();
