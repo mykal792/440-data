@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-04T03:35:31Z",
+  "updated": "2026-12-04T03:40:38Z",
   "matchups": [
     {
       "home": {
@@ -27,7 +27,7 @@
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 13.8,
+        "score": 20.3,
         "projected": 104.17
       }
     },
@@ -41,7 +41,7 @@
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 3.3,
+        "score": 6.6,
         "projected": 118.36
       }
     },
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "13.80",
+          "value": "20.30",
           "detail": "7 to play"
         },
         {
@@ -127,15 +127,41 @@
         },
         {
           "rank": 3,
-          "manager": "GARRETT",
-          "face": "garrett",
-          "value": "6.00",
-          "detail": "8 to play"
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "6.60",
+          "detail": "7 to play"
         }
       ]
     }
   },
   "top_players": [
+    {
+      "name": "Kenneth Walker III",
+      "position": "RB",
+      "team": "KC",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 15.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 43
+        },
+        {
+          "stat": "REC YD",
+          "value": 40
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
     {
       "name": "Blake Corum",
       "position": "RB",
@@ -159,28 +185,6 @@
       ]
     },
     {
-      "name": "Kenneth Walker III",
-      "position": "RB",
-      "team": "KC",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 9.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 38
-        },
-        {
-          "stat": "REC YD",
-          "value": 40
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -191,6 +195,24 @@
         {
           "stat": "REC YD",
           "value": 45
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Travis Kelce",
+      "position": "TE",
+      "team": "KC",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 4.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 14
         },
         {
           "stat": "REC",
@@ -239,24 +261,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Travis Kelce",
-      "position": "TE",
-      "team": "KC",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 1.6,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
