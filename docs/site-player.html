@@ -29,7 +29,7 @@ button{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inhe
 #bar{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 8px 0 4px;
   background:#333;border-radius:999px;box-sizing:border-box;font-family:Rotundo,sans-serif;color:#fff}
 #av{height:calc(100% - 8px);aspect-ratio:1;border-radius:50%;background:#e4e4e4 center/cover no-repeat;flex:none;display:grid;place-items:center}
-#av.idle{background:#88e9bf}
+#av.idle{background:#8aebc1}
 #av.idle::after{content:"";width:34%;height:34%;background:#333;
   clip-path:polygon(20% 0,100% 50%,20% 100%)}
 #win{flex:1;min-width:0;overflow:hidden;position:relative;height:100%;
@@ -38,10 +38,10 @@ button{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inhe
 #tick{position:absolute;left:10px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;letter-spacing:.06em}
 #tick span{padding-right:40px}
 #tick.run{animation:tick var(--dur,12s) linear infinite}
-#tick small{font-size:9px;color:#88e9bf;letter-spacing:.08em;margin-left:6px}
+#tick small{font-size:9px;color:#8aebc1;letter-spacing:.08em;margin-left:6px}
 @keyframes tick{from{transform:translate(0,-50%)}to{transform:translate(-50%,-50%)}}
 .ic{flex:none;width:26px;height:26px;display:grid;place-items:center}
-#pp{background:#88e9bf;border-radius:50%}
+#pp{background:#8aebc1;border-radius:50%}
 .ic svg{width:12px;height:12px}
 #nx svg{width:13px;height:13px}
 #x svg{width:11px;height:11px}
@@ -71,10 +71,10 @@ body.compact #mini{display:block}
   <button id="x" class="ic" aria-label="Stop"><svg viewBox="0 0 11 11"><path d="M1.5 1.5l8 8M9.5 1.5l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div>
 <button id="mini" aria-label="Play 440 Radio">
-  <svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#88e9bf" stroke-width="3"
+  <svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#8aebc1" stroke-width="3"
       stroke-dasharray="84 29" stroke-linecap="round"/></svg>
   <div class="face"></div>
-  <div class="over"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#88e9bf"/></svg></div>
+  <div class="over"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#8aebc1"/></svg></div>
 </button>
 <script>
 (function(){
