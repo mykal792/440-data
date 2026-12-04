@@ -7,7 +7,9 @@ Data + widgets for the 440 & Friends site (`mykal792/440andfriends`). Scripts wr
 Follow the league design rules: `DESIGN.md` in the 440andfriends repo (full design system:
 https://claude.ai/artifact/Tqj5JAYXLRVeyMMQEw3TVA). Official palette only, plus tints of the
 greens and grays: charcoal #333333, white #FFFFFF, mint #8AEBC1, green #2EB57B, blue #0C9BD7,
-orange #F4862C, red #ED402E, gray #BABABA, light gray #E4E4E4. Win/gain = green, loss/drop = red.
+orange #F4862C, red #ED402E, gray #BABABA, light gray #E4E4E4.
+Awards: gold #F2B705, silver #BABABA, bronze #C08457 (places, trophies, medals).
+Squid Game pink #FB287E (Squid Game only). Win/gain = green, loss/drop = red.
 Never white text on mint/green/orange. Artwork keeps its own colors (avatars, Squid Game art,
 the DraftKings logo, NFL team colors). Switches slide, never jump. Reactions are the site's own
 drawings (src/lib/updates/reactions.js there), never stock emoji.
