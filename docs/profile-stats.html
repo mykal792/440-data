@@ -1035,7 +1035,8 @@ function drawHeader(g, p, who, H){
 // Plays through the site's player, which loads this song's first seconds on arrival so
 // a tap starts it at once. While it plays, the rule under the team name becomes the
 // song's progress bar: a charcoal line fills it and a football rides along, with the
-// time beside it. (On phones, where the team name is on a ribbon, it runs under the ribbon.)
+// time beside it. On phones the ribbon under the face steps aside while the song plays and
+// the mini player (title, bar, football, time) takes its place; pause and the ribbon comes back.
 var SITE_SONG_OFF = null;
 function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl){
   var S = window.S4Song;
@@ -1049,10 +1050,10 @@ function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl
     if (tr) return tr;
     var x1, x2, y, sw = 2;
     if (ruleEl) { x1 = +ruleEl.getAttribute("x1"); x2 = +ruleEl.getAttribute("x2"); y = +ruleEl.getAttribute("y1"); }
-    else if (ribbonEl) { var b = ribbonEl.getBBox(); x1 = b.x + b.width * 0.2; x2 = b.x + b.width * 0.8; y = b.y + b.height + 5.5; sw = 1.6; }
+    else if (ribbonEl) { var b = ribbonEl.getBBox(); x1 = b.x + b.width * 0.12; x2 = b.x + b.width * 0.88; y = b.y + b.height - 1; sw = 1.6; }
     else return null;
     var k = sw / 2, gr = el("g", {opacity: 0, style: "transition:opacity .35s"}, g);
-    var base = ruleEl ? null : el("line", {x1: x1, x2: x2, y1: y, y2: y, stroke: C.div, "stroke-width": sw, "stroke-linecap": "round"}, gr);
+    var base = ruleEl ? null : el("line", {x1: x1, x2: x2, y1: y, y2: y, stroke: "#bababa", "stroke-width": sw, "stroke-linecap": "round"}, gr);
     var fill = el("line", {x1: x1, x2: x1, y1: y, y2: y, stroke: "#333", "stroke-width": sw * 1.3, "stroke-linecap": "round"}, gr);
     // the football: charcoal, white laces, a little tumble as it goes
     var ball = el("g", {}, gr), s = 1.75 * k;
@@ -1065,16 +1066,20 @@ function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl
   };
   var mm = function(t){ t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); };
   var was = null;
+  if (ribbonEl) ribbonEl.style.transition = "opacity .35s";
   SITE_SONG_OFF = S.on(function(st){
     var mine = st.who === who, on = mine && st.playing;
     if (on !== was) {
       was = on; show(on); dance(on);
       if (on) songTitle(who).then(function(n){ if (S.state().playing && S.state().who === who) songLine.on(n); }); else songLine.off();
       PLAYING = on ? {} : null; if (!on) songStopped();
+      if (ribbonEl) ribbonEl.setAttribute("opacity", on ? 0 : 1);
     }
-    var T = (mine && (st.playing || st.t > 0.3)) ? track() : tr;
+    // desktop: the bar stays put while paused; phones: it goes when the ribbon comes back
+    var vis = mine && (ribbonEl ? st.playing : (st.playing || st.t > 0.3));
+    var T = vis ? track() : tr;
     if (!T) return;
-    T.gr.setAttribute("opacity", mine && (st.playing || st.t > 0.3) ? 1 : 0);
+    T.gr.setAttribute("opacity", vis ? 1 : 0);
     if (!mine) return;
     var f = st.dur ? Math.min(1, st.t / st.dur) : 0, x = T.x1 + (T.x2 - T.x1) * f;
     T.fill.setAttribute("x2", x);
