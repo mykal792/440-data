@@ -50,6 +50,9 @@ text.wix{font-family:"Wix Made for Text",sans-serif;font-weight:500}
 <div id="root"></div>
 <script>
 (function(){
+// On the league site this file is inlined into /profiles/<key>/, away from the data; the
+// page sets window.S4_DATA (the 440-data address) and window.S4_PROFILE (the player).
+var D = window.S4_DATA || "";
 "use strict";
 
 // ---------------------------------------------------------------------------
@@ -851,10 +854,10 @@ function drawHeader(g, p, who, H){
       return true;
     }).catch(function(){ return false; });
   };
-  place("avatars-profile/" + who + ".svg", holder, "av-");
+  place(D + "avatars-profile/" + who + ".svg", holder, "av-");
   // the dancing version (docs/avatars-dance/<name>.svg), loaded now so it can
   // swap in the instant the team song starts
-  var hasDance = place("avatars-dance/" + who + ".svg", dancer, "avd-");
+  var hasDance = place(D + "avatars-dance/" + who + ".svg", dancer, "avd-");
   var dance = function(on){
     hasDance.then(function(ok){
       if (!ok) return;
@@ -864,7 +867,7 @@ function drawHeader(g, p, who, H){
 
   if (H.arc) arcName(g, (p.name || who).toUpperCase());
   else txt(g, "who", H.nameX, 125.95, "m", (p.name || who).toUpperCase());
-  if (H.teamSty === "ribbon") el("path", {d: RIBBON, fill: C.div}, g);
+  var ribbonEl = H.teamSty === "ribbon" ? el("path", {d: RIBBON, fill: C.div}, g) : null;
 
   // team name: live from Yahoo, links to the team page, shrinks to fit
   var a = el("a", {href: p.team_url || "#", target: "_blank", rel: "noopener"}, g);
@@ -877,7 +880,7 @@ function drawHeader(g, p, who, H){
     t.setAttribute("letter-spacing", STY[H.teamSty].ls * k);
   }
   if (t) { el("title", {}, a).textContent = "Open " + (p.team_name || "team") + " on Yahoo"; t.style.cursor = "pointer"; }
-  if (H.rule) el("line", {x1: H.rule[0], x2: H.rule[1], y1: H.rule[2], y2: H.rule[2], stroke: C.line, "stroke-width": 2, "stroke-linecap": "round"}, g);
+  var ruleEl = H.rule && el("line", {x1: H.rule[0], x2: H.rule[1], y1: H.rule[2], y2: H.rule[2], stroke: C.line, "stroke-width": 2, "stroke-linecap": "round"}, g);
 
   // play / pause the team song; TEAM SONG under the button. While it plays,
   // the song's title and artist replace the team name, scrolling if too long.
@@ -911,6 +914,8 @@ function drawHeader(g, p, who, H){
   var pause = el("g", {display: "none"}, btn);
   el("rect", {x: 373.6, y: 19.4, width: 2.9, height: 10.5, rx: 1.1, fill: C.plus}, pause);
   el("rect", {x: 379.2, y: 19.4, width: 2.9, height: 10.5, rx: 1.1, fill: C.plus}, pause);
+  // the league site has one player for the whole site (window.S4Song): use it
+  if (window.S4Song) { siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl); return; }
   var audio = new Audio();
   audio.preload = "none";
   var noSong = function(){ btn.setAttribute("opacity", 0.35); songLab.setAttribute("opacity", 0.35); btn.style.cursor = "default"; };
@@ -1026,6 +1031,57 @@ function drawHeader(g, p, who, H){
     localClick();
   });
 }
+// ---- the league site's player (window.S4Song, src/lib/song.js there) ----------
+// Plays through the site's player, which loads this song's first seconds on arrival so
+// a tap starts it at once. While it plays, the rule under the team name becomes the
+// song's progress bar: a charcoal line fills it and a football rides along, with the
+// time beside it. (On phones, where the team name is on a ribbon, it runs under the ribbon.)
+var SITE_SONG_OFF = null;
+function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl){
+  var S = window.S4Song;
+  S.preload(who);
+  if (SITE_SONG_OFF) SITE_SONG_OFF();                     // a redraw: the old drawing stops listening
+  var show = function(on){ play.setAttribute("display", on ? "none" : "inline"); pause.setAttribute("display", on ? "inline" : "none"); };
+  btn.addEventListener("click", function(){ S.toggle(who); });
+  // the track: the rule itself, or a new one under the ribbon
+  var tr = null;
+  var track = function(){
+    if (tr) return tr;
+    var x1, x2, y, sw = 2;
+    if (ruleEl) { x1 = +ruleEl.getAttribute("x1"); x2 = +ruleEl.getAttribute("x2"); y = +ruleEl.getAttribute("y1"); }
+    else if (ribbonEl) { var b = ribbonEl.getBBox(); x1 = b.x + b.width * 0.2; x2 = b.x + b.width * 0.8; y = b.y + b.height + 5.5; sw = 1.6; }
+    else return null;
+    var k = sw / 2, gr = el("g", {opacity: 0, style: "transition:opacity .35s"}, g);
+    var base = ruleEl ? null : el("line", {x1: x1, x2: x2, y1: y, y2: y, stroke: C.div, "stroke-width": sw, "stroke-linecap": "round"}, gr);
+    var fill = el("line", {x1: x1, x2: x1, y1: y, y2: y, stroke: "#333", "stroke-width": sw * 1.3, "stroke-linecap": "round"}, gr);
+    // the football: charcoal, white laces, a little tumble as it goes
+    var ball = el("g", {}, gr), s = 1.75 * k;
+    el("ellipse", {cx: 0, cy: 0, rx: 4.4 * s, ry: 2.7 * s, fill: "#333"}, ball);
+    el("line", {x1: -1.5 * s, x2: 1.5 * s, y1: 0, y2: 0, stroke: "#fff", "stroke-width": 0.45 * s, "stroke-linecap": "round"}, ball);
+    [-0.9, 0, 0.9].forEach(function(dx){ el("line", {x1: dx * s, x2: dx * s, y1: -0.7 * s, y2: 0.7 * s, stroke: "#fff", "stroke-width": 0.4 * s, "stroke-linecap": "round"}, ball); });
+    var time = txt(gr, "lab", x2, y + (ruleEl ? 8.2 : 7.6), "e", "0:00", {"font-size": ruleEl ? 5.6 : 4.6, fill: "#6f6f6c"});
+    tr = {gr: gr, fill: fill, ball: ball, time: time, x1: x1, x2: x2, y: y, k: s};
+    return tr;
+  };
+  var mm = function(t){ t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); };
+  var was = null;
+  SITE_SONG_OFF = S.on(function(st){
+    var mine = st.who === who, on = mine && st.playing;
+    if (on !== was) {
+      was = on; show(on); dance(on);
+      if (on) songTitle(who).then(function(n){ if (S.state().playing && S.state().who === who) songLine.on(n); }); else songLine.off();
+      PLAYING = on ? {} : null; if (!on) songStopped();
+    }
+    var T = (mine && (st.playing || st.t > 0.3)) ? track() : tr;
+    if (!T) return;
+    T.gr.setAttribute("opacity", mine && (st.playing || st.t > 0.3) ? 1 : 0);
+    if (!mine) return;
+    var f = st.dur ? Math.min(1, st.t / st.dur) : 0, x = T.x1 + (T.x2 - T.x1) * f;
+    T.fill.setAttribute("x2", x);
+    T.ball.setAttribute("transform", "translate(" + x + "," + (T.y - 2.7 * T.k - 0.6) + ") rotate(" + (Math.sin(st.t * 2.2) * 12) + ")");
+    T.time.textContent = mm(st.t) + (st.dur ? " / " + mm(st.dur) : "");
+  });
+}
 // ---- the site-wide player channel (see site-player.html) ---------------------
 var SONG_NET = (function(){
     var bc = "BroadcastChannel" in window ? new BroadcastChannel("440-song") : null, seen = {}, handler = function(){};
@@ -1124,7 +1180,7 @@ function songFile(who){
     };
     // GitHub Pages names are case-sensitive: coyne.m4a and Coyne.m4a both work
     var Who = who.charAt(0).toUpperCase() + who.slice(1);
-    SONG_FILE[who] = tryOne(["songs/" + who + ".m4a", "songs/" + who + ".mp3", "songs/" + Who + ".m4a", "songs/" + Who + ".mp3"]);
+    SONG_FILE[who] = tryOne([D + "songs/" + who + ".m4a", D + "songs/" + who + ".mp3", D + "songs/" + Who + ".m4a", D + "songs/" + Who + ".mp3"]);
   }
   return SONG_FILE[who];
 }
@@ -1242,7 +1298,7 @@ function drawProfile(root, p, who, mobile){
     drawHeader(g, p, who, HDR.mob);
     // y 254-445: blank band under the card for the three Wix pop-up buttons,
     // as in Asset_335.svg (its next rule sits at 454.92, boxes at 467.35)
-    titledRule(g, 13.27, 240.61, 454.92, 127.17, 458.74, p.season.season + " SEASON");
+    titledRule(g, 13.27, 240.61, MOBILE_TOP - 12.43, 127.17, MOBILE_TOP - 8.61, p.season.season + " SEASON");
     drawSeasonMobile(g, p, MOBILE_TOP);
   } else {
     drawHeader(g, p, who);
@@ -1252,7 +1308,8 @@ function drawProfile(root, p, who, mobile){
 }
 // Mobile: 2 stat rows, 2-row results, hi/lo, bank, high scores, bonus, 2-row dot
 // pot. Fixed so the Wix block height never changes.
-var MOBILE_TOP = 467.35;
+// (on the league site there are no Wix pop-up buttons over the header card, so the season moves up)
+var MOBILE_TOP = window.S4_PROFILE ? 287 : 467.35;
 var MOBILE_END = MOBILE_TOP + 2 * (73.08 + MART.gapY) + (174.8 + MART.gapY) + 3 * (94.05 + MART.gapY) + 138;   // ends at the Dot Pot card's foot (DOT_H.m)
 
 function growCareer(L){
@@ -2002,7 +2059,7 @@ function avatar(g, who, cx, cy, r){
     el("circle", {cx: cx, cy: cy, r: r}, cp);
     el("circle", {cx: cx, cy: cy, r: r, fill: "#c4c4c4"}, g);
     var k = 2.35 * r;
-    el("image", {href: "avatars-profile/" + who + ".svg", x: cx - k / 2, y: cy - k * 0.47, width: k, height: k, "clip-path": "url(#" + id + ")"}, g);
+    el("image", {href: D + "avatars-profile/" + who + ".svg", x: cx - k / 2, y: cy - k * 0.47, width: k, height: k, "clip-path": "url(#" + id + ")"}, g);
     im.remove();
   }, {once: true});
 }
@@ -2252,8 +2309,8 @@ function draw(p){
 }
 
 var params = new URLSearchParams(location.search);
-var who = (params.get("p") || "").toLowerCase().replace(/[^a-z]/g, "");
-var block = (params.get("block") || "profile").toLowerCase();
+var who = (window.S4_PROFILE || params.get("p") || "").toLowerCase().replace(/[^a-z]/g, "");
+var block = (params.get("block") || (window.S4_PROFILE ? "all" : "profile")).toLowerCase();
 var root = document.getElementById("root");
 if (!who) {
   // Opened without a player - e.g. clicking the file itself on GitHub. The Wix
@@ -2266,7 +2323,7 @@ var data = null, lastW = 0;
 CUR_WHO = who;
 function render(){ if (data) { lastW = root.clientWidth; draw(data); } }
 Promise.all([document.fonts.load('10px "Rotundo"'), document.fonts.load('500 10px "Wix Made for Text"')]).then(function(){
-  return fetch("profiles/" + who + ".json", {cache: "no-cache"});
+  return fetch(D + "profiles/" + who + ".json", {cache: "no-cache"});
 }).then(function(r){
   if (!r.ok) throw new Error(r.status);
   return r.json();
