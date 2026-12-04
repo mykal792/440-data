@@ -2165,6 +2165,25 @@ function poRound(x){
 }
 function gameTag(x){ return x.champ ? "CHAMP" : x.type === "playoff" ? poRound(x) : x.type === "consolation" ? "CONSOLATION" : "WK " + x.week; }
 
+// JUMP TO PROFILE: on the league site, a pill per manager (window.S4_MEMBERS, set by the
+// profile page: [{k, n, href}]) under the heading, 5 a row on desktop, 2 a row on phones.
+// This player's own pill is charcoal. On Wix the page drew its own buttons there.
+function jumpPills(g, X, CW, jy, mobile, me){
+  var M = window.S4_MEMBERS; if (!M || !M.length) return;
+  if (!document.getElementById("jpill-css")) {
+    var st = document.createElement("style"); st.id = "jpill-css";
+    st.textContent = ".jpill rect{transition:fill .2s}@media (hover:hover){.jpill:not(.me):hover rect{fill:#8aebc1}}.jpill:focus-visible rect{stroke:#333;stroke-width:1.5}";
+    document.head.appendChild(st);
+  }
+  var cols = mobile ? 2 : 5, gp = mobile ? 8 : 8.3, w = (CW - (cols - 1) * gp) / cols, h = mobile ? 17 : 20.1, fs = mobile ? 7 : 8.3;
+  var y0 = jy + (mobile ? 18 : 30) - h / 2, pitch = mobile ? 24 : 36.2;
+  M.forEach(function(m, i){
+    var x = X + (i % cols) * (w + gp), y = y0 + Math.floor(i / cols) * pitch, mine = m.k === me;
+    var a = el("a", {href: m.href, "class": "jpill" + (mine ? " me" : ""), "aria-label": m.n + " profile"}, g);
+    el("rect", {x: x, y: y, width: w, height: h, rx: h / 2, fill: mine ? "#333" : "#bababa"}, a);
+    txt(a, "lab", x + w / 2, y + h / 2 + fs * 0.35, "m", String(m.n).toUpperCase(), {"font-size": fs, fill: mine ? "#fff" : "#333"});
+  });
+}
 function drawVersus(root, p, mobile){
   var list = p.versus || [], me = p.key || (p.name || "").toLowerCase();
   if (!VS.sel || !list.some(function(v){ return v.opponent === VS.sel; })) VS.sel = list.length ? list[0].opponent : null;
@@ -2185,6 +2204,7 @@ function drawVersus(root, p, mobile){
   // JUMP TO PROFILE heading in the space under the boxes (the buttons are Wix's)
   var jy = boxEnd + (mobile ? 17.3 : 12.4);
   titledRule(g, X, X + CW, jy, W / 2, jy + 3.78, "JUMP TO PROFILE");
+  jumpPills(g, X, CW, jy, mobile, me);
   if (!list.length) {               // a new member: nobody played yet
     card(g, X, 34, CW, boxEnd - 34, 10.8);
     var my = 34 + (boxEnd - 34) / 2;
