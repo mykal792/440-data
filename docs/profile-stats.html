@@ -1031,6 +1031,51 @@ function drawHeader(g, p, who, H){
     localClick();
   });
 }
+// ---- the four profile buttons (league site): SHELF, DRAFT, RIVALRY, MEDALS ----------
+// The old Wix page laid four pop-up buttons over this block; here they are drawn in.
+// Desktop: a row under the team name; phones: a row under the header card. A tap sends
+// "s4-profile-pop" ({who, kind, label}) to the page, which opens that pop-up.
+// White tiles like the site menu's: soft shadow, and on a mouse a charcoal edge slides in
+// and the icon shrinks. Icons: docs/graphics/profile-buttons/ (from the Wix buttons).
+var PBTN_ICONS = {"shelf": "<svg viewBox=\"0 0 46.03 52.65\" xmlns=\"http://www.w3.org/2000/svg\"><g><path d=\"M2.39 10.82c-.13-.47-.04-.99.22-1.34.1-.13.26-.28.47-.28h4.44c-.06-.94-.07-1.73-.08-2.33H3.08c-.89 0-1.74.43-2.32 1.2-.71.93-.94 2.19-.61 3.37 1.38 5.04 4.91 13.82 13.1 16.63.19.27-1.3-2.04-2.03-3.53-5.25-3.29-7.74-9.76-8.82-13.71Z\" fill=\"#333333\" data-color=\"1\"></path><path d=\"M43.65 10.82c.13-.47.04-.99-.22-1.34-.1-.13-.26-.28-.47-.28h-4.44c.06-.94.07-1.73.08-2.33h4.36c.89 0 1.74.43 2.32 1.2.71.93.94 2.19.61 3.37-1.38 5.04-4.91 13.82-13.1 16.63-.19.27 1.3-2.04 2.03-3.53 5.25-3.29 7.74-9.76 8.82-13.71Z\" fill=\"#333333\" data-color=\"1\"></path><path d=\"M38.96 6.87c0 .6-.02 1.39-.08 2.33h-.07c-.28 4.12-1.14 10.04-3.66 15.34 0 0 .02-.01.02-.02-.72 1.5-1.58 2.96-2.6 4.34-1.51 2.02-3.36 3.79-5.66 5.14v9.65h2.75c1.17 0 2.24.47 3.01 1.24.79.78 1.28 1.86 1.28 3.05v3.71H12.07v-3.71c0-1.19.49-2.27 1.28-3.05.78-.77 1.84-1.24 3.01-1.24h2.75V34c-2.3-1.35-4.16-3.12-5.66-5.14a26.38 26.38 0 0 1-2.6-4.34l.02.02C8.36 19.24 7.49 13.32 7.21 9.2h-.07c-.05-.94-.07-1.73-.08-2.33h.04c-.04-1.59 0-2.61.01-2.8l.04-.71.65-.29C14.33.15 21.49 0 22.83 0h.19c.55 0 8.24-.05 15.21 3.06l.65.29.04.71c.01.19.05 1.22.01 2.8h.04Z\" fill=\"#ffffff\" data-color=\"2\"></path><path d=\"M38.92 6.87c.04-1.59 0-2.61-.01-2.8l-.04-.71-.65-.29C31.26-.05 23.56 0 23.02 0h-.19c-1.34 0-8.5.15-15.01 3.06l-.65.29-.04.71c-.01.19-.05 1.22-.01 2.8h-.04c0 .6.02 1.39.08 2.33h.07c.28 4.12 1.14 10.04 3.66 15.34 0 0-.02-.01-.02-.02.72 1.5 1.58 2.96 2.6 4.34 1.51 2.02 3.36 3.79 5.66 5.14v9.65h-2.75c-1.17 0-2.24.47-3.01 1.24-.79.78-1.28 1.86-1.28 3.05v4.71h21.89v-4.71c0-1.19-.49-2.27-1.28-3.05a4.266 4.266 0 0 0-3.01-1.24h-2.75v-9.65c2.3-1.35 4.16-3.12 5.66-5.14a26.38 26.38 0 0 0 2.6-4.34l-.02.02c2.51-5.3 3.38-11.22 3.66-15.34h.07c.05-.94.07-1.73.08-2.33h-.04Zm-9.26 39.11c1.08 0 1.96.88 1.96 1.96v2.09H14.41v-2.09c0-1.08.88-1.96 1.96-1.96h13.3Zm-8.22-2.33v-8.52c.51.17 1.04.25 1.57.25s1.06-.09 1.57-.25v8.52h-3.15Zm2.65-10.82c-.34.15-.71.22-1.08.22s-.73-.08-1.08-.22C9.82 27.53 9.39 8.81 9.44 4.9c6.28-2.6 13.21-2.57 13.58-2.57.37 0 7.3-.03 13.58 2.57.05 3.91-.38 22.63-12.5 27.93Z\" fill=\"#bababa\" data-color=\"3\"></path></g></svg>", "draft": "<svg viewBox=\"0 0 35.38 53.7\" xmlns=\"http://www.w3.org/2000/svg\"><g><path fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"M34.29 14.16v32.46a5.98 5.98 0 0 1-5.98 5.98H7.07a5.98 5.98 0 0 1-5.98-5.98V14.16a5.98 5.98 0 0 1 5.98-5.98h21.24a5.98 5.98 0 0 1 5.98 5.98z\"></path><path fill=\"none\" stroke=\"#333333\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"m7.03 20.21 1.8 1.8 3.37-3.37\"></path><path fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"M16.57 20.33h11.79\"></path><path fill=\"none\" stroke=\"#333333\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"m7.03 31.47 1.8 1.81 3.37-3.37\"></path><path fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"M16.57 31.59h11.79\"></path><path fill=\"none\" stroke=\"#333333\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"m7.03 42.74 1.8 1.81 3.37-3.37\"></path><path fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"M16.57 42.86h11.79\"></path><path d=\"M26.32 5.46h-3.63c-.19 0-.35-.13-.36-.31-.19-2.27-2.19-4.06-4.63-4.06s-4.44 1.79-4.63 4.06c-.01.18-.18.31-.36.31H9.08c-.7 0-1.27.54-1.27 1.21v3.51c0 .67.57 1.21 1.27 1.21h17.26c.7 0 1.27-.54 1.27-1.21V6.67c0-.67-.57-1.21-1.27-1.21Z\" fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\"></path><path fill=\"#333333\" d=\"M19.55 6.01a1.86 1.86 0 1 1-3.72 0 1.86 1.86 0 0 1 3.72 0z\"></path></g></svg>", "rivalry": "<svg viewBox=\"0 0 42.07 50.27\" xmlns=\"http://www.w3.org/2000/svg\"><g><path d=\"M11.5 5.54H5.69s-.08.03-.08.07l-4.5 23.41c-.01.05.03.1.08.1h7.58c.05 0 .09.04.08.1L6.34 49.07c-.01.08.09.13.15.07l7.6-8.8\" fill=\"none\" stroke=\"#333333\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.22\"></path><path d=\"m17.52 1.28-4.49 23.41c-.01.05.03.1.08.1h7.58c.05 0 .09.04.08.1l-2.51 19.85c-.01.08.09.13.15.07l22.43-25.97c.05-.06 0-.14-.06-.14h-9.69c-.06 0-.1-.06-.08-.11l5.77-17.26c.02-.06-.02-.11-.08-.11H17.6s-.08.03-.08.07Z\" fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.43\"></path></g></svg>", "medals": "<svg viewBox=\"0 0 25.35 50.62\" xmlns=\"http://www.w3.org/2000/svg\"><g><path fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"M24.25 37.94c0 6.395-5.185 11.58-11.58 11.58-6.395 0-11.58-5.185-11.58-11.58 0-6.395 5.185-11.58 11.58-11.58 6.395 0 11.58 5.185 11.58 11.58z\"></path><path d=\"m15.49 26.71 7.24-7.24c.3-.3.47-.71.47-1.14V2.28c0-.66-.53-1.19-1.19-1.19H3.34c-.66 0-1.19.53-1.19 1.19v16.04c0 .43.17.84.47 1.14l7.24 7.24\" fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\"></path><path fill=\"none\" stroke=\"#333333\" stroke-linejoin=\"round\" stroke-width=\"1.82\" d=\"M6.36 1.09V23.2\"></path><path fill=\"none\" stroke=\"#333333\" stroke-linejoin=\"round\" stroke-width=\"1.82\" d=\"M18.99 1.09V23.2\"></path><path fill=\"#ffffff\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\" d=\"M24.25 37.94c0 6.395-5.185 11.58-11.58 11.58-6.395 0-11.58-5.185-11.58-11.58 0-6.395 5.185-11.58 11.58-11.58 6.395 0 11.58 5.185 11.58 11.58z\"></path><path d=\"m15.49 26.71 7.24-7.24c.3-.3.47-.71.47-1.14V2.28c0-.66-.53-1.19-1.19-1.19H3.34c-.66 0-1.19.53-1.19 1.19v16.04c0 .43.17.84.47 1.14l7.24 7.24\" fill=\"none\" stroke=\"#bababa\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"2.19\"></path></g></svg>"};
+var PBTN_LIST = [["shelf", "SHELF"], ["draft", "DRAFT"], ["rivalry", "RIVALRY"], ["medals", "MEDALS"]];
+var PBTN = {desk: {x0: 133.28, x1: 348.5, y: 57, gap: 10, lab: 6.2, labDy: 9.6},
+            mob:  {x0: 16.15, x1: 235.41, y: 266.2, gap: 9, lab: 7.6, labDy: 10.8}};
+function drawButtons(svg, g, who, B){
+  var w = (B.x1 - B.x0 - 3 * B.gap) / 4, R = w * 0.144, uid = "pb" + Math.random().toString(36).slice(2, 7);
+  var defs = el("defs", {}, svg);
+  var fl = el("filter", {id: uid + "s", x: "-30%", y: "-30%", width: "170%", height: "170%"}, defs);
+  el("feDropShadow", {dx: w * 0.045, dy: w * 0.045, stdDeviation: w * 0.06, "flood-color": "#000", "flood-opacity": 0.15}, fl);
+  if (!document.getElementById("pbtn-css")) {
+    var st = document.createElement("style"); st.id = "pbtn-css";
+    st.textContent = ".pbtn{cursor:pointer;outline:none}.pbtn .edge{transition:stroke-width .22s ease-out}" +
+      ".pbtn .ic{transition:transform .25s cubic-bezier(.3,1.3,.5,1);transform-box:fill-box;transform-origin:center}" +
+      "@media (hover:hover){.pbtn:hover .edge{stroke-width:var(--e)}.pbtn:hover .ic{transform:scale(.86)}}" +
+      ".pbtn:active .ic{transform:scale(.8);transition-duration:.08s}.pbtn:focus-visible .edge{stroke:#8aebc1;stroke-width:var(--e)}";
+    document.head.appendChild(st);
+  }
+  PBTN_LIST.forEach(function(b, i){
+    var x = B.x0 + i * (w + B.gap), y = B.y;
+    var bt = el("g", {"class": "pbtn", role: "button", tabindex: 0, "aria-label": b[1].charAt(0) + b[1].slice(1).toLowerCase(),
+                     style: "--e:" + (w * 0.1).toFixed(2) + "px"}, g);
+    var cp = el("clipPath", {id: uid + i}, defs);
+    el("rect", {x: x, y: y, width: w, height: w, rx: R, ry: R}, cp);
+    el("rect", {x: x, y: y, width: w, height: w, rx: R, ry: R, fill: "#fff", filter: "url(#" + uid + "s)"}, bt);
+    var ic = el("g", {"class": "ic"}, bt);
+    var doc = new DOMParser().parseFromString(PBTN_ICONS[b[0]], "image/svg+xml").documentElement;
+    var node = document.importNode(doc, true);
+    node.setAttribute("x", x + w * 0.2); node.setAttribute("y", y + w * 0.2);
+    node.setAttribute("width", w * 0.6); node.setAttribute("height", w * 0.6);
+    ic.appendChild(node);
+    // the edge: a charcoal stroke clipped to the tile, so it grows inward
+    el("rect", {"class": "edge", x: x, y: y, width: w, height: w, rx: R, ry: R, fill: "none", stroke: "#333",
+                "stroke-width": 0, "clip-path": "url(#" + uid + i + ")"}, bt);
+    txt(bt, "lab", x + w / 2, y + w + B.labDy, "m", b[1], {"font-size": B.lab});
+    var go = function(){ window.dispatchEvent(new CustomEvent("s4-profile-pop", {detail: {who: who, kind: b[0], label: b[1]}})); };
+    bt.addEventListener("click", go);
+    bt.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+}
 // ---- the league site's player (window.S4Song, src/lib/song.js there) ----------
 // Plays through the site's player, which loads this song's first seconds on arrival so
 // a tap starts it at once. While it plays, the rule under the team name becomes the
@@ -1301,12 +1346,15 @@ function drawProfile(root, p, who, mobile){
   var g = el("g", {}, svg);
   if (mobile) {
     drawHeader(g, p, who, HDR.mob);
-    // y 254-445: blank band under the card for the three Wix pop-up buttons,
-    // as in Asset_335.svg (its next rule sits at 454.92, boxes at 467.35)
+    if (window.S4_PROFILE) drawButtons(svg, g, who, PBTN.mob);
+    // y 254-445: blank band under the card for the Wix pop-up buttons,
+    // as in Asset_335.svg (its next rule sits at 454.92, boxes at 467.35).
+    // On the league site the buttons are drawn here instead, one row of four.
     titledRule(g, 13.27, 240.61, MOBILE_TOP - 12.43, 127.17, MOBILE_TOP - 8.61, p.season.season + " SEASON");
     drawSeasonMobile(g, p, MOBILE_TOP);
   } else {
     drawHeader(g, p, who);
+    if (window.S4_PROFILE) drawButtons(svg, g, who, PBTN.desk);
     titledRule(g, 15.1, 388.74, 142.61, 201.75, 146.43, p.season.season + " SEASON");
     drawSeasonArt(g, p);
   }
@@ -1314,7 +1362,7 @@ function drawProfile(root, p, who, mobile){
 // Mobile: 2 stat rows, 2-row results, hi/lo, bank, high scores, bonus, 2-row dot
 // pot. Fixed so the Wix block height never changes.
 // (on the league site there are no Wix pop-up buttons over the header card, so the season moves up)
-var MOBILE_TOP = window.S4_PROFILE ? 287 : 467.35;
+var MOBILE_TOP = window.S4_PROFILE ? 355 : 467.35;
 var MOBILE_END = MOBILE_TOP + 2 * (73.08 + MART.gapY) + (174.8 + MART.gapY) + 3 * (94.05 + MART.gapY) + 138;   // ends at the Dot Pot card's foot (DOT_H.m)
 
 function growCareer(L){
