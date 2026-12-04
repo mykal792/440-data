@@ -329,7 +329,7 @@ IDMAP = OUT / "yahoo-ids.json"
 DP_IDS = "https://raw.githubusercontent.com/dynastyprocess/data/master/files/db_playerids.csv"
 YAHOO_TEAM_FIX = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
 OUT_STATUS = {"O", "IR", "IR-R", "PUP-P", "PUP-R", "NFI-A", "NFI-R", "SUSP", "NA", "DNR", "COVID-19"}
-SEARCH_CAP = 60                                  # Yahoo name searches per run, at most
+SEARCH_CAP = 120                                 # Yahoo name searches per run, at most
 GAME_LENGTH = timedelta(hours=4, minutes=30)     # "over" by the clock if ESPN can't say
 
 
@@ -400,14 +400,16 @@ def yahoo_map(token, players, now):
         words = [w for w in norm(p["n"]).split() if w]
         if not words:
             continue
-        searched += 1
-        try:
-            found = yahoo_players(yahoo_fetch("league/%s/players;search=%s" % (
-                yc.LEAGUE_KEY, urllib.parse.quote(words[-1])), token))
-        except Exception as e:
-            log("yahoo search failed:", p["n"], e); continue
-        if searched <= 2:
-            log("search %r -> %s" % (words[-1], [((mt.get("name") or {}).get("full"), mt.get("editorial_team_abbr")) for mt, _ in found][:8]))
+        found = []
+        for term in (" ".join(words), words[-1]):
+            searched += 1
+            try:
+                found = yahoo_players(yahoo_fetch("league/%s/players;search=%s" % (
+                    yc.LEAGUE_KEY, urllib.parse.quote(term)), token))
+            except Exception as e:
+                log("yahoo search failed:", p["n"], e)
+            if any(norm((mt.get("name") or {}).get("full", "")) == norm(p["n"]) for mt, _ in found):
+                break
         same = [mt for mt, _ in found if norm((mt.get("name") or {}).get("full", "")) == norm(p["n"])]
         hit = [mt for mt in same if yteam(mt) == p["t"]] or (same if len(same) == 1 else [])
         if hit:
@@ -458,14 +460,11 @@ def yahoo_stats(token, keys, pids, week):
 
 
 def did_not_play(stats):
-    """True / False / None (can't tell) from one player's Yahoo week stats"""
-    if "0" in stats and stats["0"] not in (None, "", "-"):
-        try:
-            return float(stats["0"]) == 0
-        except ValueError:
-            return None
-    vals = [v for v in stats.values()]
-    if vals and all(v in (None, "", "-") for v in vals):
+    """True / None (can't tell) from one player's Yahoo week stats. Yahoo has no
+    games-played stat; a player who never got on the field comes back with bare
+    number zeros (or dashes), one who played with text values ("0", "66")."""
+    vals = list(stats.values())
+    if vals and all(v in (None, "", "-") or (not isinstance(v, str) and not v) for v in vals):
         return True
     return None
 
@@ -506,8 +505,6 @@ def yahoo_probe(week, players):
     token = yahoo_token()
     now = datetime.now(UTC)
     players_name.update({k: p["n"] for k, p in players.items()})
-    raw = yahoo_fetch("league/%s/players;search=burden" % __import__("yahoo_common").LEAGUE_KEY, token)
-    log("raw search:", json.dumps(raw)[:700])
     keys = yahoo_map(token, players, now)
     got = yahoo_stats(token, keys, list(players), week)
     seen = defaultdict(int)
@@ -521,7 +518,7 @@ def yahoo_probe(week, players):
         p = players[pid]
         td = sum(int(float(st.get(k) or 0)) for k in ("10", "13") if (st.get(k) or "-") != "-")
         dnp = did_not_play(st)
-        if td or dnp or meta.get("status"):
+        if td or dnp or meta.get("status") or not all(isinstance(v, str) for v in st.values()):
             log("  %-26s %-3s td=%d gp=%s dnp=%s status=%s" % (p["n"], p["t"], td, st.get("0"), dnp, meta.get("status", "")))
 
 
