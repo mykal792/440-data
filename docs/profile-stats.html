@@ -2170,6 +2170,10 @@ function gameTag(x){ return x.champ ? "CHAMP" : x.type === "playoff" ? poRound(x
 // and 2 or 3 a row on phones, every row the same count. One text size for all the pills,
 // shrunk if the longest name needs it. This player's own pill is charcoal. On Wix the
 // page drew its own buttons there.
+// phones: the pills start JP_M.top under the heading's rule with JP_M.gap between rows,
+// and the panel ends one side margin under the last row (so the foot matches the sides)
+var JP_M = {top: 10.5, gap: 9.5, h: 17};
+function jpFootM(n, X){ var rows = Math.ceil(n / (n > 10 ? 3 : 2)); return 17.3 + JP_M.top + rows * JP_M.h + (rows - 1) * JP_M.gap + X; }
 function jumpPills(g, X, CW, jy, mobile, me){
   var M = window.S4_MEMBERS; if (!M || !M.length) return;
   if (!document.getElementById("jpill-css")) {
@@ -2179,7 +2183,8 @@ function jumpPills(g, X, CW, jy, mobile, me){
   }
   var n = M.length, cols = mobile ? (n > 10 ? 3 : 2) : Math.ceil(n / 2);
   var gp = mobile ? 8 : 8.3, w = (CW - (cols - 1) * gp) / cols, h = mobile ? 17 : 20.1, fs = mobile ? 7 : 8.3;
-  var y0 = jy + (mobile ? 18 : 30) - h / 2, pitch = mobile ? 24 : 36.2;
+  var y0 = jy + (mobile ? 18 : 30) - h / 2, pitch = mobile ? 24 : 36.2, rows = Math.ceil(n / cols);
+  if (mobile) { y0 = jy + JP_M.top; pitch = h + JP_M.gap; }      // phones: see JP_M
   var labs = M.map(function(m, i){
     var x = X + (i % cols) * (w + gp), y = y0 + Math.floor(i / cols) * pitch, mine = m.k === me;
     var a = el("a", {href: m.href, "class": "jpill" + (mine ? " me" : ""), "aria-label": m.n + " profile"}, g);
@@ -2205,7 +2210,7 @@ function drawVersus(root, p, mobile){
   // (Michael's artboards: 102 under the boxes on desktop, 151 on mobile)
   // (mobile: five gaps above Matchup History grew from 6 to the grid gap; it keeps its height)
   var boxEnd = mobile ? 878 - 16.5 + 5 * (gap - 6) + (gap - 9) : 34 + 9 * 44 + 8 * gap;
-  var H = boxEnd + (mobile ? 151 : 102), svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": (p.name || "") + " versus"}, root);
+  var H = boxEnd + (mobile ? (window.S4_MEMBERS && window.S4_MEMBERS.length ? jpFootM(window.S4_MEMBERS.length, X) : 151) : 102), svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": (p.name || "") + " versus"}, root);
   panel(svg, 0, 0, W, H, 27.3);
   var g = el("g", {}, svg);
   titledRule(g, X, X + CW, 19.86, W / 2, 23.64, "VERSUS");
