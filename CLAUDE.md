@@ -26,3 +26,10 @@ season (manager, player, position, NFL team, season points) plus each season's m
 at QB/RB/WR/TE over the league's fantasy weeks (1-16 through 2020, 1-17 after; never week 18), which
 star the picks. Where the commish's MEDALS tab differs, `docs/history/medalists-overrides.json` wins.
 Run it with "medalists" ticked to redo just the stars. The site's profile DRAFT drawer reads it.
+Draft Value Score (the commish's method, Best/Worst picks): "weekly" pulls each finished season's league points
+by week into `docs/history/weekly/<season>.json` (Yahoo rate-limits long pulls: a second run fills the gaps), then
+`draft_value.py` adds g/s/inj/ppg/vorp/exp/dvs/adj to every pick: VORP = (PPG - replacement PPG) x games
+(replacement = 12th QB/TE/K/DEF, 30th RB/WR by PPG, 6+ games), floored at 0 (`FLOOR`); expected = the
+average VORP of picks +/-7 overall in the other seasons; adj = VORP - expected x (S - games missed hurt) / S.
+Injury = reserve/PUP/NFI or Out/Doubtful (nflverse rosters + injury reports); suspensions never.
+Each new season: run the workflow with "weekly" ticked after the season ends.

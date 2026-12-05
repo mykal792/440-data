@@ -17,7 +17,7 @@ each fantasy week, for every drafted player and the top players at each position
      window (byes out), I = games missed hurt (injured reserve / PUP / NFI, or Out / Doubtful on
      the injury report). Suspensions, benchings, being cut: no relief.
 
-Each pick gets: g, s, inj, ppg, vorp, exp, dvs, adj. Each season gets repl {pos: R}.
+Each pick gets: g, s, inj, ppg, vorp (floored at 0, see FLOOR), vraw, exp, dvs, adj. Each season gets repl.
 
     python3 draft_value.py            # write drafts.json
     python3 draft_value.py --dry-run  # print the league's best / worst
@@ -39,8 +39,12 @@ WEEKLY = REPO / "docs" / "history" / "weekly"
 REPL_RANK = {"QB": 12, "TE": 12, "K": 12, "DEF": 12, "RB": 30, "WR": 30}
 MIN_G = 6            # games to be ranked for the replacement level
 WINDOW = 7           # +/- overall picks averaged for the expected value
+FLOOR = True         # value below replacement counts as 0 (he's no worse than a waiver pickup). The method
+                     # allows negative VORP, but then the worst list fills with late-round backup QBs who
+                     # rack up "below replacement" weeks on a bench; with the floor it's the early flops.
 HURT_STATUS = {"R01", "R04", "R05", "R48"}   # reserve: injured, PUP, non-football injury, IR-return
 HURT_REPORT = {"Out", "Doubtful"}
+# (seasons before ~2020 have no reserve codes, only status RES / PUP: counted as hurt; SUS never is)
 
 
 def pos_of(p):
@@ -52,7 +56,7 @@ def nfl_season(season, last):
     """per player (by yahoo id): team / status by week, weeks played, weeks on the injury report;
     and each team's game weeks"""
     ros = nv.fetch_csv("weekly_rosters/roster_weekly_%d.csv" % season)
-    y2g, info = {}, {}
+    y2g, info, byname = {}, {}, {}
     for r in ros:
         if r.get("game_type", "REG") not in ("REG", "") or not r.get("gsis_id"):
             continue
@@ -63,6 +67,7 @@ def nfl_season(season, last):
         if r.get("yahoo_id"):
             y2g[r["yahoo_id"].split(".")[0]] = r["gsis_id"]
         info[(r["gsis_id"], w)] = (r["team"], r.get("status_description_abbr") or "", r.get("status") or "")
+        byname.setdefault((nv.norm(r.get("full_name") or ""), r.get("position") or ""), r["gsis_id"])
     played = set()
     for r in nv.fetch_csv("stats_player/stats_player_week_%d.csv" % season):
         if r.get("season_type", "REG") == "REG":
@@ -79,12 +84,12 @@ def nfl_season(season, last):
         if r["season"] == str(season) and r["game_type"] == "REG":
             for t in (r["home_team"], r["away_team"]):
                 games.setdefault(t, set()).add(int(r["week"]))
-    return y2g, info, played, hurt, games
+    return y2g, info, played, hurt, games, byname
 
 
 def season_value(wk, season):
     last = wk["end_week"]
-    y2g, info, played, hurt, games = nfl_season(season, last)
+    y2g, info, played, hurt, games, byname = nfl_season(season, last)
     alias = {"LA": ["LA", "LAR", "STL"], "LAR": ["LA", "LAR", "STL"], "STL": ["STL", "LA"], "LAC": ["LAC", "SD"], "SD": ["SD", "LAC"],
              "LV": ["LV", "OAK"], "OAK": ["OAK", "LV"]}
 
@@ -103,7 +108,7 @@ def season_value(wk, season):
             elig = [w for w in range(1, last + 1) if w in gw]
             out[yid] = {"pos": pos, "name": p["name"], "pts": sum(pts), "g": len(elig), "s": len(elig), "inj": 0}
             continue
-        gid = y2g.get(yid)
+        gid = y2g.get(yid) or byname.get((nv.norm(nv.ALIAS.get(str(p["name"]).upper(), p["name"])), pos))
         g = s = inj = 0
         team = None
         for w in range(1, last + 1):
@@ -118,7 +123,8 @@ def season_value(wk, season):
             s += 1
             if on:
                 g += 1
-            elif t and (t[1] in HURT_STATUS or (hurt.get((gid, w)) in HURT_REPORT)):
+            elif t and (t[1] in HURT_STATUS or (t[2] in ("RES", "PUP") and t[1] in ("", "A01", "I01"))
+                        or hurt.get((gid, w)) in HURT_REPORT):
                 inj += 1
             elif not t and gid and hurt.get((gid, w)) in HURT_REPORT:
                 inj += 1
@@ -158,7 +164,8 @@ def main():
             if not v:
                 miss += 1
                 continue
-            p.update({"g": v["g"], "s": v["s"], "inj": v["inj"], "ppg": round(v["ppg"], 2), "vorp": round(v["vorp"], 1)})
+            p.update({"g": v["g"], "s": v["s"], "inj": v["inj"], "ppg": round(v["ppg"], 2),
+                      "vorp": round(max(0.0, v["vorp"]) if FLOOR else v["vorp"], 1), "vraw": round(v["vorp"], 1)})
         s["repl"] = repl
         by_season[s["season"]] = s
         unl = sum(1 for p in s["picks"] if "vorp" in p and vals.get(names.get(p["player"], ""), {}).get("linked") is False and pos_of(p["pos"]) != "DEF")

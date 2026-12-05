@@ -63,6 +63,10 @@ jobs:
           if [ "${{ inputs.weekly }}" = "true" ]; then ARGS="$ARGS --weekly"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python pull_drafts.py $ARGS
+          if [ "${{ inputs.weekly }}" = "true" ] && [ "${{ inputs.dry_run }}" != "true" ]; then
+            pip install -q requests >/dev/null 2>&1 || true
+            python draft_value.py
+          fi
       - name: Commit
         if: ${{ always() && inputs.dry_run == false }}
         run: |
