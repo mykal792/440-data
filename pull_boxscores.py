@@ -82,7 +82,25 @@ def wanted_ids():
                 for row in rows:
                     if row.get("g") and row["g"] not in ids:
                         ids.append(row["g"])
+    # every finished season's championship game too (the site's Box Scores page)
+    for g in championship_games():
+        gid = "%d-%d-%s-%s" % (g["season"], g["week"], g["a"]["team_key"].split(".t.")[-1], g["b"]["team_key"].split(".t.")[-1])
+        if gid not in ids:
+            ids.append(gid)
     return ids
+
+
+def championship_games():
+    """the title game of each finished season: the last week's playoff game the champion played in"""
+    games = load(MATCHUPS, {}).get("games", [])
+    out = []
+    for s in load(SEASONS, {}).get("seasons", []):
+        champ = [t["manager"] for t in s.get("teams", []) if t.get("final_rank") == 1]
+        if not s.get("finished") or not champ:
+            continue
+        out += [g for g in games if g["season"] == s["season"] and g["week"] == s.get("end_week") and g.get("type") != "regular"
+                and champ[0] in (g["a"]["manager"], g["b"]["manager"])]
+    return out
 
 
 def stat_line(raw):
