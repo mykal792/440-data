@@ -32,4 +32,5 @@ by week into `docs/history/weekly/<season>.json` (Yahoo rate-limits long pulls: 
 (replacement = 12th QB/TE/K/DEF, 30th RB/WR by PPG, 6+ games), floored at 0 (`FLOOR`); expected = the
 average VORP of picks +/-7 overall in the other seasons; adj = VORP - expected x (S - games missed hurt) / S.
 Injury = reserve/PUP/NFI or Out/Doubtful (nflverse rosters + injury reports); suspensions never.
-Each new season: run the workflow with "weekly" ticked after the season ends.
+Each new season: run the workflow with "weekly" ticked after the season ends. Full write-up + yearly steps:
+`docs/history/DRAFT-VALUE.md` (keep it current when a setting changes).
