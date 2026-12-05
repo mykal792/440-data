@@ -8,7 +8,7 @@ Follow the league design rules: `DESIGN.md` in the 440andfriends repo (full desi
 https://claude.ai/artifact/Tqj5JAYXLRVeyMMQEw3TVA). Official palette only, plus tints of the
 greens and grays: charcoal #333333, white #FFFFFF, mint #8AEBC1, green #2EB57B, blue #0C9BD7,
 orange #F4862C, red #ED402E, gray #BABABA, light gray #E4E4E4.
-Awards: gold #F2B705, silver #BABABA, bronze #C08457 (places, trophies, medals).
+Awards: gold #F6C835, silver #E2E2E2, bronze #CD905E (places, trophies, medals).
 Squid Game pink #FB287E (Squid Game only). Loss red #FF697B for losing (L pills, losses, money down); red #ED402E only for QB on the Dot Pot,
 position pills and errors. Win/gain = green, loss/drop = loss red.
 Never white text on mint/green/orange. Artwork keeps its own colors (avatars, Squid Game art,
