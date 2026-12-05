@@ -34,3 +34,21 @@ average VORP of picks +/-7 overall in the other seasons; adj = VORP - expected x
 Injury = reserve/PUP/NFI or Out/Doubtful (nflverse rosters + injury reports); suspensions never.
 Each new season: run the workflow with "weekly" ticked after the season ends. Full write-up + yearly steps:
 `docs/history/DRAFT-VALUE.md` (keep it current when a setting changes).
+
+## Future: a multi-league platform (owner's goal)
+The owner plans to turn this into ONE hosted platform any Yahoo league can join: connect their
+league, import its history, and switch features on or off. Updates ship once, to everyone (not a
+copy of the site per league). Building out 440 & Friends comes first; nothing is built for the
+platform yet. But write new work so it can move over later without a rewrite:
+- League facts (team count, fantasy weeks, scoring, payouts, bonus categories, draft type) belong
+  in one settings place, not scattered through the code. When you touch something that hardcodes
+  one, move it there as part of that work.
+- Every league feature (Dot Pot, Squid Game, Touchdown Syndicate, weekly bonuses, Ryder Cup, ...)
+  can be switched off cleanly.
+- This league's art and history (avatars, songs, champion art, shelves, Wix archive, medalist
+  overrides) are content shown by the code, never baked into it; every spot has a plain default
+  when the content is missing.
+- Data pulls work from a Yahoo league key and don't assume 10 teams, these weeks, this scoring,
+  snake drafts or this league's managers.
+- Supabase data (posts, polls, chat, notifications, settings) should be easy to keep walled off
+  per league later.
