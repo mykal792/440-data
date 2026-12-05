@@ -20,7 +20,7 @@ on:
         default: false
 
 concurrency:
-  group: live-scoring
+  group: pull-drafts
   cancel-in-progress: false
 
 jobs:
