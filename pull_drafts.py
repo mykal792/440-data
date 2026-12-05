@@ -194,6 +194,31 @@ def weekly_points(s, token):
     print("%d: %d players, weeks 1-%d%s" % (s["season"], len(players), last, (", %d with a gap" % miss) if miss else ""))
 
 
+def fill_weekly(s, token):
+    """refetch only the weeks Yahoo didn't answer (it rate-limits long pulls with 999s)"""
+    f = WEEKLY / ("%d.json" % s["season"])
+    d = json.loads(f.read_text())
+    game = s["league_key"].split(".l.")[0]
+    todo = {}
+    for yid, p in d["players"].items():
+        for i, x in enumerate(p["pts"]):
+            if x is None:
+                todo.setdefault(i + 1, []).append(yid)
+    import time
+    for w, ids in sorted(todo.items()):
+        keys = ["%s.p.%s" % (game, y) for y in ids]
+        for i in range(0, len(keys), 25):
+            got = player_info_small_week(s["league_key"], keys[i:i + 25], w, token)
+            for k, v in got.items():
+                y = k.split(".p.")[-1]
+                if y in d["players"]:
+                    d["players"][y]["pts"][w - 1] = v.get("pts") or 0
+            time.sleep(1)
+    f.write_text(json.dumps(d, separators=(",", ":")) + "\n")
+    left = sum(x is None for p in d["players"].values() for x in p["pts"])
+    print("%d: filled; %d gaps left" % (s["season"], left))
+
+
 def player_info_small_week(key, keys, w, token):
     out = {}
     for j in range(0, len(keys), 5):
@@ -258,6 +283,10 @@ def main():
     # until it has picks
     if args.weekly:
         token = yc.get_token()
+        for s in seasons:
+            f = WEEKLY / ("%d.json" % s["season"])
+            if s.get("finished") and f.exists() and '"pts":[' in f.read_text() and "null" in f.read_text():
+                fill_weekly(s, token)
         for s in seasons:
             if not s.get("finished") or ((WEEKLY / ("%d.json" % s["season"])).exists() and not args.all):
                 continue
