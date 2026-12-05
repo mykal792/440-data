@@ -19,3 +19,10 @@ drawings (src/lib/updates/reactions.js there), never stock emoji.
 `pull_td.py` (a step in live-update.yml) writes `docs/td/` - the week's Sunday-only player board
 (nflverse), FanDuel anytime-TD odds (The Odds API, `ODDS_API_KEY` secret, throttled to ~6 pulls a
 week) and live rushing + receiving TDs (ESPN box scores). Picks are in Supabase (`td_picks`), not here.
+
+## Drafts
+`pull_drafts.py` (manual workflow pull-drafts.yml) writes `docs/history/drafts.json`: every pick of every
+season (manager, player, position, NFL team, season points) plus each season's medalists = top scorer
+at QB/RB/WR/TE over the league's fantasy weeks (1-16 through 2020, 1-17 after; never week 18), which
+star the picks. Where the commish's MEDALS tab differs, `docs/history/medalists-overrides.json` wins.
+Run it with "medalists" ticked to redo just the stars. The site's profile DRAFT drawer reads it.

@@ -36,6 +36,7 @@ import yahoo_common as yc
 REPO = Path(__file__).resolve().parent
 SEASONS = REPO / "docs" / "history" / "seasons.json"
 OUT = REPO / "docs" / "history" / "drafts.json"
+OVERRIDES = REPO / "docs" / "history" / "medalists-overrides.json"   # the commish's MEDALS tab wins
 
 
 def load(path, default=None):
@@ -151,6 +152,13 @@ def medalists(key, last_week, token):
     return out
 
 
+def apply_overrides(season, med):
+    """swap in the commish's medalist where the MEDALS tab differs from the computed one"""
+    for pos, name in (load(OVERRIDES, {}).get(str(season)) or {}).items():
+        med[pos] = {"key": None, "player": name, "pts": None, "override": True}
+    return med
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -168,7 +176,7 @@ def main():
             h = have.get(s["season"])
             if not h or not s.get("finished"):
                 continue
-            med = medalists(s["league_key"], s.get("end_week") or 16, token)
+            med = apply_overrides(s["season"], medalists(s["league_key"], s.get("end_week") or 16, token))
             h["medalists"] = med
             names = {m["player"] for m in med.values()}
             for r in h["picks"]:
@@ -189,14 +197,15 @@ def main():
         mgr = {t["team_key"]: t.get("manager") for t in s.get("teams", [])}
         picks = draft_picks(s["league_key"], token)
         info = player_info(s["league_key"], [p["player_key"] for p in picks], token) if picks else {}
-        med = medalists(s["league_key"], s.get("end_week") or 16, token) if picks and s.get("finished") else {}
-        top = {m["key"] for m in med.values()}
+        med = apply_overrides(s["season"], medalists(s["league_key"], s.get("end_week") or 16, token)) if picks and s.get("finished") else {}
+        top = {m["key"] for m in med.values() if m.get("key")}
+        top_names = {m["player"] for m in med.values() if not m.get("key")}
         rows = []
         for p in picks:
             i = info.get(p["player_key"], {})
             rows.append({"pick": p["pick"], "round": p["round"], "manager": mgr.get(p["team_key"]),
                          "player": i.get("player", ""), "pos": i.get("pos", ""), "nfl": i.get("nfl", ""),
-                         "pts": i.get("pts"), "cost": p["cost"], "star": p["player_key"] in top})
+                         "pts": i.get("pts"), "cost": p["cost"], "star": p["player_key"] in top or i.get("player") in top_names})
         have[s["season"]] = {"season": s["season"], "medalists": med, "picks": rows}
         unmatched = sum(1 for r in rows if not r["manager"])
         print("%d: %d picks, %d rounds%s. First: %s" % (
