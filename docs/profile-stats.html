@@ -1096,22 +1096,25 @@ function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl
   var track = function(){
     if (tr) return tr;
     var x1, x2, y, sw = 2, bw = 14;
-    if (ruleEl) { x1 = +ruleEl.getAttribute("x1"); x2 = +ruleEl.getAttribute("x2"); y = +ruleEl.getAttribute("y1"); }
+    var tx = null;                                       // desktop: the time sits at the end of the rule, in line with it
+    if (ruleEl) { x1 = +ruleEl.getAttribute("x1"); tx = +ruleEl.getAttribute("x2"); y = +ruleEl.getAttribute("y1"); }
     else if (ribbonEl) { var b = ribbonEl.getBBox(); x1 = b.x + 6; x2 = b.x + b.width - 6; y = b.y + b.height - 3.5; sw = 2.4; bw = 16; }
     else return null;
     var gr = el("g", {"class": "s4trk", opacity: 0, "pointer-events": "none", style: "transition:opacity .35s;touch-action:none;cursor:pointer"}, g);
+    var time = ruleEl ? txt(gr, "lab", tx, y + 2.0, "e", "0:00 / 0:00", {"font-size": 5.6, fill: "#6f6f6c"})
+                      : txt(gr, "lab", x2, y + 10.2, "e", "0:00", {"font-size": 5.4, fill: "#6f6f6c"});
+    if (ruleEl) x2 = tx - (time.getComputedTextLength() || 28) - 6;   // the bar stops short of the time
     var base = ruleEl ? null : el("line", {x1: x1, x2: x2, y1: y, y2: y, stroke: "#bababa", "stroke-width": sw, "stroke-linecap": "round"}, gr);
     var fill = el("line", {x1: x1, x2: x1, y1: y, y2: y, stroke: "#333", "stroke-width": sw * 1.3, "stroke-linecap": "round"}, gr);
     // a wide, invisible strip over the line: tap anywhere on it, or drag the ball
     el("rect", {x: x1 - 6, y: y - 9, width: x2 - x1 + 12, height: 18, fill: "#fff", "fill-opacity": 0}, gr);
-    var time = txt(gr, "lab", x2, y + (ruleEl ? 9.6 : 10.2), "e", "0:00", {"font-size": ruleEl ? 5.6 : 5.4, fill: "#6f6f6c"});
     // the owner's football (Football_small.svg), lying flat, centred on the line
     var ball = el("g", {"class": "s4ball", style: "cursor:grab"}, gr), bh = bw * 125.54 / 204.91;
     var art = el("g", {transform: "translate(" + (-bw / 2) + "," + (-bh / 2) + ") scale(" + (bw / 204.91) + ")"}, ball);
     el("path", {d: "M204.91,62.75c0-.09,0-.17,0-.26C204.91,39.92,158.07-.01,100.63,0,43.18.01,0,45.15,0,62.53c0,.09,0,.17,0,.26h0c0,.09,0,.17,0,.26,0,22.57,46.84,62.5,104.28,62.49,57.44-.01,100.63-45.15,100.63-62.53,0-.09,0-.17,0-.26h0Z", fill: "#754c29"}, art);
     [[47.19, 62.38, 157.73, 62.38], [66.1, 49.49, 66.1, 76.05], [90.34, 49.49, 90.34, 76.05], [114.57, 49.49, 114.57, 76.05], [138.81, 49.49, 138.81, 76.05]]
       .forEach(function(l){ el("line", {x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: "#fff", "stroke-width": 9.03}, art); });
-    tr = {gr: gr, fill: fill, ball: ball, time: time, x1: x1, x2: x2, y: y};
+    tr = {gr: gr, fill: fill, ball: ball, time: time, x1: x1, x2: x2, y: y, rx2: tx};
     // scrubbing: drag the ball (or tap the line); the song jumps there on release
     var at = function(e){
       var m = gr.getScreenCTM(); if (!m) return 0;
@@ -1152,6 +1155,7 @@ function siteSong(g, H, who, btn, play, pause, dance, songLine, ruleEl, ribbonEl
     var T = vis ? track() : tr;
     if (!T) return;
     T.gr.setAttribute("opacity", vis ? 1 : 0);
+    if (ruleEl && T.rx2 !== null) ruleEl.setAttribute("x2", vis ? T.x2 : T.rx2);   // the rule makes room for the time
     T.gr.setAttribute("pointer-events", vis ? "all" : "none");
     if (!mine || drag !== null) return;                    // while dragging, the ball follows the finger
     place(st.dur ? Math.min(1, st.t / st.dur) : 0, st.t, st.dur);
@@ -2179,7 +2183,10 @@ function gameTag(x){ return x.champ ? "CHAMP" : x.type === "playoff" ? poRound(x
 // page drew its own buttons there.
 // phones: the pills start JP_M.top under the heading's rule with JP_M.gap between rows,
 // and the panel ends one side margin under the last row (so the foot matches the sides)
-var JP_M = {head: 19.27, top: 13.5, gap: 9.5, h: 17, foot: 16.61};   // even rhythm: box foot -> heading caps 16.61 (= side margin), caps -> pills 9.7, rows 9.5, last row -> panel foot 16.61
+var JP_M = {head: 19.27, top: 13.5, gap: 9.5, h: 17, foot: 16.61};
+// desktop/tablet: box foot -> heading caps = caps -> pills (12), rows 8.3 apart (= the column gap), last row -> panel foot = side margin
+var JP_D = {head: 12 + 3.78, top: 3.78 + 12, gap: 8.3, h: 20.1, foot: 17.5};
+function jpFootD(n){ var rows = Math.ceil(n / Math.ceil(n / 2)); return JP_D.head + JP_D.top + rows * JP_D.h + (rows - 1) * JP_D.gap + JP_D.foot; }   // even rhythm: box foot -> heading caps 16.61 (= side margin), caps -> pills 9.7, rows 9.5, last row -> panel foot 16.61
 function jpFootM(n){ var rows = Math.ceil(n / (n > 10 ? 3 : 2)); return JP_M.head + JP_M.top + rows * JP_M.h + (rows - 1) * JP_M.gap + JP_M.foot; }
 function jumpPills(g, X, CW, jy, mobile, me){
   var M = window.S4_MEMBERS; if (!M || !M.length) return;
@@ -2189,16 +2196,18 @@ function jumpPills(g, X, CW, jy, mobile, me){
     document.head.appendChild(st);
   }
   var n = M.length, cols = mobile ? (n > 10 ? 3 : 2) : Math.ceil(n / 2);
-  var gp = mobile ? 8 : 8.3, w = (CW - (cols - 1) * gp) / cols, h = mobile ? 17 : 20.1, fs = mobile ? 7 : 8.3;
+  var gp = mobile ? 8 : 6.2, w = (CW - (cols - 1) * gp) / cols, h = mobile ? 17 : JP_D.h, fs = mobile ? 7 : 7.6;
   var y0 = jy + (mobile ? 18 : 30) - h / 2, pitch = mobile ? 24 : 36.2, rows = Math.ceil(n / cols);
   if (mobile) { y0 = jy + JP_M.top; pitch = h + JP_M.gap; }      // phones: see JP_M
+  else { y0 = jy + JP_D.top; pitch = h + JP_D.gap; }              // desktop: see JP_D
   var labs = M.map(function(m, i){
     var x = X + (i % cols) * (w + gp), y = y0 + Math.floor(i / cols) * pitch, mine = m.k === me;
     var a = el("a", {href: m.href, "class": "jpill" + (mine ? " me" : ""), "aria-label": m.n + " profile"}, g);
     el("rect", {x: x, y: y, width: w, height: h, rx: h / 2, fill: mine ? "#333" : "#bababa"}, a);
     return txt(a, "lab", x + w / 2, y + h / 2 + fs * 0.35, "m", String(m.n).toUpperCase(), {"font-size": fs, fill: mine ? "#fff" : "#333"});
   });
-  var widest = Math.max.apply(null, labs.map(function(t){ return t ? t.getComputedTextLength() : 0; })), room = w - h * 0.5;
+  // the longest name keeps ~0.37 of the pill height clear on each side (room to breathe)
+  var widest = Math.max.apply(null, labs.map(function(t){ return t ? t.getComputedTextLength() : 0; })), room = w - h * 0.75;
   if (widest > room) {
     var k = room / widest;
     labs.forEach(function(t){ if (!t) return; t.setAttribute("font-size", fs * k); t.setAttribute("y", +t.getAttribute("y") - fs * 0.35 * (1 - k)); });
@@ -2217,12 +2226,13 @@ function drawVersus(root, p, mobile){
   // (Michael's artboards: 102 under the boxes on desktop, 151 on mobile)
   // (mobile: five gaps above Matchup History grew from 6 to the grid gap; it keeps its height)
   var boxEnd = mobile ? 878 - 16.5 + 5 * (gap - 6) + (gap - 9) : 34 + 9 * 44 + 8 * gap;
-  var H = boxEnd + (mobile ? (window.S4_MEMBERS && window.S4_MEMBERS.length ? jpFootM(window.S4_MEMBERS.length) : 151) : 102), svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": (p.name || "") + " versus"}, root);
+  var nM = window.S4_MEMBERS && window.S4_MEMBERS.length;
+  var H = boxEnd + (mobile ? (nM ? jpFootM(nM) : 151) : (nM ? jpFootD(nM) : 102)), svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": (p.name || "") + " versus"}, root);
   panel(svg, 0, 0, W, H, 27.3);
   var g = el("g", {}, svg);
   titledRule(g, X, X + CW, 19.86, W / 2, 23.64, "VERSUS");
   // JUMP TO PROFILE heading in the space under the boxes (the buttons are Wix's)
-  var jy = boxEnd + (mobile ? (window.S4_MEMBERS && window.S4_MEMBERS.length ? JP_M.head : 17.3) : 12.4);
+  var jy = boxEnd + (mobile ? (nM ? JP_M.head : 17.3) : (nM ? JP_D.head : 12.4));
   titledRule(g, X, X + CW, jy, W / 2, jy + 3.78, "JUMP TO PROFILE");
   jumpPills(g, X, CW, jy, mobile, me);
   if (!list.length) {               // a new member: nobody played yet
