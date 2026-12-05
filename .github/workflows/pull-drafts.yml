@@ -18,6 +18,10 @@ on:
         description: 'Pull every season again'
         type: boolean
         default: false
+      medalists:
+        description: 'Only redo the medalist stars (weeks 1-17 top scorers)'
+        type: boolean
+        default: false
 
 concurrency:
   group: pull-drafts
@@ -46,6 +50,7 @@ jobs:
         run: |
           ARGS=""
           if [ "${{ inputs.all }}" = "true" ]; then ARGS="$ARGS --all"; fi
+          if [ "${{ inputs.medalists }}" = "true" ]; then ARGS="$ARGS --medalists"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python pull_drafts.py $ARGS
       - name: Commit

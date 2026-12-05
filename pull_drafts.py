@@ -13,7 +13,8 @@ Writes docs/history/drafts.json:
         {"pick": 1, "round": 1, "manager": "schilling", "player": "Adrian Peterson",
          "pos": "RB", "nfl": "MIN", "pts": 211.4, "cost": null, "star": false}, ...]}]}
 
-star = the season's top scorer at his position (QB/RB/WR/TE) in this league.
+star = the season's top scorer at his position (QB/RB/WR/TE) over weeks 1-17 (the MEDALS
+tab). medalists = those four per season. --medalists redoes just the stars.
 
 pts = the player's fantasy points that whole season in this league's scoring (who it
 was a good pick for). A finished season's draft never changes, so seasons already in
@@ -124,28 +125,63 @@ def parse_players(lg):
     return info
 
 
-def top_scorers(key, token):
-    """the season's top scorer at each position in this league (the medalist star)"""
-    top = {}
+def medalists(key, season, token):
+    """each position's top scorer over fantasy weeks 1-17 (never week 18) - the MEDALS tab.
+    Through 2020 the NFL season ended at week 17, so the season total is that; from 2021
+    the top few by season total have their weeks 1-17 added up."""
+    cand = {}
     for pos in ("QB", "RB", "WR", "TE"):
-        lg = league(get("league/%s/players;position=%s;sort=PTS;sort_type=season;count=1" % (key, pos), token, tries=2))
-        for pw in yc.numbered(yc.find_key((lg or [None])[1:], "players") or {}):
-            p = pw.get("player")
-            if p:
-                top[pos] = yc.merge_meta(p[0] if isinstance(p[0], list) else p).get("player_key")
-    return top
+        lg = league(get("league/%s/players;position=%s;sort=PTS;sort_type=season;count=6/stats" % (key, pos), token, tries=2))
+        for k, v in (parse_players(lg) if lg else {}).items():
+            cand[k] = dict(v, pos=pos, wk=0.0)
+    if not cand:
+        return {}
+    if season >= 2021:
+        keys = list(cand)
+        for w in range(1, 18):
+            for i in range(0, len(keys), 25):
+                lg = league(get("league/%s/players;player_keys=%s/stats;type=week;week=%d" % (key, ",".join(keys[i:i + 25]), w), token, tries=2))
+                for k, v in (parse_players(lg) if lg else {}).items():
+                    if k in cand:
+                        cand[k]["wk"] += v.get("pts") or 0
+    else:
+        for v in cand.values():
+            v["wk"] = v.get("pts") or 0
+    out = {}
+    for k, v in cand.items():
+        if v["pos"] not in out or v["wk"] > out[v["pos"]]["pts"]:
+            out[v["pos"]] = {"key": k, "player": v["player"], "pts": round(v["wk"], 2)}
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--all", action="store_true", help="pull every season again")
+    ap.add_argument("--medalists", action="store_true", help="only redo the medalist stars of the seasons in the file")
     args = ap.parse_args()
 
     seasons = load(SEASONS, {}).get("seasons", [])
     have = {s["season"]: s for s in load(OUT, {}).get("seasons", [])} if not args.all else {}
     # a season's draft is final once its picks are in; the live season is re-pulled
     # until it has picks
+    if args.medalists:
+        token = yc.get_token()
+        for s in seasons:
+            h = have.get(s["season"])
+            if not h or not s.get("finished"):
+                continue
+            med = medalists(s["league_key"], s["season"], token)
+            h["medalists"] = med
+            names = {m["player"] for m in med.values()}
+            for r in h["picks"]:
+                r["star"] = r["player"] in names
+            print("%d medalists: %s" % (s["season"], ", ".join("%s %s %.1f" % (p, m["player"], m["pts"]) for p, m in sorted(med.items()))))
+        out = {"updated": yc.now_iso(), "seasons": [have[k] for k in sorted(have)]}
+        if not args.dry_run:
+            OUT.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+            print("Wrote %s" % OUT)
+        return
     todo = [s for s in seasons if not (have.get(s["season"]) or {}).get("picks")]
     if not todo:
         print("Drafts up to date.")
@@ -156,14 +192,15 @@ def main():
         mgr = {t["team_key"]: t.get("manager") for t in s.get("teams", [])}
         picks = draft_picks(s["league_key"], token)
         info = player_info(s["league_key"], [p["player_key"] for p in picks], token) if picks else {}
-        top = set(top_scorers(s["league_key"], token).values()) if picks and s.get("finished") else set()
+        med = medalists(s["league_key"], s["season"], token) if picks and s.get("finished") else {}
+        top = {m["key"] for m in med.values()}
         rows = []
         for p in picks:
             i = info.get(p["player_key"], {})
             rows.append({"pick": p["pick"], "round": p["round"], "manager": mgr.get(p["team_key"]),
                          "player": i.get("player", ""), "pos": i.get("pos", ""), "nfl": i.get("nfl", ""),
                          "pts": i.get("pts"), "cost": p["cost"], "star": p["player_key"] in top})
-        have[s["season"]] = {"season": s["season"], "picks": rows}
+        have[s["season"]] = {"season": s["season"], "medalists": med, "picks": rows}
         unmatched = sum(1 for r in rows if not r["manager"])
         print("%d: %d picks, %d rounds%s. First: %s" % (
             s["season"], len(rows), max([r["round"] for r in rows] or [0]),
