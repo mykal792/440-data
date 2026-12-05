@@ -33,7 +33,11 @@ For every pick of every finished season:
 **On the profile:**
 - **Best Draft Picks** = the manager's 5 highest DVS.
 - **Worst Draft Picks** = the manager's 5 lowest injury-adjusted DVS, 4+ games played.
-- The pill is the score; the caption under it is where he was drafted at his position and where
+- The pill is the score as a 0-100 grade (Dec 2026): 50 = exactly what that slot usually brings
+  (DVS 0), 100 = the best DVS in league history, 0 = the worst injury-adjusted DVS (4+ games); linear
+  on each side of 50. Best picks are graded on DVS, worst on adjusted DVS. The lists are still ranked
+  on the raw scores. Code: `grade()` in the site's `src/lib/draft-profile.ts`.
+- The caption under the pill is where he was drafted at his position and where
   he finished (WR17 → WR1).
 
 The league-wide versions (from the original method) can be read off the same numbers:
