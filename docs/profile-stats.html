@@ -2438,7 +2438,14 @@ if (!who) {
 
 var data = null, lastW = 0;
 CUR_WHO = who;
-function render(){ if (data) { lastW = root.clientWidth; draw(data); } }
+function render(){                       // redraw in place: hold the height so the page doesn't jump to the top
+  if (!data) return;
+  var y = window.scrollY, h = root.offsetHeight;
+  root.style.minHeight = h + "px";
+  lastW = root.clientWidth; draw(data);
+  root.style.minHeight = "";
+  if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+}
 Promise.all([document.fonts.load('10px "Rotundo"'), document.fonts.load('500 10px "Wix Made for Text"')]).then(function(){
   return fetch(D + "profiles/" + who + ".json", {cache: "no-cache"});
 }).then(function(r){
