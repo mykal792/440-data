@@ -247,7 +247,7 @@ function box(g, b, v, L){
 //   dots:      one coloured dot per Dot Pot win, by position
 //   bonus wins: weeks 1-15 timeline with a badge for every bonus won
 // ---------------------------------------------------------------------------
-var COL = {W: "#8aebc1", L: "#ed402e", T: "#f2b705", empty: "#e1e1e1",
+var COL = {W: "#8aebc1", L: "#ff697b", T: "#f2b705", empty: "#e1e1e1",
            QB: "#ed402e", RB: "#0c9bd7", WR: "#2eb57b", TE: "#f4862c",
            high: "#f2b705", category: "#fb287e", money: "#2eb57b"};
 var POS = ["QB", "RB", "WR", "TE"];
@@ -1462,7 +1462,7 @@ function careerBank(g, x, y, w, h, rx, p, mobile){
   txt(g, "sub3", x + 8.93, y + 19.9, "s", "PROFIT SINCE " + (bk.since || ""));
   txt(g, "rank", x + w - 11.5, y + 12.6, "e", rank(((p.career || {}).ranks || {}).bank));
   var net = bk.net !== undefined ? bk.net : total;
-  txt(g, "num", x + 10.5, y + 47, "s", money(net), {fill: net < 0 ? "#ed402e" : ART.money});
+  txt(g, "num", x + 10.5, y + 47, "s", money(net), {fill: net < 0 ? "#ff697b" : ART.money});
   // legend: dot, category, dollars - then the bar, biggest slice first
   var lx = x + 12.5, lr = x + w - 13, ly = y + 64, pitch = mobile ? 12.4 : 12.6;
   var rows = BANK_CATS.concat(bk.paid !== undefined ? [{k: "_paid", label: "DUES/TAX PAID", c: "#333"}] : []);
@@ -1527,7 +1527,7 @@ function yearTabs(g, p, L){
     el("rect", {x: x, y: L.tabY, width: L.tabW, height: L.tabH, rx: L.tabH / 2, fill: "#fff",
                 stroke: on ? "#bababa" : "none", "stroke-width": 2}, tg);
     var cx = x + L.tabW / 2;
-    var medal = {1: "#f2b705", 2: "#e2e2e2", 3: "#cd905e"}[t.place];
+    var medal = {1: "#f2b705", 2: "#bababa", 3: "#c08457"}[t.place];
     if (medal) {                                 // gold / silver / bronze: a trophy that year
       el("circle", {cx: x + 9.36, cy: L.tabY + 10.15, r: 2.57, fill: medal}, tg);
       cx += 3.03;
@@ -1591,8 +1591,8 @@ function allTable(g, p, L){
     if (c.ag) txt(rg, "hAvg", c.ag, cy + 4.0, "m", dec2(s.avg_against), fa);
     if (done) {
       var f = s.finish;
-      el("circle", {cx: c.fin, cy: cy, r: 8.4, fill: f === 1 ? "#f2b705" : f === 2 ? "#a2a0a0" : f === 3 ? "#cd905e" : "#e2e2e2"}, rg);
-      txt(rg, "hFin", c.fin, cy + 2.83, "m", String(f), {fill: f === 2 ? "#fff" : "#333"});
+      el("circle", {cx: c.fin, cy: cy, r: 8.4, fill: f === 1 ? "#f2b705" : f === 2 ? "#bababa" : f === 3 ? "#c08457" : "#e2e2e2"}, rg);
+      txt(rg, "hFin", c.fin, cy + 2.83, "m", String(f));
     } else {
       txt(rg, "sOpp", c.fin, cy + 1.8, "m", "LIVE", {fill: ART.money, "font-size": 6});
     }
@@ -1631,7 +1631,7 @@ function scheduleCard(g, x, y, w, h, s, newestFirst){
   if (newestFirst && games.length) {                 // this season: the current streak, W5 / L2 (settled games)
     var sr = games[0].result, sn = 0;
     while (sn < games.length && games[sn].result === sr) sn++;
-    el("rect", {x: x + w - 34.6, y: y + 6.7, width: 23.5, height: 9.7, rx: 4.85, fill: sr === "W" ? ART.green : sr === "L" ? "#ed402e" : "#f2b705"}, g);
+    el("rect", {x: x + w - 34.6, y: y + 6.7, width: 23.5, height: 9.7, rx: 4.85, fill: sr === "W" ? ART.green : sr === "L" ? "#ff697b" : "#f2b705"}, g);
     txt(g, "lab", x + w - 22.85, y + 13.85, "m", sr + sn, {"font-size": 6.6});
   }
   rule(g, x + 7.36, x + w - 7.61, y + 21.75);
@@ -1831,8 +1831,8 @@ var HLAY = {
   mob:  {w: 254.33, end: 0,
          rule: [16.61, 237.72, 19.86, 127.17, 23.64],
          tabX: 16.61, tabY: 33.95, tabW: 46.97, tabH: 20.58, tabPitch: 54.245, tabRoom: 221.11,
-         // no PTS AG column on mobile; smaller year pills, roomier rows
-         table: {x: 16.61, y: 64.68, w: 221.11, h: 0, pitch: 41, fill: 43, head: 25, first: 64.68 + 25 + 21.3,
+         // no PTS AG column on mobile; smaller year pills, tight rows
+         table: {x: 16.61, y: 64.68, w: 221.11, h: 0, pitch: 30, head: 25, first: 64.68 + 25 + 15.8,
                  pill: [31, 13.6, 5.8],
                  col: {yr: 44.6, w: 85, dash: 94, l: 105, po: 140.5, avg: 179.5, fin: 217.5}, fs: {w: 12.4, avg: 9.13}},
          view: null}
@@ -1870,6 +1870,13 @@ function drawHistory(root, p, mobile){
   q.seasons = (p.seasons || []).filter(function(s){ return !s.in_progress; });
   p = q;
   var L = mobile ? HLAY.mob : HLAY.desk, seasons = p.seasons;
+  var sel = seasons.filter(function(q){ return q.season === HIST.sel; })[0];
+  if (!sel) {
+    // ALL view: as tall as this manager's seasons, no empty space under the last one
+    // (never taller than the season view; more seasons than that scroll)
+    var T = L.table, fit = T.y + T.head + Math.max(seasons.length, 1) * T.pitch + (seasons.length ? 11 : 40);
+    if (fit < L.end) { L = Object.create(L); L.table = Object.create(T); L.table.h = fit - T.y; L.end = fit; }
+  }
   var GAP = 16.5, H = L.end + GAP, R = 10.8 + GAP;
   var svg = el("svg", {viewBox: "0 0 " + L.w + " " + H, role: "img", "aria-label": (p.name || "") + " season history"}, root);
   panel(svg, 0, 0, L.w, H, R);
@@ -2040,7 +2047,7 @@ function drawPlayoffs(root, p, mobile){
   var rec2 = (po.wins || 0) + "-" + (po.losses || 0);
   var ref = function(r){ return r ? r.season + " VS " + r.opponent_name : ""; };
   var lab7 = {"font-size": 7.27}, subF = {"font-size": 6.2, fill: "#a2a0a0"};
-  var medals = [["1ST", "#f2b705", tr.first], ["2ND", "#e2e2e2", tr.second], ["3RD", "#cd905e", tr.third]];
+  var medals = [["1ST", "#f2b705", tr.first], ["2ND", "#bababa", tr.second], ["3RD", "#c08457", tr.third]];
   function box(g, x, y, w, label, num){              // label over a rule, the number below
     card(g, x, y, w, 73.08, 10.8);
     txt(g, "lab", x + w / 2, y + 12.72, "m", label, lab7);
@@ -2119,9 +2126,9 @@ function drawPlayoffs(root, p, mobile){
 // ---------------------------------------------------------------------------
 var VS = {sel: null, mode: {}};      // mode: opponent -> "all" | "last10" | "playoffs"
 var VS_EQ = "<g><circle cx=\"6.84\" cy=\"6.84\" r=\"6.84\" style=\"fill:#e1e1e1;\"/><line x1=\"9.81\" y1=\"5\" x2=\"3.88\" y2=\"5\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:1.77px;\"/><line x1=\"9.81\" y1=\"8.69\" x2=\"3.88\" y2=\"8.69\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:1.77px;\"/></g>";                                     // Michael's equal icon (13.69 box)
-var VS_G = "#8aebc1", VS_R = "#ed402e", VS_GOLD = "#f2b705";   // the plus / minus icon colors (fills)
+var VS_G = "#8aebc1", VS_R = "#ff697b", VS_GOLD = "#f2b705";   // the plus / minus icon colors (fills)
 var VS_GT = "#2eb57b";                                           // green for text: the mint is too light on white
-var VS_ICON = {"plus": "<g><circle cx=\"7.71\" cy=\"7.71\" r=\"7.71\" style=\"fill:#8aebc1;\"/><line x1=\"7.71\" y1=\"4.37\" x2=\"7.71\" y2=\"11.05\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:2px;\"/><line x1=\"11.05\" y1=\"7.71\" x2=\"4.37\" y2=\"7.71\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:2px;\"/></g>", "minus": "<g><circle cx=\"7.71\" cy=\"7.71\" r=\"7.71\" style=\"fill:#ed402e;\"/><line x1=\"11.05\" y1=\"7.71\" x2=\"4.37\" y2=\"7.71\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:2px;\"/></g>"};
+var VS_ICON = {"plus": "<g><circle cx=\"7.71\" cy=\"7.71\" r=\"7.71\" style=\"fill:#8aebc1;\"/><line x1=\"7.71\" y1=\"4.37\" x2=\"7.71\" y2=\"11.05\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:2px;\"/><line x1=\"11.05\" y1=\"7.71\" x2=\"4.37\" y2=\"7.71\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:2px;\"/></g>", "minus": "<g><circle cx=\"7.71\" cy=\"7.71\" r=\"7.71\" style=\"fill:#ff697b;\"/><line x1=\"11.05\" y1=\"7.71\" x2=\"4.37\" y2=\"7.71\" style=\"fill:none; stroke:#000; stroke-linecap:round; stroke-miterlimit:10; stroke-width:2px;\"/></g>"};
 STY.vsn  = {size: 7.2,  fill: "#333",    ls: 0.3};              // names
 STY.vsr  = {size: 9.4,  fill: "#333",    ls: 0.2, sx: 0.9};     // 17-12 on a button
 STY.vsl  = {size: 6.4,  fill: "#333",    ls: 0.35};             // box labels
@@ -2129,7 +2136,7 @@ var VS_BH = 56, VS_BH_M = 64;   // desktop / mobile box height                  
 STY.vsb  = {size: 14.5, fill: "#333",    ls: 0.2, sx: 0.87};    // bento numbers
 STY.vsg  = {size: 7.6,  fill: "#333",    ls: 0.15, sx: 0.92};   // game rows
 function avatar(g, who, cx, cy, r){
-  var im = el("image", {href: "avatars/" + who + ".svg", x: cx - r, y: cy - r, width: 2 * r, height: 2 * r}, g);
+  var im = el("image", {href: D + "avatars/" + who + ".svg", x: cx - r, y: cy - r, width: 2 * r, height: 2 * r}, g);
   // no round avatar yet (Cam, Chipper): the profile art, cropped to a circle
   im.addEventListener("error", function(){
     var id = "avc" + Math.random().toString(36).slice(2, 8), cp = el("clipPath", {id: id}, g);
