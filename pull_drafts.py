@@ -13,7 +13,7 @@ Writes docs/history/drafts.json:
         {"pick": 1, "round": 1, "manager": "schilling", "player": "Adrian Peterson",
          "pos": "RB", "nfl": "MIN", "pts": 211.4, "cost": null, "star": false}, ...]}]}
 
-star = the season's top scorer at his position (QB/RB/WR/TE) over weeks 1-17 (the MEDALS
+star = the season's top scorer at his position (QB/RB/WR/TE) over the league's fantasy weeks (the MEDALS
 tab). medalists = those four per season. --medalists redoes just the stars.
 
 pts = the player's fantasy points that whole season in this league's scoring (who it
@@ -125,28 +125,25 @@ def parse_players(lg):
     return info
 
 
-def medalists(key, season, token):
-    """each position's top scorer over fantasy weeks 1-17 (never week 18) - the MEDALS tab.
-    Through 2020 the NFL season ended at week 17, so the season total is that; from 2021
-    the top few by season total have their weeks 1-17 added up."""
+def medalists(key, last_week, token):
+    """each position's top scorer over the league's fantasy weeks (1 to the season's last
+    fantasy week: 16 through 2020, 17 from 2021; never the NFL weeks after) - the MEDALS
+    tab. The top eight by season total at each position have those weeks added up."""
     cand = {}
     for pos in ("QB", "RB", "WR", "TE"):
-        lg = league(get("league/%s/players;position=%s;sort=PTS;sort_type=season;count=6/stats" % (key, pos), token, tries=2))
+        lg = league(get("league/%s/players;position=%s;sort=PTS;sort_type=season;count=8/stats" % (key, pos), token, tries=2))
         for k, v in (parse_players(lg) if lg else {}).items():
             cand[k] = dict(v, pos=pos, wk=0.0)
     if not cand:
         return {}
-    if season >= 2021:
+    if True:
         keys = list(cand)
-        for w in range(1, 18):
+        for w in range(1, last_week + 1):
             for i in range(0, len(keys), 25):
                 lg = league(get("league/%s/players;player_keys=%s/stats;type=week;week=%d" % (key, ",".join(keys[i:i + 25]), w), token, tries=2))
                 for k, v in (parse_players(lg) if lg else {}).items():
                     if k in cand:
                         cand[k]["wk"] += v.get("pts") or 0
-    else:
-        for v in cand.values():
-            v["wk"] = v.get("pts") or 0
     out = {}
     for k, v in cand.items():
         if v["pos"] not in out or v["wk"] > out[v["pos"]]["pts"]:
@@ -171,7 +168,7 @@ def main():
             h = have.get(s["season"])
             if not h or not s.get("finished"):
                 continue
-            med = medalists(s["league_key"], s["season"], token)
+            med = medalists(s["league_key"], s.get("end_week") or 16, token)
             h["medalists"] = med
             names = {m["player"] for m in med.values()}
             for r in h["picks"]:
@@ -192,7 +189,7 @@ def main():
         mgr = {t["team_key"]: t.get("manager") for t in s.get("teams", [])}
         picks = draft_picks(s["league_key"], token)
         info = player_info(s["league_key"], [p["player_key"] for p in picks], token) if picks else {}
-        med = medalists(s["league_key"], s["season"], token) if picks and s.get("finished") else {}
+        med = medalists(s["league_key"], s.get("end_week") or 16, token) if picks and s.get("finished") else {}
         top = {m["key"] for m in med.values()}
         rows = []
         for p in picks:
