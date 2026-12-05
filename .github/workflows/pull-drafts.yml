@@ -26,6 +26,10 @@ on:
         description: 'Only redo each pick''s NFL team that season (nflverse)'
         type: boolean
         default: false
+      weekly:
+        description: 'Pull weekly league points for draft value (new finished seasons; with "all", every season)'
+        type: boolean
+        default: false
 
 concurrency:
   group: pull-drafts
@@ -34,7 +38,7 @@ concurrency:
 jobs:
   drafts:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,13 +60,14 @@ jobs:
           if [ "${{ inputs.all }}" = "true" ]; then ARGS="$ARGS --all"; fi
           if [ "${{ inputs.medalists }}" = "true" ]; then ARGS="$ARGS --medalists"; fi
           if [ "${{ inputs.teams }}" = "true" ]; then ARGS="$ARGS --teams"; fi
+          if [ "${{ inputs.weekly }}" = "true" ]; then ARGS="$ARGS --weekly"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python pull_drafts.py $ARGS
       - name: Commit
-        if: ${{ inputs.dry_run == false }}
+        if: ${{ always() && inputs.dry_run == false }}
         run: |
-          FILES="docs/history/drafts.json"
-          for f in $FILES; do if [ -e "$f" ]; then git add "$f"; fi; done
+          git add docs/history/drafts.json
+          if [ -d docs/history/weekly ]; then git add docs/history/weekly; fi
           if git diff --cached --quiet; then
             echo "No change."; exit 0
           fi

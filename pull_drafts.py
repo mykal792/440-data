@@ -152,6 +152,57 @@ def medalists(key, last_week, token):
     return out
 
 
+WEEKLY = REPO / "docs" / "history" / "weekly"     # <season>.json: league points by week, for draft_value.py
+POOL = {"QB": 30, "RB": 60, "WR": 60, "TE": 30, "K": 20, "DEF": 20}   # top N by season points at each position
+
+
+def weekly_points(s, token):
+    """every drafted player + the top players at each position (enough to find the replacement level):
+    this league's points for each fantasy week 1..end_week -> docs/history/weekly/<season>.json
+        {"season": 2021, "end_week": 17, "players": {"30121": {"name": .., "pos": "RB", "pts": [w1, w2, ..]}}}
+    keyed by the Yahoo player id (the number after .p.), which nflverse's rosters carry as yahoo_id"""
+    key, last = s["league_key"], s.get("end_week") or 16
+    cand = {}
+    for p in draft_picks(key, token):
+        cand[p["player_key"]] = None
+    for pos, n in POOL.items():
+        for start in range(0, n, 25):
+            lg = league(get("league/%s/players;position=%s;sort=PTS;sort_type=season;start=%d;count=%d/stats"
+                            % (key, pos, start, min(25, n - start)), token, tries=3))
+            for k in (parse_players(lg) if lg else {}):
+                cand[k] = None
+    keys = list(cand)
+    players = {}
+    for i in range(0, len(keys), 25):
+        lg = league(get("league/%s/players;player_keys=%s" % (key, ",".join(keys[i:i + 25])), token, tries=3))
+        for k, v in (parse_players(lg) if lg else {}).items():
+            players[k] = {"name": v["player"], "pos": (v["pos"] or "").split(",")[0], "pts": [None] * last}
+    for w in range(1, last + 1):
+        for i in range(0, len(keys), 25):
+            chunk = keys[i:i + 25]
+            lg = league(get("league/%s/players;player_keys=%s/stats;type=week;week=%d" % (key, ",".join(chunk), w), token, tries=3))
+            got = parse_players(lg) if lg else player_info_small_week(key, chunk, w, token)
+            for k, v in got.items():
+                if k in players:
+                    players[k]["pts"][w - 1] = v.get("pts") or 0
+        print("  %d week %d" % (s["season"], w))
+    out = {"season": s["season"], "end_week": last,
+           "players": {k.split(".p.")[-1]: v for k, v in players.items()}}
+    WEEKLY.mkdir(parents=True, exist_ok=True)
+    (WEEKLY / ("%d.json" % s["season"])).write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    miss = sum(1 for v in players.values() if None in v["pts"])
+    print("%d: %d players, weeks 1-%d%s" % (s["season"], len(players), last, (", %d with a gap" % miss) if miss else ""))
+
+
+def player_info_small_week(key, keys, w, token):
+    out = {}
+    for j in range(0, len(keys), 5):
+        lg = league(get("league/%s/players;player_keys=%s/stats;type=week;week=%d" % (key, ",".join(keys[j:j + 5]), w), token, tries=2))
+        if lg:
+            out.update(parse_players(lg))
+    return out
+
+
 def apply_overrides(season, med):
     """swap in the commish's medalist where the MEDALS tab differs from the computed one"""
     for pos, name in (load(OVERRIDES, {}).get(str(season)) or {}).items():
@@ -198,12 +249,21 @@ def main():
     ap.add_argument("--all", action="store_true", help="pull every season again")
     ap.add_argument("--medalists", action="store_true", help="only redo the medalist stars of the seasons in the file")
     ap.add_argument("--teams", action="store_true", help="only redo each pick's NFL team that season (nflverse)")
+    ap.add_argument("--weekly", action="store_true", help="pull each finished season's weekly league points (draft value)")
     args = ap.parse_args()
 
     seasons = load(SEASONS, {}).get("seasons", [])
     have = {s["season"]: s for s in load(OUT, {}).get("seasons", [])} if not args.all else {}
     # a season's draft is final once its picks are in; the live season is re-pulled
     # until it has picks
+    if args.weekly:
+        token = yc.get_token()
+        for s in seasons:
+            if not s.get("finished") or ((WEEKLY / ("%d.json" % s["season"])).exists() and not args.all):
+                continue
+            weekly_points(s, token)
+            token = yc.get_token()      # refresh: a full pull runs long
+        return
     if args.teams:
         for k in sorted(have):
             try:
