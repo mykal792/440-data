@@ -11,7 +11,9 @@ Writes docs/history/drafts.json:
 
     {"updated": "...", "seasons": [{"season": 2013, "picks": [
         {"pick": 1, "round": 1, "manager": "schilling", "player": "Adrian Peterson",
-         "pos": "RB", "nfl": "MIN", "pts": 211.4, "cost": null}, ...]}]}
+         "pos": "RB", "nfl": "MIN", "pts": 211.4, "cost": null, "star": false}, ...]}]}
+
+star = the season's top scorer at his position (QB/RB/WR/TE) in this league.
 
 pts = the player's fantasy points that whole season in this league's scoring (who it
 was a good pick for). A finished season's draft never changes, so seasons already in
@@ -42,13 +44,29 @@ def load(path, default=None):
         return default
 
 
+def get(path, token, tries=3):
+    """Yahoo GET with retries; None when Yahoo keeps failing (it 500s now and then)"""
+    import time
+    import requests
+    for i in range(tries):
+        try:
+            r = requests.get(yc.API + path + "?format=json", headers={"Authorization": "Bearer " + token}, timeout=30)
+            if r.status_code == 200:
+                return r.json()
+            print("  Yahoo %s for %s (try %d)" % (r.status_code, path[:90], i + 1))
+        except Exception as e:
+            print("  %s for %s (try %d)" % (e, path[:90], i + 1))
+        time.sleep(2 + 3 * i)
+    return None
+
+
 def league(payload):
     lg = (payload or {}).get("fantasy_content", {}).get("league")
     return lg if isinstance(lg, list) else []
 
 
 def draft_picks(key, token):
-    lg = league(yc.fetch("league/%s/draftresults" % key, token))
+    lg = league(get("league/%s/draftresults" % key, token))
     dr = yc.find_key(lg[1:], "draft_results") or {}
     out = []
     for item in yc.numbered(dr):
@@ -65,7 +83,31 @@ def player_info(key, pkeys, token):
     info = {}
     for i in range(0, len(pkeys), 25):
         chunk = pkeys[i:i + 25]
-        lg = league(yc.fetch("league/%s/players;player_keys=%s/stats" % (key, ",".join(chunk)), token))
+        lg = league(get("league/%s/players;player_keys=%s/stats" % (key, ",".join(chunk)), token))
+        if not lg:                                 # one bad player can 500 a batch: go in fives,
+            for j in range(0, len(chunk), 5):      # then one by one, then names without points
+                info.update(player_info_small(key, chunk[j:j + 5], token))
+            continue
+        info.update(parse_players(lg))
+    return info
+
+
+def player_info_small(key, keys, token):
+    lg = league(get("league/%s/players;player_keys=%s/stats" % (key, ",".join(keys)), token, tries=2))
+    if lg:
+        return parse_players(lg)
+    if len(keys) > 1:
+        out = {}
+        for k in keys:
+            out.update(player_info_small(key, [k], token))
+        return out
+    lg = league(get("league/%s/players;player_keys=%s" % (key, keys[0]), token, tries=2))
+    return parse_players(lg) if lg else {}
+
+
+def parse_players(lg):
+    info = {}
+    if True:
         for pw in yc.numbered(yc.find_key(lg[1:], "players") or {}):
             p = pw.get("player")
             if not p:
@@ -80,6 +122,18 @@ def player_info(key, pkeys, token):
                 "pts": round(yc.fnum(pts.get("total")), 2) if pts else None,
             }
     return info
+
+
+def top_scorers(key, token):
+    """the season's top scorer at each position in this league (the medalist star)"""
+    top = {}
+    for pos in ("QB", "RB", "WR", "TE"):
+        lg = league(get("league/%s/players;position=%s;sort=PTS;sort_type=season;count=1" % (key, pos), token, tries=2))
+        for pw in yc.numbered(yc.find_key((lg or [None])[1:], "players") or {}):
+            p = pw.get("player")
+            if p:
+                top[pos] = yc.merge_meta(p[0] if isinstance(p[0], list) else p).get("player_key")
+    return top
 
 
 def main():
@@ -102,12 +156,13 @@ def main():
         mgr = {t["team_key"]: t.get("manager") for t in s.get("teams", [])}
         picks = draft_picks(s["league_key"], token)
         info = player_info(s["league_key"], [p["player_key"] for p in picks], token) if picks else {}
+        top = set(top_scorers(s["league_key"], token).values()) if picks and s.get("finished") else set()
         rows = []
         for p in picks:
             i = info.get(p["player_key"], {})
             rows.append({"pick": p["pick"], "round": p["round"], "manager": mgr.get(p["team_key"]),
                          "player": i.get("player", ""), "pos": i.get("pos", ""), "nfl": i.get("nfl", ""),
-                         "pts": i.get("pts"), "cost": p["cost"]})
+                         "pts": i.get("pts"), "cost": p["cost"], "star": p["player_key"] in top})
         have[s["season"]] = {"season": s["season"], "picks": rows}
         unmatched = sum(1 for r in rows if not r["manager"])
         print("%d: %d picks, %d rounds%s. First: %s" % (
