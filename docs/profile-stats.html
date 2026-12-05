@@ -2172,7 +2172,7 @@ function gameTag(x){ return x.champ ? "CHAMP" : x.type === "playoff" ? poRound(x
 // page drew its own buttons there.
 // phones: the pills start JP_M.top under the heading's rule with JP_M.gap between rows,
 // and the panel ends one side margin under the last row (so the foot matches the sides)
-var JP_M = {head: 20.5, top: 13.5, gap: 9.5, h: 17, foot: 24};   // head: box foot -> heading rule; foot: last row -> panel foot (clears the rounded corners)
+var JP_M = {head: 27.89, top: 13.5, gap: 9.5, h: 17, foot: 16.61};   // head: box foot -> heading rule; foot: last row -> panel foot (= the side margin, GRID.m.L)
 function jpFootM(n){ var rows = Math.ceil(n / (n > 10 ? 3 : 2)); return JP_M.head + JP_M.top + rows * JP_M.h + (rows - 1) * JP_M.gap + JP_M.foot; }
 function jumpPills(g, X, CW, jy, mobile, me){
   var M = window.S4_MEMBERS; if (!M || !M.length) return;
