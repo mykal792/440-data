@@ -159,17 +159,61 @@ def apply_overrides(season, med):
     return med
 
 
+def season_teams(rows, season):
+    """the NFL team each pick played for that season (Yahoo only knows a player's team today):
+    nflverse weekly stats, the first week he played; a defence by its name that year"""
+    import nflverse_lines as nv
+    first = {}
+    for r in nv.fetch_csv("stats_player/stats_player_week_%d.csv" % season):
+        if r.get("season_type", "REG") != "REG":
+            continue
+        nm, wk = nv.norm(r.get("player_display_name") or r.get("player_name")), int(r["week"])
+        if nm and (nm not in first or wk < first[nm][0]):
+            first[nm] = (wk, r.get("team") or r.get("recent_team") or "")
+    codes = {r["team"] for r in nv.fetch_csv("stats_team/stats_team_week_%d.csv" % season)}
+    def show(c):                            # nflverse uses today's codes; the league knew the old ones
+        if c in ("LA", "LAR", "STL"):
+            return "STL" if season <= 2015 else "LAR"
+        if c in ("LAC", "SD"):
+            return "SD" if season <= 2016 else "LAC"
+        if c in ("LV", "OAK"):
+            return "OAK" if season <= 2019 else "LV"
+        return c
+    fixed = 0
+    for r in rows:
+        if r["pos"] in ("DEF", "DST"):
+            opts = nv.TEAMS.get(str(r["player"]).upper(), [])
+            hit = [c for c in opts if c in codes]
+            team = hit[0] if hit else None
+        else:
+            team = (first.get(nv.norm(nv.ALIAS.get(r["player"].upper(), r["player"]))) or (0, None))[1]
+        if team and show(team) != r["nfl"]:
+            r["nfl"] = show(team); fixed += 1
+    return fixed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--all", action="store_true", help="pull every season again")
     ap.add_argument("--medalists", action="store_true", help="only redo the medalist stars of the seasons in the file")
+    ap.add_argument("--teams", action="store_true", help="only redo each pick's NFL team that season (nflverse)")
     args = ap.parse_args()
 
     seasons = load(SEASONS, {}).get("seasons", [])
     have = {s["season"]: s for s in load(OUT, {}).get("seasons", [])} if not args.all else {}
     # a season's draft is final once its picks are in; the live season is re-pulled
     # until it has picks
+    if args.teams:
+        for k in sorted(have):
+            try:
+                print("%d: %d teams changed" % (k, season_teams(have[k]["picks"], k)))
+            except Exception as e:
+                print("%d: teams skipped (%s)" % (k, e))
+        if not args.dry_run:
+            OUT.write_text(json.dumps({"updated": yc.now_iso(), "seasons": [have[k] for k in sorted(have)]}, separators=(",", ":")) + "\n")
+            print("Wrote %s" % OUT)
+        return
     if args.medalists:
         token = yc.get_token()
         for s in seasons:
@@ -206,6 +250,10 @@ def main():
             rows.append({"pick": p["pick"], "round": p["round"], "manager": mgr.get(p["team_key"]),
                          "player": i.get("player", ""), "pos": i.get("pos", ""), "nfl": i.get("nfl", ""),
                          "pts": i.get("pts"), "cost": p["cost"], "star": p["player_key"] in top or i.get("player") in top_names})
+        try:
+            season_teams(rows, s["season"])
+        except Exception as e:
+            print("  teams from nflverse skipped (%s)" % e)
         have[s["season"]] = {"season": s["season"], "medalists": med, "picks": rows}
         unmatched = sum(1 for r in rows if not r["manager"])
         print("%d: %d picks, %d rounds%s. First: %s" % (
