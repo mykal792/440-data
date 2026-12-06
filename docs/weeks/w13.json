@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T23:50:32Z",
+  "updated": "2026-12-06T23:55:24Z",
   "matchups": [
     {
       "home": {
@@ -13,7 +13,7 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 64.28,
+        "score": 66.28,
         "projected": 125.3
       }
     },
@@ -27,7 +27,7 @@
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 73.86,
+        "score": 75.86,
         "projected": 106.47
       }
     },
@@ -35,7 +35,7 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 65.6,
+        "score": 66.2,
         "projected": 110.59
       },
       "away": {
@@ -69,7 +69,7 @@
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 61.1,
+        "score": 59.1,
         "projected": 120.96
       }
     }
@@ -84,17 +84,17 @@
       "leaders": [
         {
           "rank": 1,
-          "manager": "SCOTTY",
-          "face": "scotty",
-          "value": "14.00",
-          "detail": "Eagles"
-        },
-        {
-          "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
           "value": "13.00",
           "detail": "Packers"
+        },
+        {
+          "rank": 2,
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "12.00",
+          "detail": "Eagles"
         },
         {
           "rank": 3,
@@ -313,6 +313,32 @@
       ]
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 22.68,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 172
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 58
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
@@ -386,32 +412,6 @@
         },
         {
           "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 20.68,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 162
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 42
-        },
-        {
-          "stat": "TD",
-          "value": 2
-        },
-        {
-          "stat": "INT",
           "value": 1
         }
       ]
@@ -693,15 +693,6 @@
       ]
     },
     {
-      "name": "Eagles",
-      "position": "DEF",
-      "team": "Phi",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 14.0,
-      "stats": []
-    },
-    {
       "name": "George Kittle",
       "position": "TE",
       "team": "SF",
@@ -793,6 +784,15 @@
           "value": 6
         }
       ]
+    },
+    {
+      "name": "Eagles",
+      "position": "DEF",
+      "team": "Phi",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 12.0,
+      "stats": []
     },
     {
       "name": "Trey McBride",
@@ -1212,25 +1212,16 @@
       ]
     },
     {
-      "name": "Bengals",
-      "position": "DEF",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 5.0,
-      "stats": []
-    },
-    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 4.9,
+      "points": 5.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 35
+          "value": 41
         },
         {
           "stat": "REC YD",
@@ -1241,6 +1232,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Bengals",
+      "position": "DEF",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 5.0,
+      "stats": []
     },
     {
       "name": "Travis Kelce",
@@ -1347,6 +1347,24 @@
         {
           "stat": "RUSH YD",
           "value": 35
+        }
+      ]
+    },
+    {
+      "name": "Greg Dulcich",
+      "position": "TE",
+      "team": "Mia",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 3.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 20
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -1499,24 +1517,6 @@
         {
           "stat": "REC YD",
           "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Greg Dulcich",
-      "position": "TE",
-      "team": "Mia",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 1.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 5
         },
         {
           "stat": "REC",
