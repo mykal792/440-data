@@ -1,33 +1,33 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T20:25:27Z",
+  "updated": "2026-12-06T20:30:45Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 71.06,
-        "projected": 120.84
+        "score": 73.1,
+        "projected": 120.85
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
         "score": 23.6,
-        "projected": 124.9
+        "projected": 125.1
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 45.3,
-        "projected": 120.44
+        "score": 45.1,
+        "projected": 120.45
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 66.3,
+        "score": 69.6,
         "projected": 106.47
       }
     },
@@ -35,27 +35,27 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 48.0,
-        "projected": 87.97
+        "score": 49.3,
+        "projected": 88.05
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 32.32,
-        "projected": 118.98
+        "score": 35.34,
+        "projected": 119.0
       }
     },
     {
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 56.32,
-        "projected": 115.62
+        "score": 58.72,
+        "projected": 115.61
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 52.4,
+        "score": 52.7,
         "projected": 124.03
       }
     },
@@ -63,14 +63,14 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 51.16,
-        "projected": 109.22
+        "score": 50.24,
+        "projected": 109.23
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
         "score": 26.4,
-        "projected": 120.81
+        "projected": 120.82
       }
     }
   ],
@@ -90,14 +90,14 @@
           "detail": "Buccaneers"
         },
         {
-          "rank": 1,
+          "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "10.00",
+          "value": "8.00",
           "detail": "Packers"
         },
         {
-          "rank": 2,
+          "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "7.00",
@@ -115,21 +115,21 @@
           "rank": 1,
           "manager": "SCHILLING",
           "face": "schilling",
-          "value": "71.06",
+          "value": "73.10",
           "detail": "3 to play"
         },
         {
           "rank": 2,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "66.30",
-          "detail": "2 to play"
+          "value": "69.60",
+          "detail": "1 to play"
         },
         {
           "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "56.32",
+          "value": "58.72",
           "detail": "5 to play"
         }
       ]
@@ -164,11 +164,11 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 26.76,
+      "points": 27.84,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 189
+          "value": 216
         },
         {
           "stat": "RUSH YD",
@@ -226,11 +226,11 @@
       "team": "Det",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 20.9,
+      "points": 20.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 33
+          "value": 31
         },
         {
           "stat": "REC YD",
@@ -239,6 +239,32 @@
         {
           "stat": "REC",
           "value": 5
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 18.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 63
+        },
+        {
+          "stat": "REC YD",
+          "value": 39
+        },
+        {
+          "stat": "REC",
+          "value": 4
         },
         {
           "stat": "TD",
@@ -273,24 +299,42 @@
       ]
     },
     {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 16.4,
+      "name": "Jared Goff",
+      "position": "QB",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 16.64,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 63
+          "stat": "PASS YD",
+          "value": 241
         },
         {
+          "stat": "RUSH YD",
+          "value": 10
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Rome Odunze",
+      "position": "WR",
+      "team": "Chi",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 16.5,
+      "stats": [
+        {
           "stat": "REC YD",
-          "value": 26
+          "value": 85
         },
         {
           "stat": "REC",
-          "value": 3
+          "value": 4
         },
         {
           "stat": "TD",
@@ -317,28 +361,6 @@
         {
           "stat": "REC",
           "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jared Goff",
-      "position": "QB",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 15.52,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 213
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 10
         },
         {
           "stat": "TD",
@@ -397,28 +419,6 @@
         {
           "stat": "REC YD",
           "value": 69
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Rome Odunze",
-      "position": "WR",
-      "team": "Chi",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 14.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 66
         },
         {
           "stat": "REC",
@@ -514,6 +514,20 @@
       "stats": []
     },
     {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 10.6,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 265
+        }
+      ]
+    },
+    {
       "name": "Devin Singletary",
       "position": "RB",
       "team": "NYG",
@@ -540,20 +554,6 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 10.36,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 259
-        }
-      ]
-    },
-    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -563,25 +563,16 @@
       "stats": []
     },
     {
-      "name": "Packers",
-      "position": "DEF",
-      "team": "GB",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 10.0,
-      "stats": []
-    },
-    {
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 9.3,
+      "points": 9.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 86
+          "value": 89
         },
         {
           "stat": "REC YD",
@@ -626,6 +617,37 @@
         {
           "stat": "REC",
           "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Packers",
+      "position": "DEF",
+      "team": "GB",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 8.0,
+      "stats": []
+    },
+    {
+      "name": "Chase Brown",
+      "position": "RB",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 7.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 26
+        },
+        {
+          "stat": "REC YD",
+          "value": 34
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -737,28 +759,6 @@
       ]
     },
     {
-      "name": "Chase Brown",
-      "position": "RB",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 6.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 13
-        },
-        {
-          "stat": "REC YD",
-          "value": 34
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
       "name": "Bijan Robinson",
       "position": "RB",
       "team": "Atl",
@@ -773,6 +773,24 @@
         {
           "stat": "REC YD",
           "value": 22
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Mike Evans",
+      "position": "WR",
+      "team": "SF",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 5.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 42
         },
         {
           "stat": "REC",
@@ -884,24 +902,6 @@
       ]
     },
     {
-      "name": "Mike Evans",
-      "position": "WR",
-      "team": "SF",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 3.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 28
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Sam LaPorta",
       "position": "TE",
       "team": "Det",
@@ -934,6 +934,24 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Jameson Williams",
+      "position": "WR",
+      "team": "Det",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 3.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 28
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -1132,15 +1150,6 @@
       "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jameson Williams",
-      "position": "WR",
-      "team": "Det",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
       "points": 0.0,
       "stats": []
     },
