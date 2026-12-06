@@ -1,13 +1,13 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T19:20:27Z",
+  "updated": "2026-12-06T19:25:25Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 35.5,
+        "score": 38.56,
         "projected": 120.84
       },
       "away": {
@@ -21,13 +21,13 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 20.5,
+        "score": 19.4,
         "projected": 120.46
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 66.18,
+        "score": 66.46,
         "projected": 106.47
       }
     },
@@ -35,13 +35,13 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 42.0,
+        "score": 43.4,
         "projected": 110.53
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 22.06,
+        "score": 22.46,
         "projected": 118.98
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 18.22,
+        "score": 17.26,
         "projected": 115.63
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 28.3,
+        "score": 29.5,
         "projected": 124.02
       }
     },
@@ -63,7 +63,7 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 40.82,
+        "score": 43.32,
         "projected": 109.22
       },
       "away": {
@@ -115,21 +115,21 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "66.18",
+          "value": "66.46",
           "detail": "2 to play"
         },
         {
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "42.00",
+          "value": "43.40",
           "detail": "4 to play"
         },
         {
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "40.82",
+          "value": "43.32",
           "detail": "5 to play"
         }
       ]
@@ -164,15 +164,15 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 18.12,
+      "points": 19.12,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 128
+          "value": 148
         },
         {
           "stat": "RUSH YD",
-          "value": 10
+          "value": 12
         },
         {
           "stat": "TD",
@@ -260,11 +260,11 @@
       "team": "Jax",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 12.68,
+      "points": 12.96,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 52
+          "value": 59
         },
         {
           "stat": "RUSH YD",
@@ -291,6 +291,32 @@
         {
           "stat": "REC",
           "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 11.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        },
+        {
+          "stat": "REC YD",
+          "value": 26
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
         }
       ]
     },
@@ -353,11 +379,11 @@
       "team": "Det",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 9.56,
+      "points": 9.96,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 89
+          "value": 99
         },
         {
           "stat": "TD",
@@ -366,42 +392,20 @@
       ]
     },
     {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 8.4,
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 8.6,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 8
-        },
-        {
           "stat": "REC YD",
-          "value": 6
+          "value": 16
         },
         {
           "stat": "REC",
           "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 8.12,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 53
         },
         {
           "stat": "TD",
@@ -428,28 +432,6 @@
       ]
     },
     {
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 7.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -468,6 +450,28 @@
       ]
     },
     {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 7.16,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 79
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Bengals",
       "position": "DEF",
       "team": "Cin",
@@ -477,16 +481,39 @@
       "stats": []
     },
     {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 6.56,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 164
+        }
+      ]
+    },
+    {
+      "name": "49ers",
+      "position": "DEF",
+      "team": "SF",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 6.0,
+      "stats": []
+    },
+    {
       "name": "Jahmyr Gibbs",
       "position": "RB",
       "team": "Det",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 6.8,
+      "points": 5.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 37
+          "value": 26
         },
         {
           "stat": "REC YD",
@@ -499,27 +526,26 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
+      "name": "Chase Brown",
+      "position": "RB",
       "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 6.2,
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 5.1,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 155
+          "stat": "RUSH YD",
+          "value": 13
+        },
+        {
+          "stat": "REC YD",
+          "value": 28
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
-    },
-    {
-      "name": "49ers",
-      "position": "DEF",
-      "team": "SF",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 6.0,
-      "stats": []
     },
     {
       "name": "Kyle Pitts Sr.",
@@ -634,24 +660,20 @@
       ]
     },
     {
-      "name": "Chase Brown",
-      "position": "RB",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 3.7,
+      "name": "Sam LaPorta",
+      "position": "TE",
+      "team": "Det",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 3.9,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 13
-        },
-        {
           "stat": "REC YD",
-          "value": 19
+          "value": 24
         },
         {
           "stat": "REC",
-          "value": 1
+          "value": 3
         }
       ]
     },
@@ -782,24 +804,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Sam LaPorta",
-      "position": "TE",
-      "team": "Det",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 2.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 14
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
