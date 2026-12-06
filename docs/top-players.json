@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T20:35:28Z",
+  "updated": "2026-12-06T20:40:41Z",
   "players": [
     {
       "name": "Carnell Tate",
@@ -75,15 +75,15 @@
       "team": "Cin",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 22.2,
+      "points": 24.0,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 152
+          "value": 165
         },
         {
           "stat": "REC",
-          "value": 10
+          "value": 11
         }
       ]
     },
@@ -258,6 +258,24 @@
       ]
     },
     {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 16.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 111
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        }
+      ]
+    },
+    {
       "name": "Christian Watson",
       "position": "WR",
       "team": "GB",
@@ -280,24 +298,6 @@
       ]
     },
     {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 14.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 103
-        },
-        {
-          "stat": "REC",
-          "value": 5
-        }
-      ]
-    },
-    {
       "name": "Blake Corum",
       "position": "RB",
       "team": "LAR",
@@ -316,6 +316,28 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 12.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 100
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -355,6 +377,20 @@
       ]
     },
     {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 11.28,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 282
+        }
+      ]
+    },
+    {
       "name": "Trevor Lawrence",
       "position": "QB",
       "team": "Jax",
@@ -377,20 +413,6 @@
         {
           "stat": "INT",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 10.76,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 269
         }
       ]
     },
@@ -421,28 +443,6 @@
       ]
     },
     {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 10.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 95
-        },
-        {
-          "stat": "REC YD",
-          "value": 2
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -450,6 +450,46 @@
       "manager_display": "HAYDEN",
       "points": 10.0,
       "stats": []
+    },
+    {
+      "name": "Bijan Robinson",
+      "position": "RB",
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 10.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 18
+        },
+        {
+          "stat": "REC YD",
+          "value": 57
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Drake London",
+      "position": "WR",
+      "team": "Atl",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 9.6,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 66
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        }
+      ]
     },
     {
       "name": "Amon-Ra St. Brown",
@@ -577,24 +617,6 @@
       ]
     },
     {
-      "name": "Drake London",
-      "position": "WR",
-      "team": "Atl",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 7.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 52
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
-    },
-    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -626,20 +648,16 @@
       ]
     },
     {
-      "name": "Bijan Robinson",
-      "position": "RB",
+      "name": "Kyle Pitts Sr.",
+      "position": "TE",
       "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 5.9,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 22
-        },
-        {
           "stat": "REC YD",
-          "value": 22
+          "value": 44
         },
         {
           "stat": "REC",
@@ -666,24 +684,6 @@
       ]
     },
     {
-      "name": "Kyle Pitts Sr.",
-      "position": "TE",
-      "team": "Atl",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 5.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 41
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Bengals",
       "position": "DEF",
       "team": "Cin",
@@ -691,6 +691,24 @@
       "manager_display": "GREG",
       "points": 5.0,
       "stats": []
+    },
+    {
+      "name": "Luther Burden III",
+      "position": "WR",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 4.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 29
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
     },
     {
       "name": "Travis Kelce",
@@ -752,24 +770,6 @@
         {
           "stat": "REC YD",
           "value": 32
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Luther Burden III",
-      "position": "WR",
-      "team": "Chi",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 4.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 26
         },
         {
           "stat": "REC",
