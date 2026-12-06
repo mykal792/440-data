@@ -31,6 +31,10 @@ OUT = REPO / "docs" / "records.json"
 PPR_FROM = 2018
 TOP = 10
 CURRENT = list(yc.MANAGER_KEYS)
+# Joining in 2027. The new site's record book lists them too ("standings12"); the Wix
+# record book keeps "standings" (the current ten). Cam has past seasons; Chipper starts at 0-0.
+# Once they're in yc.MANAGER_KEYS this list can go.
+NEXT = [m for m in ("cam", "chipper") if m not in CURRENT]
 
 
 def load(path, default=None):
@@ -226,7 +230,7 @@ def build():
     ]
 
     # ---------------------------------------------------------------- career (current ten)
-    car = {m: {"w": 0, "l": 0, "t": 0, "pf": 0.0, "pa": 0.0, "g": 0, "hs": 0, "t3": 0, "sos": 0.0} for m in CURRENT}
+    car = {m: {"w": 0, "l": 0, "t": 0, "pf": 0.0, "pa": 0.0, "g": 0, "hs": 0, "t3": 0, "sos": 0.0} for m in CURRENT + NEXT}
     for (y, m), L in line.items():
         if m not in car: continue
         c = car[m]
@@ -314,7 +318,7 @@ def build():
     ]
 
     # ---------------------------------------------------------------- playoffs
-    pc = {m: {"app": set(), "w": 0, "l": 0, "pf": 0.0, "pa": 0.0, "g": 0} for m in CURRENT}
+    pc = {m: {"app": set(), "w": 0, "l": 0, "pf": 0.0, "pa": 0.0, "g": 0} for m in CURRENT + NEXT}
     po_games = []
     for g in po:
         for me, opp in sides(g):
@@ -450,22 +454,24 @@ def build():
     ]
 
     # ---------------------------------------------------------------- standings (left nav)
-    standings = []
-    for m in CURRENT:
+    def stand(m):
         c, p = car[m], pc[m]
-        standings.append({"m": m, "w": c["w"], "l": c["l"], "t": c["t"], "pct": round(c["pct"], 3),
-                          "po_app": len(p["app"]), "po_w": p["w"], "po_l": p["l"],
-                          "medals": [sum(1 for s in finished for t in s["teams"] if t["manager"] == m and t["final_rank"] == k)
-                                     for k in (1, 2, 3)]})
-    standings.sort(key=lambda s: (-s["medals"][0], -s["pct"]))
+        return {"m": m, "w": c["w"], "l": c["l"], "t": c["t"], "pct": round(c["pct"], 3),
+                "po_app": len(p["app"]), "po_w": p["w"], "po_l": p["l"],
+                "medals": [sum(1 for s in finished for t in s["teams"] if t["manager"] == m and t["final_rank"] == k)
+                           for k in (1, 2, 3)]}
+    order = lambda s: (-s["medals"][0], -s["pct"], -(s["w"] + s["l"]))
+    standings = sorted((stand(m) for m in CURRENT), key=order)
+    standings12 = sorted((stand(m) for m in CURRENT + NEXT), key=order)
 
     dots = dot_pot(CURRENT, managers)
 
     last_week = max((g["week"] for g in reg if g["season"] == this_season), default=0)
     return {
         "season": this_season, "through": "%d WEEK %d" % (this_season, last_week),
-        "names": {m: yc.DISPLAY.get(m, m.upper()) for m in set(managers) | set(CURRENT)},
+        "names": {m: yc.DISPLAY.get(m, m.upper()) for m in set(managers) | set(CURRENT) | set(NEXT)},
         "standings": standings,
+        "standings12": standings12,
         "categories": [
             {"key": "game", "label": "SINGLE GAME", "records": single},
             {"key": "season", "label": "SEASON", "records": season},

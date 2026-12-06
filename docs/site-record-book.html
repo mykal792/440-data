@@ -34,9 +34,10 @@
 
   NEW SITE COPY (record-book.html stays as the Wix site shows it). Adds a WIDE
   desktop layout (a mouse and 1100px+ of room): 1 board unit = 2px, so the text
-  is normal web size instead of the scaled-up board. Row 1: standings | player
-  spotlight. Row 2: the records menu | the record | its box score, so a tapped
-  game shows beside the list. The column gaps line up between the rows.
+  is normal web size instead of the scaled-up board. A 7-column grid: standings
+  (4) | player spotlight (3); the records menu (2) | the record (5); the box score
+  full width with stat lines. Also (all sizes): 12 members (records.json
+  standings12: Cam + Chipper), and the box score only shows for records made of games.
 -->
 <style>
 @font-face{font-family:"Rotundo";src:url(data:font/woff2;base64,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) format("woff2")}
@@ -67,7 +68,7 @@ var K = {red: "#ed402e", orange: "#f4862c", mint: "#8aebc1", green: "#2eb57b", b
 var GRID = {d: {L: 17.5, R: 389, G: 9.5}, m: {L: 9.78, R: 244.55, G: 10.5}};     // phone L/R: 15px margin at 390px wide
 var RIBBON = "M222.73,217.6c1.12-.83.47-2.48-.97-2.48H29.8c-1.44,0-2.09,1.65-.97,2.48l12.98,9.64-12.98,9.64c-1.12.83-.47,2.48.97,2.48h191.96c1.44,0,2.09-1.65.97-2.48l-12.98-9.64,12.98-9.64Z";
 var RIB = {cx: 126.27, cy: 227.24, w: 194.9, h: 24.24};
-var NO_ROUND = {patrick: 1, steve: 1, chipper: 1};          // no docs/avatars/<name>.svg
+var NO_ROUND = {patrick: 1, steve: 1};          // no docs/avatars/<name>.svg
 
 var NS = "http://www.w3.org/2000/svg";
 function el(name, attrs, parent){
@@ -243,7 +244,7 @@ function header(g, x, y, w){
 var LAST_SLIDE = 0;
 function standings(g, x, y, w, S){
   var L = x + S.pad, Rr = x + w - S.pad, cols = S.cols(L, Rr);
-  var h = S.head + 10 * S.rh + S.pad * 0.6;
+  var h = S.head + D.standings.length * S.rh + S.pad * 0.6;
   rrect(g, x, y, w, h, 10.8, K.white);
   var hy = y + S.head * 0.62;
   Wx(g, L + 3, hy, "m", "#", S.hSize, C.sub, true);
@@ -307,8 +308,9 @@ function standings(g, x, y, w, S){
     avatar(rg, s.m, L + S.nameX - S.av - S.avGap, my, S.av);
     R(rg, L + S.nameX, my + S.txt * 0.36, "s", NAMES[s.m], S.txt, K.ink);
     var vg = slideG ? el("g", {style: "pointer-events:none"}, slideG) : rg;
+    var played = s.w + s.l + s.t > 0;                 // a new member with no games yet: dashes
     cols.forEach(function(c){
-      var v = c.get(s);
+      var v = played || c.medal ? c.get(s) : "—";
       if (c.medal) {
         el("circle", {cx: c.x - S.num * 0.5, cy: my, r: S.num * 0.3, fill: c.medal}, vg);
         Wx(vg, c.x + S.num * 0.05, my + S.num * 0.36, "s", "×" + v, S.num, K.ink, true);
@@ -472,9 +474,11 @@ function drawDesktop(svg){
   rrect(mcard, X, y, NW, mh, 10.8, K.white);
   var cat = D.categories[STATE.cat];
   recordView(body, RX, y, RW, bh, cat, cat.records[STATE.rec], SD.rec);
-  y += Math.max(bh, mh) + 19.86;
-  titledRule(body, X, q.R, y, "BOX SCORE"); y += 14.14;
-  y += boxScore(body, X, y, CW, SBOX.d);
+  y += Math.max(bh, mh);
+  if (pickedGame()) {                       // only for records made of games
+    y += 19.86; titledRule(body, X, q.R, y, "BOX SCORE"); y += 14.14;
+    y += boxScore(body, X, y, CW, SBOX.d);
+  }
   var H = y + q.L;
   el("rect", {x: 0, y: py, width: W, height: H - py, rx: 27.3, ry: 27.3, fill: "var(--panel)"}, panelG);
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -545,9 +549,11 @@ function drawPhone(svg){
     ag.addEventListener("click", function(){ STATE.menu = false; step(a[0]); });
   });
   Wx(body, W / 2, my + 2.1, "m", (idx + 1) + " OF " + recs.length, 5.8, K.ink, true);
-  y += 14 + 19.86;
-  titledRule(body, X, q.R, y, "BOX SCORE"); y += 14.14;
-  y += boxScore(body, X, y, CW, SBOX.m);
+  y += 14;
+  if (pickedGame()) {
+    y += 19.86; titledRule(body, X, q.R, y, "BOX SCORE"); y += 14.14;
+    y += boxScore(body, X, y, CW, SBOX.m);
+  }
   var H = y + q.L, pr = 10.8 + q.L;                    // phone: panel corners concentric with the cards (card radius + margin)
   el("rect", {x: 0, y: py, width: W, height: H - py, rx: pr, ry: pr, fill: "var(--panel)"}, panelG);
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -618,11 +624,13 @@ function spotlight(g, x, y, w, S){
     R(g, X(SP.title[0]), Y(SP.title[2]), "s", "SPOTLIGHT", SP.title[3] * k, K.ink, SP.title[3] * k * 0.03);
     fitLine(Wx(g, X(SP.hint[0]), Y(SP.hint[1]), "s", "Tap a name in the standings", SP.hint[3] * k, GRAYTXT, false), 222 * k, SP.hint[3] * k * 0.7);
     fitLine(Wx(g, X(SP.hint[0]), Y(SP.hint[2]), "s", "or a face to highlight his records", SP.hint[3] * k, GRAYTXT, false), 222 * k, SP.hint[3] * k * 0.7);
+    var per = D.standings.length > 10 ? 6 : 5, fr = per === 6 ? 33 : SP.faceR, pitch = per === 6 ? 91 : 110;
     D.standings.forEach(function(s, i){
-      var fg = el("g", {style: "cursor:pointer"}, g), cx = X(SP.faces[i % 5]), row = Math.floor(i / 5), cy = Y(SP.rows[row]);
-      avatar(fg, s.m, cx, cy, SP.faceR * k);
+      var fg = el("g", {style: "cursor:pointer"}, g), row = Math.floor(i / per);
+      var cx = per === 5 ? X(SP.faces[i]) : X(SP.faces[0] - 6 + (i % per) * pitch), cy = Y(SP.rows[row]);
+      avatar(fg, s.m, cx, cy, fr * k);
       var nm = R(fg, cx, Y(SP.faceName[row]), "m", NAMES[s.m], SP.faceNameSize * k, K.ink, SP.faceNameSize * k * 0.06);
-      fitLine(nm, 105 * k, SP.faceNameSize * k * 0.7);
+      fitLine(nm, (pitch - 5) * k, SP.faceNameSize * k * 0.7);
       fg.addEventListener("click", function(){ STATE.who = s.m; render(); });
     });
     return h;
@@ -654,9 +662,9 @@ function spotlightPhone(g, x, y, w, who){
     rrect(g, x, y, w, h, 10.8, K.white);
     R(g, L, y + 22, "s", "PLAYER SPOTLIGHT", 9.6, K.ink, 0.3);
     fitLine(Wx(g, L, y + 32.5, "s", "Tap a name in the standings or a face to highlight his records", 5.4, GRAYTXT, false, {"letter-spacing": 0.15}), Rr - L, 4.4);
-    var colW = (Rr - L) / 5, r = 14.5;
+    var per = D.standings.length % 6 === 0 ? 6 : 5, colW = (Rr - L) / per, r = per === 6 ? 12.5 : 14.5;
     D.standings.forEach(function(s, i){
-      var fg = el("g", {style: "cursor:pointer"}, g), cx = L + colW * (i % 5 + 0.5), row = Math.floor(i / 5), cy = y + 60 + row * 46;
+      var fg = el("g", {style: "cursor:pointer"}, g), cx = L + colW * (i % per + 0.5), row = Math.floor(i / per), cy = y + 60 + row * 46;
       avatar(fg, s.m, cx, cy, r);
       fitLine(R(fg, cx, cy + r + 7.6, "m", NAMES[s.m], 4.5, K.ink, 0.27), colW - 2, 3.4);
       fg.addEventListener("click", function(){ STATE.who = s.m; render(); });
@@ -726,7 +734,7 @@ function loadBox(id){
     .catch(function(){ BOX[id] = "missing"; render(); });
 }
 function boxScore(g, x, y, w, S){
-  rrect(g, x, y, w, S.h, 10.8, K.white);
+  var card = rrect(g, x, y, w, S.h, 10.8, K.white);
   var L = x + S.pad, Rr = x + w - S.pad, cx = x + w / 2, W0 = Rr - L, pick = pickedGame();
   function message(title, line){
     R(g, cx, y + S.h / 2 - 4, "m", title, 7.5, K.ink, 0.3);
@@ -764,7 +772,7 @@ function boxScore(g, x, y, w, S){
   }
   if (S.stats) {
     // Michael's Desktop_Box_Score_Header.svg, drawn in its own 534.01 x 168.41 units and scaled to the card
-    var s = W0 / 534.01, hy0 = y + S.pad + 5, X0 = L;
+    var s = Math.min(W0, S.hdrW || W0) / 534.01, hy0 = y + S.pad + 5, X0 = cx - 267 * s;
     function hx(v){ return X0 + v * s; } function hyy(v){ return hy0 + v * s; }
     [["a", 49.55], ["b", 366.08]].forEach(function(p){ boxAvatar(g, b[p[0]].manager, hx(p[1]), hyy(11.78), 118.38 * s); });
     R(g, hx(267), hyy(65.93), "m", String(b.season), 23 * s, K.ink, 0.15 * s);
@@ -806,7 +814,7 @@ function boxScore(g, x, y, w, S){
   }
 
   // the lineups
-  var top = y + S.head + 6, rows = Math.max(A.players.length, B.players.length), rh = Math.min(S.rh, (y + S.h - S.pad - top) / Math.max(rows, 1));
+  var top = y + S.head + 6, rows = Math.max(A.players.length, B.players.length), rh = S.fit ? S.rh : Math.min(S.rh, (y + S.h - S.pad - top) / Math.max(rows, 1));
   rrect(g, L - 4, top - 4, Rr - L + 8, rows * rh + 8, 8, "none", {stroke: C.div, "stroke-width": 1.2});
   // Yahoo only has stat lines from 2022 on: a game with none at all drops the stat columns and
   // gives the names the room (the phone never shows them)
@@ -836,6 +844,7 @@ function boxScore(g, x, y, w, S){
       }
     });
   }
+  if (S.fit) { var fh = top - y + rows * rh + 4 + S.pad; card.setAttribute("height", fh); return fh; }
   return S.h;
 }
 
@@ -855,71 +864,82 @@ function dragX(node, move, begin){
   node.addEventListener("pointerup", end); node.addEventListener("pointercancel", function(){ if (s && s.h) move(0, true); s = null; });
 }
 
-// ---- wide desktop (new site only): 1 unit = 2px, two rows of side-by-side cards --------
+// ---- wide desktop (new site only): 1 unit = 2px. A 7-column grid: standings (4) | spotlight (3),
+// then the records menu (2) | the record (5), then the box score full width (with stat lines),
+// only for records made of games ------------------------------------------------------------
 var PXU = 2;
 var SW = {
   stand: {pad: 12, hi: 6, head: 21, rh: 23, hSize: 5.5, txt: 6.6, num: 6.2, av: 7.8, avGap: 3, nameX: 28,
           cols: function(L, Rr){ var x0 = L + 94, st = (Rr - 8 - x0) / 8; return SD.stand.cols(L, Rr).map(function(c, i){ c.x = x0 + i * st; return c; }); }},
   menu: {pad: 8, side: 7, catH: 16, catGap: 3.6, catSize: 5.6, subH: 13, subPad: 2.5, subSize: 5.6, indent: 9, bar: 4.2},
   rec: {pad: 12, hi: 6, titleY: 17, title: 8.8, catY: 25, catSize: 5.5, headMid: 15.4, noteSize: 5.2, pillH: 10.4, pillSize: 5.2, ruleY: 31,
-        bottom: 6, box: 12.5, rank: 6.0, av: 7.8, gap: 4.2, name: 6.4, det: 5.5, val: 7.8},
-  box: {pad: 11, art: 48, year: 12.5, week: 5.5, nw: 72, sgap: 4, score: 6.4, name: 6.2, head: 86, rh: 27, first: 4.6, last: 5.8, stat: 0, pts: 5.6, badge: 4.8, stats: false}
+        bottom: 6, box: 12.5, rank: 6.0, av: 7.8, gap: 4.2, name: 6.6, det: 5.5, val: 7.8},
+  box: {h: 300, fit: true, hdrW: 360, pad: 14, art: 54, year: 16, week: 6.0, mid: 84, score: 8.6, name: 9.0, head: 138, rh: 25,
+        first: 4.8, last: 6.2, stat: 5.3, pts: 6.2, badge: 5.0, stats: true}
 };
 function spotlightWide(g, x, y, w, h, who){
   var P = 12, L = x + P, Rr = x + w - P;
   rrect(g, x, y, w, h, 10.8, K.white);
-  if (!who) {
+  if (!who) {                                  // the faces: 3 rows of 4 (12), centered in the card
     fitLine(Wx(g, x + w / 2, y + 20, "m", "Tap a name or a face to highlight his records", 5.6, GRAYTXT, false), w - 2 * P, 4.6);
-    var n = D.standings.length, nc = n % 6 === 0 ? 6 : 5, nr = Math.ceil(n / nc), colW = (Rr - L) / nc;
-    var r = Math.min(colW * 0.42, 22), rowH = 2 * r + 34, top = y + 30 + Math.max(0, (h - 30 - P - nr * rowH) / 2);
+    var n = D.standings.length, per = n % 4 === 0 ? 4 : 5, nr = Math.ceil(n / per), colW = (Rr - L) / per;
+    var r = Math.min(colW * 0.4, 21), rowH = 2 * r + 30, top = y + 28 + Math.max(0, (h - 28 - P - nr * rowH) / 2);
     D.standings.forEach(function(s, i){
-      var fg = el("g", {style: "cursor:pointer"}, g), cx = L + colW * (i % nc + 0.5), cy = top + Math.floor(i / nc) * rowH + rowH / 2 - 5;
+      var fg = el("g", {style: "cursor:pointer"}, g), cx = L + colW * (i % per + 0.5), cy = top + Math.floor(i / per) * rowH + r + 3;
       avatar(fg, s.m, cx, cy, r);
-      fitLine(R(fg, cx, cy + r + 9, "m", NAMES[s.m], 5.4, K.ink, 0.25), colW - 2, 4);
+      fitLine(R(fg, cx, cy + r + 10, "m", NAMES[s.m], 5.6, K.ink, 0.25), colW - 3, 4.4);
       fg.addEventListener("click", function(){ STATE.who = s.m; render(); });
     });
     return;
   }
+  // a manager picked: art + lines, four equal stat boxes (gray, one gap, one grid), then his #1 records
   var s = D.standings.filter(function(q){ return q.m === who; })[0], rank = D.standings.indexOf(s) + 1, b = bookFor(who);
-  var fw = 62, fy = y + 18, fh = fw * 299.9 / 318.32, k = 0.36;
-  var tY = fy + fh + 19, gap = 7, tW = (Rr - L - gap) / 2, tH = (y + h - P - tY - gap) / 2, d = (tH - 46) / 2;
+  var fw = 58, fy = y + 18, fh = fw * 299.9 / 318.32;
   var ag = el("g", {style: "cursor:pointer"}, g);
   ag.addEventListener("click", function(){ STATE.who = null; render(); });
   boxAvatar(ag, who, L, fy, fw);
-  fitLine(R(ag, L + fw / 2, fy + fh + 10.5, "m", NAMES[who], 7.2, K.ink, 0.4), fw + 8, 5);
-  var tx = L + fw + 14, lw = Rr - tx;
-  fitLine(Wx(g, tx, fy + 13, "s", ordinal(rank) + " ALL-TIME", 7.4, K.ink, false, {"letter-spacing": 0.2}), lw, 5.5);
-  fitLine(Wx(g, tx, fy + 25, "s", pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES", 5.6, K.ink, false, {"letter-spacing": 0.15}), lw, 5);
-  clearPill(g, tx, fy + 33, 12, 5.5, k, false);
+  fitLine(R(ag, L + fw / 2, fy + fh + 10.5, "m", NAMES[who], 7, K.ink, 0.4), fw + 8, 5);
+  var tx = L + fw + 14, lw = Rr - tx, played = s.w + s.l + s.t > 0;
+  fitLine(Wx(g, tx, fy + 13, "s", played ? ordinal(rank) + " ALL-TIME" : "NEW IN 2027", 7.4, K.ink, false, {"letter-spacing": 0.2}), lw, 5.5);
+  fitLine(Wx(g, tx, fy + 25, "s", played ? pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES" : "No games in the league yet", 5.6, K.ink, false, {"letter-spacing": 0.15}), lw, 5);
+  clearPill(g, tx, fy + 33, 12, 5.5, 0.36, false);
+  var gap = 6, tW = (Rr - L - gap) / 2, tH = 40, tY = fy + fh + 18;
   spotTiles(s, b).forEach(function(t, i){
-    var tx0 = L + (i % 2) * (tW + gap), ty0 = tY + Math.floor(i / 2) * (tH + gap);
-    spotTile(g, tx0, ty0, tW, tH, k, t[0], t[1], ty0 + d + 13, 5.6, ty0 + d + 17.5, ty0 + d + 35.5, 12);
+    var x0 = L + (i % 2) * (tW + gap), y0 = tY + Math.floor(i / 2) * (tH + gap);
+    rrect(g, x0, y0, tW, tH, 8, "#f0f0ee");
+    fitLine(Wx(g, x0 + tW / 2, y0 + 13, "m", t[0], 5.5, "#6f6f6c", true, {"letter-spacing": 0.2}), tW - 8, 4.4);
+    fitLine(R(g, x0 + tW / 2, y0 + 31, "m", t[1], 11, K.ink, 0.2), tW - 10, 7);
   });
+  var ly = tY + 2 * tH + gap + 14, room = y + h - P - ly;
+  if (room < 12) return;
+  Wx(g, L, ly, "s", "#1 ON THE BOOK", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
+  var items = b.firsts.length ? b.firsts : ["None yet"];
+  wrapWx(g, L, ly + 10, Rr - L, items, "  ·  ", 5.6, K.ink, 8.6, Math.max(1, Math.floor((room - 4) / 8.6)));
 }
 function drawWide(svg){
   var W = root.clientWidth / PXU, X = GRID.d.L, CW = W - 2 * X, G = GRID.d.G, g = el("g", {}, svg);
-  var hw = 300, hh = header(g, (W - hw) / 2, 4, hw), py = hh + 12;
+  var hw = 300, hh = header(g, (W - hw) / 2, 0, hw), py = hh + 10;
   var panelG = el("g", {}, g), body = el("g", {}, g), y = py + 34 - 14.14;
-  // one column grid for both rows: menu | record | box score; standings spans menu + record
-  var inner = CW - 2 * G, mW = Math.round(inner * 0.21), rW = Math.round(inner * 0.36), bW = inner - mW - rW;
-  var c1 = X, c2 = c1 + mW + G, c3 = c2 + rW + G, sW = mW + G + rW;
-  titledRule(body, c1, c1 + sW, y, "ALL-TIME STANDINGS");
-  titledRule(body, c3, c3 + bW, y, "PLAYER SPOTLIGHT"); y += 14.14;
-  var sh = standings(body, c1, y, sW, SW.stand);
-  spotlightWide(body, c3, y, bW, sh, STATE.who);
+  var c = (CW - 6 * G) / 7, span = function(n){ return n * c + (n - 1) * G; };
+  var sW = span(4), pX = X + sW + G, pW = span(3), mW = span(2), rX = X + mW + G, rW = span(5);
+  titledRule(body, X, X + sW, y, "ALL-TIME STANDINGS");
+  titledRule(body, pX, pX + pW, y, "PLAYER SPOTLIGHT"); y += 14.14;
+  var sh = standings(body, X, y, sW, SW.stand);
+  spotlightWide(body, pX, y, pW, sh, STATE.who);
   y += sh + 19.86;
-  titledRule(body, c1, c1 + sW, y, "RECORDS");
-  titledRule(body, c3, c3 + bW, y, "BOX SCORE"); y += 14.14;
+  titledRule(body, X, X + CW, y, "RECORDS"); y += 14.14;
   var M = SW.menu, nc = D.categories.length;
   var h2 = Math.max(330, M.pad * 2 + nc * M.catH + (nc - 1) * M.catGap + M.subPad * 2 +
                          M.subH * Math.max.apply(null, D.categories.map(function(c){ return c.records.length; })));
-  rrect(body, c1, y, mW, h2, 10.8, K.white);
-  menu(body, c1, y, mW, h2, M, "wmenu", function(){});
+  rrect(body, X, y, mW, h2, 10.8, K.white);
+  menu(body, X, y, mW, h2, M, "wmenu", function(){});
   var cat = D.categories[STATE.cat];
-  recordView(body, c2, y, rW, h2, cat, cat.records[STATE.rec], SW.rec);
-  var bs = {}; for (var kk in SW.box) bs[kk] = SW.box[kk]; bs.h = h2;
-  boxScore(body, c3, y, bW, bs);
+  recordView(body, rX, y, rW, h2, cat, cat.records[STATE.rec], SW.rec);
   y += h2;
+  if (pickedGame()) {
+    y += 19.86; titledRule(body, X, X + CW, y, "BOX SCORE"); y += 14.14;
+    y += boxScore(body, X, y, CW, SW.box);
+  }
   var H = y + X;
   el("rect", {x: 0, y: py, width: W, height: H - py, rx: 10.8 + X, ry: 10.8 + X, fill: "var(--panel)"}, panelG);
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -934,9 +954,15 @@ function render(){
   if (!D) return;
   MOB = root.clientWidth < 500; lastMob = MOB;
   var wide = !MOB && wideOK(); lastMode = MOB ? "m" : wide ? "w" : "d"; lastW = root.clientWidth;
+  // hold the height through the redraw: drawing measures text, and an empty block for that moment
+  // lets the page shrink and the browser scroll it up (a jump), on taps and on box scores loading
+  var sy = window.scrollY;
+  root.style.minHeight = root.offsetHeight + "px";
   root.innerHTML = "";
   var svg = el("svg", {role: "img", "aria-label": "440 and Friends hall of records"}, root);
   (MOB ? drawPhone : wide ? drawWide : drawDesktop)(svg);
+  root.style.minHeight = "";
+  if (Math.abs(window.scrollY - sy) > 1) window.scrollTo(0, sy);
 }
 var q = new URLSearchParams(location.search);
 if (q.get("cat")) STATE.cat = STATE.open = +q.get("cat") || 0;
@@ -950,7 +976,7 @@ Promise.all([document.fonts.load('10px "Rotundo"'), document.fonts.load('500 10p
              document.fonts.load('500 10px "Wix Made for Text"'), document.fonts.load('700 10px "Wix Made for Text"')])
   .then(function(){ return fetch("records.json", {cache: "no-cache"}); })
   .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function(d){ D = d; NAMES = d.names || {}; render(); })
+  .then(function(d){ D = d; if (d.standings12) D.standings = d.standings12; NAMES = d.names || {}; render(); })
   .catch(function(e){ root.innerHTML = '<div class="msg">Record book unavailable (' + e.message + ')</div>'; });
 var rzq = 0;
 window.addEventListener("resize", function(){
