@@ -13,6 +13,8 @@ The file name is the manager's key in lowercase: `anthony.svg`, `cam.svg`,
 | `avatars-box/` | head in a rounded box | |
 | `avatars-dance/` | dancing | |
 | `avatars-motion/` | animated, with jersey | Player Profiles on the home page |
+| `avatars-won/` | reaction: happy (won) | Rivalry drawer: the trophy holder |
+| `avatars-lost/` | reaction: sad (lost) | Rivalry drawer: the other guy |
 
 To add or update someone: export the SVG from Illustrator, name it with their
 key, and upload it into the right folder (GitHub: open the folder,
