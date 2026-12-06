@@ -886,11 +886,9 @@ var SW = {
 function spotlightWide(g, x, y, w, h, who){
   // a gray box of white boxes (the site's bento: one gap, one grid), its title inside on the left
   var P = 9, gap = 6, L = x + P, Rr = x + w - P, IW = Rr - L, bot = y + h - P;
-  rrect(g, x, y, w, h, 10.8 + P, "var(--panel)");
-  R(g, L + 3, y + 19, "s", "PLAYER SPOTLIGHT", 8.2, K.ink, 0.3);
-  var top = y + 28;
+  rrect(g, x, y, w, h, 10.8 + P, "var(--panel)");     // its title sits above it, on white (drawWide)
+  var top = y + P;
   if (!who) {                                  // the faces, one white box each: 4 rows of 3 for 12
-    Wx(g, Rr - 3, y + 18.5, "e", "TAP A FACE", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
     var n = D.standings.length, per = n === 12 ? 3 : n % 4 === 0 ? 4 : 5, nr = Math.ceil(n / per);
     var tw = (IW - (per - 1) * gap) / per, th = (bot - top - (nr - 1) * gap) / nr, r = Math.min(th * 0.29, tw * 0.27, 20);
     D.standings.forEach(function(s, i){
@@ -903,7 +901,6 @@ function spotlightWide(g, x, y, w, h, who){
     });
     return;
   }
-  clearPill(g, Rr, y + 11, 11.5, 5.2, 0.36, true);
   var s = D.standings.filter(function(q){ return q.m === who; })[0], rank = D.standings.indexOf(s) + 1, b = bookFor(who);
   var played = s.w + s.l + s.t > 0;
   // his box: the framed art, name, place and line
@@ -988,9 +985,12 @@ function drawWide(svg){
   var rowTop = y;
   R(body, X + 12, y + 19, "s", "ALL-TIME STANDINGS", 8.2, K.ink, 0.3);
   if (D.through) Wx(body, X + sW - 12, y + 18.5, "e", "THROUGH " + D.through, 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
+  R(body, pX + 12, y + 19, "s", "PLAYER SPOTLIGHT", 8.2, K.ink, 0.3);   // the same title line, over its gray box
+  if (STATE.who) clearPill(body, pX + pW - 3, y + 11.5, 11.5, 5.2, 0.36, true);
+  else Wx(body, pX + pW - 12, y + 18.5, "e", "TAP A FACE", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
   y += 22;
   var sh = standings(body, X, y, sW, SW.stand);
-  spotlightWide(body, pX, rowTop, pW, y + sh - rowTop, STATE.who);
+  spotlightWide(body, pX, y, pW, sh, STATE.who);
   y += sh + 22;
   R(body, X + 12, y + 13, "s", "RECORDS", 8.2, K.ink, 0.3);        // the title over the gray box, like the standings
   y += 21;
