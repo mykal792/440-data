@@ -1,13 +1,13 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T21:05:26Z",
+  "updated": "2026-12-06T21:10:27Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 87.24,
+        "score": 87.14,
         "projected": 120.85
       },
       "away": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 75.0,
+        "score": 86.9,
         "projected": 124.02
       }
     },
@@ -63,13 +63,13 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 62.84,
+        "score": 67.02,
         "projected": 109.25
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 30.3,
+        "score": 40.3,
         "projected": 120.99
       }
     }
@@ -98,10 +98,10 @@
         },
         {
           "rank": 3,
-          "manager": "GANGUS",
-          "face": "gangus",
-          "value": "7.00",
-          "detail": "49ers"
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "10.00",
+          "detail": "Eagles"
         }
       ]
     },
@@ -115,22 +115,22 @@
           "rank": 1,
           "manager": "SCHILLING",
           "face": "schilling",
-          "value": "87.24",
+          "value": "87.14",
           "detail": "3 to play"
         },
         {
           "rank": 2,
+          "manager": "ANTHONY",
+          "face": "anthony",
+          "value": "86.90",
+          "detail": "1 to play"
+        },
+        {
+          "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "77.26",
           "detail": "5 to play"
-        },
-        {
-          "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "75.00",
-          "detail": "3 to play"
         }
       ]
     }
@@ -142,15 +142,15 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 36.84,
+      "points": 39.32,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 291
+          "value": 308
         },
         {
           "stat": "RUSH YD",
-          "value": 12
+          "value": 10
         },
         {
           "stat": "TD",
@@ -664,16 +664,34 @@
       ]
     },
     {
+      "name": "Eagles",
+      "position": "DEF",
+      "team": "Phi",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 9.3,
+      "points": 9.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 70
+          "value": 69
         },
         {
           "stat": "REC YD",
@@ -1071,6 +1089,42 @@
       ]
     },
     {
+      "name": "Jonah Coleman",
+      "position": "RB",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 12
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 1.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 17
+        }
+      ]
+    },
+    {
       "name": "Chris Olave",
       "position": "WR",
       "team": "NO",
@@ -1337,15 +1391,6 @@
       "stats": []
     },
     {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Jalen Coker",
       "position": "WR",
       "team": "Car",
@@ -1418,36 +1463,9 @@
       "stats": []
     },
     {
-      "name": "Eagles",
-      "position": "DEF",
-      "team": "Phi",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Joe Milton",
       "position": "QB",
       "team": "Phi",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jonah Coleman",
-      "position": "RB",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
