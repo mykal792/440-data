@@ -1,13 +1,13 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T19:40:32Z",
+  "updated": "2026-12-06T19:45:25Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 41.08,
+        "score": 43.18,
         "projected": 120.84
       },
       "away": {
@@ -35,8 +35,8 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 43.4,
-        "projected": 110.53
+        "score": 44.6,
+        "projected": 88.02
       },
       "away": {
         "name": "GRAHAM",
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 31.96,
+        "score": 34.08,
         "projected": 115.63
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 31.5,
+        "score": 37.3,
         "projected": 124.02
       }
     },
@@ -129,8 +129,8 @@
           "rank": 3,
           "manager": "GREG",
           "face": "greg",
-          "value": "43.40",
-          "detail": "4 to play"
+          "value": "44.60",
+          "detail": "3 to play"
         }
       ]
     }
@@ -213,6 +213,28 @@
         {
           "stat": "REC YD",
           "value": 40
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 14.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 69
         },
         {
           "stat": "REC",
@@ -418,6 +440,28 @@
       "stats": []
     },
     {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 9.28,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 132
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
@@ -428,28 +472,6 @@
         {
           "stat": "PASS YD",
           "value": 227
-        }
-      ]
-    },
-    {
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 8.6,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 16
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -486,28 +508,6 @@
         {
           "stat": "REC",
           "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 7.16,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 79
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
-          "value": 1
         }
       ]
     },
@@ -550,6 +550,28 @@
       "manager_display": "GANGUS",
       "points": 6.0,
       "stats": []
+    },
+    {
+      "name": "Josh Jacobs",
+      "position": "RB",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 5.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 41
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
     },
     {
       "name": "Jahmyr Gibbs",
@@ -628,28 +650,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Josh Jacobs",
-      "position": "RB",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 4.8,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 30
-        },
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -816,6 +816,28 @@
       ]
     },
     {
+      "name": "Jacory Croskey-Merritt",
+      "position": "RB",
+      "team": "Was",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 23
+        },
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Harold Fannin Jr.",
       "position": "TE",
       "team": "Cle",
@@ -932,28 +954,6 @@
       ]
     },
     {
-      "name": "Jacory Croskey-Merritt",
-      "position": "RB",
-      "team": "Was",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 2.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 13
-        },
-        {
-          "stat": "REC YD",
-          "value": 4
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Kyren Williams",
       "position": "RB",
       "team": "LAR",
@@ -986,6 +986,24 @@
         {
           "stat": "REC YD",
           "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Chig Okonkwo",
+      "position": "TE",
+      "team": "Was",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 1.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 7
         },
         {
           "stat": "REC",
@@ -1124,15 +1142,6 @@
       "name": "Nico Collins",
       "position": "WR",
       "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Chig Okonkwo",
-      "position": "TE",
-      "team": "Was",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
