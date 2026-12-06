@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T22:10:32Z",
+  "updated": "2026-12-06T22:15:38Z",
   "matchups": [
     {
       "home": {
@@ -13,7 +13,7 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 45.44,
+        "score": 47.2,
         "projected": 125.3
       }
     },
@@ -41,7 +41,7 @@
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 79.42,
+        "score": 77.42,
         "projected": 118.85
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 107.66,
+        "score": 109.86,
         "projected": 115.57
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 94.62,
+        "score": 95.32,
         "projected": 123.99
       }
     },
@@ -63,13 +63,13 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 90.92,
+        "score": 91.32,
         "projected": 109.23
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 43.1,
+        "score": 51.1,
         "projected": 120.96
       }
     }
@@ -84,24 +84,24 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "15.00",
+          "detail": "Eagles"
+        },
+        {
+          "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
           "value": "13.00",
           "detail": "Packers"
         },
         {
-          "rank": 2,
+          "rank": 3,
           "manager": "HAYDEN",
           "face": "hayden",
           "value": "11.00",
           "detail": "Buccaneers"
-        },
-        {
-          "rank": 3,
-          "manager": "SCHILLING",
-          "face": "schilling",
-          "value": "10.00",
-          "detail": "Vikings"
         }
       ]
     },
@@ -115,8 +115,8 @@
           "rank": 1,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "107.66",
-          "detail": "3 to play"
+          "value": "109.86",
+          "detail": "2 to play"
         },
         {
           "rank": 2,
@@ -129,7 +129,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "94.62",
+          "value": "95.32",
           "detail": "All played"
         }
       ]
@@ -501,6 +501,15 @@
       ]
     },
     {
+      "name": "Eagles",
+      "position": "DEF",
+      "team": "Phi",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 15.0,
+      "stats": []
+    },
+    {
       "name": "Blake Corum",
       "position": "RB",
       "team": "LAR",
@@ -616,6 +625,24 @@
       ]
     },
     {
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 12.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 61
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Chase McLaughlin",
       "position": "K",
       "team": "TB",
@@ -623,24 +650,6 @@
       "manager_display": "SCHILLING",
       "points": 11.7,
       "stats": []
-    },
-    {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 11.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 57
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Jacory Croskey-Merritt",
@@ -761,6 +770,24 @@
       ]
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 9.8,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 95
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Trey McBride",
       "position": "TE",
       "team": "Ari",
@@ -819,24 +846,6 @@
         {
           "stat": "REC",
           "value": 6
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 9.04,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 76
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -975,30 +984,21 @@
       "stats": []
     },
     {
-      "name": "Bills",
-      "position": "DEF",
-      "team": "Buf",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 7.0,
-      "stats": []
-    },
-    {
-      "name": "Eagles",
-      "position": "DEF",
-      "team": "Phi",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 7.0,
-      "stats": []
-    },
-    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 7.0,
+      "stats": []
+    },
+    {
+      "name": "Will Reichard",
+      "position": "K",
+      "team": "Min",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 6.1,
       "stats": []
     },
     {
@@ -1038,20 +1038,20 @@
       ]
     },
     {
-      "name": "Will Reichard",
-      "position": "K",
-      "team": "Min",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 5.1,
-      "stats": []
-    },
-    {
       "name": "Bengals",
       "position": "DEF",
       "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
+      "points": 5.0,
+      "stats": []
+    },
+    {
+      "name": "Bills",
+      "position": "DEF",
+      "team": "Buf",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
       "points": 5.0,
       "stats": []
     },
@@ -1088,6 +1088,28 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Jonah Coleman",
+      "position": "RB",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 4.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 40
+        },
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -1132,28 +1154,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Jonah Coleman",
-      "position": "RB",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 4.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 33
-        },
-        {
-          "stat": "REC YD",
-          "value": 3
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -1298,6 +1298,24 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Tetairoa McMillan",
+      "position": "WR",
+      "team": "Car",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 2.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 17
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -1540,15 +1558,6 @@
       "name": "Javonte Williams",
       "position": "RB",
       "team": "Dal",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Tetairoa McMillan",
-      "position": "WR",
-      "team": "Car",
       "manager": "gangus",
       "manager_display": "GANGUS",
       "points": 0.0,
