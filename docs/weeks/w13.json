@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T20:00:36Z",
+  "updated": "2026-12-06T20:05:24Z",
   "matchups": [
     {
       "home": {
@@ -21,13 +21,13 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 22.2,
+        "score": 24.6,
         "projected": 120.44
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 65.26,
+        "score": 65.66,
         "projected": 106.47
       }
     },
@@ -35,7 +35,7 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 44.6,
+        "score": 42.6,
         "projected": 87.97
       },
       "away": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 42.9,
+        "score": 45.6,
         "projected": 124.03
       }
     },
@@ -63,7 +63,7 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 49.9,
+        "score": 50.14,
         "projected": 109.22
       },
       "away": {
@@ -98,10 +98,10 @@
         },
         {
           "rank": 3,
-          "manager": "GREG",
-          "face": "greg",
+          "manager": "GANGUS",
+          "face": "gangus",
           "value": "7.00",
-          "detail": "Bengals"
+          "detail": "49ers"
         }
       ]
     },
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "65.26",
+          "value": "65.66",
           "detail": "2 to play"
         },
         {
@@ -129,7 +129,7 @@
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "49.90",
+          "value": "50.14",
           "detail": "5 to play"
         }
       ]
@@ -164,11 +164,11 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 25.8,
+      "points": 26.04,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 165
+          "value": 171
         },
         {
           "stat": "RUSH YD",
@@ -269,16 +269,20 @@
       ]
     },
     {
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 14.4,
+      "name": "Bucky Irving",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 14.6,
       "stats": [
         {
+          "stat": "RUSH YD",
+          "value": 38
+        },
+        {
           "stat": "REC YD",
-          "value": 69
+          "value": 33
         },
         {
           "stat": "REC",
@@ -291,20 +295,16 @@
       ]
     },
     {
-      "name": "Bucky Irving",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 14.2,
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 14.4,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 34
-        },
-        {
           "stat": "REC YD",
-          "value": 33
+          "value": 69
         },
         {
           "stat": "REC",
@@ -479,6 +479,24 @@
       "stats": []
     },
     {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 10.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 84
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Devin Singletary",
       "position": "RB",
       "team": "NYG",
@@ -533,29 +551,11 @@
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 8.4,
+      "points": 8.3,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 84
-        }
-      ]
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 8.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 65
-        },
-        {
-          "stat": "REC",
-          "value": 3
+          "value": 83
         }
       ]
     },
@@ -578,13 +578,22 @@
       ]
     },
     {
-      "name": "Bengals",
-      "position": "DEF",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 7.0,
-      "stats": []
+      "name": "Drake London",
+      "position": "WR",
+      "team": "Atl",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 7.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 52
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
     },
     {
       "name": "49ers",
@@ -702,6 +711,15 @@
       ]
     },
     {
+      "name": "Bengals",
+      "position": "DEF",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 5.0,
+      "stats": []
+    },
+    {
       "name": "Travis Kelce",
       "position": "TE",
       "team": "KC",
@@ -712,24 +730,6 @@
         {
           "stat": "REC YD",
           "value": 14
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Drake London",
-      "position": "WR",
-      "team": "Atl",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 4.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 33
         },
         {
           "stat": "REC",
@@ -801,11 +801,11 @@
       "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 4.1,
+      "points": 4.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 18
+          "value": 22
         },
         {
           "stat": "REC YD",
