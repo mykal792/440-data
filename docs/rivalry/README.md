@@ -1,7 +1,8 @@
 # Rivalry Week
 
 `rivalries.json` lists each rivalry: its two members, its name and its trophy's name.
-`trophies/<key>.svg` is the trophy art with its script name (cut from the owner's rivalry boards).
+`trophies/<key>.svg` is the trophy art with its script name (cut from the owner's rivalry boards);
+`<key>-cup.svg` and `<key>-name.svg` are the same art split in two (the drawer shows the name above the cup).
 
 Rivalry Week is week `week` of every season from `start` on. Everything else (who holds the
 trophy, wins, average and high scores, the all-time head-to-head since 2013, the live score
