@@ -1,13 +1,13 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T18:50:30Z",
+  "updated": "2026-12-06T18:55:23Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 18.62,
+        "score": 22.02,
         "projected": 120.86
       },
       "away": {
@@ -27,7 +27,7 @@
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 44.96,
+        "score": 46.42,
         "projected": 106.47
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 18.74,
+        "score": 19.58,
         "projected": 115.62
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 19.4,
+        "score": 21.6,
         "projected": 124.02
       }
     },
@@ -63,7 +63,7 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 22.46,
+        "score": 24.98,
         "projected": 109.22
       },
       "away": {
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "44.96",
+          "value": "46.42",
           "detail": "2 to play"
         },
         {
@@ -129,7 +129,7 @@
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "22.46",
+          "value": "24.98",
           "detail": "5 to play"
         }
       ]
@@ -230,15 +230,37 @@
       "team": "Jax",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 10.46,
+      "points": 11.02,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 24
+          "value": 38
         },
         {
           "stat": "RUSH YD",
           "value": 35
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 10.68,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 92
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 10
         },
         {
           "stat": "TD",
@@ -292,24 +314,6 @@
       "stats": []
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 8.16,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 54
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -317,6 +321,42 @@
       "manager_display": "GANGUS",
       "points": 8.0,
       "stats": []
+    },
+    {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 8.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 65
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 7.48,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 37
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Matthew Golden",
@@ -355,42 +395,6 @@
         {
           "stat": "REC",
           "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 6.64,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 16
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 6.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 51
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -458,6 +462,28 @@
       ]
     },
     {
+      "name": "Josh Jacobs",
+      "position": "RB",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 4.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 23
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Amon-Ra St. Brown",
       "position": "WR",
       "team": "Det",
@@ -521,11 +547,11 @@
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 2.7,
+      "points": 3.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 27
+          "value": 30
         }
       ]
     },
@@ -638,20 +664,20 @@
       ]
     },
     {
-      "name": "Josh Jacobs",
+      "name": "Christian McCaffrey",
       "position": "RB",
-      "team": "GB",
+      "team": "SF",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 1.6,
+      "points": 1.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 10
+          "value": 8
         },
         {
           "stat": "REC YD",
-          "value": 1
+          "value": 2
         },
         {
           "stat": "REC",
@@ -874,28 +900,6 @@
         {
           "stat": "REC YD",
           "value": 4
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": -1
-        },
-        {
-          "stat": "REC YD",
-          "value": 2
         },
         {
           "stat": "REC",
