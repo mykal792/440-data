@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T23:00:33Z",
+  "updated": "2026-12-06T23:05:25Z",
   "matchups": [
     {
       "home": {
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 112.96,
+        "score": 112.86,
         "projected": 115.57
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 97.66,
+        "score": 100.0,
         "projected": 123.99
       }
     },
@@ -63,7 +63,7 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 95.62,
+        "score": 97.22,
         "projected": 109.23
       },
       "away": {
@@ -115,22 +115,22 @@
           "rank": 1,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "112.96",
+          "value": "112.86",
           "detail": "2 to play"
         },
         {
           "rank": 2,
+          "manager": "ANTHONY",
+          "face": "anthony",
+          "value": "100.00",
+          "detail": "All played"
+        },
+        {
+          "rank": 3,
           "manager": "SCHILLING",
           "face": "schilling",
           "value": "98.14",
           "detail": "2 to play"
-        },
-        {
-          "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "97.66",
-          "detail": "All played"
         }
       ]
     }
@@ -318,11 +318,11 @@
       "team": "Phi",
       "manager": "gangus",
       "manager_display": "GANGUS",
-      "points": 22.2,
+      "points": 22.1,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 89
+          "value": 88
         },
         {
           "stat": "REC YD",
@@ -652,6 +652,28 @@
       "stats": []
     },
     {
+      "name": "DeVonta Smith",
+      "position": "WR",
+      "team": "Phi",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 11.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 40
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jacory Croskey-Merritt",
       "position": "RB",
       "team": "Was",
@@ -805,20 +827,20 @@
       ]
     },
     {
-      "name": "DeVonta Smith",
-      "position": "WR",
+      "name": "Joe Milton",
+      "position": "QB",
       "team": "Phi",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 9.9,
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 9.7,
       "stats": [
         {
-          "stat": "REC YD",
-          "value": 29
+          "stat": "PASS YD",
+          "value": 95
         },
         {
-          "stat": "REC",
-          "value": 2
+          "stat": "RUSH YD",
+          "value": -1
         },
         {
           "stat": "TD",
@@ -890,28 +912,6 @@
         {
           "stat": "REC",
           "value": 5
-        }
-      ]
-    },
-    {
-      "name": "Joe Milton",
-      "position": "QB",
-      "team": "Phi",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 8.46,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 64
-        },
-        {
-          "stat": "RUSH YD",
-          "value": -1
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -1010,6 +1010,28 @@
       "stats": []
     },
     {
+      "name": "Jonah Coleman",
+      "position": "RB",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 6.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 55
+        },
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "T.J. Hockenson",
       "position": "TE",
       "team": "Min",
@@ -1069,28 +1091,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Jonah Coleman",
-      "position": "RB",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 5.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 44
-        },
-        {
-          "stat": "REC YD",
-          "value": 3
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
