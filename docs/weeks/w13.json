@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T23:10:28Z",
+  "updated": "2026-12-06T23:15:30Z",
   "matchups": [
     {
       "home": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 107.34,
+        "score": 108.34,
         "projected": 123.99
       }
     },
@@ -63,13 +63,13 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 97.22,
+        "score": 100.22,
         "projected": 109.23
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 57.5,
+        "score": 58.7,
         "projected": 120.96
       }
     }
@@ -122,14 +122,14 @@
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "107.34",
+          "value": "108.34",
           "detail": "All played"
         },
         {
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "97.22",
+          "value": "100.22",
           "detail": "2 to play"
         }
       ]
@@ -413,6 +413,24 @@
       ]
     },
     {
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 18.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 109
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Drake London",
       "position": "WR",
       "team": "Atl",
@@ -530,24 +548,6 @@
       "manager_display": "SCOTTY",
       "points": 16.0,
       "stats": []
-    },
-    {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 15.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 99
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Blake Corum",
@@ -840,6 +840,15 @@
       ]
     },
     {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -878,15 +887,6 @@
           "value": 6
         }
       ]
-    },
-    {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 9.0,
-      "stats": []
     },
     {
       "name": "Harold Fannin Jr.",
@@ -1032,6 +1032,28 @@
       ]
     },
     {
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 6.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 31
+        },
+        {
+          "stat": "REC YD",
+          "value": 16
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "T.J. Hockenson",
       "position": "TE",
       "team": "Min",
@@ -1133,28 +1155,6 @@
       "manager_display": "GRAHAM",
       "points": 5.0,
       "stats": []
-    },
-    {
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 5.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 31
-        },
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
     },
     {
       "name": "Travis Kelce",
