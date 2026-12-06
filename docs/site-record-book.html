@@ -981,7 +981,7 @@ function drawWide(svg){
   var sW = span(4), pX = X + sW + G, pW = span(3), mW = span(2), rX = X + mW + G, rW = span(5);
   // two different looks side by side: the standings open on white with a title and its "through"
   // line; the spotlight a gray box of white boxes with its title inside
-  y -= 6;
+  y -= 21.5;                                   // the header's gap below = its gap above (the page's top margin)
   var rowTop = y;
   R(body, X + 12, y + 19, "s", "ALL-TIME STANDINGS", 8.2, K.ink, 0.3);
   if (D.through) Wx(body, X + sW - 12, y + 18.5, "e", "THROUGH " + D.through, 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
