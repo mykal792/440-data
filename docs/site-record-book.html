@@ -878,59 +878,71 @@ var SW = {
         first: 4.8, last: 6.2, stat: 5.3, pts: 6.2, badge: 5.0, stats: true}
 };
 function spotlightWide(g, x, y, w, h, who){
-  var P = 12, L = x + P, Rr = x + w - P;
-  rrect(g, x, y, w, h, 10.8, K.white);
-  if (!who) {                                  // the faces: 3 rows of 4 (12), centered in the card
-    fitLine(Wx(g, x + w / 2, y + 20, "m", "Tap a name or a face to highlight his records", 5.6, GRAYTXT, false), w - 2 * P, 4.6);
-    var n = D.standings.length, per = n === 12 ? 3 : n % 4 === 0 ? 4 : 5, nr = Math.ceil(n / per), colW = (Rr - L) / per;
-    var r = Math.max(12, Math.min(colW * 0.32, (h - 28 - P) / nr / 2 - 13, 22)), rowH = 2 * r + 26;
-    var top = y + 28 + Math.max(0, (h - 28 - P - nr * rowH) / 2);
+  // a gray box of white boxes (the site's bento: one gap, one grid), its title inside on the left
+  var P = 9, gap = 6, L = x + P, Rr = x + w - P, IW = Rr - L, bot = y + h - P;
+  rrect(g, x, y, w, h, 10.8 + P, "var(--panel)");
+  R(g, L + 3, y + 19, "s", "PLAYER SPOTLIGHT", 8.2, K.ink, 0.3);
+  var top = y + 28;
+  if (!who) {                                  // the faces, one white box each: 4 rows of 3 for 12
+    Wx(g, Rr - 3, y + 18.5, "e", "TAP A FACE", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
+    var n = D.standings.length, per = n === 12 ? 3 : n % 4 === 0 ? 4 : 5, nr = Math.ceil(n / per);
+    var tw = (IW - (per - 1) * gap) / per, th = (bot - top - (nr - 1) * gap) / nr, r = Math.min(th * 0.29, tw * 0.27, 20);
     D.standings.forEach(function(s, i){
-      var fg = el("g", {style: "cursor:pointer"}, g), cx = L + colW * (i % per + 0.5), cy = top + Math.floor(i / per) * rowH + r + 3;
-      avatar(fg, s.m, cx, cy, r);
-      fitLine(R(fg, cx, cy + r + 10, "m", NAMES[s.m], 5.6, K.ink, 0.25), colW - 3, 4.4);
+      var fg = el("g", {style: "cursor:pointer"}, g), tx = L + (i % per) * (tw + gap), ty = top + Math.floor(i / per) * (th + gap);
+      rrect(fg, tx, ty, tw, th, 10.8, K.white);
+      var cy = ty + th / 2 - 5.5;
+      avatar(fg, s.m, tx + tw / 2, cy, r);
+      fitLine(R(fg, tx + tw / 2, cy + r + 9.5, "m", NAMES[s.m], 5.5, K.ink, 0.25), tw - 6, 4.4);
       fg.addEventListener("click", function(){ STATE.who = s.m; render(); });
     });
     return;
   }
-  // a manager picked: art + lines, four equal stat boxes (gray, one gap, one grid), then his #1 records
+  clearPill(g, Rr, y + 11, 11.5, 5.2, 0.36, true);
   var s = D.standings.filter(function(q){ return q.m === who; })[0], rank = D.standings.indexOf(s) + 1, b = bookFor(who);
-  var fw = 58, fy = y + 18, fh = fw * 299.9 / 318.32;
+  var played = s.w + s.l + s.t > 0;
+  // his box: the framed art, name, place and line
+  var fw = 50, fh = fw * 299.9 / 318.32, hb = fh + 22;
+  rrect(g, L, top, IW, hb, 10.8, K.white);
   var ag = el("g", {style: "cursor:pointer"}, g);
   ag.addEventListener("click", function(){ STATE.who = null; render(); });
-  boxAvatar(ag, who, L, fy, fw);
-  fitLine(R(ag, L + fw / 2, fy + fh + 10.5, "m", NAMES[who], 7, K.ink, 0.4), fw + 8, 5);
-  var tx = L + fw + 14, lw = Rr - tx, played = s.w + s.l + s.t > 0;
-  fitLine(Wx(g, tx, fy + 13, "s", played ? ordinal(rank) + " ALL-TIME" : "NEW IN 2027", 7.4, K.ink, false, {"letter-spacing": 0.2}), lw, 5.5);
-  fitLine(Wx(g, tx, fy + 25, "s", played ? pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES" : "No games in the league yet", 5.6, K.ink, false, {"letter-spacing": 0.15}), lw, 5);
-  clearPill(g, tx, fy + 33, 12, 5.5, 0.36, false);
-  var gap = 6, tW = (Rr - L - gap) / 2, tH = 40, tY = fy + fh + 18;
+  boxAvatar(ag, who, L + 10, top + 8, fw);
+  var tx = L + fw + 22, lw = Rr - 10 - tx;
+  fitLine(R(g, tx, top + 21, "s", NAMES[who], 9.6, K.ink, 0.3), lw, 6);
+  fitLine(Wx(g, tx, top + 33, "s", played ? ordinal(rank) + " ALL-TIME" : "NEW IN 2027", 6.2, K.ink, true, {"letter-spacing": 0.2}), lw, 5);
+  fitLine(Wx(g, tx, top + 44, "s", played ? pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES" : "No games in the league yet", 5.5, "#6f6f6c", false, {"letter-spacing": 0.1}), lw, 4.6);
+  // four stat boxes: label, a rule, the number (the profile bento look)
+  var sy = top + hb + gap, tW = (IW - gap) / 2, tH = 44;
   spotTiles(s, b).forEach(function(t, i){
-    var x0 = L + (i % 2) * (tW + gap), y0 = tY + Math.floor(i / 2) * (tH + gap);
-    rrect(g, x0, y0, tW, tH, 8, "#f0f0ee");
-    fitLine(Wx(g, x0 + tW / 2, y0 + 13, "m", t[0], 5.5, "#6f6f6c", true, {"letter-spacing": 0.2}), tW - 8, 4.4);
-    fitLine(R(g, x0 + tW / 2, y0 + 31, "m", t[1], 11, K.ink, 0.2), tW - 10, 7);
+    var x0 = L + (i % 2) * (tW + gap), y0 = sy + Math.floor(i / 2) * (tH + gap);
+    rrect(g, x0, y0, tW, tH, 10.8, K.white);
+    fitLine(R(g, x0 + tW / 2, y0 + 11.5, "m", t[0], 5.3, K.ink, 0.25), tW - 10, 4.4);
+    el("line", {x1: x0 + 9, x2: x0 + tW - 9, y1: y0 + 16, y2: y0 + 16, stroke: C.div, "stroke-width": 1.5, "stroke-linecap": "round"}, g);
+    fitLine(R(g, x0 + tW / 2, y0 + 34, "m", t[1], 11.5, K.ink, 0.2), tW - 10, 7);
   });
   // BRAGGING RIGHTS: his best places on the book (gold / silver / bronze badge), the big ones first
-  var ly = tY + 2 * tH + gap + 15, rowH = 17, items = highlights(who), fit = Math.floor((y + h - P - ly - 6) / rowH);
-  if (fit < 1) return;
-  Wx(g, L, ly, "s", "BRAGGING RIGHTS", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
-  var shown = items.slice(0, Math.min(4, items.length > fit ? fit - 1 : fit));
-  if (!shown.length) { Wx(g, L, ly + 14, "s", "Nothing in the top 3 yet", 5.6, GRAYTXT); return; }
+  var by = sy + 2 * tH + 2 * gap, bh = bot - by;
+  if (bh < 30) return;
+  rrect(g, L, by, IW, bh, 10.8, K.white);
+  var bL = L + 9, bR = Rr - 9, ly = by + 14, rowH = 17, items = highlights(who), fit = Math.floor((by + bh - 6 - ly - 4) / rowH);
+  R(g, bL, ly, "s", "BRAGGING RIGHTS", 5.3, K.ink, 0.25);
+  el("line", {x1: bL, x2: bR, y1: ly + 4.5, y2: ly + 4.5, stroke: C.div, "stroke-width": 1.5, "stroke-linecap": "round"}, g);
+  ly += 5;
+  var shown = items.slice(0, Math.max(0, Math.min(4, items.length > fit ? fit - 1 : fit)));
+  if (!items.length) { Wx(g, bL, ly + 13, "s", "Nothing in the top 3 yet", 5.6, GRAYTXT); return; }
   var MED = [K.gold, K.silver, K.bronze];
   shown.forEach(function(it, i){
-    var cy = ly + 6 + i * rowH + rowH / 2, br = 5.2;
-    if (i) rule(g, L, Rr, cy - rowH / 2, 0.8);
-    el("circle", {cx: L + br, cy: cy, r: br, fill: MED[it.rank - 1]}, g);
-    R(g, L + br, cy + 5.2 * 0.36, "m", String(it.rank), 5.2, K.ink, 0);
-    var vt = R(g, Rr, cy + 6.2 * 0.36, "e", it.v, 6.2, K.ink, 0.1), vw = textW(vt);
-    var tt = R(g, L + 2 * br + 5, cy + 5.8 * 0.36, "s", it.title, 5.8, K.ink, 0.15);
-    fitLine(tt, Rr - vw - 8 - (L + 2 * br + 5), 4.4);
-    var room = Rr - vw - 8 - (L + 2 * br + 5) - textW(tt) - 5;
-    if (room > 20) fitLine(Wx(g, L + 2 * br + 5 + textW(tt) + 5, cy + 5.5 * 0.36, "s", it.cat, 5.5, GRAYTXT, false), room, 4.6);
+    var cy = ly + i * rowH + rowH / 2, br = 4.8;
+    if (i) rule(g, bL, bR, cy - rowH / 2, 0.8);
+    el("circle", {cx: bL + br, cy: cy, r: br, fill: MED[it.rank - 1]}, g);
+    R(g, bL + br, cy + 4.8 * 0.36, "m", String(it.rank), 4.8, K.ink, 0);
+    var vt = R(g, bR, cy + 6 * 0.36, "e", it.v, 6, K.ink, 0.1), vw = textW(vt), nx = bL + 2 * br + 5;
+    var tt = R(g, nx, cy + 5.6 * 0.36, "s", it.title, 5.6, K.ink, 0.15);
+    fitLine(tt, bR - vw - 8 - nx, 4.4);
+    var room = bR - vw - 8 - nx - textW(tt) - 5;
+    if (room > 20) fitLine(Wx(g, nx + textW(tt) + 5, cy + 5.5 * 0.36, "s", it.cat, 5.5, GRAYTXT, false), room, 4.6);
   });
   var more = items.length - shown.length;
-  if (more > 0) Wx(g, L, ly + 6 + shown.length * rowH + 10, "s", "+ " + more + " MORE IN THE TOP 3", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
+  if (more > 0) Wx(g, bL, ly + shown.length * rowH + 9, "s", "+ " + more + " MORE IN THE TOP 3", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
 }
 // the records worth bragging about (not the losing ones), where he's in the top 3, best place first
 var NOT_BRAG = {"fewest-points": 1, "low-combined": 1, "most-losses": 1, "fewest-ppg": 1, "most-pa": 1, "fewest-pa": 1,
@@ -962,10 +974,15 @@ function drawWide(svg){
   var panelG = el("g", {}, g), body = el("g", {}, g), y = py + 34 - 14.14;
   var c = (CW - 6 * G) / 7, span = function(n){ return n * c + (n - 1) * G; };
   var sW = span(4), pX = X + sW + G, pW = span(3), mW = span(2), rX = X + mW + G, rW = span(5);
-  titledRule(body, X, X + sW, y, "ALL-TIME STANDINGS");
-  titledRule(body, pX, pX + pW, y, "PLAYER SPOTLIGHT"); y += 14.14;
+  // two different looks side by side: the standings open on white with a title and its "through"
+  // line; the spotlight a gray box of white boxes with its title inside
+  y -= 6;
+  var rowTop = y;
+  R(body, X + 12, y + 19, "s", "ALL-TIME STANDINGS", 8.2, K.ink, 0.3);
+  if (D.through) Wx(body, X + sW - 12, y + 18.5, "e", "THROUGH " + D.through, 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
+  y += 22;
   var sh = standings(body, X, y, sW, SW.stand);
-  spotlightWide(body, pX, y, pW, sh, STATE.who);
+  spotlightWide(body, pX, rowTop, pW, y + sh - rowTop, STATE.who);
   y += sh + 30;
   var panelTop = y;                            // the top area sits open on white; the gray panel holds the records
   y += 19.86;
@@ -989,6 +1006,10 @@ function drawWide(svg){
 function wideOK(){
   return root.clientWidth >= 1100 && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
 }
+
+// new-site names for a few records (the Wix book keeps records.json's)
+var TITLES = {medals: "TROPHIES"};
+function RENAME(d){ d.categories.forEach(function(c){ c.records.forEach(function(r){ if (TITLES[r.key]) r.title = TITLES[r.key]; }); }); }
 
 // ---- entry ------------------------------------------------------------------------
 var D = null, NAMES = {}, root = document.getElementById("root"), lastMob = null, lastMode = null, lastW = 0;
@@ -1018,7 +1039,7 @@ Promise.all([document.fonts.load('10px "Rotundo"'), document.fonts.load('500 10p
              document.fonts.load('500 10px "Wix Made for Text"'), document.fonts.load('700 10px "Wix Made for Text"')])
   .then(function(){ return fetch("records.json", {cache: "no-cache"}); })
   .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function(d){ D = d; if (d.standings12) D.standings = d.standings12; NAMES = d.names || {}; render(); })
+  .then(function(d){ D = d; if (d.standings12) D.standings = d.standings12; RENAME(d); NAMES = d.names || {}; render(); })
   .catch(function(e){ root.innerHTML = '<div class="msg">Record book unavailable (' + e.message + ')</div>'; });
 var rzq = 0;
 window.addEventListener("resize", function(){
