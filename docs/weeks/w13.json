@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T20:10:28Z",
+  "updated": "2026-12-06T20:15:25Z",
   "matchups": [
     {
       "home": {
@@ -21,13 +21,13 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 24.9,
+        "score": 26.2,
         "projected": 120.44
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 66.66,
+        "score": 64.66,
         "projected": 106.47
       }
     },
@@ -41,7 +41,7 @@
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 25.66,
+        "score": 27.28,
         "projected": 118.98
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 43.36,
+        "score": 44.52,
         "projected": 115.62
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 49.8,
+        "score": 51.2,
         "projected": 124.03
       }
     },
@@ -86,18 +86,18 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "12.00",
+          "value": "10.00",
           "detail": "Buccaneers"
         },
         {
-          "rank": 2,
+          "rank": 1,
           "manager": "COYNE",
           "face": "coyne",
           "value": "10.00",
           "detail": "Packers"
         },
         {
-          "rank": 3,
+          "rank": 2,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "7.00",
@@ -122,15 +122,15 @@
           "rank": 2,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "66.66",
+          "value": "64.66",
           "detail": "2 to play"
         },
         {
           "rank": 3,
-          "manager": "COYNE",
-          "face": "coyne",
-          "value": "50.30",
-          "detail": "5 to play"
+          "manager": "ANTHONY",
+          "face": "anthony",
+          "value": "51.20",
+          "detail": "3 to play"
         }
       ]
     }
@@ -204,11 +204,11 @@
       "team": "GB",
       "manager": "gangus",
       "manager_display": "GANGUS",
-      "points": 17.56,
+      "points": 18.72,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 189
+          "value": 218
         },
         {
           "stat": "TD",
@@ -405,13 +405,26 @@
       ]
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 12.0,
-      "stats": []
+      "name": "Jared Goff",
+      "position": "QB",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 11.48,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 117
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 8
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Jacory Croskey-Merritt",
@@ -432,28 +445,6 @@
         {
           "stat": "REC",
           "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jared Goff",
-      "position": "QB",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 11.16,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 109
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 8
         },
         {
           "stat": "TD",
@@ -537,6 +528,15 @@
       ]
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Packers",
       "position": "DEF",
       "team": "GB",
@@ -556,6 +556,28 @@
         {
           "stat": "RUSH YD",
           "value": 83
+        }
+      ]
+    },
+    {
+      "name": "Jahmyr Gibbs",
+      "position": "RB",
+      "team": "Det",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 7.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 28
+        },
+        {
+          "stat": "REC YD",
+          "value": 29
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -671,24 +693,24 @@
       ]
     },
     {
-      "name": "Jahmyr Gibbs",
+      "name": "Bijan Robinson",
       "position": "RB",
-      "team": "Det",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 5.9,
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 5.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 28
+          "value": 20
         },
         {
           "stat": "REC YD",
-          "value": 21
+          "value": 22
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 3
         }
       ]
     },
@@ -796,24 +818,20 @@
       ]
     },
     {
-      "name": "Bijan Robinson",
-      "position": "RB",
-      "team": "Atl",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 4.3,
+      "name": "Luther Burden III",
+      "position": "WR",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 4.1,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 20
-        },
-        {
           "stat": "REC YD",
-          "value": 13
+          "value": 26
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 3
         }
       ]
     },
@@ -915,24 +933,6 @@
       "manager_display": "ANTHONY",
       "points": 2.9,
       "stats": []
-    },
-    {
-      "name": "Luther Burden III",
-      "position": "WR",
-      "team": "Chi",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 2.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 18
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
     },
     {
       "name": "Chris Rodriguez Jr.",
