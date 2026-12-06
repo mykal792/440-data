@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moods preview</title>
+<style>body{margin:0;padding:24px 16px;font:600 15px/1.3 system-ui,sans-serif;background:#ececec;color:#333;text-align:center}
+h1{font-size:20px;margin:0 0 20px}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+figure{margin:0;background:#fff;border-radius:16px;padding:14px;width:min(42vw,220px)}figure img{width:100%;height:auto;display:block}
+figcaption{margin-top:10px;text-transform:uppercase;letter-spacing:.06em;font-size:13px}</style></head><body>
+<h1>Schilling · moods (draft)</h1><div class="row" id="r"></div>
+<script>const who=new URLSearchParams(location.search).get('who')||'schilling';document.querySelector('h1').textContent=who.toUpperCase()+' · moods (draft)';
+for(const [d,l] of [['avatars-profile','Normal'],['avatars-happy','Happy'],['avatars-sad','Sad'],['avatars-dance','Dance']])document.getElementById('r').insertAdjacentHTML('beforeend',`<figure><img src="${d}/${who}.svg?v=${Date.now()}" alt=""><figcaption>${l}</figcaption></figure>`);</script></body></html>
