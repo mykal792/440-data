@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T21:15:32Z",
+  "updated": "2026-12-06T21:20:29Z",
   "matchups": [
     {
       "home": {
@@ -27,7 +27,7 @@
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 72.86,
+        "score": 73.86,
         "projected": 106.47
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 77.26,
+        "score": 77.86,
         "projected": 115.57
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 87.0,
+        "score": 87.12,
         "projected": 123.99
       }
     },
@@ -122,15 +122,15 @@
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "87.00",
-          "detail": "1 to play"
+          "value": "87.12",
+          "detail": "All played"
         },
         {
           "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "77.26",
-          "detail": "5 to play"
+          "value": "77.86",
+          "detail": "4 to play"
         }
       ]
     }
@@ -1147,6 +1147,38 @@
       ]
     },
     {
+      "name": "Greg Dulcich",
+      "position": "TE",
+      "team": "Mia",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 1.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 5
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Saquon Barkley",
+      "position": "RB",
+      "team": "Phi",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 0.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 6
+        }
+      ]
+    },
+    {
       "name": "Jayden Daniels",
       "position": "QB",
       "team": "Was",
@@ -1157,6 +1189,20 @@
         {
           "stat": "RUSH YD",
           "value": 4
+        }
+      ]
+    },
+    {
+      "name": "Joe Milton",
+      "position": "QB",
+      "team": "Phi",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.12,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 3
         }
       ]
     },
@@ -1220,15 +1266,6 @@
       "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Greg Dulcich",
-      "position": "TE",
-      "team": "Mia",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
       "points": 0.0,
       "stats": []
     },
@@ -1317,15 +1354,6 @@
       "name": "Javonte Williams",
       "position": "RB",
       "team": "Dal",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Saquon Barkley",
-      "position": "RB",
-      "team": "Phi",
       "manager": "gangus",
       "manager_display": "GANGUS",
       "points": 0.0,
@@ -1463,15 +1491,6 @@
       "team": "Dal",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Joe Milton",
-      "position": "QB",
-      "team": "Phi",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
       "points": 0.0,
       "stats": []
     }
