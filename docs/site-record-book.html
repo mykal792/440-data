@@ -916,19 +916,19 @@ function spotlightWide(g, x, y, w, h, who){
   fitLine(Wx(g, tx, mid + 6, "s", played ? ordinal(rank) + " ALL-TIME" : "NEW IN 2027", 6.2, K.ink, true, {"letter-spacing": 0.2}), lw, 5);
   fitLine(Wx(g, tx, mid + 17, "s", played ? pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES" : "No games in the league yet", 5.5, "#6f6f6c", false, {"letter-spacing": 0.1}), lw, 4.6);
   // four stat boxes: label, a rule, the number (the profile bento look)
-  var sy = top + hb + gap, tW = (IW - gap) / 2, tH = 44;
+  var sy = top + hb + gap, tW = (IW - gap) / 2, tH = 41;
   spotTiles(s, b).forEach(function(t, i){
     var x0 = L + (i % 2) * (tW + gap), y0 = sy + Math.floor(i / 2) * (tH + gap);
     rrect(g, x0, y0, tW, tH, 10.8, K.white);
     fitLine(R(g, x0 + tW / 2, y0 + 11.5, "m", t[0], 5.3, K.ink, 0.25), tW - 10, 4.4);
     el("line", {x1: x0 + 9, x2: x0 + tW - 9, y1: y0 + 16, y2: y0 + 16, stroke: C.div, "stroke-width": 1.5, "stroke-linecap": "round"}, g);
-    fitLine(R(g, x0 + tW / 2, y0 + 34, "m", t[1], 11.5, K.ink, 0.2), tW - 10, 7);
+    fitLine(R(g, x0 + tW / 2, y0 + 32, "m", t[1], 11.5, K.ink, 0.2), tW - 10, 7);
   });
   // BRAGGING RIGHTS: his best places on the book (gold / silver / bronze badge), the big ones first
   var by = sy + 2 * tH + 2 * gap, bh = bot - by;
   if (bh < 30) return;
   rrect(g, L, by, IW, bh, 10.8, K.white);
-  var bL = L + 9, bR = Rr - 9, ly = by + 14, rowH = 17, items = highlights(who), fit = Math.floor((by + bh - 6 - ly - 4) / rowH);
+  var bL = L + 9, bR = Rr - 9, ly = by + 14, rowH = 16.5, items = highlights(who), fit = Math.floor((by + bh - 6 - ly - 4) / rowH);
   R(g, bL, ly, "s", "BRAGGING RIGHTS", 5.3, K.ink, 0.25);
   el("line", {x1: bL, x2: bR, y1: ly + 4.5, y2: ly + 4.5, stroke: C.div, "stroke-width": 1.5, "stroke-linecap": "round"}, g);
   ly += 5;
@@ -990,7 +990,9 @@ function drawWide(svg){
   else Wx(body, pX + pW - 12, y + 18.5, "e", "TAP A FACE", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
   y += 22;
   var sh = standings(body, X, y, sW, SW.stand);
-  spotlightWide(body, pX, y, pW, sh, STATE.who);
+  // the box starts as far under its title as the Records box does under "RECORDS" (8 below the
+  // baseline) and ends with the standings
+  spotlightWide(body, pX, y + 5, pW, sh - 5, STATE.who);
   y += sh + 22;
   R(body, X + 12, y + 13, "s", "RECORDS", 8.2, K.ink, 0.3);        // the title over the gray box, like the standings
   y += 21;
