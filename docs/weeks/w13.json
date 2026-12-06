@@ -1,13 +1,13 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T18:35:32Z",
+  "updated": "2026-12-06T18:40:25Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 9.88,
+        "score": 12.5,
         "projected": 120.86
       },
       "away": {
@@ -27,7 +27,7 @@
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 42.02,
+        "score": 44.02,
         "projected": 106.47
       }
     },
@@ -35,13 +35,13 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 26.7,
+        "score": 27.7,
         "projected": 110.53
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 18.7,
+        "score": 19.14,
         "projected": 118.96
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 14.04,
+        "score": 15.64,
         "projected": 115.62
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 15.6,
+        "score": 18.5,
         "projected": 124.02
       }
     },
@@ -63,13 +63,13 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 19.2,
+        "score": 19.28,
         "projected": 109.22
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 7.6,
+        "score": 11.9,
         "projected": 120.81
       }
     }
@@ -84,20 +84,20 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "HAYDEN",
+          "face": "hayden",
+          "value": "9.00",
+          "detail": "Buccaneers"
+        },
+        {
+          "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
           "value": "8.00",
           "detail": "Packers"
         },
         {
-          "rank": 2,
-          "manager": "HAYDEN",
-          "face": "hayden",
-          "value": "7.00",
-          "detail": "Buccaneers"
-        },
-        {
-          "rank": 2,
+          "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "7.00",
@@ -115,21 +115,21 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "42.02",
+          "value": "44.02",
           "detail": "2 to play"
         },
         {
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "26.70",
+          "value": "27.70",
           "detail": "6 to play"
         },
         {
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "19.20",
+          "value": "19.28",
           "detail": "5 to play"
         }
       ]
@@ -207,6 +207,24 @@
       ]
     },
     {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 10.6,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 86
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Trevor Lawrence",
       "position": "QB",
       "team": "Jax",
@@ -229,16 +247,25 @@
       ]
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 9.0,
+      "stats": []
+    },
+    {
       "name": "Jared Goff",
       "position": "QB",
       "team": "Det",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 8.4,
+      "points": 8.84,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 60
+          "value": 71
         },
         {
           "stat": "TD",
@@ -261,11 +288,11 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 7.6,
+      "points": 7.68,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 40
+          "value": 42
         },
         {
           "stat": "TD",
@@ -314,15 +341,6 @@
       ]
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 7.0,
-      "stats": []
-    },
-    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -350,22 +368,31 @@
       ]
     },
     {
-      "name": "Ja'Marr Chase",
+      "name": "Ladd McConkey",
       "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 6.3,
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 6.1,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 48
+          "value": 51
         },
         {
           "stat": "REC",
-          "value": 3
+          "value": 2
         }
       ]
+    },
+    {
+      "name": "Bengals",
+      "position": "DEF",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 5.0,
+      "stats": []
     },
     {
       "name": "Chase McLaughlin",
@@ -417,29 +444,16 @@
       ]
     },
     {
-      "name": "Bengals",
-      "position": "DEF",
+      "name": "Joe Burrow",
+      "position": "QB",
       "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 4.0,
-      "stats": []
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 3.9,
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.6,
       "stats": [
         {
-          "stat": "REC YD",
-          "value": 34
-        },
-        {
-          "stat": "REC",
-          "value": 1
+          "stat": "PASS YD",
+          "value": 90
         }
       ]
     },
@@ -507,25 +521,29 @@
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 2.1,
+      "points": 2.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 21
+          "value": 22
         }
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 2.08,
+      "name": "Amon-Ra St. Brown",
+      "position": "WR",
+      "team": "Det",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 2.0,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 52
+          "stat": "REC YD",
+          "value": 10
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -566,6 +584,28 @@
         {
           "stat": "REC YD",
           "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Josh Jacobs",
+      "position": "RB",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 1.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        },
+        {
+          "stat": "REC YD",
+          "value": 1
         },
         {
           "stat": "REC",
@@ -670,42 +710,6 @@
       ]
     },
     {
-      "name": "Josh Jacobs",
-      "position": "RB",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 1.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 6
-        },
-        {
-          "stat": "REC YD",
-          "value": 1
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Bijan Robinson",
-      "position": "RB",
-      "team": "Atl",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 1.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 12
-        }
-      ]
-    },
-    {
       "name": "Christian Watson",
       "position": "WR",
       "team": "GB",
@@ -778,30 +782,66 @@
       ]
     },
     {
+      "name": "Bijan Robinson",
+      "position": "RB",
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "name": "Kyle Pitts Sr.",
+      "position": "TE",
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jacory Croskey-Merritt",
       "position": "RB",
       "team": "Was",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 0.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
       "manager": "schilling",
       "manager_display": "SCHILLING",
       "points": 0.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 6
-        }
-      ]
-    },
-    {
-      "name": "Amon-Ra St. Brown",
-      "position": "WR",
-      "team": "Det",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.4,
-      "stats": [
+          "value": -1
+        },
         {
           "stat": "REC YD",
-          "value": -1
+          "value": 2
         },
         {
           "stat": "REC",
@@ -822,15 +862,6 @@
           "value": 3
         }
       ]
-    },
-    {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
     },
     {
       "name": "CeeDee Lamb",
@@ -1232,15 +1263,6 @@
       "name": "Jonah Coleman",
       "position": "RB",
       "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Kyle Pitts Sr.",
-      "position": "TE",
-      "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
