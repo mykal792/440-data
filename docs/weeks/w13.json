@@ -1,19 +1,19 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T18:05:25Z",
+  "updated": "2026-12-06T18:10:28Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 0.24,
+        "score": 0.74,
         "projected": 120.79
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 14.4,
+        "score": 14.5,
         "projected": 124.58
       }
     },
@@ -21,13 +21,13 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 7.8,
+        "score": 8.2,
         "projected": 120.46
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 32.5,
+        "score": 32.9,
         "projected": 106.45
       }
     },
@@ -35,13 +35,13 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 25.1,
+        "score": 20.1,
         "projected": 110.46
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 6.86,
+        "score": 7.76,
         "projected": 118.96
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 10.4,
+        "score": 7.4,
         "projected": 115.57
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 0.0,
+        "score": 0.7,
         "projected": 123.96
       }
     },
@@ -63,7 +63,7 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 10.0,
+        "score": 12.1,
         "projected": 109.22
       },
       "away": {
@@ -84,23 +84,23 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "COYNE",
+          "face": "coyne",
+          "value": "11.00",
+          "detail": "Packers"
+        },
+        {
+          "rank": 2,
           "manager": "HAYDEN",
           "face": "hayden",
           "value": "10.00",
           "detail": "Buccaneers"
         },
         {
-          "rank": 1,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "10.00",
-          "detail": "Bengals"
-        },
-        {
-          "rank": 1,
+          "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "10.00",
+          "value": "7.00",
           "detail": "49ers"
         }
       ]
@@ -115,21 +115,21 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "32.50",
+          "value": "32.90",
           "detail": "5 to play"
         },
         {
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "25.10",
+          "value": "20.10",
           "detail": "6 to play"
         },
         {
           "rank": 3,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "14.40",
+          "value": "14.50",
           "detail": "7 to play"
         }
       ]
@@ -207,38 +207,20 @@
       ]
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 10.0,
-      "stats": []
-    },
-    {
-      "name": "Bengals",
-      "position": "DEF",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 10.0,
-      "stats": []
-    },
-    {
-      "name": "49ers",
-      "position": "DEF",
-      "team": "SF",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 10.0,
-      "stats": []
-    },
-    {
       "name": "Packers",
       "position": "DEF",
       "team": "GB",
       "manager": "coyne",
       "manager_display": "COYNE",
+      "points": 11.0,
+      "stats": []
+    },
+    {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
       "points": 10.0,
       "stats": []
     },
@@ -259,6 +241,24 @@
           "value": 4
         }
       ]
+    },
+    {
+      "name": "49ers",
+      "position": "DEF",
+      "team": "SF",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 7.0,
+      "stats": []
+    },
+    {
+      "name": "Bengals",
+      "position": "DEF",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 5.0,
+      "stats": []
     },
     {
       "name": "Travis Kelce",
@@ -323,6 +323,24 @@
       ]
     },
     {
+      "name": "Devin Singletary",
+      "position": "RB",
+      "team": "NYG",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 1.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Ja'Marr Chase",
       "position": "WR",
       "team": "Cin",
@@ -341,6 +359,52 @@
       ]
     },
     {
+      "name": "Bucky Irving",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "name": "Luther Burden III",
+      "position": "WR",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Bijan Robinson",
+      "position": "RB",
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 7
+        }
+      ]
+    },
+    {
       "name": "Jahmyr Gibbs",
       "position": "RB",
       "team": "Det",
@@ -355,11 +419,11 @@
       ]
     },
     {
-      "name": "Bucky Irving",
+      "name": "Jacory Croskey-Merritt",
       "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
+      "team": "Was",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
       "points": 0.5,
       "stats": [
         {
@@ -374,6 +438,20 @@
       "team": "Jax",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
+      "points": 0.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "D'Andre Swift",
+      "position": "RB",
+      "team": "Chi",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
       "points": 0.4,
       "stats": [
         {
@@ -474,15 +552,6 @@
       "stats": []
     },
     {
-      "name": "Jacory Croskey-Merritt",
-      "position": "RB",
-      "team": "Was",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Chase McLaughlin",
       "position": "K",
       "team": "TB",
@@ -504,15 +573,6 @@
       "name": "Dak Prescott",
       "position": "QB",
       "team": "Dal",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "D'Andre Swift",
-      "position": "RB",
-      "team": "Chi",
       "manager": "garrett",
       "manager_display": "GARRETT",
       "points": 0.0,
@@ -807,15 +867,6 @@
       "stats": []
     },
     {
-      "name": "Luther Burden III",
-      "position": "WR",
-      "team": "Chi",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
@@ -891,15 +942,6 @@
       "name": "Sam LaPorta",
       "position": "TE",
       "team": "Det",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Devin Singletary",
-      "position": "RB",
-      "team": "NYG",
       "manager": "coyne",
       "manager_display": "COYNE",
       "points": 0.0,
@@ -999,15 +1041,6 @@
       "name": "Jonah Coleman",
       "position": "RB",
       "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Bijan Robinson",
-      "position": "RB",
-      "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
