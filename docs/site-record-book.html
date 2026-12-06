@@ -443,6 +443,12 @@ function menu(g, x, y, w, h, S, key, picked){
 }
 
 // ---- desktop ------------------------------------------------------------------------
+// standings column centers: PLAYOFFS is the long label, so the gaps either side of it are wider
+var COL_GAPS = [1, 0.8, 1.35, 1.35, 0.8, 1, 0.85, 0.85];
+function colX(x0, span, i){
+  var tot = 0, at = 0; COL_GAPS.forEach(function(g, k){ tot += g; if (k < i) at += g; });
+  return x0 + span * at / tot;
+}
 var SD = {
   stand: {pad: 14, hi: 7, head: 21, rh: 24, hSize: 4.6, txt: 7.0, num: 6.0, av: 8.2, avGap: 3.2, nameX: 30,
           cols: function(L, Rr){ var x0 = L + 104, st = (Rr - 10 - x0) / 8; return [
@@ -450,7 +456,7 @@ var SD = {
             {label: "L", key: "l", get: function(s){ return s.l; }}, {label: "PLAYOFFS", key: "po_app", get: function(s){ return s.po_app; }},
             {label: "PW", key: "po_w", get: function(s){ return s.po_w; }}, {label: "PL", key: "po_l", get: function(s){ return s.po_l; }},
             {label: "1ST", key: "m0", medal: K.gold, get: function(s){ return s.medals[0]; }}, {label: "2ND", key: "m1", medal: K.silver, get: function(s){ return s.medals[1]; }},
-            {label: "3RD", key: "m2", medal: K.bronze, get: function(s){ return s.medals[2]; }}].map(function(c, i){ c.x = x0 + i * st; return c; }); }},
+            {label: "3RD", key: "m2", medal: K.bronze, get: function(s){ return s.medals[2]; }}].map(function(c, i){ c.x = colX(x0, st * 8, i); return c; }); }},
   menu: {pad: 8, side: 7, catH: 15.5, catGap: 3.6, catSize: 5.2, subH: 11.8, subPad: 2.5, subSize: 5.0, indent: 9, bar: 4.2},
   rec: {pad: 14, hi: 7, titleY: 17, title: 9.2, catY: 24.6, catSize: 4.6, headMid: 15.4, noteSize: 4.6, pillH: 9.4, pillSize: 4.6, ruleY: 30,
         bottom: 6, box: 13, rank: 6.4, av: 8.4, gap: 4.6, name: 7.0, det: 5.0, val: 8.4},
@@ -870,7 +876,7 @@ function dragX(node, move, begin){
 var PXU = 2;
 var SW = {
   stand: {pad: 12, hi: 6, head: 21, rh: 23, hSize: 5.5, txt: 6.6, num: 6.2, av: 7.8, avGap: 3, nameX: 28,
-          cols: function(L, Rr){ var x0 = L + 94, st = (Rr - 8 - x0) / 8; return SD.stand.cols(L, Rr).map(function(c, i){ c.x = x0 + i * st; return c; }); }},
+          cols: function(L, Rr){ var x0 = L + 92, span = Rr - 8 - x0; return SD.stand.cols(L, Rr).map(function(c, i){ c.x = colX(x0, span, i); return c; }); }},
   menu: {pad: 8, side: 7, catH: 16, catGap: 3.6, catSize: 5.6, subH: 13, subPad: 2.5, subSize: 5.6, indent: 9, bar: 4.2},
   rec: {pad: 12, hi: 6, titleY: 17, title: 8.8, catY: 25, catSize: 5.5, headMid: 15.4, noteSize: 5.2, pillH: 10.4, pillSize: 5.2, ruleY: 31,
         bottom: 6, box: 12.5, rank: 6.0, av: 7.8, gap: 4.2, name: 6.6, det: 5.5, val: 7.8},
@@ -901,15 +907,17 @@ function spotlightWide(g, x, y, w, h, who){
   var s = D.standings.filter(function(q){ return q.m === who; })[0], rank = D.standings.indexOf(s) + 1, b = bookFor(who);
   var played = s.w + s.l + s.t > 0;
   // his box: the framed art, name, place and line
-  var fw = 50, fh = fw * 299.9 / 318.32, hb = fh + 22;
+  // the art's frame corner (42.91 of 318.32) + the inset = the box corner, so the corners run parallel;
+  // the head that pops out of the frame gets the same inset from the top
+  var fw = 54, fr = fw * 42.91 / 318.32, ins = 10.8 - fr, fh = fw * 299.9 / 318.32, head = fw * 0.2, hb = ins + head + fh + ins;
   rrect(g, L, top, IW, hb, 10.8, K.white);
   var ag = el("g", {style: "cursor:pointer"}, g);
   ag.addEventListener("click", function(){ STATE.who = null; render(); });
-  boxAvatar(ag, who, L + 10, top + 8, fw);
-  var tx = L + fw + 22, lw = Rr - 10 - tx;
-  fitLine(R(g, tx, top + 21, "s", NAMES[who], 9.6, K.ink, 0.3), lw, 6);
-  fitLine(Wx(g, tx, top + 33, "s", played ? ordinal(rank) + " ALL-TIME" : "NEW IN 2027", 6.2, K.ink, true, {"letter-spacing": 0.2}), lw, 5);
-  fitLine(Wx(g, tx, top + 44, "s", played ? pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES" : "No games in the league yet", 5.5, "#6f6f6c", false, {"letter-spacing": 0.1}), lw, 4.6);
+  boxAvatar(ag, who, L + ins, top + ins + head, fw);
+  var tx = L + ins + fw + 14, lw = Rr - 10 - tx, mid = top + hb / 2;
+  fitLine(R(g, tx, mid - 6, "s", NAMES[who], 9.6, K.ink, 0.3), lw, 6);
+  fitLine(Wx(g, tx, mid + 6, "s", played ? ordinal(rank) + " ALL-TIME" : "NEW IN 2027", 6.2, K.ink, true, {"letter-spacing": 0.2}), lw, 5);
+  fitLine(Wx(g, tx, mid + 17, "s", played ? pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES" : "No games in the league yet", 5.5, "#6f6f6c", false, {"letter-spacing": 0.1}), lw, 4.6);
   // four stat boxes: label, a rule, the number (the profile bento look)
   var sy = top + hb + gap, tW = (IW - gap) / 2, tH = 44;
   spotTiles(s, b).forEach(function(t, i){
@@ -983,10 +991,11 @@ function drawWide(svg){
   y += 22;
   var sh = standings(body, X, y, sW, SW.stand);
   spotlightWide(body, pX, rowTop, pW, y + sh - rowTop, STATE.who);
-  y += sh + 30;
-  var panelTop = y;                            // the top area sits open on white; the gray panel holds the records
-  y += 19.86;
-  titledRule(body, X, X + CW, y, "RECORDS"); y += 14.14;
+  y += sh + 22;
+  R(body, X + 12, y + 13, "s", "RECORDS", 8.2, K.ink, 0.3);        // the title over the gray box, like the standings
+  y += 21;
+  var panelTop = y;                            // the gray panel: the same inset (X) on every side, so its
+  y += X;                                      // corners (10.8 + X) run parallel to the white boxes' (10.8)
   var M = SW.menu, nc = D.categories.length;
   var h2 = Math.max(330, M.pad * 2 + nc * M.catH + (nc - 1) * M.catGap + M.subPad * 2 +
                          M.subH * Math.max.apply(null, D.categories.map(function(c){ return c.records.length; })));
