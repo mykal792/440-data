@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T18:15:27Z",
+  "updated": "2026-12-06T18:20:36Z",
   "players": [
     {
       "name": "Kenneth Walker III",
@@ -79,17 +79,48 @@
       "team": "GB",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 11.0,
+      "points": 13.0,
       "stats": []
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 10.0,
-      "stats": []
+      "name": "Jared Goff",
+      "position": "QB",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 8.4,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 60
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 7.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Rashee Rice",
@@ -110,6 +141,15 @@
       ]
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 7.0,
+      "stats": []
+    },
+    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -117,6 +157,24 @@
       "manager_display": "GANGUS",
       "points": 7.0,
       "stats": []
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 6.64,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 16
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Ja'Marr Chase",
@@ -142,7 +200,7 @@
       "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 5.0,
+      "points": 6.0,
       "stats": []
     },
     {
@@ -191,6 +249,24 @@
         {
           "stat": "REC",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 3.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 34
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -249,6 +325,20 @@
         {
           "stat": "REC",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 1.56,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 39
         }
       ]
     },
@@ -325,11 +415,43 @@
       ]
     },
     {
+      "name": "Bijan Robinson",
+      "position": "RB",
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 12
+        }
+      ]
+    },
+    {
       "name": "Christian Watson",
       "position": "WR",
       "team": "GB",
       "manager": "schilling",
       "manager_display": "SCHILLING",
+      "points": 1.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Harold Fannin Jr.",
+      "position": "TE",
+      "team": "Cle",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
       "points": 1.1,
       "stats": [
         {
@@ -361,18 +483,22 @@
       ]
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
+      "name": "Jake Bates",
+      "position": "K",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
       "points": 1.0,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 25
-        }
-      ]
+      "stats": []
+    },
+    {
+      "name": "Evan McPherson",
+      "position": "K",
+      "team": "Cin",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.0,
+      "stats": []
     },
     {
       "name": "Bucky Irving",
@@ -407,20 +533,6 @@
       ]
     },
     {
-      "name": "Jared Goff",
-      "position": "QB",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 0.88,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 22
-        }
-      ]
-    },
-    {
       "name": "Chris Rodriguez Jr.",
       "position": "RB",
       "team": "Jax",
@@ -435,44 +547,16 @@
       ]
     },
     {
-      "name": "Bijan Robinson",
-      "position": "RB",
-      "team": "Atl",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 7
-        }
-      ]
-    },
-    {
       "name": "Jacory Croskey-Merritt",
       "position": "RB",
       "team": "Was",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 0.5,
+      "points": 0.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 5
-        }
-      ]
-    },
-    {
-      "name": "D'Andre Swift",
-      "position": "RB",
-      "team": "Chi",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 4
+          "value": 6
         }
       ]
     },
@@ -495,6 +579,20 @@
       ]
     },
     {
+      "name": "D'Andre Swift",
+      "position": "RB",
+      "team": "Chi",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 0.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
@@ -505,20 +603,6 @@
         {
           "stat": "RUSH YD",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.28,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 7
         }
       ]
     },
@@ -571,15 +655,6 @@
       "name": "Drake London",
       "position": "WR",
       "team": "Atl",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Harold Fannin Jr.",
-      "position": "TE",
-      "team": "Cle",
       "manager": "garrett",
       "manager_display": "GARRETT",
       "points": 0.0,
@@ -847,15 +922,6 @@
       "stats": []
     },
     {
-      "name": "Jake Bates",
-      "position": "K",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Bills",
       "position": "DEF",
       "team": "Buf",
@@ -1000,36 +1066,9 @@
       "stats": []
     },
     {
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Kyle Pitts Sr.",
       "position": "TE",
       "team": "Atl",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
