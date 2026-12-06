@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T18:20:36Z",
+  "updated": "2026-12-06T18:25:26Z",
   "matchups": [
     {
       "home": {
@@ -13,7 +13,7 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 14.7,
+        "score": 15.6,
         "projected": 124.58
       }
     },
@@ -21,13 +21,13 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 10.8,
+        "score": 10.6,
         "projected": 120.46
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 29.9,
+        "score": 30.72,
         "projected": 106.47
       }
     },
@@ -35,7 +35,7 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 22.2,
+        "score": 21.3,
         "projected": 110.53
       },
       "away": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 13.8,
+        "score": 15.0,
         "projected": 124.02
       }
     },
@@ -63,7 +63,7 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 16.96,
+        "score": 23.0,
         "projected": 109.22
       },
       "away": {
@@ -115,22 +115,22 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "29.90",
-          "detail": "5 to play"
+          "value": "30.72",
+          "detail": "4 to play"
         },
         {
           "rank": 2,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "22.20",
-          "detail": "6 to play"
+          "manager": "COYNE",
+          "face": "coyne",
+          "value": "23.00",
+          "detail": "5 to play"
         },
         {
           "rank": 3,
-          "manager": "GRAHAM",
-          "face": "graham",
-          "value": "18.70",
-          "detail": "3 to play"
+          "manager": "GREG",
+          "face": "greg",
+          "value": "21.30",
+          "detail": "6 to play"
         }
       ]
     }
@@ -168,15 +168,15 @@
       "team": "Ten",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 14.8,
+      "points": 15.9,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 83
+          "value": 89
         },
         {
           "stat": "REC",
-          "value": 1
+          "value": 2
         },
         {
           "stat": "TD",
@@ -226,6 +226,24 @@
         {
           "stat": "PASS YD",
           "value": 60
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 7.6,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 40
         },
         {
           "stat": "TD",
@@ -328,15 +346,6 @@
       ]
     },
     {
-      "name": "Bengals",
-      "position": "DEF",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 6.0,
-      "stats": []
-    },
-    {
       "name": "Chase McLaughlin",
       "position": "K",
       "team": "TB",
@@ -386,6 +395,15 @@
       ]
     },
     {
+      "name": "Bengals",
+      "position": "DEF",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 4.0,
+      "stats": []
+    },
+    {
       "name": "Ladd McConkey",
       "position": "WR",
       "team": "LAC",
@@ -404,28 +422,6 @@
       ]
     },
     {
-      "name": "Jahmyr Gibbs",
-      "position": "RB",
-      "team": "Det",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 2.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 2
-        },
-        {
-          "stat": "REC YD",
-          "value": 15
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
@@ -436,6 +432,24 @@
         {
           "stat": "PASS YD",
           "value": 52
+        }
+      ]
+    },
+    {
+      "name": "Jahmyr Gibbs",
+      "position": "RB",
+      "team": "Det",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 2.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -462,16 +476,16 @@
       ]
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 1.56,
+      "name": "Chris Rodriguez Jr.",
+      "position": "RB",
+      "team": "Jax",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 1.6,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 39
+          "stat": "RUSH YD",
+          "value": 16
         }
       ]
     },
@@ -490,6 +504,20 @@
         {
           "stat": "REC",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 15
         }
       ]
     },
@@ -666,20 +694,6 @@
       ]
     },
     {
-      "name": "Chris Rodriguez Jr.",
-      "position": "RB",
-      "team": "Jax",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 7
-        }
-      ]
-    },
-    {
       "name": "Jacory Croskey-Merritt",
       "position": "RB",
       "team": "Was",
@@ -690,6 +704,20 @@
         {
           "stat": "RUSH YD",
           "value": 6
+        }
+      ]
+    },
+    {
+      "name": "Trevor Lawrence",
+      "position": "QB",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 0.52,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 13
         }
       ]
     },
@@ -717,20 +745,6 @@
       "team": "Chi",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 0.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
       "points": 0.3,
       "stats": [
         {
@@ -817,15 +831,6 @@
       "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Trevor Lawrence",
-      "position": "QB",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
       "points": 0.0,
       "stats": []
     },
