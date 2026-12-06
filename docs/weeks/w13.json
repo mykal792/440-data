@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T22:40:28Z",
+  "updated": "2026-12-06T22:45:32Z",
   "matchups": [
     {
       "home": {
@@ -13,7 +13,7 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 47.44,
+        "score": 47.72,
         "projected": 125.3
       }
     },
@@ -41,7 +41,7 @@
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 79.72,
+        "score": 81.12,
         "projected": 118.85
       }
     },
@@ -49,13 +49,13 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 111.76,
+        "score": 112.96,
         "projected": 115.57
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 96.22,
+        "score": 96.02,
         "projected": 123.99
       }
     },
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "111.76",
+          "value": "112.96",
           "detail": "2 to play"
         },
         {
@@ -129,7 +129,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "96.22",
+          "value": "96.02",
           "detail": "All played"
         }
       ]
@@ -230,15 +230,15 @@
       "team": "Min",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 25.5,
+      "points": 26.9,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 150
+          "value": 159
         },
         {
           "stat": "REC",
-          "value": 5
+          "value": 6
         },
         {
           "stat": "TD",
@@ -313,6 +313,32 @@
       ]
     },
     {
+      "name": "Saquon Barkley",
+      "position": "RB",
+      "team": "Phi",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 22.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 89
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Jahmyr Gibbs",
       "position": "RB",
       "team": "Det",
@@ -335,32 +361,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Saquon Barkley",
-      "position": "RB",
-      "team": "Phi",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 21.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 77
-        },
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 2
         }
       ]
     },
@@ -744,6 +744,32 @@
       ]
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 10.32,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 108
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 20
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Devin Singletary",
       "position": "RB",
       "team": "NYG",
@@ -765,32 +791,6 @@
         },
         {
           "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 10.04,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 101
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 20
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
           "value": 1
         }
       ]
@@ -876,28 +876,6 @@
       ]
     },
     {
-      "name": "Joe Milton",
-      "position": "QB",
-      "team": "Phi",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 8.42,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 58
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Chase Brown",
       "position": "RB",
       "team": "Cin",
@@ -916,6 +894,28 @@
         {
           "stat": "REC",
           "value": 4
+        }
+      ]
+    },
+    {
+      "name": "Joe Milton",
+      "position": "QB",
+      "team": "Phi",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 8.22,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 58
+        },
+        {
+          "stat": "RUSH YD",
+          "value": -1
+        },
+        {
+          "stat": "TD",
+          "value": 1
         }
       ]
     },
