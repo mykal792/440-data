@@ -830,7 +830,7 @@ function drawHeader(g, p, who, H){
   // same spot in every file version, so x / y / width stay put and the height
   // follows the file's own viewBox (the static and dance files are 104.56 tall)
   var place = function(url, into, pre){
-    return fetch(url).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+    return fetch(url, {cache: "no-cache"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
       if (!t) return false;
       // prefix the art's ids so they can't clash with the page's - including
       // href="#.." links (Scotty's hair gradient borrows its stops from another)
