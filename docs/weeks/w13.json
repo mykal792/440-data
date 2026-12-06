@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T21:20:29Z",
+  "updated": "2026-12-06T21:25:25Z",
   "matchups": [
     {
       "home": {
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 87.12,
+        "score": 84.12,
         "projected": 123.99
       }
     },
@@ -63,13 +63,13 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 74.92,
+        "score": 75.62,
         "projected": 109.23
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 35.3,
+        "score": 38.3,
         "projected": 120.96
       }
     }
@@ -98,10 +98,10 @@
         },
         {
           "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "10.00",
-          "detail": "Broncos"
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "8.00",
+          "detail": "Eagles"
         }
       ]
     },
@@ -122,7 +122,7 @@
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "87.12",
+          "value": "84.12",
           "detail": "All played"
         },
         {
@@ -664,13 +664,22 @@
       ]
     },
     {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 10.0,
-      "stats": []
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 9.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 33
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Josh Jacobs",
@@ -731,24 +740,6 @@
       ]
     },
     {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 8.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 26
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Chase Brown",
       "position": "RB",
       "team": "Cin",
@@ -798,6 +789,15 @@
       "stats": []
     },
     {
+      "name": "Eagles",
+      "position": "DEF",
+      "team": "Phi",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 8.0,
+      "stats": []
+    },
+    {
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
@@ -843,6 +843,15 @@
       "stats": []
     },
     {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 7.0,
+      "stats": []
+    },
+    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -884,15 +893,6 @@
       "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 5.0,
-      "stats": []
-    },
-    {
-      "name": "Eagles",
-      "position": "DEF",
-      "team": "Phi",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
       "points": 5.0,
       "stats": []
     },
