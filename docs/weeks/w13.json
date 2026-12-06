@@ -1,33 +1,33 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T18:55:23Z",
+  "updated": "2026-12-06T19:00:36Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 22.02,
-        "projected": 120.86
+        "score": 32.44,
+        "projected": 120.84
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
         "score": 15.7,
-        "projected": 124.58
+        "projected": 124.55
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 12.8,
+        "score": 14.7,
         "projected": 120.46
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 46.42,
+        "score": 49.72,
         "projected": 106.47
       }
     },
@@ -41,16 +41,16 @@
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 19.38,
-        "projected": 118.96
+        "score": 19.86,
+        "projected": 118.98
       }
     },
     {
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 19.58,
-        "projected": 115.62
+        "score": 20.22,
+        "projected": 115.63
       },
       "away": {
         "name": "ANTHONY",
@@ -63,7 +63,7 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 24.98,
+        "score": 32.24,
         "projected": 109.22
       },
       "away": {
@@ -84,17 +84,17 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "HAYDEN",
+          "face": "hayden",
+          "value": "11.00",
+          "detail": "Buccaneers"
+        },
+        {
+          "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
           "value": "10.00",
           "detail": "Packers"
-        },
-        {
-          "rank": 2,
-          "manager": "HAYDEN",
-          "face": "hayden",
-          "value": "9.00",
-          "detail": "Buccaneers"
         },
         {
           "rank": 3,
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "46.42",
+          "value": "49.72",
           "detail": "2 to play"
         },
         {
@@ -127,10 +127,10 @@
         },
         {
           "rank": 3,
-          "manager": "COYNE",
-          "face": "coyne",
-          "value": "24.98",
-          "detail": "5 to play"
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "32.44",
+          "detail": "3 to play"
         }
       ]
     }
@@ -185,6 +185,28 @@
       ]
     },
     {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 16.84,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 96
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Blake Corum",
       "position": "RB",
       "team": "LAR",
@@ -230,7 +252,7 @@
       "team": "Jax",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 11.02,
+      "points": 12.12,
       "stats": [
         {
           "stat": "PASS YD",
@@ -238,7 +260,7 @@
         },
         {
           "stat": "RUSH YD",
-          "value": 35
+          "value": 46
         },
         {
           "stat": "TD",
@@ -247,26 +269,13 @@
       ]
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 10.68,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 92
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 10
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 11.0,
+      "stats": []
     },
     {
       "name": "Packers",
@@ -292,11 +301,11 @@
       "team": "Det",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 9.08,
+      "points": 9.56,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 77
+          "value": 89
         },
         {
           "stat": "TD",
@@ -305,13 +314,48 @@
       ]
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 9.0,
-      "stats": []
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 8.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 8
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 8.12,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 53
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "49ers",
@@ -337,24 +381,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 7.48,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 37
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -426,6 +452,28 @@
       ]
     },
     {
+      "name": "Josh Jacobs",
+      "position": "RB",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 4.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 30
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
@@ -462,24 +510,64 @@
       ]
     },
     {
-      "name": "Josh Jacobs",
+      "name": "Jahmyr Gibbs",
       "position": "RB",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 4.1,
+      "team": "Det",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 3.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 23
+          "value": 7
         },
         {
           "stat": "REC YD",
-          "value": 8
+          "value": 21
         },
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Christian Watson",
+      "position": "WR",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 22
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Bucky Irving",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 3.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 20
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -574,6 +662,24 @@
       ]
     },
     {
+      "name": "Sam LaPorta",
+      "position": "TE",
+      "team": "Det",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 14
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Drake London",
       "position": "WR",
       "team": "Atl",
@@ -588,20 +694,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Bucky Irving",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 2.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 20
         }
       ]
     },
@@ -628,28 +720,6 @@
       ]
     },
     {
-      "name": "Jahmyr Gibbs",
-      "position": "RB",
-      "team": "Det",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": -1
-        },
-        {
-          "stat": "REC YD",
-          "value": 15
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Chris Rodriguez Jr.",
       "position": "RB",
       "team": "Jax",
@@ -660,28 +730,6 @@
         {
           "stat": "RUSH YD",
           "value": 17
-        }
-      ]
-    },
-    {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 1.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 8
-        },
-        {
-          "stat": "REC YD",
-          "value": 2
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -736,24 +784,6 @@
       ]
     },
     {
-      "name": "Sam LaPorta",
-      "position": "TE",
-      "team": "Det",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 1.3,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Malik Nabers",
       "position": "WR",
       "team": "NYG",
@@ -782,24 +812,6 @@
         {
           "stat": "RUSH YD",
           "value": 13
-        }
-      ]
-    },
-    {
-      "name": "Christian Watson",
-      "position": "WR",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 1.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
