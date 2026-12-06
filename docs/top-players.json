@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T21:25:25Z",
+  "updated": "2026-12-06T21:30:31Z",
   "players": [
     {
       "name": "Brock Purdy",
@@ -531,6 +531,24 @@
       ]
     },
     {
+      "name": "Vikings",
+      "position": "DEF",
+      "team": "Min",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Bills",
+      "position": "DEF",
+      "team": "Buf",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Tyler Allgeier",
       "position": "RB",
       "team": "Ari",
@@ -665,6 +683,28 @@
       "stats": []
     },
     {
+      "name": "DeVonta Smith",
+      "position": "WR",
+      "team": "Phi",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 7.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 14
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
@@ -717,6 +757,24 @@
       "manager_display": "ANTHONY",
       "points": 7.0,
       "stats": []
+    },
+    {
+      "name": "Joe Milton",
+      "position": "QB",
+      "team": "Phi",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 6.68,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 17
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Luther Burden III",
@@ -952,6 +1010,28 @@
       ]
     },
     {
+      "name": "Jonah Coleman",
+      "position": "RB",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 2.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 13
+        },
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Kyren Williams",
       "position": "RB",
       "team": "LAR",
@@ -974,20 +1054,30 @@
       ]
     },
     {
-      "name": "Jonah Coleman",
+      "name": "Aaron Jones Sr.",
       "position": "RB",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.0,
+      "team": "Min",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 1.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 12
-        },
+          "value": 18
+        }
+      ]
+    },
+    {
+      "name": "T.J. Hockenson",
+      "position": "TE",
+      "team": "Min",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 1.7,
+      "stats": [
         {
           "stat": "REC YD",
-          "value": 3
+          "value": 12
         },
         {
           "stat": "REC",
@@ -1060,16 +1150,30 @@
       ]
     },
     {
-      "name": "Joe Milton",
-      "position": "QB",
-      "team": "Phi",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.12,
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 0.4,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 3
+          "stat": "RUSH YD",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "name": "James Cook III",
+      "position": "RB",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 2
         }
       ]
     },
@@ -1086,15 +1190,6 @@
       "name": "AJ Barner",
       "position": "TE",
       "team": "Sea",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Vikings",
-      "position": "DEF",
-      "team": "Min",
       "manager": "schilling",
       "manager_display": "SCHILLING",
       "points": 0.0,
@@ -1133,15 +1228,6 @@
       "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "James Cook III",
-      "position": "RB",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
       "points": 0.0,
       "stats": []
     },
@@ -1272,36 +1358,9 @@
       "stats": []
     },
     {
-      "name": "Bills",
-      "position": "DEF",
-      "team": "Buf",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Aaron Jones Sr.",
-      "position": "RB",
-      "team": "Min",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Jalen Coker",
       "position": "WR",
       "team": "Car",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "DeVonta Smith",
-      "position": "WR",
-      "team": "Phi",
       "manager": "coyne",
       "manager_display": "COYNE",
       "points": 0.0,
@@ -1329,24 +1388,6 @@
       "name": "Zach Charbonnet",
       "position": "RB",
       "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "T.J. Hockenson",
-      "position": "TE",
-      "team": "Min",
       "manager": "scotty",
       "manager_display": "SCOTTY",
       "points": 0.0,
