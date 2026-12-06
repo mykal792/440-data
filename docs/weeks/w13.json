@@ -1,13 +1,13 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-06T23:05:25Z",
+  "updated": "2026-12-06T23:10:28Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 98.14,
+        "score": 95.14,
         "projected": 120.85
       },
       "away": {
@@ -41,7 +41,7 @@
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 82.22,
+        "score": 84.22,
         "projected": 118.85
       }
     },
@@ -55,7 +55,7 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 100.0,
+        "score": 107.34,
         "projected": 123.99
       }
     },
@@ -98,10 +98,10 @@
         },
         {
           "rank": 3,
-          "manager": "SCHILLING",
-          "face": "schilling",
+          "manager": "HAYDEN",
+          "face": "hayden",
           "value": "11.00",
-          "detail": "Vikings"
+          "detail": "Buccaneers"
         }
       ]
     },
@@ -122,14 +122,14 @@
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "100.00",
+          "value": "107.34",
           "detail": "All played"
         },
         {
           "rank": 3,
-          "manager": "SCHILLING",
-          "face": "schilling",
-          "value": "98.14",
+          "manager": "COYNE",
+          "face": "coyne",
+          "value": "97.22",
           "detail": "2 to play"
         }
       ]
@@ -483,6 +483,28 @@
       ]
     },
     {
+      "name": "Joe Milton",
+      "position": "QB",
+      "team": "Phi",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 16.54,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 116
+        },
+        {
+          "stat": "RUSH YD",
+          "value": -1
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Ladd McConkey",
       "position": "WR",
       "team": "LAC",
@@ -722,15 +744,6 @@
       ]
     },
     {
-      "name": "Vikings",
-      "position": "DEF",
-      "team": "Min",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 11.0,
-      "stats": []
-    },
-    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -819,28 +832,6 @@
         {
           "stat": "REC",
           "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Joe Milton",
-      "position": "QB",
-      "team": "Phi",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 9.7,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 95
-        },
-        {
-          "stat": "RUSH YD",
-          "value": -1
         },
         {
           "stat": "TD",
@@ -965,6 +956,15 @@
       "stats": []
     },
     {
+      "name": "Vikings",
+      "position": "DEF",
+      "team": "Min",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 8.0,
+      "stats": []
+    },
+    {
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
@@ -1015,11 +1015,11 @@
       "team": "Den",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 6.3,
+      "points": 6.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 55
+          "value": 60
         },
         {
           "stat": "REC YD",
@@ -1091,6 +1091,28 @@
         {
           "stat": "REC",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 5.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 36
+        },
+        {
+          "stat": "REC YD",
+          "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -1239,24 +1261,6 @@
         {
           "stat": "RUSH YD",
           "value": 35
-        }
-      ]
-    },
-    {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 3.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 30
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
