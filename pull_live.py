@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_common as yc
 
 
-def build_scoreboard(week, status, matchups, projected):
+def build_scoreboard(week, status, matchups, projected, remaining=None, starters=None, live_fields=None):
     """`score` is always the truth; `projected` sits alongside it.
 
     Before kickoff every score is 0.00, which reads as if nobody is playing.
@@ -60,12 +60,21 @@ def build_scoreboard(week, status, matchups, projected):
     "pregame", actual scores once it is "live" or "final". Keeping both in the
     feed means that choice can change without touching this script.
     """
+    # `left` / `live_projected` are new-site only (the Wix blocks never read them):
+    # starters still to play, and points banked + the pregame projection for those
+    # starters (yc.live_projection). The Rivalry win chance runs on live_projected.
     def side(key):
         manager = key[0]
-        return {"name": yc.DISPLAY.get(manager, ""),
-                "face": manager,
-                "score": round(key[1], 2),
-                "projected": projected.get(manager, 0.0)}
+        out = {"name": yc.DISPLAY.get(manager, ""),
+               "face": manager,
+               "score": round(key[1], 2),
+               "projected": projected.get(manager, 0.0)}
+        if remaining is not None and manager in remaining:
+            out["left"] = remaining[manager]
+            out["live_projected"] = yc.live_projection(
+                out["score"], out["projected"], remaining[manager],
+                (starters or {}).get(manager), manager in (live_fields or set()))
+        return out
 
     return {
         "week": week,
@@ -268,10 +277,12 @@ def main():
         sb_week, status, matchups = yc.parse_scoreboard(sb_raw)
         remaining = yc.remaining_starters(sb_raw, rosters)
         projected = yc.parse_projected(sb_raw)
+        live_fields = yc.live_projection_fields(sb_raw)
     else:
         sb_week, status, matchups = (args.week or 1), "pregame", []
         remaining = yc.remaining_starters(None, rosters)
         projected = {}
+        live_fields = set()
 
     week = args.week or sb_week or 1
 
@@ -280,7 +291,10 @@ def main():
     if len(rosters) != 10:
         print("  ! expected 10 managers - check TEAM_MAP in yahoo_common.py")
 
-    scoreboard_payload = build_scoreboard(week, status, matchups, projected)
+    starters = {m: sum(1 for p in t["players"] if p["slot"] in yc.STARTING_SLOTS)
+                for m, t in rosters.items()}
+    scoreboard_payload = build_scoreboard(week, status, matchups, projected,
+                                          remaining, starters, live_fields)
     bonus_payload = build_bonus(week, status, rosters, matchups, standings, meta,
                                  args.show_pregame, projected, remaining)
     top_players_payload = build_top_players(week, status, rosters, stat_buckets)

@@ -515,6 +515,47 @@ def parse_projected(payload):
     return out
 
 
+def live_projection_fields(payload):
+    """-> set of manager keys whose projection came from Yahoo's LIVE field
+    (team_live_projected_points). For everyone else parse_projected fell back to
+    the pregame total, which does NOT move once games start."""
+    out = set()
+    league = payload["fantasy_content"]["league"]
+    sb = find_key(league[1:], "scoreboard") or league[1].get("scoreboard")
+    container = (sb or {}).get("0", {}).get("matchups") or (sb or {}).get("matchups")
+    for wrapper in numbered(container or {}):
+        m = wrapper.get("matchup")
+        mm = merge_meta(m) if isinstance(m, list) else (m or {})
+        teams_c = mm.get("0", {}).get("teams") or mm.get("teams") or {}
+        for tw in numbered(teams_c):
+            team = tw.get("team")
+            if team is None:
+                continue
+            tmeta = merge_meta(team[0] if isinstance(team[0], list) else team)
+            manager = TEAM_MAP.get(str(tmeta.get("team_id", "")))
+            found = find_key(team[1:], "team_live_projected_points")
+            if manager and isinstance(found, dict) and found.get("total") is not None:
+                out.add(manager)
+    return out
+
+
+def live_projection(score, pregame, left, starters, is_live=False):
+    """Projected final while games are on: points banked + the pregame
+    projection for the share of starters still to play.
+
+    Yahoo's live field already is that, so it is used as is when present. The
+    pregame total is spread evenly over the starters (no per-player projections
+    in the feed), so it is a rough split, but it moves with the game and never
+    sits below what a team has already scored.
+    """
+    if is_live:
+        return round(max(pregame, score), 2)
+    if not starters or left is None:
+        return round(max(pregame, score), 2)
+    left = max(0, min(left, starters))
+    return round(score + pregame * left / starters, 2)
+
+
 def parse_standings(payload):
     """-> {manager_key: {rank, wins, losses, ties, points_for, points_against}}"""
     league = payload["fantasy_content"]["league"]
