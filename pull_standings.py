@@ -14,6 +14,9 @@ exactly as they were.
     python3 pull_standings.py --dry-run    # print, write nothing
     python3 pull_standings.py --inspect    # show what Yahoo returns, then exit
 
+Also keeps the season's full schedule in season.json ("schedule": who plays whom each
+regular-season week), fetched once per week and never again.
+
 This is the ONLY script that writes season.json. pull_live.py writes
 scoreboard.json and bonus.json; it deliberately leaves this file alone.
 
@@ -173,6 +176,31 @@ def reconstruct_through(token, through_week):
     return tally
 
 
+def fill_schedule(token, feed):
+    """Who plays whom every regular-season week, so the site's playoff race can play the
+    rest of the season out against the real opponents. -> {"<week>": [[a, b], ...]}
+
+    The schedule never changes once the season starts, so a week already on file is never
+    fetched again: this costs one Yahoo call per week, once a season. A week that fails or
+    comes back short is skipped and tried on the next run; it never stops the standings.
+    """
+    total = int(feed.get("league", {}).get("regular_weeks") or 0)
+    sched = dict(feed.get("schedule") or {})
+    teams = len(yc.MANAGER_KEYS)
+    for wk in range(1, total + 1):
+        if len(sched.get(str(wk), [])) * 2 == teams:
+            continue
+        try:
+            _w, _status, matchups = yc.parse_scoreboard(yc.fetch_scoreboard(token, wk))
+        except Exception as e:  # noqa: BLE001 - a missing week just waits for the next run
+            print("schedule: week %d not fetched (%s)" % (wk, e))
+            continue
+        pairs = [[m["home"][0], m["away"][0]] for m in matchups if m["home"][0] and m["away"][0]]
+        if len(pairs) * 2 == teams:
+            sched[str(wk)] = pairs
+    return dict(sorted(sched.items(), key=lambda kv: int(kv[0])))
+
+
 def main(args):
     if not OUT.exists():
         sys.exit("%s is missing. It holds the season's history - restore it from "
@@ -240,6 +268,7 @@ def main(args):
                           sort_keys=True)
     feed["weeks"] = weeks
     feed["bonuses"] = bonuses_from_ledger(cat_meta, args.ledger)
+    feed["schedule"] = fill_schedule(token, feed)
     feed.setdefault("league", {})["season"] = yc.SEASON
 
     # This now runs every 10 minutes alongside the live feeds, so it must not
