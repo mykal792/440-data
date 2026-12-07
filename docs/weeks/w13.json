@@ -1,7 +1,7 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-07T00:00:36Z",
+  "updated": "2026-12-07T00:05:25Z",
   "matchups": [
     {
       "home": {
@@ -41,7 +41,7 @@
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 94.82,
+        "score": 95.82,
         "projected": 118.85
       }
     },
@@ -49,7 +49,7 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 128.66,
+        "score": 133.46,
         "projected": 115.55
       },
       "away": {
@@ -69,7 +69,7 @@
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 59.1,
+        "score": 60.4,
         "projected": 120.96
       }
     }
@@ -90,14 +90,14 @@
           "detail": "Packers"
         },
         {
-          "rank": 2,
+          "rank": 1,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "12.00",
+          "value": "13.00",
           "detail": "Eagles"
         },
         {
-          "rank": 3,
+          "rank": 2,
           "manager": "HAYDEN",
           "face": "hayden",
           "value": "11.00",
@@ -115,7 +115,7 @@
           "rank": 1,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "128.66",
+          "value": "133.46",
           "detail": "2 to play"
         },
         {
@@ -465,6 +465,28 @@
       ]
     },
     {
+      "name": "Tetairoa McMillan",
+      "position": "WR",
+      "team": "Car",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 19.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 90
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Drake London",
       "position": "WR",
       "team": "Atl",
@@ -614,28 +636,6 @@
       "stats": []
     },
     {
-      "name": "Tetairoa McMillan",
-      "position": "WR",
-      "team": "Car",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 14.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 47
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Aaron Jones Sr.",
       "position": "RB",
       "team": "Min",
@@ -759,6 +759,15 @@
       "stats": []
     },
     {
+      "name": "Eagles",
+      "position": "DEF",
+      "team": "Phi",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 13.0,
+      "stats": []
+    },
+    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
@@ -823,15 +832,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Eagles",
-      "position": "DEF",
-      "team": "Phi",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 12.0,
-      "stats": []
     },
     {
       "name": "Trey McBride",
@@ -1063,6 +1063,28 @@
       ]
     },
     {
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 8.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 39
+        },
+        {
+          "stat": "REC YD",
+          "value": 24
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Emeka Egbuka",
       "position": "WR",
       "team": "TB",
@@ -1088,28 +1110,6 @@
       "manager_display": "GRAHAM",
       "points": 8.1,
       "stats": []
-    },
-    {
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 8.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 36
-        },
-        {
-          "stat": "REC YD",
-          "value": 24
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
     },
     {
       "name": "Tyler Bass",
@@ -1188,6 +1188,15 @@
       ]
     },
     {
+      "name": "Bills",
+      "position": "DEF",
+      "team": "Buf",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 7.0,
+      "stats": []
+    },
+    {
       "name": "Vikings",
       "position": "DEF",
       "team": "Min",
@@ -1213,15 +1222,6 @@
           "value": 5
         }
       ]
-    },
-    {
-      "name": "Bills",
-      "position": "DEF",
-      "team": "Buf",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 6.0,
-      "stats": []
     },
     {
       "name": "Kyle Pitts Sr.",
