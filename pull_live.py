@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_common as yc
 
 
-def build_scoreboard(week, status, matchups, projected, remaining=None, starters=None, live_fields=None):
+def build_scoreboard(week, status, matchups, projected, remaining=None, rosters=None, live_fields=None, yahoo_left=None):
     """`score` is always the truth; `projected` sits alongside it.
 
     Before kickoff every score is 0.00, which reads as if nobody is playing.
@@ -71,9 +71,10 @@ def build_scoreboard(week, status, matchups, projected, remaining=None, starters
                "projected": projected.get(manager, 0.0)}
         if remaining is not None and manager in remaining:
             out["left"] = remaining[manager]
-            out["live_projected"] = yc.live_projection(
-                out["score"], out["projected"], remaining[manager],
-                (starters or {}).get(manager), manager in (live_fields or set()))
+            out["live_projected"] = yc.live_projection_weighted(
+                out["score"], out["projected"],
+                ((rosters or {}).get(manager) or {}).get("players"),
+                (yahoo_left or {}).get(manager), manager in (live_fields or set()))
         return out
 
     return {
@@ -291,10 +292,10 @@ def main():
     if len(rosters) != 10:
         print("  ! expected 10 managers - check TEAM_MAP in yahoo_common.py")
 
-    starters = {m: sum(1 for p in t["players"] if p["slot"] in yc.STARTING_SLOTS)
-                for m, t in rosters.items()}
+    # Yahoo's own remaining-games counts only ({} outside game windows)
+    yahoo_left = yc.remaining_starters(sb_raw, {}) if sb_raw else {}
     scoreboard_payload = build_scoreboard(week, status, matchups, projected,
-                                          remaining, starters, live_fields)
+                                          remaining, rosters, live_fields, yahoo_left)
     bonus_payload = build_bonus(week, status, rosters, matchups, standings, meta,
                                  args.show_pregame, projected, remaining)
     top_players_payload = build_top_players(week, status, rosters, stat_buckets)

@@ -539,6 +539,49 @@ def live_projection_fields(payload):
     return out
 
 
+# Average points per starting slot in this league, 2020-2025 box scores
+# (docs/boxscores). Used to weigh which starters are still to play: a QB left
+# is worth ~2.7 kickers. Rebuild with the snippet in live_projection_weighted's
+# docstring if the scoring or the lineup changes.
+SLOT_WEIGHT = {"QB": 22.3, "RB": 13.8, "WR": 13.5, "W/R/T": 12.1, "TE": 9.6, "DEF": 9.0, "K": 8.3}
+
+
+def live_projection_weighted(score, pregame, players, yahoo_left=None, is_live=False):
+    """Projected final while games are on, weighing starters by position.
+
+    points banked + pregame team projection x (weight of starters still to
+    play / weight of all starters), weights from SLOT_WEIGHT.
+
+    Who is still to play: starters on 0.00. Yahoo's team_remaining_games, when
+    it is in the feed, corrects that count both ways:
+      - fewer left than zeros: some zeros are finished (a real 0), so the
+        zeros' weight is scaled down to Yahoo's count;
+      - more left than zeros: some players with points are mid-game; each
+        of those adds half an average scored starter (half their game to go).
+    Yahoo's own live projection wins when it's there.
+
+    Weights snippet: average p['pts'] by p['slot'] over docs/boxscores/*.json,
+    starters only, season >= 2020.
+    """
+    if is_live:
+        return round(max(pregame, score), 2)
+    starters = [p for p in players or [] if p.get("slot") in STARTING_SLOTS]
+    if not starters or not pregame:
+        return round(max(pregame or 0.0, score), 2)
+    w = lambda p: SLOT_WEIGHT.get(p["slot"], 12.0)
+    total = sum(w(p) for p in starters)
+    zero = [p for p in starters if not p.get("points")]
+    done = [p for p in starters if p.get("points")]
+    left_w = sum(w(p) for p in zero)
+    if yahoo_left is not None:
+        if yahoo_left < len(zero):
+            left_w *= yahoo_left / len(zero)
+        elif yahoo_left > len(zero) and done:
+            extra = min(yahoo_left - len(zero), len(done))
+            left_w += 0.5 * extra * sum(w(p) for p in done) / len(done)
+    return round(score + pregame * min(left_w, total) / total, 2)
+
+
 def live_projection(score, pregame, left, starters, is_live=False):
     """Projected final while games are on: points banked + the pregame
     projection for the share of starters still to play.
