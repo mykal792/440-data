@@ -1484,7 +1484,7 @@ function renderHow() {
   var ph = el('div', 'phases');
   var rows = [
     ['earn', 'WEEKS 1\u2013' + EW(S.d), 'EARNING PHASE', 'Nobody goes home. Weekly high score wins a <b>Duel Token</b>.'],
-    ['elim', 'WEEKS ' + (EW(S.d) + 1) + '\u2013' + (FW(S.d) - 1), 'ELIMINATION PHASE', 'Lowest score each week is <b>out</b>, until two are left.'],
+    ['elim', 'WEEKS ' + (EW(S.d) + 1) + '\u2013' + (FW(S.d) - 1), 'ELIMINATION PHASE', 'Lowest score each week is <b>out</b>, until two are left. An exact tie is settled by Rock Paper Scissors, best of 7.'],
     ['finals', 'WEEK ' + FW(S.d), 'CHAMPIONSHIP', 'The last two play head to head for the <b>' + esc(S.d.prize || 'pot') + '</b>.']
   ];
   var hereKey = S.phase === 'pre' ? 'earn' : S.phase;
