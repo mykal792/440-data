@@ -546,7 +546,96 @@ def live_projection_fields(payload):
 SLOT_WEIGHT = {"QB": 22.3, "RB": 13.8, "WR": 13.5, "W/R/T": 12.1, "TE": 9.6, "DEF": 9.0, "K": 8.3}
 
 
-def live_projection_weighted(score, pregame, players, yahoo_left=None, is_live=False):
+# ---- NFL game clock (ESPN's public scoreboard, no auth) ------------------------------
+# Who is "still to play" can't come from points: on a Monday night every starter in the
+# late game already has some, so counting starters on 0.00 says nobody is left and the
+# site reads the live score as final (win chance 100%). The game clock is the test.
+ESPN_SCOREBOARD = ("https://site.api.espn.com/apis/site/v2/sports/football/nfl/"
+                   "scoreboard?seasontype=2&week=%d")
+NFL_TEAMS = {
+    "ARI", "ATL", "BAL", "BUF", "CAR", "CHI", "CIN", "CLE", "DAL", "DEN", "DET",
+    "GB", "HOU", "IND", "JAX", "KC", "LAC", "LAR", "LV", "MIA", "MIN", "NE",
+    "NO", "NYG", "NYJ", "PHI", "PIT", "SEA", "SF", "TB", "TEN", "WSH",
+}
+# Yahoo editorial_team_abbr -> ESPN (after upper-casing)
+TEAM_ALIAS = {"WAS": "WSH", "JAC": "JAX", "LA": "LAR", "OAK": "LV", "SD": "LAC"}
+
+
+def nfl_abbr(abbr):
+    if not abbr:
+        return None
+    a = str(abbr).strip().upper()
+    return TEAM_ALIAS.get(a, a)
+
+
+def game_share_left(status):
+    """ESPN competition status -> share of the game still to play (0..1)."""
+    t = (status or {}).get("type") or {}
+    state = t.get("state")
+    if state == "pre":
+        return 1.0
+    if state == "post":
+        return 0.0
+    if state != "in":
+        return None
+    period = int(fnum(status.get("period"), 1)) or 1
+    clock = fnum(status.get("clock"), 450.0)          # seconds left in the period
+    if period > 4:                                    # overtime: about done
+        return round(min(clock, 600.0) / 3600.0, 3)
+    return round(max(0.0, ((4 - period) * 900.0 + min(clock, 900.0)) / 3600.0), 3)
+
+
+def fetch_nfl_share_left(week, fixtures_dir=None):
+    """-> {ESPN team abbr: share of its game left} for this NFL week, or None.
+
+    A team in NFL_TEAMS with no entry is on bye (0 left). None = couldn't tell,
+    which sends every player back to the zero-points rule; never an empty dict.
+    """
+    import urllib.request
+    try:
+        if fixtures_dir:
+            path = Path(fixtures_dir) / "espn_scoreboard.json"
+            if not path.exists():
+                return None
+            data = json.loads(path.read_text())
+        else:
+            req = urllib.request.Request(ESPN_SCOREBOARD % week,
+                                         headers={"User-Agent": "pull_live/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        out = {}
+        for ev in data.get("events", []):
+            comp = (ev.get("competitions") or [{}])[0]
+            share = game_share_left(comp.get("status") or ev.get("status"))
+            if share is None:
+                continue
+            for c in comp.get("competitors", []):
+                abbr = nfl_abbr((c.get("team") or {}).get("abbreviation"))
+                if abbr:
+                    out[abbr] = share
+        return out or None
+    except Exception as exc:                                  # network, JSON
+        print("  ! NFL scoreboard unavailable (%s) - zero-point rule for all" % exc)
+        return None
+
+
+def starter_share_left(player, games):
+    """One starter's share of his game still to play: from the NFL clock when we
+    know his team's game, else the old rule (1 if he has no points yet, else 0)."""
+    abbr = nfl_abbr(player.get("team"))
+    if games is not None and abbr in NFL_TEAMS:
+        return games.get(abbr, 0.0)                   # no game = bye
+    return 1.0 if not player.get("points") else 0.0
+
+
+def remaining_from_games(rosters, games):
+    """-> {manager: starters whose NFL game isn't over} (live in-progress counts)."""
+    return {m: sum(1 for p in t["players"]
+                   if p["slot"] in STARTING_SLOTS and starter_share_left(p, games) > 0)
+            for m, t in rosters.items()}
+
+
+def live_projection_weighted(score, pregame, players, yahoo_left=None, is_live=False, games=None):
     """Projected final while games are on, weighing starters by position.
 
     points banked + pregame team projection x (weight of starters still to
@@ -570,6 +659,10 @@ def live_projection_weighted(score, pregame, players, yahoo_left=None, is_live=F
         return round(max(pregame or 0.0, score), 2)
     w = lambda p: SLOT_WEIGHT.get(p["slot"], 12.0)
     total = sum(w(p) for p in starters)
+    if games is not None:
+        # the NFL clock knows who is still to play, and how much of a game in progress is left
+        left_w = sum(w(p) * starter_share_left(p, games) for p in starters)
+        return round(score + pregame * min(left_w, total) / total, 2)
     zero = [p for p in starters if not p.get("points")]
     done = [p for p in starters if p.get("points")]
     left_w = sum(w(p) for p in zero)

@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_common as yc
 
 
-def build_scoreboard(week, status, matchups, projected, remaining=None, rosters=None, live_fields=None, yahoo_left=None):
+def build_scoreboard(week, status, matchups, projected, remaining=None, rosters=None, live_fields=None, yahoo_left=None, games=None):
     """`score` is always the truth; `projected` sits alongside it.
 
     Before kickoff every score is 0.00, which reads as if nobody is playing.
@@ -74,7 +74,7 @@ def build_scoreboard(week, status, matchups, projected, remaining=None, rosters=
             out["live_projected"] = yc.live_projection_weighted(
                 out["score"], out["projected"],
                 ((rosters or {}).get(manager) or {}).get("players"),
-                (yahoo_left or {}).get(manager), manager in (live_fields or set()))
+                (yahoo_left or {}).get(manager), manager in (live_fields or set()), games)
         return out
 
     return {
@@ -287,6 +287,15 @@ def main():
 
     week = args.week or sb_week or 1
 
+    # who is still to play comes from the NFL game clock (ESPN); points can't tell
+    # (on Monday night every starter in the late game has some). Yahoo's own
+    # team_remaining_games wins if it ever shows up; None = clock unavailable.
+    games = None
+    if status == "live":
+        games = yc.fetch_nfl_share_left(week, args.fixtures)
+        if games is not None and not (yc.remaining_starters(sb_raw, {}) if sb_raw else {}):
+            remaining = yc.remaining_from_games(rosters, games)
+
     print("week %d | %s | %d managers | %d matchups"
           % (week, status, len(rosters), len(matchups)))
     if len(rosters) != 10:
@@ -295,7 +304,7 @@ def main():
     # Yahoo's own remaining-games counts only ({} outside game windows)
     yahoo_left = yc.remaining_starters(sb_raw, {}) if sb_raw else {}
     scoreboard_payload = build_scoreboard(week, status, matchups, projected,
-                                          remaining, rosters, live_fields, yahoo_left)
+                                          remaining, rosters, live_fields, yahoo_left, games)
     bonus_payload = build_bonus(week, status, rosters, matchups, standings, meta,
                                  args.show_pregame, projected, remaining)
     top_players_payload = build_top_players(week, status, rosters, stat_buckets)
