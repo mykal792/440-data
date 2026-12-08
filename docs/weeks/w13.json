@@ -1,16 +1,16 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-08T01:50:31Z",
+  "updated": "2026-12-08T01:55:27Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 111.14,
+        "score": 117.24,
         "projected": 120.54,
-        "left": 1,
-        "live_projected": 121.12
+        "left": 0,
+        "live_projected": 117.24
       },
       "away": {
         "name": "SCARPITTI",
@@ -79,10 +79,10 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 121.92,
+        "score": 122.92,
         "projected": 109.22,
         "left": 0,
-        "live_projected": 121.92
+        "live_projected": 122.92
       },
       "away": {
         "name": "SCOTTY",
@@ -142,14 +142,14 @@
           "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "121.92",
+          "value": "122.92",
           "detail": "All played"
         },
         {
           "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "114.60",
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "117.24",
           "detail": "All played"
         }
       ]
@@ -1333,6 +1333,24 @@
       "stats": []
     },
     {
+      "name": "AJ Barner",
+      "position": "TE",
+      "team": "Sea",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 6.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -1674,6 +1692,15 @@
       ]
     },
     {
+      "name": "Jason Myers",
+      "position": "K",
+      "team": "Sea",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.0,
+      "stats": []
+    },
+    {
       "name": "Jalen Coker",
       "position": "WR",
       "team": "Car",
@@ -1760,15 +1787,6 @@
       ]
     },
     {
-      "name": "Jason Myers",
-      "position": "K",
-      "team": "Sea",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 1.0,
-      "stats": []
-    },
-    {
       "name": "Jayden Daniels",
       "position": "QB",
       "team": "Was",
@@ -1781,15 +1799,6 @@
           "value": 4
         }
       ]
-    },
-    {
-      "name": "AJ Barner",
-      "position": "TE",
-      "team": "Sea",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
     }
   ]
 }
