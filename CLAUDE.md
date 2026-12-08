@@ -35,6 +35,9 @@ by week into `docs/history/weekly/<season>.json` (Yahoo rate-limits long pulls: 
 (replacement = 12th QB/TE/K/DEF, 30th RB/WR by PPG, 6+ games), floored at 0 (`FLOOR`); expected = the
 average VORP of picks +/-7 overall in the other seasons; adj = VORP - expected x (S - games missed hurt) / S.
 Injury = reserve/PUP/NFI or Out/Doubtful (nflverse rosters + injury reports); suspensions never.
+`pull_no1_stats.py` (stand-alone, run by hand) writes `docs/history/no1-stats.json`: each year's No. 1 pick's season stats
+(nflverse weekly, summed over the fantasy weeks only, never week 18), his league points over those weeks (from `weekly/`)
+and where that finished at his position. The site's No. 1 Picks cards show it on their backs. Re-run after the weekly pull.
 Each new season: run the workflow with "weekly" ticked after the season ends. Full write-up + yearly steps:
 `docs/history/DRAFT-VALUE.md` (keep it current when a setting changes).
 
