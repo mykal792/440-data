@@ -15,6 +15,12 @@ Never white text on mint/green/orange. Artwork keeps its own colors (avatars, Sq
 the DraftKings logo, NFL team colors). Switches slide, never jump. Reactions are the site's own
 drawings (src/lib/updates/reactions.js there), never stock emoji.
 
+## Dot Pot fixes (commissioner)
+The commish fixes a settled dot on the site (Settings > Commissioner > Dot Pot), saved in Supabase `dot_overrides`.
+`pull_overrides.py` (a step in live-update.yml + weekly-update.yml, before pull_dots) copies them into `dot-overrides.json`
+with the site's public key; `yahoo_common.load_ledger()` lays them over bank-ledger.json for weeks the ledger already has
+(the ledger is never rewritten; deleting a fix brings the bot's pick back). A Supabase hiccup keeps the old file.
+
 ## Touchdown Syndicate
 `pull_td.py` (a step in live-update.yml) writes `docs/td/` - the week's Sunday-only player board
 (nflverse), FanDuel anytime-TD odds (The Odds API, `ODDS_API_KEY` secret, throttled to ~6 pulls a
