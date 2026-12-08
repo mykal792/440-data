@@ -95,6 +95,9 @@ def build_bonus(week, status, rosters, matchups, standings, meta, show_pregame,
     # its content and the HTML blocks can't talk to each other, so a list that
     # shrinks leaves white space on the page. Before kickoff every value is
     # 0.00 and all ten managers would tie, so pregame shows placeholders only.
+    # cat_all = every team's category number (the new site's Bonus page shows
+    # top 5 + "Show all"); `leaders` stays the top 3 the home widget reads.
+    cat_all = []
     if status == "pregame" and not show_pregame:
         cat_leaders, high_leaders = [], []
     else:
@@ -105,6 +108,7 @@ def build_bonus(week, status, rosters, matchups, standings, meta, show_pregame,
             cat_leaders = []
         else:
             cat_leaders = yc.rank_rows(rows, ascending=ascending)
+            cat_all = yc.rank_rows(list(rows), ascending=ascending, limit=len(rows))
             # Ties for first go to the week's higher team score, the same
             # rule settle_week.py pays by. While live a tie is just a tie.
             if status == "final":
@@ -136,6 +140,7 @@ def build_bonus(week, status, rosters, matchups, standings, meta, show_pregame,
         "description": cat.get("description", ""),
         "amount": meta.get("category_amount", 25),
         "leaders": cat_leaders,
+        "all": cat_all,
     }
     high = {
         "key": "high-score",
