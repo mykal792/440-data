@@ -1,40 +1,40 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-07T22:00:43Z",
+  "updated": "2026-12-08T06:25:25Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 94.14,
-        "projected": 120.43,
-        "left": 2,
-        "live_projected": 118.14
+        "score": 128.64,
+        "projected": 120.54,
+        "left": 0,
+        "live_projected": 128.64
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 82.88,
-        "projected": 124.37,
-        "left": 2,
-        "live_projected": 110.35
+        "score": 90.88,
+        "projected": 124.31,
+        "left": 0,
+        "live_projected": 90.88
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 84.4,
-        "projected": 120.54,
-        "left": 1,
-        "live_projected": 107.59
+        "score": 94.22,
+        "projected": 120.56,
+        "left": 0,
+        "live_projected": 94.22
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
         "score": 75.86,
-        "projected": 106.43,
+        "projected": 106.34,
         "left": 0,
         "live_projected": 75.86
       }
@@ -52,7 +52,7 @@
         "name": "GRAHAM",
         "face": "graham",
         "score": 102.32,
-        "projected": 119.19,
+        "projected": 119.24,
         "left": 0,
         "live_projected": 102.32
       }
@@ -61,10 +61,10 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 139.06,
-        "projected": 115.58,
-        "left": 1,
-        "live_projected": 152.82
+        "score": 145.16,
+        "projected": 115.63,
+        "left": 0,
+        "live_projected": 145.16
       },
       "away": {
         "name": "ANTHONY",
@@ -79,18 +79,18 @@
       "home": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 120.92,
-        "projected": 109.29,
-        "left": 1,
-        "live_projected": 128.75
+        "score": 132.62,
+        "projected": 109.22,
+        "left": 0,
+        "live_projected": 132.62
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 65.7,
-        "projected": 120.28,
-        "left": 3,
-        "live_projected": 111.78
+        "score": 103.38,
+        "projected": 120.13,
+        "left": 0,
+        "live_projected": 103.38
       }
     }
   ],
@@ -135,21 +135,21 @@
           "rank": 1,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "139.06",
-          "detail": "1 to play"
+          "value": "145.16",
+          "detail": "All played"
         },
         {
           "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "120.92",
-          "detail": "1 to play"
+          "value": "132.62",
+          "detail": "All played"
         },
         {
           "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "114.60",
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "128.64",
           "detail": "All played"
         }
       ]
@@ -259,6 +259,32 @@
         {
           "stat": "REC",
           "value": 5
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Zach Charbonnet",
+      "position": "RB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 27.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 111
+        },
+        {
+          "stat": "REC YD",
+          "value": 14
+        },
+        {
+          "stat": "REC",
+          "value": 2
         },
         {
           "stat": "TD",
@@ -529,6 +555,28 @@
       ]
     },
     {
+      "name": "CeeDee Lamb",
+      "position": "WR",
+      "team": "Dal",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 18.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 99
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Kenneth Walker III",
       "position": "RB",
       "team": "KC",
@@ -591,6 +639,32 @@
         {
           "stat": "REC",
           "value": 6
+        }
+      ]
+    },
+    {
+      "name": "AJ Barner",
+      "position": "TE",
+      "team": "Sea",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 16.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 2
+        },
+        {
+          "stat": "REC YD",
+          "value": 34
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 2
         }
       ]
     },
@@ -911,6 +985,15 @@
       "stats": []
     },
     {
+      "name": "Jason Myers",
+      "position": "K",
+      "team": "Sea",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 11.7,
+      "stats": []
+    },
+    {
       "name": "Jacory Croskey-Merritt",
       "position": "RB",
       "team": "Was",
@@ -1049,6 +1132,36 @@
       "manager_display": "ANTHONY",
       "points": 10.0,
       "stats": []
+    },
+    {
+      "name": "Dak Prescott",
+      "position": "QB",
+      "team": "Dal",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 9.82,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 193
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 21
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 2
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Josh Jacobs",
@@ -1275,6 +1388,46 @@
       "stats": []
     },
     {
+      "name": "Sam Darnold",
+      "position": "QB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 6.28,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 137
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "name": "Javonte Williams",
+      "position": "RB",
+      "team": "Dal",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 6.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 32
+        },
+        {
+          "stat": "REC YD",
+          "value": 14
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -1397,6 +1550,51 @@
         {
           "stat": "REC YD",
           "value": 32
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Jaxon Smith-Njigba",
+      "position": "WR",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 4.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 32
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Brandon Aubrey",
+      "position": "K",
+      "team": "Dal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 3.9,
+      "stats": []
+    },
+    {
+      "name": "George Pickens",
+      "position": "WR",
+      "team": "Dal",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 3.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 23
         },
         {
           "stat": "REC",
@@ -1641,96 +1839,6 @@
           "value": 4
         }
       ]
-    },
-    {
-      "name": "CeeDee Lamb",
-      "position": "WR",
-      "team": "Dal",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "AJ Barner",
-      "position": "TE",
-      "team": "Sea",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Dak Prescott",
-      "position": "QB",
-      "team": "Dal",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "George Pickens",
-      "position": "WR",
-      "team": "Dal",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jaxon Smith-Njigba",
-      "position": "WR",
-      "team": "Sea",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Javonte Williams",
-      "position": "RB",
-      "team": "Dal",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jason Myers",
-      "position": "K",
-      "team": "Sea",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Sam Darnold",
-      "position": "QB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Zach Charbonnet",
-      "position": "RB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Brandon Aubrey",
-      "position": "K",
-      "team": "Dal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
     }
   ]
 }
