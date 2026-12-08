@@ -21,6 +21,14 @@ The commish fixes a settled dot on the site (Settings > Commissioner > Dot Pot),
 with the site's public key; `yahoo_common.load_ledger()` lays them over bank-ledger.json for weeks the ledger already has
 (the ledger is never rewritten; deleting a fix brings the bot's pick back). A Supabase hiccup keeps the old file.
 
+## Settling a week
+`settle_week.py --auto --apply` (in live-update.yml) writes each finished week into `bank-ledger.json` once.
+Rosters are always fetched with `roster;week=N` (a plain `roster` is today's lineup: week 13 of 2026 paid
+Pick Six off week-14 lineups). A tie for the bonus category or a dot goes to the higher team score that week;
+only an equal team score splits the prize (High Score ties always split). Until the new week has a point
+(Tuesday-Wednesday), `pull_live.py` keeps showing the week that just ended as FINAL. A ledger change starts a
+site rebuild if the `SITE_DEPLOY_TOKEN` secret is set (fine-grained token, 440andfriends, Actions read/write).
+
 ## Touchdown Syndicate
 `pull_td.py` (a step in live-update.yml) writes `docs/td/` - the week's Sunday-only player board
 (nflverse), FanDuel anytime-TD odds (The Odds API, `ODDS_API_KEY` secret, throttled to ~6 pulls a
