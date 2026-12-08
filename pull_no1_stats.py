@@ -9,7 +9,8 @@ end_week), adds up nflverse weekly player stats over the league's fantasy weeks 
 
 A season still in progress counts the weeks played so far. Stand-alone: touches no other file.
 nflverse (https://github.com/nflverse/nflverse-data) is CC-BY 4.0.
-pts = his league points over those weeks, finish = where that ranked at his position.
+pts = his league points over those weeks, finish = where that ranked at his position;
+ht / wt / college / age (on Sept 1) from that season's nflverse roster.
     python pull_no1_stats.py            # every season in drafts.json
 """
 import json
@@ -60,6 +61,35 @@ def stats_for(pick, season, last):
     return out
 
 
+def bio(pick, season):
+    """height, weight, college and age that season (on Sept 1) from that year's nflverse roster"""
+    try:
+        rows = nv.fetch_csv("rosters/roster_%d.csv" % season)
+    except Exception:
+        return {}
+    want = nv.norm(pick["player"])
+    mine = [r for r in rows if nv.norm(r.get("full_name") or "") == want and (r.get("position") or "") == pick["pos"]]
+    mine = [r for r in mine if r.get("team") == pick.get("nfl")] or mine
+    if not mine:
+        return {}
+    r = mine[-1]
+    out = {}
+    try:
+        h = int(float(r["height"]))
+        out["ht"] = "%d'%d\"" % (h // 12, h % 12)
+    except (KeyError, ValueError):
+        pass
+    if (r.get("weight") or "").strip():
+        out["wt"] = int(float(r["weight"]))
+    if (r.get("college") or "").strip():
+        out["college"] = r["college"].split(";")[0].strip()      # "Alabama; Georgia Tech" -> the first listed
+    b = (r.get("birth_date") or "")[:10]
+    if len(b) == 10:
+        y, m, d = map(int, b.split("-"))
+        out["age"] = season - y - (1 if (m, d) > (9, 1) else 0)
+    return out
+
+
 def fantasy(pick, season, last, picks):
     """his league points over the fantasy weeks only and where that finished at his position.
     Finished seasons: docs/history/weekly/<season>.json (every scorer the weekly pull kept, weeks 1..end_week).
@@ -98,7 +128,7 @@ def main():
             continue
         pts, finish = fantasy(p, s["season"], last, s["picks"])
         res[str(s["season"])] = {"player": p["player"], "pos": p["pos"], "team": p.get("nfl") or "", "end_week": last,
-                                 "pts": pts, "finish": finish, **st}
+                                 "pts": pts, "finish": finish, **bio(p, s["season"]), **st}
         print("%d %-22s %s" % (s["season"], p["player"], st))
     OUT.write_text(json.dumps({"seasons": res}, indent=1) + "\n")
     print("wrote", OUT.relative_to(REPO))
