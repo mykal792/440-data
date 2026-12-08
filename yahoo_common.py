@@ -826,6 +826,44 @@ def normalize_dots(entry):
     return {pos: normalize_winner(entry.get(pos)) for pos in DOT_POSITIONS}
 
 
+# --- Commissioner's Dot Pot fixes ----------------------------------------
+# The commish can change a settled dot on the website (Settings > Commissioner >
+# Dot Pot). Those fixes live in Supabase (dot_overrides); pull_overrides.py copies
+# them into dot-overrides.json, and load_ledger() lays them over the ledger's own
+# winner. The ledger itself is never rewritten, so removing a fix on the site brings
+# the original winner back. Only weeks already in the ledger are touched: a fix
+# can't settle a week early (settle_week.py would then skip it for good).
+OVERRIDES_FILE = REPO / "dot-overrides.json"
+
+
+def load_dot_overrides(path=None):
+    """-> {(week, POS): winner-in-ledger-shape} for the current season."""
+    p = Path(path) if path else OVERRIDES_FILE
+    if not p.exists():
+        return {}
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+    out = {}
+    for o in raw.get("overrides", []) or []:
+        try:
+            if int(o.get("season", SEASON)) != SEASON:
+                continue
+            week, pos = int(o["week"]), str(o["pos"]).upper()
+        except (KeyError, TypeError, ValueError):
+            continue
+        if pos not in DOT_POSITIONS:
+            continue
+        pts = o.get("points")
+        out[(week, pos)] = {
+            "managers": [str(m).upper() for m in (o.get("managers") or [])],
+            "value": "%.2f" % float(pts) if pts not in (None, "") else "",
+            "detail": o.get("player") or "",
+        }
+    return out
+
+
 def _dollars(value):
     """A ledger amount, kept to the cent. Whole dollars stay ints so they
     render as "$75"; the waiver-tax DraftKings pot can land on $62.50, which
@@ -856,6 +894,15 @@ def load_ledger(path=None):
             "category": normalize_winner(entry.get("category")),
             "dots": normalize_dots(entry.get("dots")),
         }
+
+    # the commish's fixes from the site (see OVERRIDES_FILE), only on the
+    # real ledger and only for weeks it already has
+    if path is None:
+        for (week, pos), entry in load_dot_overrides().items():
+            if week in weeks:
+                winner = normalize_winner(entry)
+                if winner:
+                    weeks[week]["dots"][pos] = winner
 
     awards = []
     for a in season.get("awards", []) or []:

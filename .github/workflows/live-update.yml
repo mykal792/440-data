@@ -56,6 +56,11 @@ jobs:
         # overwrites a settled week. A no-op almost every run.
         continue-on-error: true
         run: python settle_week.py --auto --apply
+      - name: Commissioner's Dot Pot fixes
+        # dot-overrides.json, from the website (Settings > Commissioner > Dot Pot).
+        # Laid over the ledger by every script that reads it. Public read, no secret.
+        continue-on-error: true
+        run: python pull_overrides.py
       - name: Build dot pot
         # docs/dots.json, straight from the ledger. No network calls and no
         # token, so a Yahoo hiccup can't leave the dot pot stale. Right after
@@ -128,7 +133,7 @@ jobs:
         # which is also why "docs/weeks" (a DIRECTORY, staged whole) is here.
         if: always()
         run: |
-          FILES="docs/scoreboard.json docs/bonus.json docs/top-players.json docs/weeks docs/dots.json docs/dk.json docs/squid-scores.json docs/season.json bank-ledger.json docs/history docs/profiles docs/records.json docs/boxscores docs/td"
+          FILES="docs/scoreboard.json docs/bonus.json docs/top-players.json docs/weeks docs/dots.json docs/dk.json docs/squid-scores.json docs/season.json bank-ledger.json dot-overrides.json docs/history docs/profiles docs/records.json docs/boxscores docs/td"
           # Stage first, THEN compare. "git diff" alone can't see files that
           # have never been committed, so a brand-new output (dots.json in
           # week 2) was written every run and silently discarded as "no change"

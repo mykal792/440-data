@@ -36,6 +36,11 @@ jobs:
       - name: Settle finished weeks
         continue-on-error: true
         run: python settle_week.py --auto --apply
+      - name: Commissioner's Dot Pot fixes
+        # dot-overrides.json, from the website (Settings > Commissioner > Dot Pot).
+        # Laid over the ledger by every script that reads it. Public read, no secret.
+        continue-on-error: true
+        run: python pull_overrides.py
       - name: Build dot pot
         # docs/dots.json, straight from the ledger. No network calls, so a
         # Yahoo hiccup can't leave the dot pot stale. Right after settle so a
@@ -48,7 +53,7 @@ jobs:
       - name: Publish if changed
         if: always()
         run: |
-          FILES="docs/season.json docs/dots.json bank-ledger.json"
+          FILES="docs/season.json docs/dots.json bank-ledger.json dot-overrides.json"
           # Stage first, THEN compare. "git diff" alone can't see files that
           # have never been committed, so a brand-new output (dots.json in
           # week 2) was written every run and silently discarded as "no change"
