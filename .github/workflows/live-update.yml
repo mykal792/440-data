@@ -56,6 +56,11 @@ jobs:
         # overwrites a settled week. A no-op almost every run.
         continue-on-error: true
         run: python settle_week.py --auto --apply
+      - name: Commissioner's Dot Pot fixes
+        # dot-overrides.json, from the website (Settings > Commissioner > Dot Pot).
+        # Laid over the ledger by every script that reads it. Public read, no secret.
+        continue-on-error: true
+        run: python pull_overrides.py
       - name: Build dot pot
         # docs/dots.json, straight from the ledger. No network calls and no
         # token, so a Yahoo hiccup can't leave the dot pot stale. Right after
@@ -128,7 +133,7 @@ jobs:
         # which is also why "docs/weeks" (a DIRECTORY, staged whole) is here.
         if: always()
         run: |
-          FILES="docs/scoreboard.json docs/bonus.json docs/top-players.json docs/weeks docs/dots.json docs/dk.json docs/squid-scores.json docs/season.json bank-ledger.json docs/history docs/profiles docs/records.json docs/boxscores docs/td"
+          FILES="docs/scoreboard.json docs/bonus.json docs/top-players.json docs/weeks docs/dots.json docs/dk.json docs/squid-scores.json docs/season.json bank-ledger.json dot-overrides.json docs/history docs/profiles docs/records.json docs/boxscores docs/td"
           # Stage first, THEN compare. "git diff" alone can't see files that
           # have never been committed, so a brand-new output (dots.json in
           # week 2) was written every run and silently discarded as "no change"
@@ -142,6 +147,13 @@ jobs:
           git config user.name  "league-bot"
           git config user.email "league-bot@users.noreply.github.com"
           git commit -m "Live update $(date -u +'%H:%M UTC')"
+          # The site builds the Dot Pot leaderboard and Weekly Winners cards
+          # from the ledger, so a settled week should rebuild it now
+          # rather than wait on its own 30-minute timer (GitHub skips that
+          # timer for hours at a time - week 13's results sat unbuilt).
+          if git diff --name-only HEAD~1 HEAD | grep -qx 'bank-ledger.json'; then
+            echo "REBUILD_SITE=1" >> "$GITHUB_ENV"
+          fi
           # If the remote moved while we were working - another run, or a file
           # uploaded through the web UI - replay our commit on top of it with
           # "-X theirs", which for a rebase means OUR freshly generated data
@@ -155,3 +167,17 @@ jobs:
             git rebase -X theirs origin/main || git rebase --abort
           done
           echo "::error::push failed after 3 attempts"; exit 1
+
+      - name: Rebuild the site after a settle
+        # Needs the SITE_DEPLOY_TOKEN secret: a fine-grained GitHub token for
+        # mykal792/440andfriends with "Actions: read and write". Without it
+        # this step just says so and the site waits for its own timer.
+        if: always() && env.REBUILD_SITE == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "No SITE_DEPLOY_TOKEN secret - the site rebuilds on its own timer."; exit 0
+          fi
+          gh workflow run deploy.yml -R mykal792/440andfriends --ref main && echo "Site rebuild started."

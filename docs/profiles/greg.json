@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02T12:00:43Z",
+ "updated": "2026-12-08T13:55:40Z",
  "through": {
   "season": 2026,
-  "week": 12
+  "week": 13
  },
  "rules": {
   "ppr_from": 2018
@@ -25,15 +25,15 @@
  "team_url": "https://football.fantasysports.yahoo.com/f1/63529/4",
  "season": {
   "season": 2026,
-  "weeks_played": 12,
-  "standing": 6,
+  "weeks_played": 13,
+  "standing": 7,
   "wins": 6,
-  "losses": 6,
+  "losses": 7,
   "ties": 0,
-  "avg": 121.19,
-  "avg_against": 123.0,
+  "avg": 117.86,
+  "avg_against": 121.41,
   "high_scores": 0,
-  "streak": "W2",
+  "streak": "L1",
   "high": {
    "value": 146.14,
    "season": 2026,
@@ -42,11 +42,11 @@
    "opponent_name": "GANGUS"
   },
   "low": {
-   "value": 79.5,
+   "value": 78.0,
    "season": 2026,
-   "week": 7,
-   "opponent": "gangus",
-   "opponent_name": "GANGUS"
+   "week": 13,
+   "opponent": "graham",
+   "opponent_name": "GRAHAM"
   },
   "dots": 2,
   "bank": 85,
@@ -198,23 +198,30 @@
     "points": 146.14,
     "opp_points": 118.32,
     "opponent_name": "GANGUS"
+   },
+   {
+    "week": 13,
+    "result": "L",
+    "points": 78.0,
+    "opp_points": 102.32,
+    "opponent_name": "GRAHAM"
    }
   ],
   "ranks": {
    "avg": "7",
    "avg_against": "3",
    "high_scores": "T-8",
-   "dots": "T-8",
+   "dots": "10",
    "high": "7",
-   "low": "4",
+   "low": "5",
    "bank": "T-5"
   }
  },
  "career": {
   "wins": 100,
-  "losses": 99,
+  "losses": 100,
   "ties": 0,
-  "win_pct": 0.503,
+  "win_pct": 0.5,
   "high_scores": 25,
   "weeks_first": 10,
   "blowout": {
@@ -278,8 +285,8 @@
    "dots_total": 2,
    "dots_since": 2026
   },
-  "avg": 121.28,
-  "avg_against": 118.05,
+  "avg": 120.95,
+  "avg_against": 117.93,
   "high": {
    "value": 185.94,
    "season": 2018,
@@ -295,14 +302,14 @@
    "opponent_name": "HAYDEN"
   },
   "ranks": {
-   "win_pct": "5",
+   "win_pct": "T-4",
    "high_scores": "2",
    "weeks_first": "7",
    "blowout": "1",
    "earnings": "2",
    "bank": "2",
-   "bonus_weekly": "4",
-   "bonus_dots": "T-8",
+   "bonus_weekly": "T-4",
+   "bonus_dots": "10",
    "combined": "3",
    "avg": "2",
    "avg_against": "3",
@@ -315,12 +322,12 @@
    "season": 2026,
    "team_name": "Deer Hunter",
    "wins": 6,
-   "losses": 6,
+   "losses": 7,
    "ties": 0,
    "playoffs": false,
-   "avg": 121.19,
-   "avg_against": 123.0,
-   "finish": 6,
+   "avg": 117.86,
+   "avg_against": 121.41,
+   "finish": 7,
    "in_progress": true,
    "champion": false,
    "high": {
@@ -331,17 +338,17 @@
     "opponent_name": "GANGUS"
    },
    "low": {
-    "value": 79.5,
+    "value": 78.0,
     "season": 2026,
-    "week": 7,
-    "opponent": "gangus",
-    "opponent_name": "GANGUS"
+    "week": 13,
+    "opponent": "graham",
+    "opponent_name": "GRAHAM"
    },
    "ranks": {
     "avg": "7",
     "avg_against": "3",
     "high": "7",
-    "low": "4",
+    "low": "5",
     "bank": "T-1"
    },
    "buy_in": 210.0,
@@ -468,6 +475,16 @@
      "points": 146.14,
      "opp_points": 118.32,
      "result": "W",
+     "high_score": false
+    },
+    {
+     "week": 13,
+     "type": "regular",
+     "opponent": "graham",
+     "opponent_name": "GRAHAM",
+     "points": 78.0,
+     "opp_points": 102.32,
+     "result": "L",
      "high_score": false
     }
    ]
@@ -4870,9 +4887,19 @@
    "opponent": "graham",
    "opponent_name": "GRAHAM",
    "wins": 12,
-   "losses": 10,
+   "losses": 11,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 13,
+     "type": "regular",
+     "result": "L",
+     "champ": false,
+     "round": null,
+     "points": 78.0,
+     "opp_points": 102.32
+    },
     {
      "season": 2025,
      "week": 17,
@@ -5094,11 +5121,11 @@
      "opp_points": 99.26
     }
    ],
-   "points_for": 2507.8,
-   "points_against": 2312.14,
-   "avg_for": 113.99,
-   "avg_against": 105.1,
-   "diff": 195.66,
+   "points_for": 2585.8,
+   "points_against": 2414.46,
+   "avg_for": 112.43,
+   "avg_against": 104.98,
+   "diff": 171.34,
    "biggest_win": {
     "season": 2022,
     "week": 5,
@@ -5139,7 +5166,7 @@
     "points": 162.16,
     "opp_points": 81.5
    },
-   "streak": "W1"
+   "streak": "L1"
   },
   {
    "opponent": "coyne",
@@ -6209,7 +6236,7 @@
  "bonus": {
   "weekly_category": 15,
   "ranks": {
-   "weekly_category": "4"
+   "weekly_category": "T-4"
   }
  }
 }

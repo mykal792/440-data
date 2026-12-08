@@ -211,12 +211,28 @@ def fetch_rosters(token, week):
 
     Ten calls per refresh is roughly 60/hour at a 10-minute cadence, which is
     well inside normal use.
+
+    THE LINEUP HAS TO BE ASKED FOR BY WEEK TOO. "stats;type=week;week=N"
+    only picks which week's POINTS come back; a plain "roster" is TODAY's
+    lineup. Once Yahoo rolls to the next week (Tuesday morning), that is
+    next week's lineup scored with last week's points - how week 13 of 2026
+    paid Pick Six to the Bears, a defense Graham only started in week 14.
+    "roster;week=N" pins the lineup to the week being scored.
     """
     out = {}
     for team_id in TEAM_MAP:
-        out[team_id] = fetch(
-            "team/%s.t.%s/roster/players/stats;type=week;week=%d"
-            % (LEAGUE_KEY, team_id, week), token)
+        try:
+            out[team_id] = fetch(
+                "team/%s.t.%s/roster;week=%d/players/stats;type=week;week=%d"
+                % (LEAGUE_KEY, team_id, week, week), token)
+        except SystemExit as e:
+            # Insurance only: never let the week-pinned form take the whole
+            # live board down. Today's lineup is right while week N is current.
+            print("  ! roster;week=%d refused for team %s, using today's "
+                  "lineup: %s" % (week, team_id, str(e)[:200]))
+            out[team_id] = fetch(
+                "team/%s.t.%s/roster/players/stats;type=week;week=%d"
+                % (LEAGUE_KEY, team_id, week), token)
     return out
 
 
@@ -467,6 +483,13 @@ def parse_scoreboard(payload):
     elif any(s in ("midevent", "postevent") for s in statuses):
         status = "live"
     else:
+        status = "pregame"
+    # Yahoo calls a week "midevent" from the moment it becomes current -
+    # Tuesday morning, two days before the first kickoff. Not one point on
+    # the board means no game has started: call it pregame, so the
+    # scoreboard doesn't pulse LIVE all of Tuesday and Wednesday.
+    if status == "live" and not any(
+            sc for m in matchups for _mgr, sc in (m["home"], m["away"])):
         status = "pregame"
     return week, status, matchups
 
@@ -826,6 +849,44 @@ def normalize_dots(entry):
     return {pos: normalize_winner(entry.get(pos)) for pos in DOT_POSITIONS}
 
 
+# --- Commissioner's Dot Pot fixes ----------------------------------------
+# The commish can change a settled dot on the website (Settings > Commissioner >
+# Dot Pot). Those fixes live in Supabase (dot_overrides); pull_overrides.py copies
+# them into dot-overrides.json, and load_ledger() lays them over the ledger's own
+# winner. The ledger itself is never rewritten, so removing a fix on the site brings
+# the original winner back. Only weeks already in the ledger are touched: a fix
+# can't settle a week early (settle_week.py would then skip it for good).
+OVERRIDES_FILE = REPO / "dot-overrides.json"
+
+
+def load_dot_overrides(path=None):
+    """-> {(week, POS): winner-in-ledger-shape} for the current season."""
+    p = Path(path) if path else OVERRIDES_FILE
+    if not p.exists():
+        return {}
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+    out = {}
+    for o in raw.get("overrides", []) or []:
+        try:
+            if int(o.get("season", SEASON)) != SEASON:
+                continue
+            week, pos = int(o["week"]), str(o["pos"]).upper()
+        except (KeyError, TypeError, ValueError):
+            continue
+        if pos not in DOT_POSITIONS:
+            continue
+        pts = o.get("points")
+        out[(week, pos)] = {
+            "managers": [str(m).upper() for m in (o.get("managers") or [])],
+            "value": "%.2f" % float(pts) if pts not in (None, "") else "",
+            "detail": o.get("player") or "",
+        }
+    return out
+
+
 def _dollars(value):
     """A ledger amount, kept to the cent. Whole dollars stay ints so they
     render as "$75"; the waiver-tax DraftKings pot can land on $62.50, which
@@ -856,6 +917,15 @@ def load_ledger(path=None):
             "category": normalize_winner(entry.get("category")),
             "dots": normalize_dots(entry.get("dots")),
         }
+
+    # the commish's fixes from the site (see OVERRIDES_FILE), only on the
+    # real ledger and only for weeks it already has
+    if path is None:
+        for (week, pos), entry in load_dot_overrides().items():
+            if week in weeks:
+                winner = normalize_winner(entry)
+                if winner:
+                    weeks[week]["dots"][pos] = winner
 
     awards = []
     for a in season.get("awards", []) or []:
@@ -927,18 +997,47 @@ def top_scorers_by_position(rosters, positions=DOT_POSITIONS,
             rosters,
             lambda p, pos=pos: _starting(p) and p["display_position"] == pos)
         leaders = rank_rows(rows, limit=1)
-        # Tiebreak: higher total TEAM score that week takes the dot. If the
-        # tied managers' team scores are also identical, they stay tied and
-        # the dot is split as before.
-        if team_scores and len(leaders) > 1:
-            best = max(team_scores.get(l["face"], 0) for l in leaders)
-            kept = [l for l in leaders if team_scores.get(l["face"], 0) == best]
-            if len(kept) < len(leaders):
-                for l in kept:
-                    l["tiebreak"] = "team score"
-                leaders = kept
-        out[pos] = leaders
+        out[pos] = break_tie_by_team_score(leaders, team_scores)
     return out
+
+
+def break_tie_by_team_score(leaders, team_scores):
+    """League rule for the Dot Pot and the weekly bonus category: a tie for
+    first goes to the manager with the most fantasy points that week. If
+    their team scores are identical too, they stay tied and the prize is
+    split. (High Score is itself the team score, so it never uses this.)
+
+    leaders: rank_rows output. Returns the rank-1 winners only; ones that
+    won a tiebreak are marked "tiebreak": "team score".
+    """
+    top = [l for l in leaders if l["rank"] == 1]
+    if not team_scores or len(top) < 2:
+        return top
+    best = max(team_scores.get(l["face"], 0) for l in top)
+    kept = [l for l in top if team_scores.get(l["face"], 0) == best]
+    if len(kept) < len(top):
+        for l in kept:
+            l["tiebreak"] = "team score"
+    return kept
+
+
+def rerank_after_tiebreak(leaders, winners, limit=3):
+    """The leaders list as the boards show it once a tie for first is
+    broken: winner(s) at rank 1, the tied managers who lost the tiebreak at
+    rank 2, everyone else one rank lower, trimmed to `limit` ranks."""
+    won = {id(w) for w in winners}
+    lost = {id(l) for l in leaders if l["rank"] == 1 and id(l) not in won}
+    if not lost:
+        return leaders
+    out = []
+    for l in leaders:
+        if id(l) in won:
+            out.append(l)
+        elif id(l) in lost:
+            out.append(dict(l, rank=2))
+        else:
+            out.append(dict(l, rank=l["rank"] + 1))
+    return [l for l in out if l["rank"] <= limit]
 
 
 def _margins(matchups):

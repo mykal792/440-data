@@ -95,6 +95,9 @@ def build_bonus(week, status, rosters, matchups, standings, meta, show_pregame,
     # its content and the HTML blocks can't talk to each other, so a list that
     # shrinks leaves white space on the page. Before kickoff every value is
     # 0.00 and all ten managers would tie, so pregame shows placeholders only.
+    # cat_all = every team's category number (the new site's Bonus page shows
+    # top 5 + "Show all"); `leaders` stays the top 3 the home widget reads.
+    cat_all = []
     if status == "pregame" and not show_pregame:
         cat_leaders, high_leaders = [], []
     else:
@@ -105,6 +108,13 @@ def build_bonus(week, status, rosters, matchups, standings, meta, show_pregame,
             cat_leaders = []
         else:
             cat_leaders = yc.rank_rows(rows, ascending=ascending)
+            cat_all = yc.rank_rows(list(rows), ascending=ascending, limit=len(rows))
+            # Ties for first go to the week's higher team score, the same
+            # rule settle_week.py pays by. While live a tie is just a tie.
+            if status == "final":
+                winners = yc.break_tie_by_team_score(
+                    cat_leaders, yc.team_scores_from_matchups(matchups))
+                cat_leaders = yc.rerank_after_tiebreak(cat_leaders, winners)
         high_rows = yc.high_score_rows(rosters, matchups, standings, remaining)
         # high_score_rows() builds a row for every manager regardless of
         # whether they've actually scored - it has no "nobody's played yet"
@@ -130,6 +140,7 @@ def build_bonus(week, status, rosters, matchups, standings, meta, show_pregame,
         "description": cat.get("description", ""),
         "amount": meta.get("category_amount", 25),
         "leaders": cat_leaders,
+        "all": cat_all,
     }
     high = {
         "key": "high-score",
@@ -247,6 +258,7 @@ def main():
 
     out_dir = Path(args.out_dir).expanduser().resolve()
     meta = yc.load_categories(args.categories)
+    force_final = False   # set when last week is shown until kickoff
 
     if args.fixtures:
         fx = Path(args.fixtures).expanduser()
@@ -261,8 +273,19 @@ def main():
     else:
         token = yc.get_token(args.yf_dir)
         week = args.week or yc.current_week(token)
-        rosters_raw = yc.fetch_rosters(token, week)
         sb_raw = yc.fetch_scoreboard(token, week)
+        # Yahoo moves to the next week on Tuesday morning, two days before
+        # its first kickoff. Until that week has a single point, keep showing
+        # the week that just ended, as FINAL - that is what everyone opens
+        # the site to see on a Tuesday, and it also gives that week's
+        # weeks/wN.json its final snapshot (the week 13 bug: it froze at
+        # "live" the moment Yahoo rolled over overnight).
+        if not args.week and week > 1:
+            if yc.parse_scoreboard(sb_raw)[1] == "pregame":
+                week -= 1
+                sb_raw = yc.fetch_scoreboard(token, week)
+                force_final = True
+        rosters_raw = yc.fetch_rosters(token, week)
         standings_raw = yc.fetch_standings(token)
         stat_categories = yc.load_stat_categories(token=token)
 
@@ -276,6 +299,8 @@ def main():
 
     if sb_raw:
         sb_week, status, matchups = yc.parse_scoreboard(sb_raw)
+        if force_final:
+            status = "final"
         remaining = yc.remaining_starters(sb_raw, rosters)
         projected = yc.parse_projected(sb_raw)
         live_fields = yc.live_projection_fields(sb_raw)

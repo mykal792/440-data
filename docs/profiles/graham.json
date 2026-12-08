@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02T12:00:43Z",
+ "updated": "2026-12-08T13:55:40Z",
  "through": {
   "season": 2026,
-  "week": 12
+  "week": 13
  },
  "rules": {
   "ppr_from": 2018
@@ -25,15 +25,15 @@
  "team_url": "https://football.fantasysports.yahoo.com/f1/63529/7",
  "season": {
   "season": 2026,
-  "weeks_played": 12,
+  "weeks_played": 13,
   "standing": 3,
-  "wins": 8,
+  "wins": 9,
   "losses": 4,
   "ties": 0,
-  "avg": 121.69,
-  "avg_against": 118.81,
+  "avg": 120.2,
+  "avg_against": 115.67,
   "high_scores": 1,
-  "streak": "L1",
+  "streak": "W1",
   "high": {
    "value": 145.48,
    "season": 2026,
@@ -48,13 +48,13 @@
    "opponent": "hayden",
    "opponent_name": "HAYDEN"
   },
-  "dots": 2,
-  "bank": 50,
+  "dots": 3,
+  "bank": 55,
   "buy_in": 210,
   "dots_by_pos": {
    "QB": 0,
    "RB": 0,
-   "WR": 0,
+   "WR": 1,
    "TE": 2
   },
   "dot_list": [
@@ -73,6 +73,14 @@
     "points": "22.40",
     "team": "KC",
     "stats": "74 REC YD \u00b7 6 REC \u00b7 2 TD"
+   },
+   {
+    "week": 13,
+    "pos": "WR",
+    "player": "Justin Jefferson",
+    "points": "38.40",
+    "team": "MIN",
+    "stats": "219 REC YD \u00b7 13 REC \u00b7 1 TD"
    }
   ],
   "bonuses": [
@@ -103,6 +111,13 @@
     "pos": null,
     "label": "One-Two Punch",
     "amount": 25
+   },
+   {
+    "week": 13,
+    "type": "dot",
+    "pos": "WR",
+    "label": "Dot Pot - WR",
+    "amount": 5
    }
   ],
   "regular_weeks": 15,
@@ -190,23 +205,30 @@
     "points": 133.12,
     "opp_points": 176.5,
     "opponent_name": "COYNE"
+   },
+   {
+    "week": 13,
+    "result": "W",
+    "points": 102.32,
+    "opp_points": 78.0,
+    "opponent_name": "GREG"
    }
   ],
   "ranks": {
-   "avg": "5",
-   "avg_against": "5",
+   "avg": "6",
+   "avg_against": "7",
    "high_scores": "T-6",
-   "dots": "T-8",
+   "dots": "T-7",
    "high": "8",
    "low": "10",
-   "bank": "8"
+   "bank": "9"
   }
  },
  "career": {
-  "wins": 88,
+  "wins": 89,
   "losses": 111,
   "ties": 0,
-  "win_pct": 0.442,
+  "win_pct": 0.445,
   "high_scores": 17,
   "weeks_first": 6,
   "blowout": {
@@ -216,7 +238,7 @@
    "opponent": "garrett",
    "opponent_name": "GARRETT"
   },
-  "earnings": -1081.0,
+  "earnings": -1076.0,
   "combined": {
    "value": 316.84,
    "season": 2025,
@@ -227,17 +249,17 @@
    "opp_points": 173.48
   },
   "bank": {
-   "total": 850.0,
+   "total": 855.0,
    "won": {
     "weekly_bonus": 260.0,
     "high_score": 70.0,
     "squid_game": 0.0,
     "draftkings": 0.0,
-    "dot_pot": 10.0,
+    "dot_pot": 15.0,
     "playoffs": 510.0
    },
    "since": 2013,
-   "net": -1081.0,
+   "net": -1076.0,
    "paid": 1931.0
   },
   "bonus": {
@@ -263,14 +285,14 @@
    "dots": {
     "QB": 0,
     "RB": 0,
-    "WR": 0,
+    "WR": 1,
     "TE": 2
    },
-   "dots_total": 2,
+   "dots_total": 3,
    "dots_since": 2026
   },
-  "avg": 112.66,
-  "avg_against": 117.1,
+  "avg": 112.58,
+  "avg_against": 116.8,
   "high": {
    "value": 173.3,
    "season": 2025,
@@ -286,14 +308,14 @@
    "opponent_name": "SCHILLING"
   },
   "ranks": {
-   "win_pct": "10",
+   "win_pct": "T-9",
    "high_scores": "T-6",
    "weeks_first": "T-9",
    "blowout": "2",
    "earnings": "10",
    "bank": "10",
    "bonus_weekly": "T-8",
-   "bonus_dots": "T-8",
+   "bonus_dots": "T-7",
    "combined": "9",
    "avg": "10",
    "avg_against": "8",
@@ -305,12 +327,12 @@
   {
    "season": 2026,
    "team_name": "Crackers",
-   "wins": 8,
+   "wins": 9,
    "losses": 4,
    "ties": 0,
    "playoffs": false,
-   "avg": 121.69,
-   "avg_against": 118.81,
+   "avg": 120.2,
+   "avg_against": 115.67,
    "finish": 3,
    "in_progress": true,
    "champion": false,
@@ -329,8 +351,8 @@
     "opponent_name": "HAYDEN"
    },
    "ranks": {
-    "avg": "5",
-    "avg_against": "5",
+    "avg": "6",
+    "avg_against": "7",
     "high": "8",
     "low": "10",
     "bank": "T-1"
@@ -459,6 +481,16 @@
      "points": 133.12,
      "opp_points": 176.5,
      "result": "L",
+     "high_score": false
+    },
+    {
+     "week": 13,
+     "type": "regular",
+     "opponent": "greg",
+     "opponent_name": "GREG",
+     "points": 102.32,
+     "opp_points": 78.0,
+     "result": "W",
      "high_score": false
     }
    ]
@@ -4045,10 +4077,20 @@
   {
    "opponent": "greg",
    "opponent_name": "GREG",
-   "wins": 10,
+   "wins": 11,
    "losses": 12,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 13,
+     "type": "regular",
+     "result": "W",
+     "champ": false,
+     "round": null,
+     "points": 102.32,
+     "opp_points": 78.0
+    },
     {
      "season": 2025,
      "week": 17,
@@ -4270,11 +4312,11 @@
      "opp_points": 75.92
     }
    ],
-   "points_for": 2312.14,
-   "points_against": 2507.8,
-   "avg_for": 105.1,
-   "avg_against": 113.99,
-   "diff": -195.66,
+   "points_for": 2414.46,
+   "points_against": 2585.8,
+   "avg_for": 104.98,
+   "avg_against": 112.43,
+   "diff": -171.34,
    "biggest_win": {
     "season": 2016,
     "week": 7,
@@ -4315,7 +4357,7 @@
     "points": 142.42,
     "opp_points": 102.64
    },
-   "streak": "L1"
+   "streak": "W1"
   },
   {
    "opponent": "scarpitti",

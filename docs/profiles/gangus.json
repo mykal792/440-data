@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02T12:00:43Z",
+ "updated": "2026-12-08T13:55:40Z",
  "through": {
   "season": 2026,
-  "week": 12
+  "week": 13
  },
  "rules": {
   "ppr_from": 2018
@@ -25,15 +25,15 @@
  "team_url": "https://football.fantasysports.yahoo.com/f1/63529/6",
  "season": {
   "season": 2026,
-  "weeks_played": 12,
-  "standing": 7,
-  "wins": 5,
+  "weeks_played": 13,
+  "standing": 6,
+  "wins": 6,
   "losses": 7,
   "ties": 0,
-  "avg": 121.31,
-  "avg_against": 116.81,
-  "high_scores": 2,
-  "streak": "L3",
+  "avg": 123.14,
+  "avg_against": 116.64,
+  "high_scores": 3,
+  "streak": "W1",
   "high": {
    "value": 151.68,
    "season": 2026,
@@ -49,7 +49,7 @@
    "opponent_name": "SCARPITTI"
   },
   "dots": 7,
-  "bank": 165,
+  "bank": 180,
   "buy_in": 210,
   "dots_by_pos": {
    "QB": 1,
@@ -206,6 +206,13 @@
     "pos": "TE",
     "label": "Dot Pot - TE",
     "amount": 5
+   },
+   {
+    "week": 13,
+    "type": "high",
+    "pos": null,
+    "label": "High Score",
+    "amount": 15
    }
   ],
   "regular_weeks": 15,
@@ -293,24 +300,31 @@
     "points": 118.32,
     "opp_points": 146.14,
     "opponent_name": "GREG"
+   },
+   {
+    "week": 13,
+    "result": "W",
+    "points": 145.16,
+    "opp_points": 114.6,
+    "opponent_name": "ANTHONY"
    }
   ],
   "ranks": {
-   "avg": "6",
-   "avg_against": "8",
-   "high_scores": "T-1",
-   "dots": "T-2",
+   "avg": "3",
+   "avg_against": "5",
+   "high_scores": "1",
+   "dots": "3",
    "high": "6",
-   "low": "7",
+   "low": "9",
    "bank": "2"
   }
  },
  "career": {
-  "wins": 91,
+  "wins": 92,
   "losses": 108,
   "ties": 0,
-  "win_pct": 0.457,
-  "high_scores": 15,
+  "win_pct": 0.46,
+  "high_scores": 16,
   "weeks_first": 18,
   "blowout": {
    "value": 78.76,
@@ -319,7 +333,7 @@
    "opponent": "garrett",
    "opponent_name": "GARRETT"
   },
-  "earnings": -298.5,
+  "earnings": -283.5,
   "combined": {
    "value": 331.58,
    "season": 2022,
@@ -330,17 +344,17 @@
    "opp_points": 150.28
   },
   "bank": {
-   "total": 1662.5,
+   "total": 1677.5,
    "won": {
     "weekly_bonus": 325.0,
-    "high_score": 85.0,
+    "high_score": 100.0,
     "squid_game": 200.0,
     "draftkings": 97.5,
     "dot_pot": 35.0,
     "playoffs": 920.0
    },
    "since": 2013,
-   "net": -298.5,
+   "net": -283.5,
    "paid": 1961.0
   },
   "bonus": {
@@ -378,8 +392,8 @@
    "dots_total": 7,
    "dots_since": 2026
   },
-  "avg": 118.46,
-  "avg_against": 115.89,
+  "avg": 118.67,
+  "avg_against": 115.88,
   "high": {
    "value": 182.5,
    "season": 2020,
@@ -396,13 +410,13 @@
   },
   "ranks": {
    "win_pct": "8",
-   "high_scores": "T-8",
+   "high_scores": "8",
    "weeks_first": "5",
    "blowout": "10",
    "earnings": "6",
    "bank": "6",
-   "bonus_weekly": "T-5",
-   "bonus_dots": "T-2",
+   "bonus_weekly": "6",
+   "bonus_dots": "3",
    "combined": "5",
    "avg": "4",
    "avg_against": "10",
@@ -414,13 +428,13 @@
   {
    "season": 2026,
    "team_name": "Gangus",
-   "wins": 5,
+   "wins": 6,
    "losses": 7,
    "ties": 0,
    "playoffs": false,
-   "avg": 121.31,
-   "avg_against": 116.81,
-   "finish": 7,
+   "avg": 123.14,
+   "avg_against": 116.64,
+   "finish": 6,
    "in_progress": true,
    "champion": false,
    "high": {
@@ -438,10 +452,10 @@
     "opponent_name": "SCARPITTI"
    },
    "ranks": {
-    "avg": "6",
-    "avg_against": "8",
+    "avg": "3",
+    "avg_against": "5",
     "high": "6",
-    "low": "7",
+    "low": "9",
     "bank": "T-1"
    },
    "buy_in": 210.0,
@@ -569,6 +583,16 @@
      "opp_points": 146.14,
      "result": "L",
      "high_score": false
+    },
+    {
+     "week": 13,
+     "type": "regular",
+     "opponent": "anthony",
+     "opponent_name": "ANTHONY",
+     "points": 145.16,
+     "opp_points": 114.6,
+     "result": "W",
+     "high_score": true
     }
    ]
   },
@@ -5582,10 +5606,20 @@
   {
    "opponent": "anthony",
    "opponent_name": "ANTHONY",
-   "wins": 9,
+   "wins": 10,
    "losses": 15,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 13,
+     "type": "regular",
+     "result": "W",
+     "champ": false,
+     "round": null,
+     "points": 145.16,
+     "opp_points": 114.6
+    },
     {
      "season": 2025,
      "week": 13,
@@ -5827,11 +5861,11 @@
      "opp_points": 93.78
     }
    ],
-   "points_for": 2480.58,
-   "points_against": 2606.74,
-   "avg_for": 103.36,
-   "avg_against": 108.61,
-   "diff": -126.16,
+   "points_for": 2625.74,
+   "points_against": 2721.34,
+   "avg_for": 105.03,
+   "avg_against": 108.85,
+   "diff": -95.6,
    "biggest_win": {
     "season": 2013,
     "week": 16,
@@ -5872,7 +5906,7 @@
     "points": 159.28,
     "opp_points": 117.5
    },
-   "streak": "L3"
+   "streak": "W1"
   }
  ],
  "versus_former": [
@@ -6156,7 +6190,7 @@
  "bonus": {
   "weekly_category": 14,
   "ranks": {
-   "weekly_category": "T-5"
+   "weekly_category": "6"
   }
  }
 }

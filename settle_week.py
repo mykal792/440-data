@@ -8,9 +8,10 @@ settle_week.py - propose the two bonus winners for a completed week.
 
 Run after a week's games finish. --apply is what the Tuesday workflow uses.
 
-TIES SPLIT AUTOMATICALLY. Every tied manager is recorded and the prize is
-divided evenly between them - $25 two ways is $12.50 each. The run prints a
-loud warning when it happens so it is never silent.
+TIES. A tie for the bonus category or a dot goes to the manager with the
+higher team score that week. Only when that is equal too (and always for
+High Score) is every tied manager recorded and the prize divided evenly -
+$25 two ways is $12.50 each. The run prints a loud warning when it happens.
 
 TWO THINGS IT WILL NOT DO
   - settle a week Yahoo has not marked final (use --force to override)
@@ -67,12 +68,18 @@ def write_week_archive(week, status, matchups, rosters, standings,
 
     if target.exists():
         # Same rule settle() already follows for the ledger: never silently
-        # overwrite a week that's already archived. If a real correction is
-        # needed, that's a deliberate act (delete the file), not something
-        # a retried or re-triggered run should do by accident.
-        print("  docs/weeks/w%d.json already exists - leaving it alone."
-             % week)
-        return
+        # overwrite a FINAL snapshot. If a real correction is needed, that's
+        # a deliberate act (delete the file). A snapshot still marked live or
+        # pregame is replaced: pull_live.py stops writing week N the moment
+        # Yahoo rolls over, which left week 13 of 2026 stuck at "live".
+        try:
+            old_status = json.loads(target.read_text()).get("status")
+        except Exception:                                # noqa: BLE001
+            old_status = None
+        if old_status == "final":
+            print("  docs/weeks/w%d.json is already final - leaving it alone."
+                 % week)
+            return
 
     scoreboard = pl.build_scoreboard(week, status, matchups, {})
     top_players = pl.build_top_players(week, status, rosters, stat_buckets)
@@ -162,7 +169,13 @@ def settle(week, yf_dir=None, apply_it=False, force=False):
     else:
         rows, ascending = yc.compute_bonus(week, rosters, matchups, standings, status)
         leaders = yc.rank_rows(rows, ascending=ascending)
-        winners = [l for l in leaders if l["rank"] == 1]
+        # League rule: a tie for first goes to whoever scored more fantasy
+        # points that week; only an identical team score splits the $25.
+        winners = yc.break_tie_by_team_score(
+            leaders, yc.team_scores_from_matchups(matchups))
+        if winners and winners[0].get("tiebreak"):
+            print("     (tie for first broken by higher team score)")
+        leaders = yc.rerank_after_tiebreak(leaders, winners)
         print("\n  %s ($%d) - %s"
               % (cat["label"].upper(), meta.get("category_amount", 25),
                  cat["description"]))

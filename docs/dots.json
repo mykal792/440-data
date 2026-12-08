@@ -1,18 +1,18 @@
 {
   "season": 2026,
-  "updated": "2026-12-08T06:25:22Z",
+  "updated": "2026-12-08T18:35:22Z",
   "pot": {
     "total": 300,
     "dot_value": 5,
-    "paid_out": 240,
-    "remaining": 60
+    "paid_out": 260,
+    "remaining": 40
   },
   "totals": {
     "schilling": {
       "QB": 2,
       "RB": 1,
       "WR": 4,
-      "TE": 0
+      "TE": 1
     },
     "garrett": {
       "QB": 1,
@@ -47,18 +47,18 @@
     "graham": {
       "QB": 0,
       "RB": 0,
-      "WR": 0,
+      "WR": 1,
       "TE": 2
     },
     "coyne": {
-      "QB": 2,
+      "QB": 3,
       "RB": 1,
       "WR": 1,
       "TE": 0
     },
     "scotty": {
       "QB": 0,
-      "RB": 0,
+      "RB": 1,
       "WR": 2,
       "TE": 0
     },
@@ -559,6 +559,47 @@
           ],
           "value": "15.80",
           "detail": "Michael Mayer"
+        }
+      }
+    },
+    {
+      "week": 13,
+      "positions": {
+        "QB": {
+          "manager": "coyne",
+          "manager_display": "COYNE",
+          "managers": [
+            "COYNE"
+          ],
+          "value": "39.32",
+          "detail": "Brock Purdy"
+        },
+        "RB": {
+          "manager": "scotty",
+          "manager_display": "SCOTTY",
+          "managers": [
+            "SCOTTY"
+          ],
+          "value": "27.50",
+          "detail": "Zach Charbonnet"
+        },
+        "WR": {
+          "manager": "graham",
+          "manager_display": "GRAHAM",
+          "managers": [
+            "GRAHAM"
+          ],
+          "value": "38.40",
+          "detail": "Justin Jefferson"
+        },
+        "TE": {
+          "manager": "schilling",
+          "manager_display": "SCHILLING",
+          "managers": [
+            "SCHILLING"
+          ],
+          "value": "16.10",
+          "detail": "AJ Barner"
         }
       }
     }
