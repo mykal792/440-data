@@ -1,24 +1,24 @@
 {
   "week": 13,
   "status": "live",
-  "updated": "2026-12-08T02:00:35Z",
+  "updated": "2026-12-08T02:05:34Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 117.24,
+        "score": 121.14,
         "projected": 120.54,
-        "left": 0,
-        "live_projected": 117.24
+        "left": 2,
+        "live_projected": 137.52
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
         "score": 85.28,
         "projected": 124.31,
-        "left": 0,
-        "live_projected": 85.28
+        "left": 2,
+        "live_projected": 104.01
       }
     },
     {
@@ -27,8 +27,8 @@
         "face": "garrett",
         "score": 94.6,
         "projected": 120.56,
-        "left": 0,
-        "live_projected": 94.6
+        "left": 1,
+        "live_projected": 110.42
       },
       "away": {
         "name": "HAYDEN",
@@ -63,8 +63,8 @@
         "face": "gangus",
         "score": 141.76,
         "projected": 115.63,
-        "left": 0,
-        "live_projected": 141.76
+        "left": 1,
+        "live_projected": 151.15
       },
       "away": {
         "name": "ANTHONY",
@@ -81,16 +81,16 @@
         "face": "coyne",
         "score": 122.92,
         "projected": 109.22,
-        "left": 0,
-        "live_projected": 122.92
+        "left": 1,
+        "live_projected": 128.25
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 79.7,
+        "score": 85.26,
         "projected": 120.13,
-        "left": 0,
-        "live_projected": 79.7
+        "left": 3,
+        "live_projected": 116.65
       }
     }
   ],
@@ -136,21 +136,21 @@
           "manager": "GANGUS",
           "face": "gangus",
           "value": "141.76",
-          "detail": "All played"
+          "detail": "1 to play"
         },
         {
           "rank": 2,
           "manager": "COYNE",
           "face": "coyne",
           "value": "122.92",
-          "detail": "All played"
+          "detail": "1 to play"
         },
         {
           "rank": 3,
           "manager": "SCHILLING",
           "face": "schilling",
-          "value": "117.24",
-          "detail": "All played"
+          "value": "121.14",
+          "detail": "2 to play"
         }
       ]
     }
@@ -898,6 +898,32 @@
       ]
     },
     {
+      "name": "Zach Charbonnet",
+      "position": "RB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 12.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 36
+        },
+        {
+          "stat": "REC YD",
+          "value": 20
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Trey McBride",
       "position": "TE",
       "team": "Ari",
@@ -1082,6 +1108,32 @@
       ]
     },
     {
+      "name": "AJ Barner",
+      "position": "TE",
+      "team": "Sea",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 10.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "REC YD",
+          "value": 34
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
@@ -1145,24 +1197,6 @@
         {
           "stat": "REC",
           "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Zach Charbonnet",
-      "position": "RB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 8.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 27
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -1331,24 +1365,6 @@
       "manager_display": "GRAHAM",
       "points": 7.0,
       "stats": []
-    },
-    {
-      "name": "AJ Barner",
-      "position": "TE",
-      "team": "Sea",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 6.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Luther Burden III",
@@ -1522,6 +1538,20 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Sam Darnold",
+      "position": "QB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 3.56,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 89
         }
       ]
     },
@@ -1715,20 +1745,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Sam Darnold",
-      "position": "QB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 1.4,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 35
         }
       ]
     },
