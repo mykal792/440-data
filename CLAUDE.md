@@ -26,6 +26,9 @@ season (manager, player, position, NFL team, season points) plus each season's m
 at QB/RB/WR/TE over the league's fantasy weeks (1-16 through 2020, 1-17 after; never week 18), which
 star the picks. Where the commish's MEDALS tab differs, `docs/history/medalists-overrides.json` wins.
 Run it with "medalists" ticked to redo just the stars. The site's profile DRAFT drawer reads it.
+The site's Draft page (/draft/) also reads it. `docs/Draft/` holds the owner's draft widgets: `<year>-first-round-picks.html`
+(first-round flip cards; the site shows them on /draft/<year>/ for any year that has one) and `first-overall/<year>.svg`
+(each year's 1st overall pick drawing, for the No. 1 Picks list; add next year's after the draft).
 Draft Value Score (the commish's method, Best/Worst picks): "weekly" pulls each finished season's league points
 by week into `docs/history/weekly/<season>.json` (Yahoo rate-limits long pulls: a second run fills the gaps), then
 `draft_value.py` adds g/s/inj/ppg/vorp/exp/dvs/adj to every pick: VORP = (PPG - replacement PPG) x games
