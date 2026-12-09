@@ -1,0 +1,31 @@
+<svg id="sd-wr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148.82 148.82" role="img" aria-label="WR Super Dot">
+<style>#sd-wr{--ox:72.36px;--oy:114.43px}
+#sd-wr *{transform-box:view-box}
+#sd-wr .wander{animation:sd-wr-wander 15s ease-in-out -2.3s infinite}
+#sd-wr .bounce{transform-origin:var(--ox) var(--oy);animation:sd-wr-bounce 3.2s ease-in-out -2.3s infinite}
+#sd-wr .hair{transform-origin:72.36px 79.42px;animation:sd-wr-hair 3.2s ease-in-out -3.2s infinite}
+#sd-wr .face{animation:sd-wr-look 10s ease-in-out -2.3s infinite}
+#sd-wr .brows{animation:sd-wr-brows 10s ease-in-out -2.3s infinite}
+#sd-wr .eye{transform-box:fill-box;transform-origin:center;animation:sd-wr-blink 6.1s ease-in-out -2.3s infinite}
+#sd-wr .laugh{transform-box:fill-box;transform-origin:50% 0;animation:sd-wr-laugh 8.2s ease-in-out -2.3s infinite}
+@keyframes sd-wr-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,3px)}50%{transform:translate(4px,5px)}75%{transform:translate(5px,-3px)}}
+@keyframes sd-wr-bounce{0%,100%{transform:translateY(0) scale(1.03,.97)}18%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-7px) scale(.985,1.015)}82%{transform:translateY(0) scale(1,1)}}
+@keyframes sd-wr-hair{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes sd-wr-look{0%,10%{transform:translate(0,0)}18%,36%{transform:translate(-4.5px,-1px)}44%,60%{transform:translate(4px,1px)}68%,84%{transform:translate(1px,-2.5px)}92%,100%{transform:translate(0,0)}}
+@keyframes sd-wr-brows{0%,64%{transform:translateY(0)}70%,82%{transform:translateY(-2.5px)}88%,100%{transform:translateY(0)}}
+@keyframes sd-wr-blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes sd-wr-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
+@media (prefers-reduced-motion:reduce){#sd-wr *{animation:none!important}}</style>
+<circle cx="74.41" cy="74.41" r="71.91" style="fill:none; stroke:#2eb57b; stroke-miterlimit:10; stroke-width:5px;"/>
+<g class="wander"><g class="bounce">
+<circle cx="72.36" cy="79.42" r="35.01" style="fill:#2eb57b;"/>
+<g class="hair"><path d="M63.79,52.27c.9-4.35,4.8-7.58,9.02-8.96s8.77-1.23,13.21-1.06,8.98.34,13.22-.99c5.98-1.88,10.9-6.86,12.69-12.87" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M74.24,56.34c-.05-4.15,3.59-7.63,7.6-8.69s8.26-.21,12.25.92,7.97,2.54,12.12,2.61,8.61-1.51,10.73-5.07" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
+<g class="face">
+<g class="brows"></g>
+<g class="eye"><circle cx="53.07" cy="71.24" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="91.75" cy="71.24" r="2.28" style="fill:#010302;"/></g>
+<circle cx="48.28" cy="74.41" r="15.37" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><circle cx="97.44" cy="74.41" r="15.37" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M63.89,73.21c6.19-2.29,12.47-2.23,18.82,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
+<polyline points="72.25 71.13 78.66 84.28 70.97 85.88" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
+<path d="M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"><animate attributeName="d" dur="8.2s" begin="-2.3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0;M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0;M64.3,89.6c4.9,9.2,15.4,9,20.3,0;M64.3,89.6c4.9,9.2,15.4,9,20.3,0;M65.51,91.2c4.31,4.4,13.72,3.4,17.94,-2.6;M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0"/></path>
+</g>
+</g></g>
+</svg>
