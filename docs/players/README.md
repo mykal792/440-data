@@ -3,7 +3,9 @@
 Every NFL player drawing from the owner's art, ONE per player per uniform (NFL team):
 `<player>.svg` is his newest look; a player drawn in an older uniform also has `<player>-<team>.svg`
 (e.g. `christian-mccaffrey.svg` = 49ers, `christian-mccaffrey-car.svg` = Panthers).
-Where he was drawn more than once in the same uniform, the newest drawing is kept.
+Where he was drawn more than once in the same uniform, the newest drawing is kept, unless he got a new look
+(hair): those are listed in `looks.json` and the older look stays too, as `<player>-<team>-<year>.svg`
+(e.g. `bijan-robinson-atl-2025.svg`).
 
 `players.json`: `players.<slug>` = `{name, pos, file (newest look), uniforms: [{team, file, seen: [{year, from}]}]}`,
 `from` = medal (Medal Tracker card), no1 (No. 1 pick drawing) or first-round (first-round flip card).

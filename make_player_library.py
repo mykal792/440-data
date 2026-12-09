@@ -47,7 +47,7 @@ def tidy(svg, pre):
     s = re.sub(r'href="#([^"]+)"', lambda x: f'href="#{pre}-{x.group(1)}"', s)
     return s
 os.makedirs(DEST, exist_ok=True)
-for f in glob.glob(f'{DEST}/*.svg'): os.remove(f)
+for f in glob.glob(f'{DEST}/*.svg'): os.remove(f)  # rebuilt from the art every run
 seen = []  # every drawing found: (name, year, source, cut file, pos, team)
 for y in sorted(med):
     for i, pos in enumerate(['QB', 'RB', 'WR', 'TE']):
@@ -57,16 +57,22 @@ for y, picks in sorted(drafts.items()):
     if os.path.exists(f'{OUT}/n{y}-0.svg'):
         p = next(p for p in picks if p['pick'] == 1); seen.append((p['player'], int(y), 'no1', f'n{y}-0.svg', p['pos'], p['nfl']))
 for name, y, pos, team, fn in FR: seen.append((name, y, 'first-round', fn, pos, team))
+# docs/players/looks.json: players redrawn in the SAME uniform with a new look (hair): {"<slug>": {"<year>": "note"}}
+# = drawings from that year on are a new look, kept as well. Anything else in one uniform = one drawing (newest).
+LOOKS = json.load(open(f'{DEST}/looks.json')) if os.path.exists(f'{DEST}/looks.json') else {}
 order = {'medal': 0, 'no1': 1, 'first-round': 2}
 lib = {}
 for name, y, src, fn, pos, team in sorted(seen, key=lambda x: (x[1], order[x[2]])):
     p = lib.setdefault(slug(name), {'name': name, 'pos': pos, 'uniforms': {}})
-    u = p['uniforms'].setdefault(team, {'team': team, 'seen': []})
+    new = [int(a) for a in LOOKS.get(slug(name), {}) if not a.startswith('_') and int(a) <= y]
+    look = max(new) if new else 0  # a new look (hair) from that year on counts as its own drawing
+    u = p['uniforms'].setdefault((team, look), {'team': team, 'seen': []})
     u['seen'].append({'year': y, 'from': src}); u['_cut'] = fn  # newest drawing in this uniform wins
 for k, p in lib.items():
     us = sorted(p['uniforms'].values(), key=lambda u: u['seen'][-1]['year'])
-    for n, u in enumerate(reversed(us)):  # newest uniform = <player>.svg, older ones <player>-<team>.svg
-        u['file'] = f'{k}.svg' if n == 0 else f'{k}-{u["team"].lower()}.svg'
+    for n, u in enumerate(reversed(us)):  # newest = <player>.svg, older uniforms <player>-<team>.svg,
+        same = [v for v in us if v['team'] == u['team']]  # an older look in the same uniform <player>-<team>-<year>.svg
+        u['file'] = f'{k}.svg' if n == 0 else f'{k}-{u["team"].lower()}' + (f'-{u["seen"][-1]["year"]}' if len(same) > 1 else '') + '.svg'
         open(f'{DEST}/{u["file"]}', 'w').write(tidy(open(f'{OUT}/{u.pop("_cut")}').read(), 'p-' + u['file'][:-4]))
     p['file'] = us[-1]['file']; p['uniforms'] = us
 json.dump({'_note': 'Player drawing library: one drawing per player per uniform. players.<slug>.file = his newest look; uniforms[] = each team he was drawn in, with every place (year, from: medal / no1 / first-round) he appears. Every file: viewBox -15 -60 130 156; the gray box is x 0-100, y 0 to about 94 (100 units wide), so every player is drawn at the same scale whatever his hair. Hair/helmet may rise above y 0. Ids are prefixed per file, so files can be inlined together. See README.md.',
