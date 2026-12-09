@@ -1,12 +1,13 @@
 # Player library: cuts every player drawing out of the owner's art and keeps ONE per player per uniform
-# (NFL team) in docs/players/, each sized by its gray box (see docs/players/README.md).
+# (NFL team) in docs/nfl-players/, each sized by its gray box (see docs/nfl-players/README.md).
 # Sources: docs/medals/rows/<year>.svg (four medal cards, QB RB WR TE), docs/Draft/first-overall/<year>.svg and the
-# first-round flip cards (docs/Draft/<year>-first-round-picks.html, the art inside PLAYERS). Where a player was drawn
+# first-round flip cards (docs/Draft/<year>-first-round-picks.html, the art inside PLAYERS), and any new drawing
+# dropped in docs/nfl-players/drawings/ named <player>_<TEAM>_<year>.svg (e.g. josh-allen_BUF_2026.svg). Where a player was drawn
 # more than once in the same uniform, the newest drawing is kept.
 # Needs node + playwright (cut_players.cjs). Run: python3 make_player_library.py  (re-run after adding art).
 import json, re, os, sys, shutil, subprocess, tempfile, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = os.path.join(HERE, 'docs'); DEST = os.path.join(D, 'players')
+D = os.path.join(HERE, 'docs'); DEST = os.path.join(D, 'nfl-players')
 OUT = tempfile.mkdtemp()
 for f in sorted(glob.glob(f'{D}/medals/rows/*.svg')):
     subprocess.run(['node', os.path.join(HERE, 'cut_players.cjs'), f, f'{OUT}/m' + os.path.basename(f)[:-4]], check=True, stdout=subprocess.DEVNULL)
@@ -24,6 +25,16 @@ for f in sorted(glob.glob(f'{D}/Draft/*-first-round-picks.html')):
         open(fn + '.svg', 'w').write(base64.b64decode(g('art').split(',', 1)[1]).decode())
         subprocess.run(['node', os.path.join(HERE, 'cut_players.cjs'), fn + '.svg', fn], check=True, stdout=subprocess.DEVNULL)
         FR.append((name, y, g('position'), g('team'), os.path.basename(fn) + '-0.svg'))
+import datetime
+NEW = []  # the owner's new drawings: (name, year, team, cut file)
+for f in sorted(glob.glob(f'{DEST}/drawings/*.svg')):
+    parts = os.path.basename(f)[:-4].split('_')
+    if len(parts) < 2: print('skip (name it <player>_<TEAM>_<year>.svg):', f); continue
+    y = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else datetime.date.today().year
+    fn = f'{OUT}/d{len(NEW)}'
+    subprocess.run(['node', os.path.join(HERE, 'cut_players.cjs'), f, fn], check=True, stdout=subprocess.DEVNULL)
+    if not os.path.exists(fn + '-0.svg'): print('skip (no gray box found):', f); continue
+    NEW.append((parts[0], y, parts[1].upper(), os.path.basename(fn) + '-0.svg'))
 med = json.load(open(f'{D}/history/medals.json'))['seasons']
 drafts = {s['season']: s['picks'] for s in json.load(open(f'{D}/history/drafts.json'))['seasons']}
 def slug(n): return re.sub(r'[^a-z0-9]+', '-', n.lower().replace("'", '').replace('.', '')).strip('-')
@@ -57,10 +68,13 @@ for y, picks in sorted(drafts.items()):
     if os.path.exists(f'{OUT}/n{y}-0.svg'):
         p = next(p for p in picks if p['pick'] == 1); seen.append((p['player'], int(y), 'no1', f'n{y}-0.svg', p['pos'], p['nfl']))
 for name, y, pos, team, fn in FR: seen.append((name, y, 'first-round', fn, pos, team))
-# docs/players/looks.json: players redrawn in the SAME uniform with a new look (hair): {"<slug>": {"<year>": "note"}}
+known = {slug(x[0]): x for x in seen}
+for k, y, team, fn in NEW:  # name + position from the other art when we know him, else from the file name
+    x = known.get(slug(k)); seen.append((x[0] if x else k.replace('-', ' ').title(), y, 'drawing', fn, x[4] if x else None, team))
+# docs/nfl-players/looks.json: players redrawn in the SAME uniform with a new look (hair): {"<slug>": {"<year>": "note"}}
 # = drawings from that year on are a new look, kept as well. Anything else in one uniform = one drawing (newest).
 LOOKS = json.load(open(f'{DEST}/looks.json')) if os.path.exists(f'{DEST}/looks.json') else {}
-order = {'medal': 0, 'no1': 1, 'first-round': 2}
+order = {'medal': 0, 'no1': 1, 'first-round': 2, 'drawing': 3}
 lib = {}
 for name, y, src, fn, pos, team in sorted(seen, key=lambda x: (x[1], order[x[2]])):
     p = lib.setdefault(slug(name), {'name': name, 'pos': pos, 'uniforms': {}})
