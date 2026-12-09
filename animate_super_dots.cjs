@@ -85,8 +85,7 @@ for (const name of Object.keys(ROLES)) {
 #${id} .lag{transform-box:fill-box;transform-origin:50% 100%;animation:${id}-lag ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows .lag{animation-name:${id}-lag2}
 #${id} .face{animation:${id}-look ${t.look}s ease-in-out ${d()} infinite}
-#${id} .nosef{transform-box:fill-box;transform-origin:center;animation:${id}-nose ${t.look}s ease-in-out ${d()} infinite}
-#${id} .ms{animation:${id}-ms ${t.look}s ease-in-out ${d()} infinite}
+#${id} .mir{transform-origin:${cx}px ${cy}px;animation:${id}-mir ${t.look}s step-end ${d()} infinite}
 #${id} .jig{animation:${id}-jig ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows{animation:${id}-brows ${t.look}s ease-in-out ${d()} infinite}
 #${id} .eye{transform-box:fill-box;transform-origin:center;animation:${id}-blink ${t.blink}s ease-in-out ${d()} infinite}
@@ -109,8 +108,7 @@ for (const name of Object.keys(ROLES)) {
 #${id}.live{cursor:pointer}
 @keyframes ${id}-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes ${id}-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(${4.5 * dir}px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(${-6 * dir}px,.5px)}80%,88%{transform:translate(${dir}px,-2.5px)}94%,100%{transform:translate(0,0)}}
-@keyframes ${id}-nose{0%,47%{transform:scaleX(1)}52%,74%{transform:scaleX(-1)}79%,100%{transform:scaleX(1)}}
-@keyframes ${id}-ms{0%,8%{transform:translateX(0)}14%,34%{transform:translateX(${1.5 * dir}px)}40%,45%{transform:translateX(0)}52%,74%{transform:translateX(${-3.5 * dir}px)}80%,100%{transform:translateX(0)}}
+@keyframes ${id}-mir{0%{transform:scaleX(1)}48.5%{transform:scaleX(-1)}77%{transform:scaleX(1)}}
 @keyframes ${id}-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes ${id}-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes ${id}-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
@@ -126,8 +124,8 @@ ${dot}
 <g class="brows"><g class="lag">${by('brow').join('')}</g></g>
 ${eyes}
 ${by('glass').join('')}
-<g class="nosef">${by('nose').join('')}</g>
-<g class="ms">${mouth}</g>
+<g class="mir">${by('nose').join('')}
+${mouth}</g>
 </g></g>
 </g></g></g></g>
 </svg>

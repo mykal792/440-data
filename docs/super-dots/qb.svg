@@ -8,8 +8,7 @@
 #sd-qb .lag{transform-box:fill-box;transform-origin:50% 100%;animation:sd-qb-lag 6.3s ease-in-out -0s infinite}
 #sd-qb .brows .lag{animation-name:sd-qb-lag2}
 #sd-qb .face{animation:sd-qb-look 6.5s ease-in-out -0s infinite}
-#sd-qb .nosef{transform-box:fill-box;transform-origin:center;animation:sd-qb-nose 6.5s ease-in-out -0s infinite}
-#sd-qb .ms{animation:sd-qb-ms 6.5s ease-in-out -0s infinite}
+#sd-qb .mir{transform-origin:75.01px 81.77px;animation:sd-qb-mir 6.5s step-end -0s infinite}
 #sd-qb .jig{animation:sd-qb-jig 6.3s ease-in-out -0s infinite}
 #sd-qb .brows{animation:sd-qb-brows 6.5s ease-in-out -0s infinite}
 #sd-qb .eye{transform-box:fill-box;transform-origin:center;animation:sd-qb-blink 4.2s ease-in-out -0s infinite}
@@ -32,8 +31,7 @@
 #sd-qb.live{cursor:pointer}
 @keyframes sd-qb-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes sd-qb-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(4.5px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(-6px,.5px)}80%,88%{transform:translate(1px,-2.5px)}94%,100%{transform:translate(0,0)}}
-@keyframes sd-qb-nose{0%,47%{transform:scaleX(1)}52%,74%{transform:scaleX(-1)}79%,100%{transform:scaleX(1)}}
-@keyframes sd-qb-ms{0%,8%{transform:translateX(0)}14%,34%{transform:translateX(1.5px)}40%,45%{transform:translateX(0)}52%,74%{transform:translateX(-3.5px)}80%,100%{transform:translateX(0)}}
+@keyframes sd-qb-mir{0%{transform:scaleX(1)}48.5%{transform:scaleX(-1)}77%{transform:scaleX(1)}}
 @keyframes sd-qb-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes sd-qb-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes sd-qb-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
@@ -46,8 +44,8 @@
 <g class="brows"><g class="lag"><path d="M56.65,67.09c2.21-1.91,4.71-2.96,7.53-3.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M92.7,67.09c-2.21-1.91-4.71-2.96-7.53-3.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g></g>
 <g class="eye"><circle cx="62.68" cy="73.06" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="86.4" cy="72.5" r="2.28" style="fill:#010302;"/></g>
 
-<g class="nosef"><polyline points="73.2 67.88 79.61 81.02 71.92 82.63" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
-<g class="ms"><path d="M51.3,79.21c11.28,16.35,35.94,15.98,47,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"><animate attributeName="d" dur="4.4s" begin="-0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M53.8,80.6c9.6,11.4,32.2,11.2,42,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0"/></path></g>
+<g class="mir"><polyline points="73.2 67.88 79.61 81.02 71.92 82.63" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
+<path d="M51.3,79.21c11.28,16.35,35.94,15.98,47,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"><animate attributeName="d" dur="4.4s" begin="-0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M53.8,80.6c9.6,11.4,32.2,11.2,42,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0"/></path></g>
 </g></g>
 </g></g></g></g>
 </svg>
