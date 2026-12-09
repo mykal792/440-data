@@ -1,31 +1,37 @@
 <svg id="sd-qb" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148.82 148.82" role="img" aria-label="QB Super Dot">
 <style>#sd-qb{--ox:75.01px;--oy:116.78px}
 #sd-qb *{transform-box:view-box}
-#sd-qb .wander{animation:sd-qb-wander 17s ease-in-out -0s infinite}
-#sd-qb .bounce{transform-origin:var(--ox) var(--oy);animation:sd-qb-bounce 2.9s ease-in-out -0s infinite}
-#sd-qb .hair{transform-origin:75.01px 81.77px;animation:sd-qb-hair 2.9s ease-in-out -0.81s infinite}
-#sd-qb .face{animation:sd-qb-look 11s ease-in-out -0s infinite}
-#sd-qb .brows{animation:sd-qb-brows 11s ease-in-out -0s infinite}
-#sd-qb .eye{transform-box:fill-box;transform-origin:center;animation:sd-qb-blink 5.2s ease-in-out -0s infinite}
-#sd-qb .laugh{transform-box:fill-box;transform-origin:50% 0;animation:sd-qb-laugh 7.5s ease-in-out -0s infinite}
-@keyframes sd-qb-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,3px)}50%{transform:translate(4px,5px)}75%{transform:translate(5px,-3px)}}
-@keyframes sd-qb-bounce{0%,100%{transform:translateY(0) scale(1.03,.97)}18%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-7px) scale(.985,1.015)}82%{transform:translateY(0) scale(1,1)}}
-@keyframes sd-qb-hair{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-@keyframes sd-qb-look{0%,10%{transform:translate(0,0)}18%,36%{transform:translate(-4.5px,-1px)}44%,60%{transform:translate(4px,1px)}68%,84%{transform:translate(1px,-2.5px)}92%,100%{transform:translate(0,0)}}
-@keyframes sd-qb-brows{0%,64%{transform:translateY(0)}70%,82%{transform:translateY(-2.5px)}88%,100%{transform:translateY(0)}}
-@keyframes sd-qb-blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+#sd-qb .wander{animation:sd-qb-wander 7.5s ease-in-out -0s infinite}
+#sd-qb .bounce{transform-origin:var(--ox) var(--oy);animation:sd-qb-hop 2.2s linear -0s infinite}
+#sd-qb .hair{transform-origin:75.01px 81.77px;animation:sd-qb-sway 4.5s ease-in-out -0s infinite}
+#sd-qb .lag{transform-box:fill-box;transform-origin:50% 100%;animation:sd-qb-lag 2.2s ease-in-out -0s infinite}
+#sd-qb .brows .lag{animation-name:sd-qb-lag2}
+#sd-qb .face{animation:sd-qb-look 6.5s ease-in-out -0s infinite}
+#sd-qb .jig{animation:sd-qb-jig 2.2s ease-in-out -0s infinite}
+#sd-qb .brows{animation:sd-qb-brows 6.5s ease-in-out -0s infinite}
+#sd-qb .eye{transform-box:fill-box;transform-origin:center;animation:sd-qb-blink 4.2s ease-in-out -0s infinite}
+#sd-qb .laugh{transform-box:fill-box;transform-origin:50% 0;animation:sd-qb-laugh 4.4s ease-in-out -0s infinite}
+@keyframes sd-qb-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,2px)}50%{transform:translate(4px,4px)}75%{transform:translate(6px,-2px)}}
+@keyframes sd-qb-hop{0%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}6%{transform:translateY(0px) scale(1.1,0.88);animation-timing-function:cubic-bezier(.2,.65,.4,1)}13%{transform:translateY(-13px) scale(0.93,1.09);animation-timing-function:cubic-bezier(.2,.65,.4,1)}23%{transform:translateY(-21px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.45)}36%{transform:translateY(0px) scale(1.13,0.86);animation-timing-function:ease-out}42%{transform:translateY(0px) scale(0.97,1.04);animation-timing-function:ease-in-out}47%{transform:translateY(0px) scale(1.05,0.95);animation-timing-function:cubic-bezier(.2,.65,.4,1)}55%{transform:translateY(-10px) scale(0.98,1.03);animation-timing-function:cubic-bezier(.6,0,.8,.45)}63%{transform:translateY(0px) scale(1.08,0.92);animation-timing-function:ease-out}69%{transform:translateY(0px) scale(0.985,1.02);animation-timing-function:ease-in-out}75%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}100%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}}
+@keyframes sd-qb-lag{0%{transform:translateY(0px) rotate(0deg) scaleY(1)}6%{transform:translateY(2px) rotate(0deg) scaleY(0.88)}13%{transform:translateY(5px) rotate(-1.5deg) scaleY(0.82)}23%{transform:translateY(-3px) rotate(1deg) scaleY(1.14)}33%{transform:translateY(-6px) rotate(2deg) scaleY(1.18)}36%{transform:translateY(4px) rotate(-1deg) scaleY(0.82)}41%{transform:translateY(-3px) rotate(0.8deg) scaleY(1.12)}46%{transform:translateY(1.5px) rotate(0deg) scaleY(0.93)}55%{transform:translateY(-2px) rotate(-0.5deg) scaleY(1.08)}61%{transform:translateY(-4px) rotate(0.6deg) scaleY(1.14)}64%{transform:translateY(3px) rotate(0deg) scaleY(0.86)}70%{transform:translateY(-1.5px) rotate(0deg) scaleY(1.06)}77%{transform:translateY(0.6px) rotate(0deg) scaleY(0.97)}84%{transform:translateY(0px) rotate(0deg) scaleY(1)}100%{transform:translateY(0px) rotate(0deg) scaleY(1)}}
+@keyframes sd-qb-lag2{0%{transform:translateY(0px) rotate(0deg) scaleY(1)}6%{transform:translateY(1.2px) rotate(0deg) scaleY(0.94)}13%{transform:translateY(3px) rotate(-0.9deg) scaleY(0.91)}23%{transform:translateY(-1.8px) rotate(0.6deg) scaleY(1.07)}33%{transform:translateY(-3.6px) rotate(1.2deg) scaleY(1.09)}36%{transform:translateY(2.4px) rotate(-0.6deg) scaleY(0.91)}41%{transform:translateY(-1.8px) rotate(0.48deg) scaleY(1.06)}46%{transform:translateY(0.9px) rotate(0deg) scaleY(0.97)}55%{transform:translateY(-1.2px) rotate(-0.3deg) scaleY(1.04)}61%{transform:translateY(-2.4px) rotate(0.36deg) scaleY(1.07)}64%{transform:translateY(1.8px) rotate(0deg) scaleY(0.93)}70%{transform:translateY(-0.9px) rotate(0deg) scaleY(1.03)}77%{transform:translateY(0.36px) rotate(0deg) scaleY(0.99)}84%{transform:translateY(0px) rotate(0deg) scaleY(1)}100%{transform:translateY(0px) rotate(0deg) scaleY(1)}}
+@keyframes sd-qb-jig{0%{transform:translateY(0px)}6%{transform:translateY(1px)}13%{transform:translateY(2px)}23%{transform:translateY(-1.5px)}33%{transform:translateY(-2px)}36%{transform:translateY(2.2px)}42%{transform:translateY(-1px)}47%{transform:translateY(0.5px)}55%{transform:translateY(-1px)}63%{transform:translateY(1.5px)}69%{transform:translateY(-0.5px)}76%{transform:translateY(0px)}100%{transform:translateY(0px)}}
+@keyframes sd-qb-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes sd-qb-look{0%,10%{transform:translate(0,0)}17%,34%{transform:translate(-4.5px,-1px)}41%,58%{transform:translate(4px,1px)}65%,82%{transform:translate(1px,-2.5px)}89%,100%{transform:translate(0,0)}}
+@keyframes sd-qb-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
+@keyframes sd-qb-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes sd-qb-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
 @media (prefers-reduced-motion:reduce){#sd-qb *{animation:none!important}}</style>
 <circle cx="74.41" cy="74.41" r="71.91" style="fill:none; stroke:#ed402e; stroke-miterlimit:10; stroke-width:5px;"/>
 <g class="wander"><g class="bounce">
 <circle cx="75.01" cy="81.77" r="35.01" style="fill:#ed402e;"/>
-<g class="hair"><path d="M41.91,78.07c-5.63-.87-10.16-6.13-11.05-11.97s1.53-11.94,5.65-16.02,9.77-6.26,15.44-6.79c2.57-.24,5.27-.14,7.56,1.08s4.08,3.8,3.77,6.46-3.24,4.85-5.59,3.75c-2.74-1.27-2.15-5.23-1.6-8.26,3.38-18.6,40.9-25.2,41.56,6.63,2.56-1.15,5.17-2.32,7.95-2.55s5.8.62,7.53,2.89c2.44,3.2,1.47,8.18-1.22,11.16s-6.6,4.37-10.42,5.32" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
-<g class="face">
-<g class="brows"><path d="M56.65,67.09c2.21-1.91,4.71-2.96,7.53-3.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M92.7,67.09c-2.21-1.91-4.71-2.96-7.53-3.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
+<g class="hair"><g class="lag"><path d="M41.91,78.07c-5.63-.87-10.16-6.13-11.05-11.97s1.53-11.94,5.65-16.02,9.77-6.26,15.44-6.79c2.57-.24,5.27-.14,7.56,1.08s4.08,3.8,3.77,6.46-3.24,4.85-5.59,3.75c-2.74-1.27-2.15-5.23-1.6-8.26,3.38-18.6,40.9-25.2,41.56,6.63,2.56-1.15,5.17-2.32,7.95-2.55s5.8.62,7.53,2.89c2.44,3.2,1.47,8.18-1.22,11.16s-6.6,4.37-10.42,5.32" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g></g>
+<g class="face"><g class="jig">
+<g class="brows"><g class="lag"><path d="M56.65,67.09c2.21-1.91,4.71-2.96,7.53-3.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M92.7,67.09c-2.21-1.91-4.71-2.96-7.53-3.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g></g>
 <g class="eye"><circle cx="62.68" cy="73.06" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="86.4" cy="72.5" r="2.28" style="fill:#010302;"/></g>
 
 <polyline points="73.2 67.88 79.61 81.02 71.92 82.63" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
-<path d="M51.3,79.21c11.28,16.35,35.94,15.98,47,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"><animate attributeName="d" dur="7.5s" begin="-0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M53.8,80.6c9.6,11.4,32.2,11.2,42,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0"/></path>
-</g>
+<path d="M51.3,79.21c11.28,16.35,35.94,15.98,47,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"><animate attributeName="d" dur="4.4s" begin="-0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M50.3,78.6c11.8,19.6,37.4,19.2,49,0;M53.8,80.6c9.6,11.4,32.2,11.2,42,0;M51.3,79.21c11.28,16.35,35.94,15.98,47,0"/></path>
+</g></g>
 </g></g>
 </svg>

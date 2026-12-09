@@ -1,5 +1,5 @@
-// Super Dots: turn the owner's flat drawings into animated SVGs (soft bounce, slow drift, face looks around,
-// blinks, the smile moves, hair wobbles). Everything eases; no step is quick. One file per dot, CSS + SMIL inside.
+// Super Dots: turn the owner's flat drawings into animated SVGs: they hop (squash, stretch, a big hop and a small one,
+// then a rest), hair and brows lag behind the body, they drift, look around, blink, and the smile moves. CSS + SMIL inside.
 // node animate_super_dots.cjs docs/super-dots/drawings docs/super-dots
 const fs = require('fs');
 const [, , SRC = '.', OUT = 'out'] = process.argv;
@@ -20,13 +20,31 @@ const SMILES = {
   te: ['M52.76,96.03c.76,7.54,9.07,11.96,15.71,8.65', 'M51.9,95.4c.3,9.4,10.4,13.6,17.6,8.4', 'M53.4,97c1.4,6,8.6,9.4,14.6,7.2'],
 };
 // timings per dot (seconds), so a row of them never moves together
+// timings per dot (seconds), so a row of them never hops together. hop = one cycle (a big hop, a small hop, a rest)
 const T = {
-  qb:  { bounce: 2.9, wander: 17, look: 11, blink: 5.2, smile: 7.5, delay: 0.0 },
-  rb:  { bounce: 2.6, wander: 19, look: 12.5, blink: 4.6, smile: 3.4, delay: 1.1 },
-  wr:  { bounce: 3.2, wander: 15, look: 10, blink: 6.1, smile: 8.2, delay: 2.3 },
-  te:  { bounce: 2.75, wander: 21, look: 13, blink: 5.7, smile: 6.6, delay: 0.7 },
-  te1: { bounce: 3.05, wander: 18, look: 9.5, blink: 4.9, smile: 5.2, delay: 1.7 },
+  qb:  { hop: 2.2, wander: 7.5, look: 6.5, blink: 4.2, smile: 4.4, delay: 0.0 },
+  rb:  { hop: 1.9, wander: 8.5, look: 7.2, blink: 3.8, smile: 2.6, delay: 0.6 },
+  wr:  { hop: 2.5, wander: 6.8, look: 5.8, blink: 4.9, smile: 4.9, delay: 1.3 },
+  te:  { hop: 2.1, wander: 9.0, look: 7.6, blink: 4.5, smile: 4.0, delay: 0.3 },
+  te1: { hop: 2.35, wander: 7.9, look: 5.4, blink: 4.0, smile: 3.3, delay: 1.0 },
 };
+// the hop: squash, launch, stretch going up, hang at the top, fall faster, squash on landing, a small
+// rebound, a smaller second hop, then a rest. UP eases out (slows to the top), DOWN eases in (speeds up).
+const UP = 'cubic-bezier(.2,.65,.4,1)', DOWN = 'cubic-bezier(.6,0,.8,.45)', SOFT = 'ease-in-out';
+const BODY = [
+  [0, 0, 1, 1, SOFT], [6, 0, 1.1, .88, UP], [13, -13, .93, 1.09, UP], [23, -21, 1, 1, DOWN], [36, 0, 1.13, .86, 'ease-out'],
+  [42, 0, .97, 1.04, SOFT], [47, 0, 1.05, .95, UP], [55, -10, .98, 1.03, DOWN], [63, 0, 1.08, .92, 'ease-out'],
+  [69, 0, .985, 1.02, SOFT], [75, 0, 1, 1, SOFT], [100, 0, 1, 1, SOFT],
+];
+// the hair (and brows) run behind the body: pushed down while it rises, still going up when it stops at the
+// top, flying up while it falls, slapping down when it lands, then springing back
+const HAIR = [
+  [0, 0, 1, 0], [6, 2, .88, 0], [13, 5, .82, -1.5], [23, -3, 1.14, 1], [33, -6, 1.18, 2], [36, 4, .82, -1],
+  [41, -3, 1.12, .8], [46, 1.5, .93, 0], [55, -2, 1.08, -.5], [61, -4, 1.14, .6], [64, 3, .86, 0], [70, -1.5, 1.06, 0],
+  [77, .6, .97, 0], [84, 0, 1, 0], [100, 0, 1, 0],
+];
+const FACE = [[0, 0], [6, 1], [13, 2], [23, -1.5], [33, -2], [36, 2.2], [42, -1], [47, .5], [55, -1], [63, 1.5], [69, -.5], [76, 0], [100, 0]];
+const kf = (rows, f) => rows.map((r) => `${r[0]}%{${f(r)}}`).join('');
 
 const r2 = (n) => Math.round(n * 100) / 100;
 for (const name of Object.keys(ROLES)) {
@@ -51,18 +69,24 @@ for (const name of Object.keys(ROLES)) {
 #${id}{--ox:${cx}px;--oy:${r2(cy + R)}px}
 #${id} *{transform-box:view-box}
 #${id} .wander{animation:${id}-wander ${t.wander}s ease-in-out ${d()} infinite}
-#${id} .bounce{transform-origin:var(--ox) var(--oy);animation:${id}-bounce ${t.bounce}s ease-in-out ${d()} infinite}
-#${id} .hair{transform-origin:${cx}px ${cy}px;animation:${id}-hair ${t.bounce}s ease-in-out ${d(t.bounce * 0.28)} infinite}
+#${id} .bounce{transform-origin:var(--ox) var(--oy);animation:${id}-hop ${t.hop}s linear ${d()} infinite}
+#${id} .hair{transform-origin:${cx}px ${cy}px;animation:${id}-sway ${t.wander * 0.6}s ease-in-out ${d()} infinite}
+#${id} .lag{transform-box:fill-box;transform-origin:50% 100%;animation:${id}-lag ${t.hop}s ease-in-out ${d()} infinite}
+#${id} .brows .lag{animation-name:${id}-lag2}
 #${id} .face{animation:${id}-look ${t.look}s ease-in-out ${d()} infinite}
+#${id} .jig{animation:${id}-jig ${t.hop}s ease-in-out ${d()} infinite}
 #${id} .brows{animation:${id}-brows ${t.look}s ease-in-out ${d()} infinite}
 #${id} .eye{transform-box:fill-box;transform-origin:center;animation:${id}-blink ${t.blink}s ease-in-out ${d()} infinite}
 #${id} .laugh{transform-box:fill-box;transform-origin:50% 0;animation:${id}-laugh ${t.smile}s ease-in-out ${d()} infinite}
-@keyframes ${id}-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,3px)}50%{transform:translate(4px,5px)}75%{transform:translate(5px,-3px)}}
-@keyframes ${id}-bounce{0%,100%{transform:translateY(0) scale(1.03,.97)}18%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-7px) scale(.985,1.015)}82%{transform:translateY(0) scale(1,1)}}
-@keyframes ${id}-hair{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-@keyframes ${id}-look{0%,10%{transform:translate(0,0)}18%,36%{transform:translate(-4.5px,-1px)}44%,60%{transform:translate(4px,1px)}68%,84%{transform:translate(1px,-2.5px)}92%,100%{transform:translate(0,0)}}
-@keyframes ${id}-brows{0%,64%{transform:translateY(0)}70%,82%{transform:translateY(-2.5px)}88%,100%{transform:translateY(0)}}
-@keyframes ${id}-blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes ${id}-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,2px)}50%{transform:translate(4px,4px)}75%{transform:translate(6px,-2px)}}
+@keyframes ${id}-hop{${kf(BODY, ([, y, sx, sy, e]) => `transform:translateY(${y}px) scale(${sx},${sy});animation-timing-function:${e}`)}}
+@keyframes ${id}-lag{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${y}px) rotate(${r}deg) scaleY(${sy})`)}}
+@keyframes ${id}-lag2{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${r2(y * .6)}px) rotate(${r2(r * .6)}deg) scaleY(${r2(1 + (sy - 1) * .5)})`)}}
+@keyframes ${id}-jig{${kf(FACE, ([, y]) => `transform:translateY(${y}px)`)}}
+@keyframes ${id}-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ${id}-look{0%,10%{transform:translate(0,0)}17%,34%{transform:translate(-4.5px,-1px)}41%,58%{transform:translate(4px,1px)}65%,82%{transform:translate(1px,-2.5px)}89%,100%{transform:translate(0,0)}}
+@keyframes ${id}-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
+@keyframes ${id}-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes ${id}-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
 @media (prefers-reduced-motion:reduce){#${id} *{animation:none!important}}`;
 
@@ -71,14 +95,14 @@ for (const name of Object.keys(ROLES)) {
 ${by('ring')[0]}
 <g class="wander"><g class="bounce">
 ${dot}
-<g class="hair">${by('hair').join('')}</g>
-<g class="face">
-<g class="brows">${by('brow').join('')}</g>
+<g class="hair"><g class="lag">${by('hair').join('')}</g></g>
+<g class="face"><g class="jig">
+<g class="brows"><g class="lag">${by('brow').join('')}</g></g>
 ${eyes}
 ${by('glass').join('')}
 ${by('nose').join('')}
 ${mouth}
-</g>
+</g></g>
 </g></g>
 </svg>
 `;
