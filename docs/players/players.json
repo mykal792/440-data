@@ -1,0 +1,725 @@
+{
+ "_note": "Player drawing library. Every file: viewBox -15 -60 130 156; the gray box is x 0-100, y 0 to about 94 (100 units wide), so every player is drawn at the same scale whatever his hair. Hair/helmet may rise above y 0. Ids are prefixed per file, so files can be inlined together. See README.md.",
+ "box": {
+  "x": 0,
+  "y": 0,
+  "w": 100,
+  "h": 94.2
+ },
+ "view": [
+  -15,
+  -60,
+  130,
+  156
+ ],
+ "players": {
+  "aaron-rodgers": {
+   "name": "Aaron Rodgers",
+   "drawings": [
+    {
+     "year": 2016,
+     "file": "aaron-rodgers-2016.svg",
+     "pos": "QB",
+     "team": "GB",
+     "source": "medals"
+    }
+   ],
+   "file": "aaron-rodgers-2016.svg"
+  },
+  "adrian-peterson": {
+   "name": "Adrian Peterson",
+   "drawings": [
+    {
+     "year": 2013,
+     "file": "adrian-peterson-2013-no1.svg",
+     "pos": "RB",
+     "team": "MIN",
+     "source": "no1"
+    },
+    {
+     "year": 2015,
+     "file": "adrian-peterson-2015-no1.svg",
+     "pos": "RB",
+     "team": "MIN",
+     "source": "no1"
+    }
+   ],
+   "file": "adrian-peterson-2015-no1.svg"
+  },
+  "alvin-kamara": {
+   "name": "Alvin Kamara",
+   "drawings": [
+    {
+     "year": 2020,
+     "file": "alvin-kamara-2020.svg",
+     "pos": "RB",
+     "team": "NO",
+     "source": "medals"
+    }
+   ],
+   "file": "alvin-kamara-2020.svg"
+  },
+  "andrew-luck": {
+   "name": "Andrew Luck",
+   "drawings": [
+    {
+     "year": 2014,
+     "file": "andrew-luck-2014.svg",
+     "pos": "QB",
+     "team": "IND",
+     "source": "medals"
+    }
+   ],
+   "file": "andrew-luck-2014.svg"
+  },
+  "antonio-brown": {
+   "name": "Antonio Brown",
+   "drawings": [
+    {
+     "year": 2014,
+     "file": "antonio-brown-2014.svg",
+     "pos": "WR",
+     "team": "PIT",
+     "source": "medals"
+    },
+    {
+     "year": 2015,
+     "file": "antonio-brown-2015.svg",
+     "pos": "WR",
+     "team": "PIT",
+     "source": "medals"
+    },
+    {
+     "year": 2016,
+     "file": "antonio-brown-2016-no1.svg",
+     "pos": "WR",
+     "team": "PIT",
+     "source": "no1"
+    },
+    {
+     "year": 2017,
+     "file": "antonio-brown-2017.svg",
+     "pos": "WR",
+     "team": "PIT",
+     "source": "medals"
+    }
+   ],
+   "file": "antonio-brown-2017.svg"
+  },
+  "austin-ekeler": {
+   "name": "Austin Ekeler",
+   "drawings": [
+    {
+     "year": 2022,
+     "file": "austin-ekeler-2022.svg",
+     "pos": "RB",
+     "team": "LAC",
+     "source": "medals"
+    }
+   ],
+   "file": "austin-ekeler-2022.svg"
+  },
+  "brock-bowers": {
+   "name": "Brock Bowers",
+   "drawings": [
+    {
+     "year": 2024,
+     "file": "brock-bowers-2024.svg",
+     "pos": "TE",
+     "team": "LV",
+     "source": "medals"
+    }
+   ],
+   "file": "brock-bowers-2024.svg"
+  },
+  "cam-newton": {
+   "name": "Cam Newton",
+   "drawings": [
+    {
+     "year": 2015,
+     "file": "cam-newton-2015.svg",
+     "pos": "QB",
+     "team": "CAR",
+     "source": "medals"
+    }
+   ],
+   "file": "cam-newton-2015.svg"
+  },
+  "ceedee-lamb": {
+   "name": "CeeDee Lamb",
+   "drawings": [
+    {
+     "year": 2023,
+     "file": "ceedee-lamb-2023.svg",
+     "pos": "WR",
+     "team": "DAL",
+     "source": "medals"
+    }
+   ],
+   "file": "ceedee-lamb-2023.svg"
+  },
+  "christian-mccaffrey": {
+   "name": "Christian McCaffrey",
+   "drawings": [
+    {
+     "year": 2019,
+     "file": "christian-mccaffrey-2019.svg",
+     "pos": "RB",
+     "team": "CAR",
+     "source": "medals"
+    },
+    {
+     "year": 2020,
+     "file": "christian-mccaffrey-2020-no1.svg",
+     "pos": "RB",
+     "team": "CAR",
+     "source": "no1"
+    },
+    {
+     "year": 2023,
+     "file": "christian-mccaffrey-2023.svg",
+     "pos": "RB",
+     "team": "SF",
+     "source": "medals"
+    },
+    {
+     "year": 2023,
+     "file": "christian-mccaffrey-2023-no1.svg",
+     "pos": "RB",
+     "team": "SF",
+     "source": "no1"
+    },
+    {
+     "year": 2024,
+     "file": "christian-mccaffrey-2024-no1.svg",
+     "pos": "RB",
+     "team": "SF",
+     "source": "no1"
+    },
+    {
+     "year": 2025,
+     "file": "christian-mccaffrey-2025.svg",
+     "pos": "RB",
+     "team": "SF",
+     "source": "medals"
+    }
+   ],
+   "file": "christian-mccaffrey-2025.svg"
+  },
+  "cooper-kupp": {
+   "name": "Cooper Kupp",
+   "drawings": [
+    {
+     "year": 2021,
+     "file": "cooper-kupp-2021.svg",
+     "pos": "WR",
+     "team": "LAR",
+     "source": "medals"
+    }
+   ],
+   "file": "cooper-kupp-2021.svg"
+  },
+  "dalvin-cook": {
+   "name": "Dalvin Cook",
+   "drawings": [
+    {
+     "year": 2021,
+     "file": "dalvin-cook-2021-no1.svg",
+     "pos": "RB",
+     "team": "MIN",
+     "source": "no1"
+    }
+   ],
+   "file": "dalvin-cook-2021-no1.svg"
+  },
+  "davante-adams": {
+   "name": "Davante Adams",
+   "drawings": [
+    {
+     "year": 2020,
+     "file": "davante-adams-2020.svg",
+     "pos": "WR",
+     "team": "GB",
+     "source": "medals"
+    }
+   ],
+   "file": "davante-adams-2020.svg"
+  },
+  "david-johnson": {
+   "name": "David Johnson",
+   "drawings": [
+    {
+     "year": 2016,
+     "file": "david-johnson-2016.svg",
+     "pos": "RB",
+     "team": "ARI",
+     "source": "medals"
+    }
+   ],
+   "file": "david-johnson-2016.svg"
+  },
+  "demarco-murray": {
+   "name": "DeMarco Murray",
+   "drawings": [
+    {
+     "year": 2014,
+     "file": "demarco-murray-2014.svg",
+     "pos": "RB",
+     "team": "DAL",
+     "source": "medals"
+    }
+   ],
+   "file": "demarco-murray-2014.svg"
+  },
+  "devonta-freeman": {
+   "name": "Devonta Freeman",
+   "drawings": [
+    {
+     "year": 2015,
+     "file": "devonta-freeman-2015.svg",
+     "pos": "RB",
+     "team": "ATL",
+     "source": "medals"
+    }
+   ],
+   "file": "devonta-freeman-2015.svg"
+  },
+  "jahmyr-gibbs": {
+   "name": "Jahmyr Gibbs",
+   "drawings": [
+    {
+     "year": 2026,
+     "file": "jahmyr-gibbs-2026-no1.svg",
+     "pos": "RB",
+     "team": "DET",
+     "source": "no1"
+    }
+   ],
+   "file": "jahmyr-gibbs-2026-no1.svg"
+  },
+  "jamaal-charles": {
+   "name": "Jamaal Charles",
+   "drawings": [
+    {
+     "year": 2013,
+     "file": "jamaal-charles-2013.svg",
+     "pos": "RB",
+     "team": "KC",
+     "source": "medals"
+    }
+   ],
+   "file": "jamaal-charles-2013.svg"
+  },
+  "jamarr-chase": {
+   "name": "Ja'Marr Chase",
+   "drawings": [
+    {
+     "year": 2024,
+     "file": "jamarr-chase-2024.svg",
+     "pos": "WR",
+     "team": "CIN",
+     "source": "medals"
+    },
+    {
+     "year": 2025,
+     "file": "jamarr-chase-2025-no1.svg",
+     "pos": "WR",
+     "team": "CIN",
+     "source": "no1"
+    }
+   ],
+   "file": "jamarr-chase-2025-no1.svg"
+  },
+  "jaxon-smith-njigba": {
+   "name": "Jaxon Smith-Njigba",
+   "drawings": [
+    {
+     "year": 2025,
+     "file": "jaxon-smith-njigba-2025.svg",
+     "pos": "WR",
+     "team": "SEA",
+     "source": "medals"
+    }
+   ],
+   "file": "jaxon-smith-njigba-2025.svg"
+  },
+  "jimmy-graham": {
+   "name": "Jimmy Graham",
+   "drawings": [
+    {
+     "year": 2013,
+     "file": "jimmy-graham-2013.svg",
+     "pos": "TE",
+     "team": "NO",
+     "source": "medals"
+    }
+   ],
+   "file": "jimmy-graham-2013.svg"
+  },
+  "jonathan-taylor": {
+   "name": "Jonathan Taylor",
+   "drawings": [
+    {
+     "year": 2021,
+     "file": "jonathan-taylor-2021.svg",
+     "pos": "RB",
+     "team": "IND",
+     "source": "medals"
+    },
+    {
+     "year": 2022,
+     "file": "jonathan-taylor-2022-no1.svg",
+     "pos": "RB",
+     "team": "IND",
+     "source": "no1"
+    }
+   ],
+   "file": "jonathan-taylor-2022-no1.svg"
+  },
+  "jordy-nelson": {
+   "name": "Jordy Nelson",
+   "drawings": [
+    {
+     "year": 2016,
+     "file": "jordy-nelson-2016.svg",
+     "pos": "WR",
+     "team": "GB",
+     "source": "medals"
+    }
+   ],
+   "file": "jordy-nelson-2016.svg"
+  },
+  "josh-allen": {
+   "name": "Josh Allen",
+   "drawings": [
+    {
+     "year": 2021,
+     "file": "josh-allen-2021.svg",
+     "pos": "QB",
+     "team": "BUF",
+     "source": "medals"
+    },
+    {
+     "year": 2023,
+     "file": "josh-allen-2023.svg",
+     "pos": "QB",
+     "team": "BUF",
+     "source": "medals"
+    },
+    {
+     "year": 2025,
+     "file": "josh-allen-2025.svg",
+     "pos": "QB",
+     "team": "BUF",
+     "source": "medals"
+    }
+   ],
+   "file": "josh-allen-2025.svg"
+  },
+  "josh-gordon": {
+   "name": "Josh Gordon",
+   "drawings": [
+    {
+     "year": 2013,
+     "file": "josh-gordon-2013.svg",
+     "pos": "WR",
+     "team": "CLE",
+     "source": "medals"
+    }
+   ],
+   "file": "josh-gordon-2013.svg"
+  },
+  "justin-jefferson": {
+   "name": "Justin Jefferson",
+   "drawings": [
+    {
+     "year": 2022,
+     "file": "justin-jefferson-2022.svg",
+     "pos": "WR",
+     "team": "MIN",
+     "source": "medals"
+    }
+   ],
+   "file": "justin-jefferson-2022.svg"
+  },
+  "lamar-jackson": {
+   "name": "Lamar Jackson",
+   "drawings": [
+    {
+     "year": 2019,
+     "file": "lamar-jackson-2019.svg",
+     "pos": "QB",
+     "team": "BAL",
+     "source": "medals"
+    },
+    {
+     "year": 2024,
+     "file": "lamar-jackson-2024.svg",
+     "pos": "QB",
+     "team": "BAL",
+     "source": "medals"
+    }
+   ],
+   "file": "lamar-jackson-2024.svg"
+  },
+  "lesean-mccoy": {
+   "name": "LeSean McCoy",
+   "drawings": [
+    {
+     "year": 2014,
+     "file": "lesean-mccoy-2014-no1.svg",
+     "pos": "RB",
+     "team": "PHI",
+     "source": "no1"
+    }
+   ],
+   "file": "lesean-mccoy-2014-no1.svg"
+  },
+  "leveon-bell": {
+   "name": "Le'Veon Bell",
+   "drawings": [
+    {
+     "year": 2017,
+     "file": "leveon-bell-2017-no1.svg",
+     "pos": "RB",
+     "team": "PIT",
+     "source": "no1"
+    }
+   ],
+   "file": "leveon-bell-2017-no1.svg"
+  },
+  "mark-andrews": {
+   "name": "Mark Andrews",
+   "drawings": [
+    {
+     "year": 2021,
+     "file": "mark-andrews-2021.svg",
+     "pos": "TE",
+     "team": "BAL",
+     "source": "medals"
+    }
+   ],
+   "file": "mark-andrews-2021.svg"
+  },
+  "michael-thomas": {
+   "name": "Michael Thomas",
+   "drawings": [
+    {
+     "year": 2019,
+     "file": "michael-thomas-2019.svg",
+     "pos": "WR",
+     "team": "NYG",
+     "source": "medals"
+    }
+   ],
+   "file": "michael-thomas-2019.svg"
+  },
+  "patrick-mahomes": {
+   "name": "Patrick Mahomes",
+   "drawings": [
+    {
+     "year": 2018,
+     "file": "patrick-mahomes-2018.svg",
+     "pos": "QB",
+     "team": "KC",
+     "source": "medals"
+    },
+    {
+     "year": 2020,
+     "file": "patrick-mahomes-2020.svg",
+     "pos": "QB",
+     "team": "KC",
+     "source": "medals"
+    },
+    {
+     "year": 2022,
+     "file": "patrick-mahomes-2022.svg",
+     "pos": "QB",
+     "team": "KC",
+     "source": "medals"
+    }
+   ],
+   "file": "patrick-mahomes-2022.svg"
+  },
+  "peyton-manning": {
+   "name": "Peyton Manning",
+   "drawings": [
+    {
+     "year": 2013,
+     "file": "peyton-manning-2013.svg",
+     "pos": "QB",
+     "team": "DEN",
+     "source": "medals"
+    }
+   ],
+   "file": "peyton-manning-2013.svg"
+  },
+  "rob-gronkowski": {
+   "name": "Rob Gronkowski",
+   "drawings": [
+    {
+     "year": 2014,
+     "file": "rob-gronkowski-2014.svg",
+     "pos": "TE",
+     "team": "NE",
+     "source": "medals"
+    },
+    {
+     "year": 2015,
+     "file": "rob-gronkowski-2015.svg",
+     "pos": "TE",
+     "team": "NE",
+     "source": "medals"
+    }
+   ],
+   "file": "rob-gronkowski-2015.svg"
+  },
+  "russell-wilson": {
+   "name": "Russell Wilson",
+   "drawings": [
+    {
+     "year": 2017,
+     "file": "russell-wilson-2017.svg",
+     "pos": "QB",
+     "team": "SEA",
+     "source": "medals"
+    }
+   ],
+   "file": "russell-wilson-2017.svg"
+  },
+  "sam-laporta": {
+   "name": "Sam LaPorta",
+   "drawings": [
+    {
+     "year": 2023,
+     "file": "sam-laporta-2023.svg",
+     "pos": "TE",
+     "team": "DET",
+     "source": "medals"
+    }
+   ],
+   "file": "sam-laporta-2023.svg"
+  },
+  "saquon-barkley": {
+   "name": "Saquon Barkley",
+   "drawings": [
+    {
+     "year": 2019,
+     "file": "saquon-barkley-2019-no1.svg",
+     "pos": "RB",
+     "team": "NYG",
+     "source": "no1"
+    },
+    {
+     "year": 2024,
+     "file": "saquon-barkley-2024.svg",
+     "pos": "RB",
+     "team": "PHI",
+     "source": "medals"
+    }
+   ],
+   "file": "saquon-barkley-2024.svg"
+  },
+  "todd-gurley": {
+   "name": "Todd Gurley",
+   "drawings": [
+    {
+     "year": 2017,
+     "file": "todd-gurley-2017.svg",
+     "pos": "RB",
+     "team": "LAR",
+     "source": "medals"
+    },
+    {
+     "year": 2018,
+     "file": "todd-gurley-2018.svg",
+     "pos": "RB",
+     "team": "LAR",
+     "source": "medals"
+    },
+    {
+     "year": 2018,
+     "file": "todd-gurley-2018-no1.svg",
+     "pos": "RB",
+     "team": "LAR",
+     "source": "no1"
+    }
+   ],
+   "file": "todd-gurley-2018-no1.svg"
+  },
+  "travis-kelce": {
+   "name": "Travis Kelce",
+   "drawings": [
+    {
+     "year": 2016,
+     "file": "travis-kelce-2016.svg",
+     "pos": "TE",
+     "team": "KC",
+     "source": "medals"
+    },
+    {
+     "year": 2017,
+     "file": "travis-kelce-2017.svg",
+     "pos": "TE",
+     "team": "KC",
+     "source": "medals"
+    },
+    {
+     "year": 2018,
+     "file": "travis-kelce-2018.svg",
+     "pos": "TE",
+     "team": "KC",
+     "source": "medals"
+    },
+    {
+     "year": 2019,
+     "file": "travis-kelce-2019.svg",
+     "pos": "TE",
+     "team": "KC",
+     "source": "medals"
+    },
+    {
+     "year": 2020,
+     "file": "travis-kelce-2020.svg",
+     "pos": "TE",
+     "team": "KC",
+     "source": "medals"
+    },
+    {
+     "year": 2022,
+     "file": "travis-kelce-2022.svg",
+     "pos": "TE",
+     "team": "KC",
+     "source": "medals"
+    }
+   ],
+   "file": "travis-kelce-2022.svg"
+  },
+  "trey-mcbride": {
+   "name": "Trey McBride",
+   "drawings": [
+    {
+     "year": 2025,
+     "file": "trey-mcbride-2025.svg",
+     "pos": "TE",
+     "team": "ARI",
+     "source": "medals"
+    }
+   ],
+   "file": "trey-mcbride-2025.svg"
+  },
+  "tyreek-hill": {
+   "name": "Tyreek Hill",
+   "drawings": [
+    {
+     "year": 2018,
+     "file": "tyreek-hill-2018.svg",
+     "pos": "WR",
+     "team": "KC",
+     "source": "medals"
+    }
+   ],
+   "file": "tyreek-hill-2018.svg"
+  }
+ }
+}
