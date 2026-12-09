@@ -162,3 +162,6 @@ ${by('glass').join('')}
 `;
   fs.writeFileSync(`${OUT}/${name}.svg`, out);
 }
+// the list the site reads (scripts/sync-widgets.mjs): which dots there are and the position each one is for
+const POS_OF = { qb: 'QB', rb: 'RB', wr: 'WR', te: 'TE', te1: 'TE' };
+fs.writeFileSync(`${OUT}/dots.json`, JSON.stringify(Object.keys(ROLES).map((name) => ({ name, pos: POS_OF[name] || name.replace(/\d+$/, '').toUpperCase() })), null, 1) + '\n');
