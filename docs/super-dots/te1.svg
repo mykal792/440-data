@@ -9,6 +9,7 @@
 #sd-te1 .brows .lag{animation-name:sd-te1-lag2}
 #sd-te1 .face{animation:sd-te1-look 5.4s ease-in-out -5.3s infinite}
 #sd-te1 .mir{transform-origin:73.49px 79.42px;animation:sd-te1-mir 5.4s step-end -5.3s infinite}
+#sd-te1 .mirn{transform-origin:83.43px 79.42px}
 #sd-te1 .jig{animation:sd-te1-jig 7.1s ease-in-out -5.3s infinite}
 #sd-te1 .brows{animation:sd-te1-brows 5.4s ease-in-out -5.3s infinite}
 #sd-te1 .eye{transform-box:fill-box;transform-origin:center;animation:sd-te1-blink 4s ease-in-out -5.3s infinite}
@@ -44,8 +45,8 @@
 <g class="brows"><g class="lag"></g></g>
 <g class="eye"><circle cx="72.27" cy="72.84" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="94.58" cy="70.86" r="2.28" style="fill:#010302;"/></g>
 
-<g class="mir"><polyline points="83 65.21 91.47 87.24 84.41 89.78" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
-<circle cx="81.21" cy="101.64" r="2.28" style="fill:#010302;"><animate attributeName="r" dur="3.3s" begin="-5.3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="2.28;2.28;3.6;3.6;2.28"/></circle></g>
+<g class="mir mirn"><polyline points="83 65.21 91.47 87.24 84.41 89.78" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
+<g class="mir"><circle cx="81.21" cy="101.64" r="2.28" style="fill:#010302;"><animate attributeName="r" dur="3.3s" begin="-5.3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="2.28;2.28;3.6;3.6;2.28"/></circle></g>
 </g></g>
 </g></g></g></g>
 </svg>

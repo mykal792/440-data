@@ -9,6 +9,7 @@
 #sd-rb .brows .lag{animation-name:sd-rb-lag2}
 #sd-rb .face{animation:sd-rb-look 7.2s ease-in-out -2.6s infinite}
 #sd-rb .mir{transform-origin:73.78px 75.19px;animation:sd-rb-mir 7.2s step-end -2.6s infinite}
+#sd-rb .mirn{transform-origin:69.26px 75.19px}
 #sd-rb .jig{animation:sd-rb-jig 7.9s ease-in-out -2.6s infinite}
 #sd-rb .brows{animation:sd-rb-brows 7.2s ease-in-out -2.6s infinite}
 #sd-rb .eye{transform-box:fill-box;transform-origin:center;animation:sd-rb-blink 3.8s ease-in-out -2.6s infinite}
@@ -44,8 +45,8 @@
 <g class="brows"><g class="lag"></g></g>
 <g class="eye"><path d="M53.53,65.58l-.81-3.16c-.48-1.86.65-3.76,2.51-4.24h0c1.86-.48,3.76.65,4.24,2.51l.76,2.95" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g><g class="eye"><path d="M84.98,65.4l.81-3.16c.48-1.86-.65-3.76-2.51-4.24h0c-1.86-.48-3.76.65-4.24,2.51l-.76,2.95" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
 
-<g class="mir"><polyline points="70.43 58.25 61.4 76.75 72.23 79.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
-<g class="laugh"><path d="M82.67,101.4c6.85-1.35,11.3-8,9.95-14.85l-24.8,4.9c1.35,6.85,8,11.3,14.85,9.95Z" style="fill:#040404;"/></g></g>
+<g class="mir mirn"><polyline points="70.43 58.25 61.4 76.75 72.23 79.01" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
+<g class="laugh"><path d="M82.67,101.4c6.85-1.35,11.3-8,9.95-14.85l-24.8,4.9c1.35,6.85,8,11.3,14.85,9.95Z" style="fill:#040404;"/></g>
 </g></g>
 </g></g></g></g>
 </svg>

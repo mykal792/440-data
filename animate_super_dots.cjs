@@ -30,6 +30,7 @@ const T = {
   te:  { cycle: 8.6, wander: 9.0, look: 7.6, blink: 4.5, smile: 4.0, delay: 1.2 },
   te1: { cycle: 7.1, wander: 7.9, look: 5.4, blink: 4.0, smile: 3.3, delay: 5.3 },
 };
+const MIRROR = { rb: { nose: 'eyes', mouth: false }, te1: { nose: 'eyes' } };
 const HOP = 1.5;   // seconds one hop takes (a big hop, a small one, the hair settling)
 // the hop: squash, launch, stretch going up, hang at the top, fall faster, squash on landing, a small
 // rebound, a smaller second hop, then a rest. UP eases out (slows to the top), DOWN eases in (speeds up).
@@ -65,6 +66,10 @@ for (const name of Object.keys(ROLES)) {
   const nose = by('nose')[0] || '';
   const np = (nose.match(/points="([^"]+)"/) || [, ''])[1].trim().split(/\s+/).map(Number);
   const dir = np.length >= 4 && np[2] < np[0] ? -1 : 1;   // -1 = the nose points left
+  const ex = by('eye').concat(by('eyeArc')).map((e) => { const m = e.match(/cx="([\d.]+)"/); if (m) return +m[1];
+    const xs = (e.match(/[ML]?(-?[\d.]+),/g) || []).map((v) => parseFloat(v.replace(/^[ML]/, ''))); return xs[0]; });
+  const mset = MIRROR[name] || {};
+  const noseX = mset.nose === 'eyes' && ex.length === 2 ? (ex[0] + ex[1]) / 2 : cx;
   const t = T[name], id = `sd-${name}`, d = (k) => `-${r2(t.delay + (k || 0))}s`;
 
   const eyes = [...by('eye'), ...by('eyeArc')].map((e) => `<g class="eye">${e}</g>`).join('');
@@ -86,6 +91,7 @@ for (const name of Object.keys(ROLES)) {
 #${id} .brows .lag{animation-name:${id}-lag2}
 #${id} .face{animation:${id}-look ${t.look}s ease-in-out ${d()} infinite}
 #${id} .mir{transform-origin:${cx}px ${cy}px;animation:${id}-mir ${t.look}s step-end ${d()} infinite}
+#${id} .mirn{transform-origin:${r2(noseX)}px ${cy}px}
 #${id} .jig{animation:${id}-jig ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows{animation:${id}-brows ${t.look}s ease-in-out ${d()} infinite}
 #${id} .eye{transform-box:fill-box;transform-origin:center;animation:${id}-blink ${t.blink}s ease-in-out ${d()} infinite}
@@ -124,8 +130,8 @@ ${dot}
 <g class="brows"><g class="lag">${by('brow').join('')}</g></g>
 ${eyes}
 ${by('glass').join('')}
-<g class="mir">${by('nose').join('')}
-${mouth}</g>
+<g class="mir mirn">${by('nose').join('')}</g>
+${mset.mouth === false ? mouth : `<g class="mir">${mouth}</g>`}
 </g></g>
 </g></g></g></g>
 </svg>

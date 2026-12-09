@@ -9,6 +9,7 @@
 #sd-wr .brows .lag{animation-name:sd-wr-lag2}
 #sd-wr .face{animation:sd-wr-look 5.8s ease-in-out -4.1s infinite}
 #sd-wr .mir{transform-origin:72.36px 79.42px;animation:sd-wr-mir 5.8s step-end -4.1s infinite}
+#sd-wr .mirn{transform-origin:72.36px 79.42px}
 #sd-wr .jig{animation:sd-wr-jig 5.7s ease-in-out -4.1s infinite}
 #sd-wr .brows{animation:sd-wr-brows 5.8s ease-in-out -4.1s infinite}
 #sd-wr .eye{transform-box:fill-box;transform-origin:center;animation:sd-wr-blink 4.9s ease-in-out -4.1s infinite}
@@ -44,8 +45,8 @@
 <g class="brows"><g class="lag"></g></g>
 <g class="eye"><circle cx="53.07" cy="71.24" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="91.75" cy="71.24" r="2.28" style="fill:#010302;"/></g>
 <circle cx="48.28" cy="74.41" r="15.37" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><circle cx="97.44" cy="74.41" r="15.37" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M63.89,73.21c6.19-2.29,12.47-2.23,18.82,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
-<g class="mir"><polyline points="72.25 71.13 78.66 84.28 70.97 85.88" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
-<path d="M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"><animate attributeName="d" dur="4.9s" begin="-4.1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0;M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0;M64.3,89.6c4.9,9.2,15.4,9,20.3,0;M64.3,89.6c4.9,9.2,15.4,9,20.3,0;M65.51,91.2c4.31,4.4,13.72,3.4,17.94,-2.6;M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0"/></path></g>
+<g class="mir mirn"><polyline points="72.25 71.13 78.66 84.28 70.97 85.88" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
+<g class="mir"><path d="M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"><animate attributeName="d" dur="4.9s" begin="-4.1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0;M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0;M64.3,89.6c4.9,9.2,15.4,9,20.3,0;M64.3,89.6c4.9,9.2,15.4,9,20.3,0;M65.51,91.2c4.31,4.4,13.72,3.4,17.94,-2.6;M65.51,90.48c4.31,6.24,13.72,6.1,17.94,0"/></path></g>
 </g></g>
 </g></g></g></g>
 </svg>
