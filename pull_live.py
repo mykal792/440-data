@@ -42,10 +42,27 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_common as yc
+
+
+# When the boards move on to the new week: Tuesday, 6:30 AM Eastern.
+FLIP_DAY = 1          # Monday = 0, Tuesday = 1
+FLIP_AT = (6, 30)
+
+
+def before_flip(now=None):
+    """True from Monday through Tuesday 6:29 AM Eastern - the stretch when
+    Yahoo may already be on the new week but the old one stays on the boards."""
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    day = now.weekday()
+    if day == FLIP_DAY - 1:
+        return True
+    return day == FLIP_DAY and (now.hour, now.minute) < FLIP_AT
 
 
 def build_scoreboard(week, status, matchups, projected, remaining=None, rosters=None, live_fields=None, yahoo_left=None, games=None):
@@ -274,13 +291,14 @@ def main():
         token = yc.get_token(args.yf_dir)
         week = args.week or yc.current_week(token)
         sb_raw = yc.fetch_scoreboard(token, week)
-        # Yahoo moves to the next week on Tuesday morning, two days before
-        # its first kickoff. Until that week has a single point, keep showing
-        # the week that just ended, as FINAL - that is what everyone opens
-        # the site to see on a Tuesday, and it also gives that week's
-        # weeks/wN.json its final snapshot (the week 13 bug: it froze at
-        # "live" the moment Yahoo rolled over overnight).
-        if not args.week and week > 1:
+        # Yahoo moves to the next week overnight Monday into Tuesday. Until
+        # Tuesday FLIP_AT (6:30 AM Eastern) keep showing the week that just
+        # ended, as FINAL: that gives its weeks/wN.json a final snapshot (the
+        # week 13 bug: it froze at "live" when Yahoo rolled over overnight).
+        # From Tuesday 6:30 AM on, every board shows the new week, like the
+        # Wix site always did. (Holding it until the new week scored a point
+        # left week 13 up until Thursday night.)
+        if not args.week and week > 1 and before_flip():
             if yc.parse_scoreboard(sb_raw)[1] == "pregame":
                 week -= 1
                 sb_raw = yc.fetch_scoreboard(token, week)
