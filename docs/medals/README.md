@@ -9,3 +9,11 @@ The owner's Medals page art (from the Wix Medal Tracker, Dec 2026).
 
 A season with no panel shows a plain card drawn from the data instead. Who got each medal and the season
 stats come from `history/medals.json` (`pull_medal_stats.py`).
+
+## Medal Tracker art (owner's Wix art)
+- `tracker-title.svg`: the MEDAL TRACKER banner (the Medals page title).
+- `medal-QB|RB|WR|TE.svg`: the ribboned medal alone, cut from his medal squares.
+- `tiles/<year>-<POS>.svg`: his medal squares (name arched over the medal, laurel, year), one per medal, cut
+  from his Wix pop-ups. The profile's MEDALS drawer and the Medals page show them; a medal with no square yet
+  gets a drawn one in the same look. Add next season's squares here, then `python3 pull_medal_stats.py --art`
+  (links each medal to its square and to the player's drawing in docs/nfl-players/).

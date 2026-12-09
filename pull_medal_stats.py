@@ -12,8 +12,10 @@ how = draft (his drafting team), commish (medal-teams.json) or none (undrafted, 
 Finished seasons only. Stand-alone, run by hand after a season ends (or after editing medal-teams.json);
 touches no other file. Stats come from nflverse (CC-BY 4.0) the same way as pull_no1_stats.py.
     python pull_medal_stats.py
+    python pull_medal_stats.py --art   (only re-link the art: medal tiles + NFL player library faces)
 """
 import json
+import re
 from collections import Counter
 
 import nflverse_lines as nv
@@ -79,9 +81,34 @@ def main():
             row[pos] = out
             print("%d %s %-22s -> %-10s %s" % (y, pos, m["player"], out["manager"], out.get("finish")))
         res[str(y)] = row
+    add_art(res)
     OUT.write_text(json.dumps({"seasons": res}, indent=1) + "\n")
     print("wrote", OUT.relative_to(REPO))
 
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("'", "").replace("\u2019", "").replace(".", "")).strip("-")
+
+
+def add_art(res):
+    """art for each medal: tile = the owner's medal square (docs/medals/tiles/<year>-<POS>.svg) if there is one,
+    face = his drawing in the NFL player library (docs/nfl-players/, the uniform of that season's team if drawn)"""
+    lib = json.loads((REPO / "docs" / "nfl-players" / "players.json").read_text())["players"]
+    for y, row in res.items():
+        for pos, m in row.items():
+            t = REPO / "docs" / "medals" / "tiles" / ("%s-%s.svg" % (y, pos))
+            m["tile"] = "tiles/%s.svg" % t.stem if t.exists() else None
+            p = lib.get(slug(m["player"]))
+            u = p and next((u for u in p["uniforms"] if u["team"] == m.get("team")), None)
+            m["face"] = (u or p or {}).get("file")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["--art"]:   # only refresh tile / face (after adding art), no stats pull
+        d = json.loads(OUT.read_text())
+        add_art(d["seasons"])
+        OUT.write_text(json.dumps(d, indent=1) + "\n")
+        print("art updated in", OUT.relative_to(REPO))
+    else:
+        main()
