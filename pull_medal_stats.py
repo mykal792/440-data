@@ -25,7 +25,8 @@ POS = ("QB", "RB", "WR", "TE")
 
 
 def nfl_team(player, pos, season, last):
-    """an undrafted medalist's NFL team: the one he played the most fantasy weeks for"""
+    """the medalist's NFL team that season: the one he played the most fantasy weeks for (Yahoo's draft
+    data carries a player's team as of today, e.g. Michael Thomas 2019 = NYG)"""
     try:
         rows = nv.fetch_csv("stats_player/stats_player_week_%d.csv" % season)
     except Exception:
@@ -33,7 +34,8 @@ def nfl_team(player, pos, season, last):
     want = nv.norm(player)
     c = Counter(r.get("team") for r in rows if r.get("season_type", "REG") == "REG" and int(r["week"]) <= last
                 and nv.norm(r.get("player_display_name") or r.get("player_name")) == want and r.get("position") == pos)
-    return c.most_common(1)[0][0] if c else ""
+    t = c.most_common(1)[0][0] if c else ""
+    return {"LA": "LAR"}.get(t, t)  # nflverse writes the Rams as LA
 
 
 def main():
@@ -60,7 +62,7 @@ def main():
                    "how": "commish" if call else ("draft" if pick else "none")}
             if pick:
                 out.update({"drafted_by": pick["manager"], "round": pick["round"], "pick": pick["pick"]})
-            team = (pick or {}).get("nfl") or nfl_team(m["player"], pos, y, last)
+            team = nfl_team(m["player"], pos, y, last) or (pick or {}).get("nfl")
             p = {"player": m["player"], "pos": pos, "nfl": team, "pts": m.get("pts")}
             try:
                 st = stats_for(p, y, last)
