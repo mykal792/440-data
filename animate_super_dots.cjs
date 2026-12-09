@@ -41,17 +41,19 @@ const BODY = [
 ];
 // the hair (and brows) run behind the body: pushed down while it rises, still going up when it stops at the
 // top, flying up while it falls, slapping down when it lands, then springing back
+const r2 = (n) => Math.round(n * 100) / 100;
+const HAIR_MORE = 1.15;   // owner: hair lifts off a little more than first drawn
 const HAIR = [
   [0, 0, 1, 0], [6, 2, .88, 0], [13, 5, .82, -1.5], [23, -3, 1.14, 1], [33, -6, 1.18, 2], [36, 4, .82, -1],
   [41, -3, 1.12, .8], [46, 1.5, .93, 0], [55, -2, 1.08, -.5], [61, -4, 1.14, .6], [64, 3, .86, 0], [70, -1.5, 1.06, 0],
   [77, .6, .97, 0], [84, 0, 1, 0], [100, 0, 1, 0],
 ];
+HAIR.forEach((r) => { r[1] = r2(r[1] * HAIR_MORE); r[2] = r2(1 + (r[2] - 1) * HAIR_MORE); r[3] = r2(r[3] * HAIR_MORE); });
 const FACE = [[0, 0], [6, 1], [13, 2], [23, -1.5], [33, -2], [36, 2.2], [42, -1], [47, .5], [55, -1], [63, 1.5], [69, -.5], [76, 0], [100, 0]];
 const END = 84;
 const kf = (rows, f, part = 1) => rows.filter((r) => r[0] <= END).map((r) => `${r2(r[0] / END * 100 * part)}%{${f(r)}}`).join('')
   + (part < 1 ? `100%{${f(rows[rows.length - 1])}}` : '');
 
-const r2 = (n) => Math.round(n * 100) / 100;
 for (const name of Object.keys(ROLES)) {
   const src = fs.readFileSync(`${SRC}/${name}.svg`, 'utf8');
   const els = src.match(/<(circle|path|polyline|line)\b[^>]*\/>/g);
@@ -60,6 +62,9 @@ for (const name of Object.keys(ROLES)) {
   const by = (r) => els.filter((_, i) => roles[i] === r);
   const dot = by('dot')[0];
   const cx = +dot.match(/cx="([\d.]+)"/)[1], cy = +dot.match(/cy="([\d.]+)"/)[1], R = +dot.match(/ r="([\d.]+)"/)[1];
+  const nose = by('nose')[0] || '';
+  const np = (nose.match(/points="([^"]+)"/) || [, ''])[1].trim().split(/\s+/).map(Number);
+  const dir = np.length >= 4 && np[2] < np[0] ? -1 : 1;   // -1 = the nose points left
   const t = T[name], id = `sd-${name}`, d = (k) => `-${r2(t.delay + (k || 0))}s`;
 
   const eyes = [...by('eye'), ...by('eyeArc')].map((e) => `<g class="eye">${e}</g>`).join('');
@@ -80,6 +85,8 @@ for (const name of Object.keys(ROLES)) {
 #${id} .lag{transform-box:fill-box;transform-origin:50% 100%;animation:${id}-lag ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows .lag{animation-name:${id}-lag2}
 #${id} .face{animation:${id}-look ${t.look}s ease-in-out ${d()} infinite}
+#${id} .nosef{transform-box:fill-box;transform-origin:center;animation:${id}-nose ${t.look}s ease-in-out ${d()} infinite}
+#${id} .ms{animation:${id}-ms ${t.look}s ease-in-out ${d()} infinite}
 #${id} .jig{animation:${id}-jig ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows{animation:${id}-brows ${t.look}s ease-in-out ${d()} infinite}
 #${id} .eye{transform-box:fill-box;transform-origin:center;animation:${id}-blink ${t.blink}s ease-in-out ${d()} infinite}
@@ -101,7 +108,9 @@ for (const name of Object.keys(ROLES)) {
 #${id}.live.hop .jig{animation:${id}-jig1 ${HOP}s ease-in-out}
 #${id}.live{cursor:pointer}
 @keyframes ${id}-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes ${id}-look{0%,10%{transform:translate(0,0)}17%,34%{transform:translate(-4.5px,-1px)}41%,58%{transform:translate(4px,1px)}65%,82%{transform:translate(1px,-2.5px)}89%,100%{transform:translate(0,0)}}
+@keyframes ${id}-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(${4.5 * dir}px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(${-6 * dir}px,.5px)}80%,88%{transform:translate(${dir}px,-2.5px)}94%,100%{transform:translate(0,0)}}
+@keyframes ${id}-nose{0%,47%{transform:scaleX(1)}52%,74%{transform:scaleX(-1)}79%,100%{transform:scaleX(1)}}
+@keyframes ${id}-ms{0%,8%{transform:translateX(0)}14%,34%{transform:translateX(${1.5 * dir}px)}40%,45%{transform:translateX(0)}52%,74%{transform:translateX(${-3.5 * dir}px)}80%,100%{transform:translateX(0)}}
 @keyframes ${id}-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes ${id}-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes ${id}-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
@@ -117,8 +126,8 @@ ${dot}
 <g class="brows"><g class="lag">${by('brow').join('')}</g></g>
 ${eyes}
 ${by('glass').join('')}
-${by('nose').join('')}
-${mouth}
+<g class="nosef">${by('nose').join('')}</g>
+<g class="ms">${mouth}</g>
 </g></g>
 </g></g></g></g>
 </svg>
