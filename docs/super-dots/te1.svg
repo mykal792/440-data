@@ -8,6 +8,10 @@
 #sd-te1 .lag{transform-box:fill-box;transform-origin:50% 100%;animation:sd-te1-lag 7.1s ease-in-out -5.3s infinite}
 #sd-te1 .brows .lag{animation-name:sd-te1-lag2}
 #sd-te1 .face{animation:sd-te1-look 5.4s ease-in-out -5.3s infinite}
+#sd-te1 .moodE{transform-origin:73.49px 71.42px;animation:sd-te1-moodE 18s ease-in-out -5.3s infinite}
+#sd-te1 .moodB{animation:sd-te1-moodB 18s ease-in-out -5.3s infinite}
+#sd-te1 .moodF{animation:sd-te1-moodF 18s ease-in-out -5.3s infinite}
+#sd-te1 .mk{transform-box:fill-box;transform-origin:center;animation:sd-te1-mk 5.4s ease-in-out -5.3s infinite}
 #sd-te1 .mir{transform-origin:73.49px 79.42px;animation:sd-te1-mir 5.4s step-end -5.3s infinite}
 #sd-te1 .mirn{transform-origin:83.43px 79.42px}
 #sd-te1 .jig{animation:sd-te1-jig 7.1s ease-in-out -5.3s infinite}
@@ -32,6 +36,10 @@
 #sd-te1.live{cursor:pointer}
 @keyframes sd-te1-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes sd-te1-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(4.5px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(-6px,.5px)}80%,88%{transform:translate(1px,-2.5px)}94%,100%{transform:translate(0,0)}}
+@keyframes sd-te1-moodE{0%,54%{transform:scale(1)}57.5%,65.5%{transform:scale(1.22)}68.5%,100%{transform:scale(1)}}
+@keyframes sd-te1-moodB{0%,54%{transform:translateY(0)}57.5%,65.5%{transform:translateY(-4px)}68.5%,82%{transform:translateY(0)}85%,91%{transform:translateY(1.5px)}95%,100%{transform:translateY(0)}}
+@keyframes sd-te1-moodF{0%,82%{transform:translateY(0)}85%,91%{transform:translateY(1.5px)}95%,100%{transform:translateY(0)}}
+@keyframes sd-te1-mk{0%,8%{transform:translateX(0) rotate(0)}14%,34%{transform:translateX(-2.4px) rotate(4deg)}40%,45%{transform:translateX(0) rotate(0)}52%,74%{transform:translateX(3px) rotate(-5deg)}80%,88%{transform:translateX(-0.5px) rotate(1deg)}94%,100%{transform:translateX(0) rotate(0)}}
 @keyframes sd-te1-mir{0%{transform:scaleX(1)}48.5%{transform:scaleX(-1)}77%{transform:scaleX(1)}}
 @keyframes sd-te1-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes sd-te1-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
@@ -42,11 +50,13 @@
 <circle cx="73.49" cy="79.42" r="35.01" style="fill:#f4862c;"/>
 <g class="hair"><g class="lag"><path d="M125.05,60.41c-8.64,6.03-26.21,6.02-23.45-8.21,6.44-1.69,14.73-5.88,15.86-12.33.88-5.79-6.36-5.97-9.72-3.08-7.59,5.22-8.73,12.98-9.26,13.08-9.23.73-21.23,0-26.11-9,10.28-15.76-9.26-15.53-3.48-.27-3.83,4.78-9.07,8.73-15.46,8.95,5.42-16.29-8.36-22.54-13.13-10.4-1.59,5.97,2.5,11.36,8.22,12.77-3.6,9.18-16,11.77-24.62,7.73l-1.03,2.76c10.66,4.88,23.93,1.01,29.07-9.92,7.62.21,13.59-3.42,18.42-8.9,5.74,9.7,17.64,11.12,27.93,9.38-1.06,16.31,17.8,17.09,28.12,10.02l-1.36-2.59ZM107.04,41.14c13.78-10.32,6.47,6.19-4.91,7.84,1.1-3.22,2.79-5.66,4.91-7.84ZM50.09,49.22c-5.89-.53-9.65-7.83-5.25-12.2,7.61-4.89,8.06,7.65,5.25,12.2ZM72.24,31.88c.54,2.04-.13,3.74-1.21,5.46-.47-1.99-.44-3.97,1.21-5.46Z" style="fill:#040404;"/></g></g>
 <g class="face"><g class="jig">
-<g class="brows"><g class="lag"></g></g>
-<g class="eye"><circle cx="72.27" cy="72.84" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="94.58" cy="70.86" r="2.28" style="fill:#010302;"/></g>
+<g class="moodF">
+<g class="moodB"><g class="brows"><g class="lag"></g></g></g>
+<g class="moodE"><g class="eye"><circle cx="72.27" cy="72.84" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="94.58" cy="70.86" r="2.28" style="fill:#010302;"/></g></g>
 
 <g class="mir mirn"><polyline points="83 65.21 91.47 87.24 84.41 89.78" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
-<g class="mir"><circle cx="81.21" cy="101.64" r="2.28" style="fill:#010302;"><animate attributeName="r" dur="3.3s" begin="-5.3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="2.28;2.28;3.6;3.6;2.28"/></circle></g>
+<g class="mk"><circle cx="81.21" cy="101.64" r="2.28" style="fill:#010302;"><animate attributeName="r" dur="3.3s" begin="-5.3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="2.28;2.28;3.6;3.6;2.28"/></circle></g>
+</g>
 </g></g>
 </g></g></g></g>
 </svg>

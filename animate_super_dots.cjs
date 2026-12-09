@@ -24,12 +24,14 @@ const SMILES = {
 // timings per dot (seconds), so a row of them never hops together. cycle = how often a plain file hops (one
 // hop, then looking around); on the site src/lib/super-dots.js takes over and hops at random times + on a tap.
 const T = {
-  qb:  { cycle: 6.3, wander: 7.5, look: 6.5, blink: 4.2, smile: 4.4, delay: 0.0 },
-  rb:  { cycle: 7.9, wander: 8.5, look: 7.2, blink: 3.8, smile: 2.6, delay: 2.6 },
-  wr:  { cycle: 5.7, wander: 6.8, look: 5.8, blink: 4.9, smile: 4.9, delay: 4.1 },
-  te:  { cycle: 8.6, wander: 9.0, look: 7.6, blink: 4.5, smile: 4.0, delay: 1.2 },
-  te1: { cycle: 7.1, wander: 7.9, look: 5.4, blink: 4.0, smile: 3.3, delay: 5.3 },
+  qb:  { mood: 17, cycle: 6.3, wander: 7.5, look: 6.5, blink: 4.2, smile: 4.4, delay: 0.0 },
+  rb:  { mood: 19, cycle: 7.9, wander: 8.5, look: 7.2, blink: 3.8, smile: 2.6, delay: 2.6 },
+  wr:  { mood: 15.5, cycle: 5.7, wander: 6.8, look: 5.8, blink: 4.9, smile: 4.9, delay: 4.1 },
+  te:  { mood: 21, cycle: 8.6, wander: 9.0, look: 7.6, blink: 4.5, smile: 4.0, delay: 1.2 },
+  te1: { mood: 18, cycle: 7.1, wander: 7.9, look: 5.4, blink: 4.0, smile: 3.3, delay: 5.3 },
 };
+// a hand-made sad mouth where the turned-over smile looks wrong (te's smile is a lopsided hook)
+const FROWN = { te: 'M53.5,104.2c3,-5.5,10.5,-7,15.5,-3' };
 const MIRROR = { rb: { nose: 'eyes', mouth: false }, te1: { nose: 'eyes' } };
 const HOP = 1.5;   // seconds one hop takes (a big hop, a small one, the hair settling)
 // the hop: squash, launch, stretch going up, hang at the top, fall faster, squash on landing, a small
@@ -74,9 +76,21 @@ for (const name of Object.keys(ROLES)) {
 
   const eyes = [...by('eye'), ...by('eyeArc')].map((e) => `<g class="eye">${e}</g>`).join('');
   let mouth = '';
+  const MK = '0;.18;.24;.34;.40;.52;.555;.655;.70;.80;.84;.92;.96;1';
+  const ease = (n) => Array(n).fill('.45 0 .55 1').join(';');
+  let O = '';
   if (by('mouth').length) {
-    const v = SMILES[name];
-    mouth = by('mouth')[0].replace(/\/>$/, `><animate attributeName="d" dur="${t.smile}s" begin="${d()}" repeatCount="indefinite" calcMode="spline" keyTimes="0;.22;.4;.6;.8;1" keySplines="${Array(5).fill('.45 0 .55 1').join(';')}" values="${[v[0], v[0], v[1], v[1], v[2], v[0]].join(';')}"/></path>`);
+    const v = SMILES[name], el = by('mouth')[0];
+    const [, x0, y0, rest] = v[0].match(/^M([-\d.]+),([-\d.]+)c(.*)$/);
+    const n = rest.replace(/(\d)-/g, '$1,-').split(',').map(Number);   // dx1,dy1,dx2,dy2,dx,dy
+    const sx = +x0, sy = +y0, dip = Math.max(Math.abs(n[1]), Math.abs(n[3]));
+    const frown = `M${r2(sx + n[4] * .06)},${r2(sy + dip * .75 + n[5] / 2)}c${r2(n[0] * .88)},${r2(-dip * .55)},${r2(n[2] * .88)},${r2(-dip * .55)},${r2(n[4] * .88)},${r2(n[5] * .88)}`;
+    const sad = FROWN[name] || frown;
+    const mx = sx + n[4] / 2, my = sy + n[5] / 2 + dip * .45;
+    const tiny = `M${r2(mx)},${r2(my)}c0,0,0,0,0,0`;
+    const smile = v[0], grin = v[1];
+    mouth = el.replace(/\/>$/, `><animate attributeName="d" dur="${t.mood}s" begin="${d()}" repeatCount="indefinite" calcMode="spline" keyTimes="${MK}" keySplines="${ease(13)}" values="${[smile, smile, grin, grin, smile, smile, tiny, tiny, smile, smile, sad, sad, smile, smile].join(';')}"/></path>`);
+    O = `<ellipse cx="${r2(mx)}" cy="${r2(my)}" rx="0" ry="0" style="fill:none; stroke:#040404; stroke-width:3px;"><animate attributeName="rx" dur="${t.mood}s" begin="${d()}" repeatCount="indefinite" calcMode="spline" keyTimes="0;.545;.575;.655;.675;1" keySplines="${ease(5)}" values="0;0;3.6;3.6;0;0"/><animate attributeName="ry" dur="${t.mood}s" begin="${d()}" repeatCount="indefinite" calcMode="spline" keyTimes="0;.545;.575;.655;.675;1" keySplines="${ease(5)}" values="0;0;4.6;4.6;0;0"/></ellipse>`;
   } else if (by('mouthOpen').length) mouth = `<g class="laugh">${by('mouthOpen')[0]}</g>`;
   else if (by('mouthO').length) mouth = by('mouthO')[0].replace(/\/>$/, `><animate attributeName="r" dur="${t.smile}s" begin="${d()}" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.5;.75;1" keySplines="${Array(4).fill('.45 0 .55 1').join(';')}" values="2.28;2.28;3.6;3.6;2.28"/></circle>`);
 
@@ -90,6 +104,10 @@ for (const name of Object.keys(ROLES)) {
 #${id} .lag{transform-box:fill-box;transform-origin:50% 100%;animation:${id}-lag ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows .lag{animation-name:${id}-lag2}
 #${id} .face{animation:${id}-look ${t.look}s ease-in-out ${d()} infinite}
+#${id} .moodE{transform-origin:${cx}px ${r2(cy - 8)}px;animation:${id}-moodE ${t.mood}s ease-in-out ${d()} infinite}
+#${id} .moodB{animation:${id}-moodB ${t.mood}s ease-in-out ${d()} infinite}
+#${id} .moodF{animation:${id}-moodF ${t.mood}s ease-in-out ${d()} infinite}
+#${id} .mk{transform-box:fill-box;transform-origin:center;animation:${id}-mk ${t.look}s ease-in-out ${d()} infinite}
 #${id} .mir{transform-origin:${cx}px ${cy}px;animation:${id}-mir ${t.look}s step-end ${d()} infinite}
 #${id} .mirn{transform-origin:${r2(noseX)}px ${cy}px}
 #${id} .jig{animation:${id}-jig ${t.cycle}s ease-in-out ${d()} infinite}
@@ -114,6 +132,10 @@ for (const name of Object.keys(ROLES)) {
 #${id}.live{cursor:pointer}
 @keyframes ${id}-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes ${id}-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(${4.5 * dir}px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(${-6 * dir}px,.5px)}80%,88%{transform:translate(${dir}px,-2.5px)}94%,100%{transform:translate(0,0)}}
+@keyframes ${id}-moodE{0%,54%{transform:scale(1)}57.5%,65.5%{transform:scale(1.22)}68.5%,100%{transform:scale(1)}}
+@keyframes ${id}-moodB{0%,54%{transform:translateY(0)}57.5%,65.5%{transform:translateY(-4px)}68.5%,82%{transform:translateY(0)}85%,91%{transform:translateY(1.5px)}95%,100%{transform:translateY(0)}}
+@keyframes ${id}-moodF{0%,82%{transform:translateY(0)}85%,91%{transform:translateY(1.5px)}95%,100%{transform:translateY(0)}}
+@keyframes ${id}-mk{0%,8%{transform:translateX(0) rotate(0)}14%,34%{transform:translateX(${-2.4 * dir}px) rotate(${4 * dir}deg)}40%,45%{transform:translateX(0) rotate(0)}52%,74%{transform:translateX(${3 * dir}px) rotate(${-5 * dir}deg)}80%,88%{transform:translateX(${-.5 * dir}px) rotate(${1 * dir}deg)}94%,100%{transform:translateX(0) rotate(0)}}
 @keyframes ${id}-mir{0%{transform:scaleX(1)}48.5%{transform:scaleX(-1)}77%{transform:scaleX(1)}}
 @keyframes ${id}-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes ${id}-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
@@ -127,11 +149,13 @@ ${by('ring')[0]}
 ${dot}
 <g class="hair"><g class="lag">${by('hair').join('')}</g></g>
 <g class="face"><g class="jig">
-<g class="brows"><g class="lag">${by('brow').join('')}</g></g>
-${eyes}
+<g class="moodF">
+<g class="moodB"><g class="brows"><g class="lag">${by('brow').join('')}</g></g></g>
+<g class="moodE">${eyes}</g>
 ${by('glass').join('')}
 <g class="mir mirn">${by('nose').join('')}</g>
-${mset.mouth === false ? mouth : `<g class="mir">${mouth}</g>`}
+<g class="mk">${mouth}${O}</g>
+</g>
 </g></g>
 </g></g></g></g>
 </svg>
