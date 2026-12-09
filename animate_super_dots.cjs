@@ -21,13 +21,16 @@ const SMILES = {
 };
 // timings per dot (seconds), so a row of them never moves together
 // timings per dot (seconds), so a row of them never hops together. hop = one cycle (a big hop, a small hop, a rest)
+// timings per dot (seconds), so a row of them never hops together. cycle = how often a plain file hops (one
+// hop, then looking around); on the site src/lib/super-dots.js takes over and hops at random times + on a tap.
 const T = {
-  qb:  { hop: 2.2, wander: 7.5, look: 6.5, blink: 4.2, smile: 4.4, delay: 0.0 },
-  rb:  { hop: 1.9, wander: 8.5, look: 7.2, blink: 3.8, smile: 2.6, delay: 0.6 },
-  wr:  { hop: 2.5, wander: 6.8, look: 5.8, blink: 4.9, smile: 4.9, delay: 1.3 },
-  te:  { hop: 2.1, wander: 9.0, look: 7.6, blink: 4.5, smile: 4.0, delay: 0.3 },
-  te1: { hop: 2.35, wander: 7.9, look: 5.4, blink: 4.0, smile: 3.3, delay: 1.0 },
+  qb:  { cycle: 6.3, wander: 7.5, look: 6.5, blink: 4.2, smile: 4.4, delay: 0.0 },
+  rb:  { cycle: 7.9, wander: 8.5, look: 7.2, blink: 3.8, smile: 2.6, delay: 2.6 },
+  wr:  { cycle: 5.7, wander: 6.8, look: 5.8, blink: 4.9, smile: 4.9, delay: 4.1 },
+  te:  { cycle: 8.6, wander: 9.0, look: 7.6, blink: 4.5, smile: 4.0, delay: 1.2 },
+  te1: { cycle: 7.1, wander: 7.9, look: 5.4, blink: 4.0, smile: 3.3, delay: 5.3 },
 };
+const HOP = 1.5;   // seconds one hop takes (a big hop, a small one, the hair settling)
 // the hop: squash, launch, stretch going up, hang at the top, fall faster, squash on landing, a small
 // rebound, a smaller second hop, then a rest. UP eases out (slows to the top), DOWN eases in (speeds up).
 const UP = 'cubic-bezier(.2,.65,.4,1)', DOWN = 'cubic-bezier(.6,0,.8,.45)', SOFT = 'ease-in-out';
@@ -44,7 +47,9 @@ const HAIR = [
   [77, .6, .97, 0], [84, 0, 1, 0], [100, 0, 1, 0],
 ];
 const FACE = [[0, 0], [6, 1], [13, 2], [23, -1.5], [33, -2], [36, 2.2], [42, -1], [47, .5], [55, -1], [63, 1.5], [69, -.5], [76, 0], [100, 0]];
-const kf = (rows, f) => rows.map((r) => `${r[0]}%{${f(r)}}`).join('');
+const END = 84;
+const kf = (rows, f, part = 1) => rows.filter((r) => r[0] <= END).map((r) => `${r2(r[0] / END * 100 * part)}%{${f(r)}}`).join('')
+  + (part < 1 ? `100%{${f(rows[rows.length - 1])}}` : '');
 
 const r2 = (n) => Math.round(n * 100) / 100;
 for (const name of Object.keys(ROLES)) {
@@ -69,20 +74,32 @@ for (const name of Object.keys(ROLES)) {
 #${id}{--ox:${cx}px;--oy:${r2(cy + R)}px}
 #${id} *{transform-box:view-box}
 #${id} .wander{animation:${id}-wander ${t.wander}s ease-in-out ${d()} infinite}
-#${id} .bounce{transform-origin:var(--ox) var(--oy);animation:${id}-hop ${t.hop}s linear ${d()} infinite}
+#${id} .bounce{transform-origin:var(--ox) var(--oy);animation:${id}-hop ${t.cycle}s linear ${d()} infinite}
+#${id} .breath{transform-origin:var(--ox) var(--oy);animation:${id}-breath 2.4s ease-in-out ${d()} infinite}
 #${id} .hair{transform-origin:${cx}px ${cy}px;animation:${id}-sway ${t.wander * 0.6}s ease-in-out ${d()} infinite}
-#${id} .lag{transform-box:fill-box;transform-origin:50% 100%;animation:${id}-lag ${t.hop}s ease-in-out ${d()} infinite}
+#${id} .lag{transform-box:fill-box;transform-origin:50% 100%;animation:${id}-lag ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows .lag{animation-name:${id}-lag2}
 #${id} .face{animation:${id}-look ${t.look}s ease-in-out ${d()} infinite}
-#${id} .jig{animation:${id}-jig ${t.hop}s ease-in-out ${d()} infinite}
+#${id} .jig{animation:${id}-jig ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows{animation:${id}-brows ${t.look}s ease-in-out ${d()} infinite}
 #${id} .eye{transform-box:fill-box;transform-origin:center;animation:${id}-blink ${t.blink}s ease-in-out ${d()} infinite}
 #${id} .laugh{transform-box:fill-box;transform-origin:50% 0;animation:${id}-laugh ${t.smile}s ease-in-out ${d()} infinite}
 @keyframes ${id}-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,2px)}50%{transform:translate(4px,4px)}75%{transform:translate(6px,-2px)}}
-@keyframes ${id}-hop{${kf(BODY, ([, y, sx, sy, e]) => `transform:translateY(${y}px) scale(${sx},${sy});animation-timing-function:${e}`)}}
-@keyframes ${id}-lag{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${y}px) rotate(${r}deg) scaleY(${sy})`)}}
-@keyframes ${id}-lag2{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${r2(y * .6)}px) rotate(${r2(r * .6)}deg) scaleY(${r2(1 + (sy - 1) * .5)})`)}}
-@keyframes ${id}-jig{${kf(FACE, ([, y]) => `transform:translateY(${y}px)`)}}
+@keyframes ${id}-hop{${kf(BODY, ([, y, sx, sy, e]) => `transform:translateY(${y}px) scale(${sx},${sy});animation-timing-function:${e}`, HOP / t.cycle)}}
+@keyframes ${id}-hop1{${kf(BODY, ([, y, sx, sy, e]) => `transform:translateY(${y}px) scale(${sx},${sy});animation-timing-function:${e}`)}}
+@keyframes ${id}-lag{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${y}px) rotate(${r}deg) scaleY(${sy})`, HOP / t.cycle)}}
+@keyframes ${id}-lag1{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${y}px) rotate(${r}deg) scaleY(${sy})`)}}
+@keyframes ${id}-lag2{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${r2(y * .6)}px) rotate(${r2(r * .6)}deg) scaleY(${r2(1 + (sy - 1) * .5)})`, HOP / t.cycle)}}
+@keyframes ${id}-lag21{${kf(HAIR, ([, y, sy, r]) => `transform:translateY(${r2(y * .6)}px) rotate(${r2(r * .6)}deg) scaleY(${r2(1 + (sy - 1) * .5)})`)}}
+@keyframes ${id}-jig{${kf(FACE, ([, y]) => `transform:translateY(${y}px)`, HOP / t.cycle)}}
+@keyframes ${id}-jig1{${kf(FACE, ([, y]) => `transform:translateY(${y}px)`)}}
+@keyframes ${id}-breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
+#${id}.live .bounce,#${id}.live .lag,#${id}.live .jig{animation:none}
+#${id}.live.hop .bounce{animation:${id}-hop1 ${HOP}s linear}
+#${id}.live.hop .hair>.lag{animation:${id}-lag1 ${HOP}s ease-in-out}
+#${id}.live.hop .brows .lag{animation:${id}-lag21 ${HOP}s ease-in-out}
+#${id}.live.hop .jig{animation:${id}-jig1 ${HOP}s ease-in-out}
+#${id}.live{cursor:pointer}
 @keyframes ${id}-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes ${id}-look{0%,10%{transform:translate(0,0)}17%,34%{transform:translate(-4.5px,-1px)}41%,58%{transform:translate(4px,1px)}65%,82%{transform:translate(1px,-2.5px)}89%,100%{transform:translate(0,0)}}
 @keyframes ${id}-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
@@ -93,7 +110,7 @@ for (const name of Object.keys(ROLES)) {
   const out = `<svg id="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148.82 148.82" role="img" aria-label="${name.replace(/\d/, '').toUpperCase()} Super Dot">
 <style>${css.trim()}</style>
 ${by('ring')[0]}
-<g class="wander"><g class="bounce">
+<g transform="translate(${r2(74.41 - cx)} ${r2(74.41 - cy)})"><g class="wander"><g class="breath"><g class="bounce">
 ${dot}
 <g class="hair"><g class="lag">${by('hair').join('')}</g></g>
 <g class="face"><g class="jig">
@@ -103,7 +120,7 @@ ${by('glass').join('')}
 ${by('nose').join('')}
 ${mouth}
 </g></g>
-</g></g>
+</g></g></g></g>
 </svg>
 `;
   fs.writeFileSync(`${OUT}/${name}.svg`, out);
