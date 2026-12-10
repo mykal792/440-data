@@ -31,6 +31,12 @@ showing the week that just ended as FINAL. live-update.yml has two Tuesday GitHu
 (cron-job.org sleeps 2-9am ET). A ledger change starts a
 site rebuild if the `SITE_DEPLOY_TOKEN` secret is set (fine-grained token, 440andfriends, Actions read/write).
 
+## Past weeks (docs/weeks/)
+`pull_live.py` keeps each week's snapshot in `docs/weeks/w<N>.json` (the home scoreboard's and the site's Bonus / Dot Pot
+arrows read them). `backfill_week.py` (manual workflow backfill-week.yml) rebuilds a missing week from Yahoo; with
+`bonus_all` ticked and a range (`1-12`) it only adds `category.all` (every team's category number) to existing weeks,
+skipping any week whose #1 doesn't match the saved one. Weeks 1-12 of 2026 were filled this way.
+
 ## Touchdown Syndicate
 `pull_td.py` (a step in live-update.yml) writes `docs/td/` - the week's Sunday-only player board
 (nflverse), FanDuel anytime-TD odds (The Odds API, `ODDS_API_KEY` secret, throttled to ~6 pulls a
