@@ -30,6 +30,14 @@ This script asks for the roster AS IT WAS instead:
 
 Matchups, scores and standings come straight from the week's scoreboard, so
 those are exact either way.
+
+--bonus-all: weeks archived before pull_live.py wrote `category.all` (every
+team's category number, for the new site's Bonus page) only kept the top 3.
+This mode adds `all` to the EXISTING snapshot and changes nothing else in it.
+Takes a range, e.g. `1-12` or `3,5`. It checks its #1 against the saved #1 and
+skips the week if they disagree.
+
+    python3 backfill_week.py 1-12 --bonus-all --dry-run
 """
 
 import argparse
@@ -52,9 +60,55 @@ def fetch_rosters_as_they_were(token, week):
     return out
 
 
+def weeks_from(spec):
+    out = []
+    for part in str(spec).replace(" ", "").split(","):
+        if "-" in part:
+            a, b = part.split("-", 1)
+            out += list(range(int(a), int(b) + 1))
+        elif part:
+            out.append(int(part))
+    return out
+
+
+def add_bonus_all(args):
+    """Fill category.all into snapshots that only kept the top 3."""
+    token = yc.get_token(args.yf_dir)
+    meta = yc.load_categories(args.categories)
+    standings = yc.parse_standings(yc.fetch_standings(token))
+    for week in weeks_from(args.week):
+        target = Path(args.out_dir) / "weeks" / ("w%d.json" % week)
+        if not target.exists():
+            print("week %d: no snapshot, skipped" % week); continue
+        snap = json.loads(target.read_text(encoding="utf-8"))
+        cat = (snap.get("bonus") or {}).get("category") or {}
+        if cat.get("all") and not args.force:
+            print("week %d: already has all (%d), skipped" % (week, len(cat["all"]))); continue
+        rosters = yc.parse_rosters(fetch_rosters_as_they_were(token, week))
+        sb_raw = yc.fetch_scoreboard(token, week)
+        _, status, matchups = yc.parse_scoreboard(sb_raw)
+        bonus = pl.build_bonus(week, "final", rosters, matchups, standings, meta,
+                               True, yc.parse_projected(sb_raw), None)
+        new_all = bonus["live"]["category"].get("all") or []
+        saved = [l.get("face") for l in (cat.get("leaders") or []) if l.get("rank") == 1]
+        mine = [l.get("face") for l in new_all if l.get("rank") == 1]
+        print("week %d %-16s saved #1 %s | rebuilt #1 %s (%s) | %d teams"
+              % (week, cat.get("label", "?"), saved, mine,
+                 new_all[0].get("value") if new_all else "-", len(new_all)))
+        if not new_all or (saved and not set(saved) & set(mine)):
+            print("  ! #1 doesn't match the saved one - left alone"); continue
+        if args.dry_run:
+            continue
+        cat["all"] = new_all
+        target.write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
+        print("  wrote %s" % target)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("week", type=int, help="week number to rebuild")
+    ap.add_argument("week", help="week number to rebuild (a range like 1-12 with --bonus-all)")
+    ap.add_argument("--bonus-all", action="store_true",
+                    help="only add every team's category number to existing snapshots")
     ap.add_argument("--out-dir", default="docs")
     ap.add_argument("--categories", default="bonus-categories.json")
     ap.add_argument("--yf-dir")
@@ -63,7 +117,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    week = args.week
+    if args.bonus_all:
+        add_bonus_all(args)
+        return
+    week = int(args.week)
     out_dir = Path(args.out_dir)
     target = out_dir / "weeks" / ("w%d.json" % week)
 

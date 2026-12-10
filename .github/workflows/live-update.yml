@@ -19,6 +19,14 @@ name: Live scoring
 # silently stops updating and cron-job.org starts logging 401s.
 on:
   workflow_dispatch:
+  # Tuesday-morning flip to the new week (pull_live.py FLIP_AT, 6:30 AM ET).
+  # cron-job.org sleeps 2-9am ET, so GitHub runs it at 6:35 AM ET (10:35 UTC
+  # in summer time, 11:35 UTC in winter; the other run of the pair just
+  # repeats) so the boards turn over before 9. Best-effort: if GitHub drops them, the 9am
+  # cron-job.org run flips it.
+  schedule:
+    - cron: '35 10 * * 2'
+    - cron: '35 11 * * 2'
 permissions:
   contents: write
 concurrency:
