@@ -63,6 +63,12 @@ and where that finished at his position. The site's No. 1 Picks cards show it on
 Each new season: run the workflow with "weekly" ticked after the season ends. Full write-up + yearly steps:
 `docs/history/DRAFT-VALUE.md` (keep it current when a setting changes).
 
+## Super Dots / Big Dots
+`animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
+`docs/super-dots/<name>.svg` + `dots.json`. Each drawing's parts are named in ROLES (in drawing order); a new drawing needs a ROLES line.
+Motion: hops with lagging hair, drift, look around, blink; on the far look the whole face snaps to its mirror image. Mouths never change
+shape (owner). The body color is `var(--dc)` so the site paints any dot in any position color. Re-run after adding or changing a drawing.
+
 ## Future: a multi-league platform (owner's goal)
 The owner plans to turn this into ONE hosted platform any Yahoo league can join: connect their
 league, import its history, and switch features on or off. Updates ship once, to everyone (not a
