@@ -9,16 +9,11 @@
 #sd-professor .brows .lag,#sd-professor .stache .lag{animation-name:sd-professor-lag2}
 #sd-professor .stache .lag{transform-origin:50% 0}
 #sd-professor .face{animation:sd-professor-look 5.55s ease-in-out -3.72s infinite}
-#sd-professor .moodE{transform-origin:41.53px 46.74px;animation:sd-professor-moodE 19.79s ease-in-out -3.72s infinite}
-#sd-professor .moodB{animation:sd-professor-moodB 19.79s ease-in-out -3.72s infinite}
-#sd-professor .mk{transform-box:fill-box;transform-origin:center;animation:sd-professor-mk 5.55s ease-in-out -3.72s infinite}
-#sd-professor .mir{transform-origin:41.53px 54.74px;animation:sd-professor-mir 5.55s step-end -3.72s infinite}
+#sd-professor .mir{transform-origin:41px 54.74px;animation:sd-professor-mir 5.55s step-end -3.72s infinite}
 #sd-professor .jig{animation:sd-professor-jig 8.15s ease-in-out -3.72s infinite}
 #sd-professor .brows{animation:sd-professor-brows 5.55s ease-in-out -3.72s infinite}
 #sd-professor .eye{transform-box:fill-box;transform-origin:center;animation:sd-professor-blink 4.81s ease-in-out -3.72s infinite}
 #sd-professor .eye.sq{animation-name:sd-professor-squint}
-#sd-professor .laugh{transform-box:fill-box;transform-origin:50% 0;animation:sd-professor-laugh 3.98s ease-in-out -3.72s infinite}
-#sd-professor .oo{transform-box:fill-box;transform-origin:center;animation:sd-professor-oo 3.98s ease-in-out -3.72s infinite}
 @keyframes sd-professor-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}50%{transform:translate(3px,4px)}75%{transform:translate(5px,-2px)}}
 @keyframes sd-professor-hop{0%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}1.31%{transform:translateY(0px) scale(1.1,0.88);animation-timing-function:cubic-bezier(.2,.65,.4,1)}2.85%{transform:translateY(-13px) scale(0.93,1.09);animation-timing-function:cubic-bezier(.2,.65,.4,1)}5.04%{transform:translateY(-21px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.45)}7.89%{transform:translateY(0px) scale(1.13,0.86);animation-timing-function:ease-out}9.2%{transform:translateY(0px) scale(0.97,1.04);animation-timing-function:ease-in-out}10.3%{transform:translateY(0px) scale(1.05,0.95);animation-timing-function:cubic-bezier(.2,.65,.4,1)}12.05%{transform:translateY(-10px) scale(0.98,1.03);animation-timing-function:cubic-bezier(.6,0,.8,.45)}13.8%{transform:translateY(0px) scale(1.08,0.92);animation-timing-function:ease-out}15.12%{transform:translateY(0px) scale(0.985,1.02);animation-timing-function:ease-in-out}16.43%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}100%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}}
 @keyframes sd-professor-hop1{0%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}7.14%{transform:translateY(0px) scale(1.1,0.88);animation-timing-function:cubic-bezier(.2,.65,.4,1)}15.48%{transform:translateY(-13px) scale(0.93,1.09);animation-timing-function:cubic-bezier(.2,.65,.4,1)}27.38%{transform:translateY(-21px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.45)}42.86%{transform:translateY(0px) scale(1.13,0.86);animation-timing-function:ease-out}50%{transform:translateY(0px) scale(0.97,1.04);animation-timing-function:ease-in-out}55.95%{transform:translateY(0px) scale(1.05,0.95);animation-timing-function:cubic-bezier(.2,.65,.4,1)}65.48%{transform:translateY(-10px) scale(0.98,1.03);animation-timing-function:cubic-bezier(.6,0,.8,.45)}75%{transform:translateY(0px) scale(1.08,0.92);animation-timing-function:ease-out}82.14%{transform:translateY(0px) scale(0.985,1.02);animation-timing-function:ease-in-out}89.29%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}}
@@ -37,26 +32,21 @@
 #sd-professor.live{cursor:pointer}
 @keyframes sd-professor-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes sd-professor-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(4.5px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(-6px,.5px)}80%,88%{transform:translate(1px,-2.5px)}94%,100%{transform:translate(0,0)}}
-@keyframes sd-professor-moodE{0%,54%{transform:scale(1)}57.5%,65.5%{transform:scale(1.22)}68.5%,100%{transform:scale(1)}}
-@keyframes sd-professor-moodB{0%,54%{transform:translateY(0)}57.5%,65.5%{transform:translateY(-4px)}68.5%,100%{transform:translateY(0)}}
-@keyframes sd-professor-mk{0%,8%{transform:translateX(0) rotate(0)}14%,34%{transform:translateX(-2.4px) rotate(4deg)}40%,45%{transform:translateX(0) rotate(0)}52%,74%{transform:translateX(3px) rotate(-5deg)}80%,88%{transform:translateX(-0.5px) rotate(1deg)}94%,100%{transform:translateX(0) rotate(0)}}
 @keyframes sd-professor-mir{0%{transform:scaleX(1)}48.5%{transform:scaleX(-1)}77%{transform:scaleX(1)}}
 @keyframes sd-professor-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes sd-professor-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes sd-professor-squint{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.6)}}
-@keyframes sd-professor-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
-@keyframes sd-professor-oo{0%,100%{transform:scale(1)}40%,60%{transform:scale(1.5,1.6)}}
 @media (prefers-reduced-motion:reduce){#sd-professor *{animation:none!important}}</style>
 <g class="wander"><g class="breath"><g class="bounce">
 <circle cx="41.53" cy="54.74" r="35.01" style="fill:var(--dc,#2eb57b);"/>
 <g class="hair"><g class="lag"><path d="M32.38,24.31c.9-4.35,4.8-7.58,9.02-8.96s8.77-1.23,13.21-1.06,8.98.34,13.22-.99c5.98-1.88,10.9-6.86,12.69-12.87" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M42.83,28.39c-.05-4.15,3.59-7.63,7.6-8.69s8.26-.21,12.25.92,7.97,2.54,12.12,2.61,8.61-1.51,10.73-5.07" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g></g>
-<g class="face"><g class="jig">
-<g class="moodB"><g class="brows"><g class="lag"></g></g></g>
-<g class="moodE"><g class="eye"><circle cx="21.66" cy="49.5" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="60.34" cy="49.5" r="2.28" style="fill:#010302;"/></g></g>
+<g class="face"><g class="mir"><g class="jig">
+<g class="brows"><g class="lag"></g></g>
+<g class="eye"><circle cx="21.66" cy="49.5" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="60.34" cy="49.5" r="2.28" style="fill:#010302;"/></g>
 <circle cx="16.87" cy="52.68" r="15.37" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><circle cx="66.03" cy="52.68" r="15.37" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/><path d="M32.48,51.48c6.19-2.29,12.47-2.23,18.82,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
 <g class="stache"><g class="lag"></g></g>
-<g class="mir"><polyline points="40.84 49.4 47.25 62.55 39.56 64.15" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
-<g class="mk"><path d="M34.1,68.75c4.31,6.24,13.72,6.1,17.94,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
-</g></g>
+<polyline points="40.84 49.4 47.25 62.55 39.56 64.15" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
+<path d="M34.1,68.75c4.31,6.24,13.72,6.1,17.94,0" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
+</g></g></g>
 </g></g></g>
 </svg>

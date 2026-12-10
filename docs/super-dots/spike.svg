@@ -9,16 +9,11 @@
 #sd-spike .brows .lag,#sd-spike .stache .lag{animation-name:sd-spike-lag2}
 #sd-spike .stache .lag{transform-origin:50% 0}
 #sd-spike .face{animation:sd-spike-look 7.47s ease-in-out -5.19s infinite}
-#sd-spike .moodE{transform-origin:35.01px 28.45px;animation:sd-spike-moodE 18.18s ease-in-out -5.19s infinite}
-#sd-spike .moodB{animation:sd-spike-moodB 18.18s ease-in-out -5.19s infinite}
-#sd-spike .mk{transform-box:fill-box;transform-origin:center;animation:sd-spike-mk 7.47s ease-in-out -5.19s infinite}
 #sd-spike .mir{transform-origin:23.69px 36.45px;animation:sd-spike-mir 7.47s step-end -5.19s infinite}
 #sd-spike .jig{animation:sd-spike-jig 7.03s ease-in-out -5.19s infinite}
 #sd-spike .brows{animation:sd-spike-brows 7.47s ease-in-out -5.19s infinite}
 #sd-spike .eye{transform-box:fill-box;transform-origin:center;animation:sd-spike-blink 4.94s ease-in-out -5.19s infinite}
 #sd-spike .eye.sq{animation-name:sd-spike-squint}
-#sd-spike .laugh{transform-box:fill-box;transform-origin:50% 0;animation:sd-spike-laugh 2.98s ease-in-out -5.19s infinite}
-#sd-spike .oo{transform-box:fill-box;transform-origin:center;animation:sd-spike-oo 2.98s ease-in-out -5.19s infinite}
 @keyframes sd-spike-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}50%{transform:translate(3px,4px)}75%{transform:translate(5px,-2px)}}
 @keyframes sd-spike-hop{0%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}1.52%{transform:translateY(0px) scale(1.1,0.88);animation-timing-function:cubic-bezier(.2,.65,.4,1)}3.3%{transform:translateY(-13px) scale(0.93,1.09);animation-timing-function:cubic-bezier(.2,.65,.4,1)}5.84%{transform:translateY(-21px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.45)}9.14%{transform:translateY(0px) scale(1.13,0.86);animation-timing-function:ease-out}10.67%{transform:translateY(0px) scale(0.97,1.04);animation-timing-function:ease-in-out}11.94%{transform:translateY(0px) scale(1.05,0.95);animation-timing-function:cubic-bezier(.2,.65,.4,1)}13.97%{transform:translateY(-10px) scale(0.98,1.03);animation-timing-function:cubic-bezier(.6,0,.8,.45)}16%{transform:translateY(0px) scale(1.08,0.92);animation-timing-function:ease-out}17.53%{transform:translateY(0px) scale(0.985,1.02);animation-timing-function:ease-in-out}19.05%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}100%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}}
 @keyframes sd-spike-hop1{0%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}7.14%{transform:translateY(0px) scale(1.1,0.88);animation-timing-function:cubic-bezier(.2,.65,.4,1)}15.48%{transform:translateY(-13px) scale(0.93,1.09);animation-timing-function:cubic-bezier(.2,.65,.4,1)}27.38%{transform:translateY(-21px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.45)}42.86%{transform:translateY(0px) scale(1.13,0.86);animation-timing-function:ease-out}50%{transform:translateY(0px) scale(0.97,1.04);animation-timing-function:ease-in-out}55.95%{transform:translateY(0px) scale(1.05,0.95);animation-timing-function:cubic-bezier(.2,.65,.4,1)}65.48%{transform:translateY(-10px) scale(0.98,1.03);animation-timing-function:cubic-bezier(.6,0,.8,.45)}75%{transform:translateY(0px) scale(1.08,0.92);animation-timing-function:ease-out}82.14%{transform:translateY(0px) scale(0.985,1.02);animation-timing-function:ease-in-out}89.29%{transform:translateY(0px) scale(1,1);animation-timing-function:ease-in-out}}
@@ -37,26 +32,21 @@
 #sd-spike.live{cursor:pointer}
 @keyframes sd-spike-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes sd-spike-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(-4.5px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(6px,.5px)}80%,88%{transform:translate(-1px,-2.5px)}94%,100%{transform:translate(0,0)}}
-@keyframes sd-spike-moodE{0%,54%{transform:scale(1)}57.5%,65.5%{transform:scale(1.22)}68.5%,100%{transform:scale(1)}}
-@keyframes sd-spike-moodB{0%,54%{transform:translateY(0)}57.5%,65.5%{transform:translateY(-4px)}68.5%,100%{transform:translateY(0)}}
-@keyframes sd-spike-mk{0%,8%{transform:translateX(0) rotate(0)}14%,34%{transform:translateX(2.4px) rotate(-4deg)}40%,45%{transform:translateX(0) rotate(0)}52%,74%{transform:translateX(-3px) rotate(5deg)}80%,88%{transform:translateX(0.5px) rotate(-1deg)}94%,100%{transform:translateX(0) rotate(0)}}
 @keyframes sd-spike-mir{0%{transform:scaleX(1)}48.5%{transform:scaleX(-1)}77%{transform:scaleX(1)}}
 @keyframes sd-spike-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes sd-spike-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes sd-spike-squint{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.6)}}
-@keyframes sd-spike-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
-@keyframes sd-spike-oo{0%,100%{transform:scale(1)}40%,60%{transform:scale(1.5,1.6)}}
 @media (prefers-reduced-motion:reduce){#sd-spike *{animation:none!important}}</style>
 <g class="wander"><g class="breath"><g class="bounce">
 <circle cx="35.01" cy="36.45" r="35.01" style="fill:var(--dc,#0c9bd7);"/>
 <g class="hair"><g class="lag"><path d="M23.7.18c-.41,3.51-.58,7.48,1.91,10.29,2.79,3.33,8.75,4.23,12.05,1,4.28-4.16-1.73-8.62-4.71-3.67" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g></g>
-<g class="face"><g class="jig">
-<g class="moodB"><g class="brows"><g class="lag"><line x1="9.03" y1="23.24" x2="41.19" y2="25.99" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g></g></g>
-<g class="moodE"><g class="eye"><circle cx="14.11" cy="31.33" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="33.27" cy="33.24" r="2.28" style="fill:#010302;"/></g></g>
+<g class="face"><g class="mir"><g class="jig">
+<g class="brows"><g class="lag"><line x1="9.03" y1="23.24" x2="41.19" y2="25.99" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g></g>
+<g class="eye"><circle cx="14.11" cy="31.33" r="2.28" style="fill:#010302;"/></g><g class="eye"><circle cx="33.27" cy="33.24" r="2.28" style="fill:#010302;"/></g>
 
 <g class="stache"><g class="lag"></g></g>
-<g class="mir"><path d="M26.12,23.89l-2.89,5.17-4.91,8.79c-.62,1.12.12,2.45,1.52,2.7l8.09,1.47" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
-<g class="mk"><path d="M18.44,54.33c11.32,13.07,27.58,8.54,31.17-7.98" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/></g>
-</g></g>
+<path d="M26.12,23.89l-2.89,5.17-4.91,8.79c-.62,1.12.12,2.45,1.52,2.7l8.09,1.47" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
+<path d="M18.44,54.33c11.32,13.07,27.58,8.54,31.17-7.98" style="fill:none; stroke:#040404; stroke-miterlimit:10; stroke-width:3px;"/>
+</g></g></g>
 </g></g></g>
 </svg>

@@ -2,8 +2,8 @@
 // (docs/super-dots/<name>.svg) + the list the site reads (docs/super-dots/dots.json).
 //   node animate_super_dots.cjs docs/super-dots/drawings docs/super-dots
 // Every dot: one hop now and then (squash, stretch, a big hop and a small one; hair, brows and mustaches lag behind
-// the body), a slow drift and breath, the face looks around (on the far look the nose snaps to its mirror image,
-// the mouth leans the other way), blinks, and now and then a surprise (eyes widen, brows jump).
+// the body), a slow drift and breath, the face looks around (on the far look the whole face snaps to its
+// mirror image), and blinks. The mouth never changes shape (owner, Dec 2026).
 // The body's color is a CSS variable (--dc), so the site paints any dot in any position's color.
 // All dots share one frame (the body the same size and in the middle), so they line up wherever they sit.
 // To add a dot: drop its drawing in drawings/, list what each shape is in ROLES (in the drawing's order), re-run.
@@ -28,8 +28,6 @@ const ROLES = {
   professor: ['dot', 'eye', 'eye', 'nose', 'mouth', 'glass', 'glass', 'glass', 'hair', 'hair'],
   goggles:   ['ring', 'dot', 'nose', 'eye', 'eye', 'mouth', 'glass', 'glass', 'glass', 'brow', 'brow', 'brow', 'brow'],
 };
-// the nose mirrors across the middle of the eyes (where the body's middle would push it outside them)
-const NOSE_AT_EYES = new Set(['curly', 'spike', 'baron', 'crown', 'swirl']);
 
 const r2 = (n) => Math.round(n * 100) / 100;
 const HOP = 1.5;   // seconds one hop takes (a big hop, a small one, the hair settling)
@@ -78,7 +76,7 @@ for (const { name, els, cx, cy, R } of parsed) {
   const fill = (e) => e.replace(/fill:(#[0-9a-f]{3,6})/i, 'fill:var(--dc,$1)');
   const dot = fill(by('dot')[0]);
   const ex = by('eye', 'eyeArc').map((e) => num(/cx="([\d.]+)"/, e) ?? parseFloat((e.match(/d="M\s*(-?[\d.]+)/) || [, cx])[1]));
-  const noseX = NOSE_AT_EYES.has(name) && ex.length === 2 ? (ex[0] + ex[1]) / 2 : cx;
+  const noseX = ex.length === 2 ? (ex[0] + ex[1]) / 2 : cx; // the face mirrors across the middle of its eyes
   // which way the nose points: its first stroke runs down toward the tip (polylines); otherwise toward the eyes' side
   const nose = by('nose')[0] || '';
   const np = (nose.match(/points="([^"]+)"/) || [, ''])[1].trim().split(/\s+/).map(Number);
@@ -88,7 +86,7 @@ for (const { name, els, cx, cy, R } of parsed) {
     smile: r2(2.6 + r() * 2.4), mood: r2(15 + r() * 6), delay: r2(r() * 6) };
   const id = `sd-${name}`, d = () => `-${t.delay}s`;
   const eyes = by('eye').map((e) => `<g class="eye">${e}</g>`).join('') + by('eyeArc').map((e) => `<g class="eye sq">${e}</g>`).join('');
-  const mouth = by('mouth').join('') + by('mouthFill').map((e) => `<g class="laugh">${e}</g>`).join('') + by('mouthO').map((e) => `<g class="oo">${e}</g>`).join('');
+  const mouth = by('mouth', 'mouthFill', 'mouthO').join('');
 
   const css = `
 #${id}{--ox:${cx}px;--oy:${r2(cy + R)}px}
@@ -101,16 +99,11 @@ for (const { name, els, cx, cy, R } of parsed) {
 #${id} .brows .lag,#${id} .stache .lag{animation-name:${id}-lag2}
 #${id} .stache .lag{transform-origin:50% 0}
 #${id} .face{animation:${id}-look ${t.look}s ease-in-out ${d()} infinite}
-#${id} .moodE{transform-origin:${cx}px ${r2(cy - 8)}px;animation:${id}-moodE ${t.mood}s ease-in-out ${d()} infinite}
-#${id} .moodB{animation:${id}-moodB ${t.mood}s ease-in-out ${d()} infinite}
-#${id} .mk{transform-box:fill-box;transform-origin:center;animation:${id}-mk ${t.look}s ease-in-out ${d()} infinite}
 #${id} .mir{transform-origin:${r2(noseX)}px ${cy}px;animation:${id}-mir ${t.look}s step-end ${d()} infinite}
 #${id} .jig{animation:${id}-jig ${t.cycle}s ease-in-out ${d()} infinite}
 #${id} .brows{animation:${id}-brows ${t.look}s ease-in-out ${d()} infinite}
 #${id} .eye{transform-box:fill-box;transform-origin:center;animation:${id}-blink ${t.blink}s ease-in-out ${d()} infinite}
 #${id} .eye.sq{animation-name:${id}-squint}
-#${id} .laugh{transform-box:fill-box;transform-origin:50% 0;animation:${id}-laugh ${t.smile}s ease-in-out ${d()} infinite}
-#${id} .oo{transform-box:fill-box;transform-origin:center;animation:${id}-oo ${t.smile}s ease-in-out ${d()} infinite}
 @keyframes ${id}-wander{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}50%{transform:translate(3px,4px)}75%{transform:translate(5px,-2px)}}
 @keyframes ${id}-hop{${kf(BODY, ([, y, sx, sy, e]) => `transform:translateY(${y}px) scale(${sx},${sy});animation-timing-function:${e}`, HOP / t.cycle)}}
 @keyframes ${id}-hop1{${kf(BODY, ([, y, sx, sy, e]) => `transform:translateY(${y}px) scale(${sx},${sy});animation-timing-function:${e}`)}}
@@ -129,15 +122,10 @@ for (const { name, els, cx, cy, R } of parsed) {
 #${id}.live{cursor:pointer}
 @keyframes ${id}-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes ${id}-look{0%,8%{transform:translate(0,0)}14%,34%{transform:translate(${4.5 * dir}px,-1px)}40%,45%{transform:translate(0,0)}52%,74%{transform:translate(${-6 * dir}px,.5px)}80%,88%{transform:translate(${dir}px,-2.5px)}94%,100%{transform:translate(0,0)}}
-@keyframes ${id}-moodE{0%,54%{transform:scale(1)}57.5%,65.5%{transform:scale(1.22)}68.5%,100%{transform:scale(1)}}
-@keyframes ${id}-moodB{0%,54%{transform:translateY(0)}57.5%,65.5%{transform:translateY(-4px)}68.5%,100%{transform:translateY(0)}}
-@keyframes ${id}-mk{0%,8%{transform:translateX(0) rotate(0)}14%,34%{transform:translateX(${-2.4 * dir}px) rotate(${4 * dir}deg)}40%,45%{transform:translateX(0) rotate(0)}52%,74%{transform:translateX(${3 * dir}px) rotate(${-5 * dir}deg)}80%,88%{transform:translateX(${-.5 * dir}px) rotate(${dir}deg)}94%,100%{transform:translateX(0) rotate(0)}}
 @keyframes ${id}-mir{0%{transform:scaleX(1)}48.5%{transform:scaleX(-1)}77%{transform:scaleX(1)}}
 @keyframes ${id}-brows{0%,62%{transform:translateY(0)}67%,80%{transform:translateY(-3px)}85%,100%{transform:translateY(0)}}
 @keyframes ${id}-blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 @keyframes ${id}-squint{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.6)}}
-@keyframes ${id}-laugh{0%,100%{transform:scale(1,1)}30%{transform:scale(1.06,1.15)}55%{transform:scale(.96,.7)}75%{transform:scale(1.04,1.1)}}
-@keyframes ${id}-oo{0%,100%{transform:scale(1)}40%,60%{transform:scale(1.5,1.6)}}
 @media (prefers-reduced-motion:reduce){#${id} *{animation:none!important}}`;
 
   const out = `<svg id="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="${r2(cx - H)} ${r2(cy - H)} ${2 * H} ${2 * H}" role="img" aria-label="Super Dot">
@@ -145,14 +133,14 @@ for (const { name, els, cx, cy, R } of parsed) {
 <g class="wander"><g class="breath"><g class="bounce">
 ${dot}
 <g class="hair"><g class="lag">${by('hair').join('')}</g></g>
-<g class="face"><g class="jig">
-<g class="moodB"><g class="brows"><g class="lag">${by('brow').join('')}</g></g></g>
-<g class="moodE">${eyes}</g>
+<g class="face"><g class="mir"><g class="jig">
+<g class="brows"><g class="lag">${by('brow').join('')}</g></g>
+${eyes}
 ${by('glass').join('')}
 <g class="stache"><g class="lag">${by('stache').join('')}</g></g>
-<g class="mir">${by('nose').join('')}</g>
-<g class="mk">${mouth}</g>
-</g></g>
+${by('nose').join('')}
+${mouth}
+</g></g></g>
 </g></g></g>
 </svg>
 `;
