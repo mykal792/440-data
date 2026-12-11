@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-11T03:25:27Z",
+  "updated": "2026-12-11T03:30:46Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 10.0,
         "projected": 109.87,
         "left": 9,
-        "live_projected": 113.73
+        "live_projected": 113.47
       },
       "away": {
         "name": "HAYDEN",
@@ -46,15 +46,15 @@
         "score": 1.0,
         "projected": 120.37,
         "left": 9,
-        "live_projected": 115.16
+        "live_projected": 114.9
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 10.7,
+        "score": 11.5,
         "projected": 124.09,
         "left": 9,
-        "live_projected": 124.38
+        "live_projected": 124.75
       }
     },
     {
@@ -79,10 +79,10 @@
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 10.7,
+        "score": 10.8,
         "projected": 110.23,
         "left": 9,
-        "live_projected": 104.91
+        "live_projected": 104.34
       },
       "away": {
         "name": "ANTHONY",
@@ -207,18 +207,18 @@
           "rank": 1,
           "manager": "GRAHAM",
           "face": "graham",
-          "value": "10.70",
-          "detail": "9 to play"
-        },
-        {
-          "rank": 1,
-          "manager": "SCOTTY",
-          "face": "scotty",
-          "value": "10.70",
+          "value": "11.50",
           "detail": "9 to play"
         },
         {
           "rank": 2,
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "10.80",
+          "detail": "9 to play"
+        },
+        {
+          "rank": 3,
           "manager": "SCHILLING",
           "face": "schilling",
           "value": "10.00",
@@ -234,15 +234,15 @@
       "team": "Min",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 10.7,
+      "points": 11.5,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 82
+          "value": 85
         },
         {
           "stat": "REC",
-          "value": 5
+          "value": 6
         }
       ]
     },
@@ -279,11 +279,19 @@
       "team": "NE",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 3.4,
+      "points": 3.5,
       "stats": [
         {
           "stat": "RUSH YD",
           "value": 34
+        },
+        {
+          "stat": "REC YD",
+          "value": -4
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
