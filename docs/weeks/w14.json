@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-11T03:00:32Z",
+  "updated": "2026-12-11T03:05:38Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 10.0,
         "projected": 109.87,
         "left": 9,
-        "live_projected": 114.9
+        "live_projected": 114.67
       },
       "away": {
         "name": "HAYDEN",
@@ -46,15 +46,15 @@
         "score": 0.0,
         "projected": 120.37,
         "left": 9,
-        "live_projected": 115.35
+        "live_projected": 115.11
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 8.5,
+        "score": 10.7,
         "projected": 124.09,
         "left": 9,
-        "live_projected": 124.18
+        "live_projected": 125.97
       }
     },
     {
@@ -79,10 +79,10 @@
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 6.8,
+        "score": 10.1,
         "projected": 110.23,
         "left": 9,
-        "live_projected": 104.08
+        "live_projected": 106.75
       },
       "away": {
         "name": "ANTHONY",
@@ -106,7 +106,7 @@
           "rank": 1,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "4.00",
+          "value": "7.30",
           "detail": "T.J. Hockenson"
         },
         {
@@ -129,7 +129,7 @@
           "rank": 1,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "4.00",
+          "value": "7.30",
           "detail": "T.J. Hockenson"
         },
         {
@@ -205,29 +205,47 @@
       "leaders": [
         {
           "rank": 1,
-          "manager": "SCHILLING",
-          "face": "schilling",
-          "value": "10.00",
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "10.70",
           "detail": "9 to play"
         },
         {
           "rank": 2,
-          "manager": "GRAHAM",
-          "face": "graham",
-          "value": "8.50",
+          "manager": "SCOTTY",
+          "face": "scotty",
+          "value": "10.10",
           "detail": "9 to play"
         },
         {
           "rank": 3,
-          "manager": "SCOTTY",
-          "face": "scotty",
-          "value": "6.80",
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "10.00",
           "detail": "9 to play"
         }
       ]
     }
   },
   "top_players": [
+    {
+      "name": "Justin Jefferson",
+      "position": "WR",
+      "team": "Min",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 10.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 82
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
+    },
     {
       "name": "Vikings",
       "position": "DEF",
@@ -238,38 +256,20 @@
       "stats": []
     },
     {
-      "name": "Justin Jefferson",
-      "position": "WR",
-      "team": "Min",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 8.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 65
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
-    },
-    {
       "name": "T.J. Hockenson",
       "position": "TE",
       "team": "Min",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 4.0,
+      "points": 7.3,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 20
+          "value": 48
         },
         {
           "stat": "REC",
-          "value": 4
+          "value": 5
         }
       ]
     },
