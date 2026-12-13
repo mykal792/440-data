@@ -63,6 +63,11 @@ and where that finished at his position. The site's No. 1 Picks cards show it on
 Each new season: run the workflow with "weekly" ticked after the season ends. Full write-up + yearly steps:
 `docs/history/DRAFT-VALUE.md` (keep it current when a setting changes).
 
+## Shelf kit (docs/shelf-kit/)
+The trophy shelf builder's parts (README there): `kit.json` (case box + inside, shelf types with shelf/shadow/light-on/light-off
+pieces, every item with kind shelf/wall/hang, base, foot, tuck; the starting layout; rules step/minGap/overlap) and the SVGs,
+cut from the owner's master Illustrator file. The site's /shelf-lab/ reads it. New item = its SVG in items/ + a line in kit.json.
+
 ## Super Dots / Big Dots
 `animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
 `docs/super-dots/<name>.svg` + `dots.json`. Each drawing's parts are named in ROLES (in drawing order); a new drawing needs a ROLES line.
