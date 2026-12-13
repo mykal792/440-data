@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T21:25:29Z",
+  "updated": "2026-12-13T21:30:31Z",
   "players": [
     {
       "name": "Chuba Hubbard",
@@ -675,6 +675,15 @@
       ]
     },
     {
+      "name": "Seahawks",
+      "position": "DEF",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Jake Bates",
       "position": "K",
       "team": "Det",
@@ -1062,6 +1071,15 @@
       "stats": []
     },
     {
+      "name": "Matt Gay",
+      "position": "K",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 3.8,
+      "stats": []
+    },
+    {
       "name": "Josh Downs",
       "position": "WR",
       "team": "KC",
@@ -1076,6 +1094,24 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.7,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 5
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 25
         }
       ]
     },
@@ -1107,24 +1143,6 @@
       ]
     },
     {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 2.0,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 5
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 18
-        }
-      ]
-    },
-    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
@@ -1134,13 +1152,54 @@
       "stats": []
     },
     {
-      "name": "Christian McCaffrey",
+      "name": "Isaiah Likely",
+      "position": "TE",
+      "team": "NYG",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 1.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 5
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Malik Nabers",
+      "position": "WR",
+      "team": "NYG",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 1.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 5
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Blake Corum",
       "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
+      "team": "LAR",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 9
+        }
+      ]
     },
     {
       "name": "Josh Jacobs",
@@ -1182,15 +1241,6 @@
       "name": "Khalil Shakir",
       "position": "WR",
       "team": "Buf",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Matt Gay",
-      "position": "K",
-      "team": "LV",
       "manager": "garrett",
       "manager_display": "GARRETT",
       "points": 0.0,
@@ -1251,15 +1301,6 @@
       "stats": []
     },
     {
-      "name": "Blake Corum",
-      "position": "RB",
-      "team": "LAR",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "DJ Moore",
       "position": "WR",
       "team": "Buf",
@@ -1287,27 +1328,9 @@
       "stats": []
     },
     {
-      "name": "Seahawks",
-      "position": "DEF",
-      "team": "Sea",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Jordan Love",
       "position": "QB",
       "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Isaiah Likely",
-      "position": "TE",
-      "team": "NYG",
       "manager": "gangus",
       "manager_display": "GANGUS",
       "points": 0.0,
@@ -1386,15 +1409,6 @@
       "stats": []
     },
     {
-      "name": "Malik Nabers",
-      "position": "WR",
-      "team": "NYG",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
@@ -1402,6 +1416,20 @@
       "manager_display": "ANTHONY",
       "points": 0.0,
       "stats": []
+    },
+    {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": -0.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": -2
+        }
+      ]
     }
   ]
 }
