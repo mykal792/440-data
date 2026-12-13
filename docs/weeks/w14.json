@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T22:50:32Z",
+  "updated": "2026-12-13T22:55:26Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 52.08,
         "projected": 110.93,
         "left": 4,
-        "live_projected": 89.44
+        "live_projected": 89.41
       },
       "away": {
         "name": "HAYDEN",
@@ -18,17 +18,17 @@
         "score": 93.7,
         "projected": 130.06,
         "left": 3,
-        "live_projected": 132.75
+        "live_projected": 132.51
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 93.6,
+        "score": 94.6,
         "projected": 99.43,
         "left": 4,
-        "live_projected": 123.51
+        "live_projected": 124.18
       },
       "away": {
         "name": "GREG",
@@ -46,7 +46,7 @@
         "score": 48.7,
         "projected": 125.23,
         "left": 6,
-        "live_projected": 112.25
+        "live_projected": 112.18
       },
       "away": {
         "name": "GRAHAM",
@@ -64,7 +64,7 @@
         "score": 90.0,
         "projected": 120.32,
         "left": 3,
-        "live_projected": 127.51
+        "live_projected": 127.48
       },
       "away": {
         "name": "COYNE",
@@ -72,25 +72,25 @@
         "score": 86.54,
         "projected": 118.39,
         "left": 3,
-        "live_projected": 108.35
+        "live_projected": 108.02
       }
     },
     {
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 101.96,
+        "score": 101.86,
         "projected": 111.34,
         "left": 3,
-        "live_projected": 125.25
+        "live_projected": 125.01
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 105.54,
+        "score": 106.54,
         "projected": 123.3,
         "left": 2,
-        "live_projected": 126.18
+        "live_projected": 126.86
       }
     }
   ],
@@ -214,14 +214,14 @@
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "105.54",
+          "value": "106.54",
           "detail": "2 to play"
         },
         {
           "rank": 3,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "101.96",
+          "value": "101.86",
           "detail": "3 to play"
         }
       ]
@@ -997,6 +997,28 @@
       ]
     },
     {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 10.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jonah Coleman",
       "position": "RB",
       "team": "Den",
@@ -1026,28 +1048,6 @@
       "manager_display": "GRAHAM",
       "points": 9.8,
       "stats": []
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 9.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 25
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Ashton Jeanty",
@@ -1218,16 +1218,16 @@
       ]
     },
     {
-      "name": "Malik Nabers",
-      "position": "WR",
-      "team": "NYG",
+      "name": "T.J. Hockenson",
+      "position": "TE",
+      "team": "Min",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 7.4,
+      "points": 7.3,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 49
+          "value": 48
         },
         {
           "stat": "REC",
@@ -1236,9 +1236,9 @@
       ]
     },
     {
-      "name": "T.J. Hockenson",
-      "position": "TE",
-      "team": "Min",
+      "name": "Malik Nabers",
+      "position": "WR",
+      "team": "NYG",
       "manager": "scotty",
       "manager_display": "SCOTTY",
       "points": 7.3,
@@ -1512,6 +1512,15 @@
       ]
     },
     {
+      "name": "Raiders",
+      "position": "DEF",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 4.0,
+      "stats": []
+    },
+    {
       "name": "Falcons",
       "position": "DEF",
       "team": "Atl",
@@ -1533,15 +1542,6 @@
           "value": 31
         }
       ]
-    },
-    {
-      "name": "Raiders",
-      "position": "DEF",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 3.0,
-      "stats": []
     },
     {
       "name": "Josh Downs",
