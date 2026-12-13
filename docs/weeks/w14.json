@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T20:05:28Z",
+  "updated": "2026-12-13T20:10:31Z",
   "matchups": [
     {
       "home": {
@@ -10,25 +10,25 @@
         "score": 31.44,
         "projected": 110.94,
         "left": 8,
-        "live_projected": 97.15
+        "live_projected": 96.26
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 47.9,
+        "score": 54.0,
         "projected": 130.08,
         "left": 9,
-        "live_projected": 120.17
+        "live_projected": 125.2
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 60.98,
+        "score": 61.92,
         "projected": 99.43,
         "left": 9,
-        "live_projected": 119.68
+        "live_projected": 118.37
       },
       "away": {
         "name": "GREG",
@@ -36,7 +36,7 @@
         "score": 51.3,
         "projected": 114.27,
         "left": 9,
-        "live_projected": 105.99
+        "live_projected": 104.64
       }
     },
     {
@@ -46,15 +46,15 @@
         "score": 18.7,
         "projected": 125.1,
         "left": 8,
-        "live_projected": 117.83
+        "live_projected": 117.29
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 110.96,
+        "score": 112.08,
         "projected": 125.5,
         "left": 8,
-        "live_projected": 171.17
+        "live_projected": 170.01
       }
     },
     {
@@ -64,15 +64,15 @@
         "score": 62.5,
         "projected": 119.94,
         "left": 9,
-        "live_projected": 131.89
+        "live_projected": 129.21
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 30.1,
+        "score": 36.9,
         "projected": 118.43,
         "left": 9,
-        "live_projected": 101.37
+        "live_projected": 105.75
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 43.7,
         "projected": 111.42,
         "left": 7,
-        "live_projected": 105.25
+        "live_projected": 103.98
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 46.86,
+        "score": 47.86,
         "projected": 123.14,
         "left": 9,
-        "live_projected": 109.32
+        "live_projected": 108.15
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "GRAHAM",
           "face": "graham",
-          "value": "110.96",
+          "value": "112.08",
           "detail": "8 to play"
         },
         {
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "60.98",
+          "value": "61.92",
           "detail": "9 to play"
         }
       ]
@@ -234,11 +234,11 @@
       "team": "Car",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 29.9,
+      "points": 31.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 128
+          "value": 146
         },
         {
           "stat": "REC YD",
@@ -260,11 +260,11 @@
       "team": "Det",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 25.16,
+      "points": 26.48,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 174
+          "value": 207
         },
         {
           "stat": "RUSH YD",
@@ -277,16 +277,64 @@
       ]
     },
     {
+      "name": "Jameson Williams",
+      "position": "WR",
+      "team": "Det",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 20.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 103
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jonathan Taylor",
+      "position": "RB",
+      "team": "Ind",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 18.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 75
+        },
+        {
+          "stat": "REC YD",
+          "value": 28
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Shedeur Sanders",
       "position": "QB",
       "team": "Cle",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 16.98,
+      "points": 17.42,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 217
+          "value": 228
         },
         {
           "stat": "RUSH YD",
@@ -321,32 +369,6 @@
       ]
     },
     {
-      "name": "Jonathan Taylor",
-      "position": "RB",
-      "team": "Ind",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 15.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 67
-        },
-        {
-          "stat": "REC YD",
-          "value": 12
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Drake London",
       "position": "WR",
       "team": "Atl",
@@ -361,28 +383,6 @@
         {
           "stat": "REC",
           "value": 5
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jameson Williams",
-      "position": "WR",
-      "team": "Det",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 14.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 70
-        },
-        {
-          "stat": "REC",
-          "value": 3
         },
         {
           "stat": "TD",
@@ -512,6 +512,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Evan McPherson",
+      "position": "K",
+      "team": "Cin",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 12.2,
+      "stats": []
     },
     {
       "name": "Dylan Sampson",
@@ -651,15 +660,6 @@
       ]
     },
     {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 11.2,
-      "stats": []
-    },
-    {
       "name": "Browns",
       "position": "DEF",
       "team": "Cle",
@@ -722,6 +722,28 @@
       "stats": []
     },
     {
+      "name": "Kenneth Walker III",
+      "position": "RB",
+      "team": "KC",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 58
+        },
+        {
+          "stat": "REC YD",
+          "value": 16
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Jake Bates",
       "position": "K",
       "team": "Det",
@@ -731,24 +753,20 @@
       "stats": []
     },
     {
-      "name": "Kenneth Walker III",
-      "position": "RB",
-      "team": "KC",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 8.6,
+      "name": "Jalen Coker",
+      "position": "WR",
+      "team": "Car",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 8.3,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 55
-        },
-        {
           "stat": "REC YD",
-          "value": 16
+          "value": 63
         },
         {
           "stat": "REC",
-          "value": 3
+          "value": 4
         }
       ]
     },
@@ -878,15 +896,6 @@
       ]
     },
     {
-      "name": "Bears",
-      "position": "DEF",
-      "team": "Chi",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 6.0,
-      "stats": []
-    },
-    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
@@ -894,6 +903,28 @@
       "manager_display": "ANTHONY",
       "points": 6.0,
       "stats": []
+    },
+    {
+      "name": "Isiah Pacheco",
+      "position": "RB",
+      "team": "Det",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 5.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 34
+        },
+        {
+          "stat": "REC YD",
+          "value": 20
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Saquon Barkley",
@@ -980,28 +1011,6 @@
         {
           "stat": "REC",
           "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Isiah Pacheco",
-      "position": "RB",
-      "team": "Det",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 5.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 29
-        },
-        {
-          "stat": "REC YD",
-          "value": 20
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -1126,24 +1135,6 @@
       ]
     },
     {
-      "name": "Jalen Coker",
-      "position": "WR",
-      "team": "Car",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 4.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 29
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
       "name": "Zay Flowers",
       "position": "WR",
       "team": "Bal",
@@ -1168,6 +1159,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Bears",
+      "position": "DEF",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 4.0,
+      "stats": []
     },
     {
       "name": "Jonah Coleman",
