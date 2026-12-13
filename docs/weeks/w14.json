@@ -1,16 +1,16 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T22:25:25Z",
+  "updated": "2026-12-13T22:30:33Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 49.98,
+        "score": 51.48,
         "projected": 110.93,
         "left": 4,
-        "live_projected": 89.1
+        "live_projected": 90.11
       },
       "away": {
         "name": "HAYDEN",
@@ -18,17 +18,17 @@
         "score": 89.8,
         "projected": 130.06,
         "left": 3,
-        "live_projected": 129.87
+        "live_projected": 129.54
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 88.2,
+        "score": 90.2,
         "projected": 99.43,
         "left": 4,
-        "live_projected": 119.52
+        "live_projected": 121.06
       },
       "away": {
         "name": "GREG",
@@ -46,7 +46,7 @@
         "score": 48.7,
         "projected": 125.23,
         "left": 6,
-        "live_projected": 116.23
+        "live_projected": 115.21
       },
       "away": {
         "name": "GRAHAM",
@@ -54,7 +54,7 @@
         "score": 133.84,
         "projected": 125.52,
         "left": 2,
-        "live_projected": 149.83
+        "live_projected": 149.07
       }
     },
     {
@@ -64,25 +64,25 @@
         "score": 88.7,
         "projected": 120.32,
         "left": 3,
-        "live_projected": 127.11
+        "live_projected": 126.97
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 78.84,
+        "score": 80.64,
         "projected": 118.39,
         "left": 3,
-        "live_projected": 104.36
+        "live_projected": 104.99
       }
     },
     {
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 90.42,
+        "score": 90.82,
         "projected": 111.34,
         "left": 3,
-        "live_projected": 117.92
+        "live_projected": 117.68
       },
       "away": {
         "name": "ANTHONY",
@@ -90,7 +90,7 @@
         "score": 105.54,
         "projected": 123.3,
         "left": 2,
-        "live_projected": 127.54
+        "live_projected": 127.1
       }
     }
   ],
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "90.42",
+          "value": "90.82",
           "detail": "3 to play"
         }
       ]
@@ -487,6 +487,28 @@
       ]
     },
     {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 18.94,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 121
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 21
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Zay Flowers",
       "position": "WR",
       "team": "Bal",
@@ -513,28 +535,6 @@
         {
           "stat": "FUM",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 18.44,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 121
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 16
-        },
-        {
-          "stat": "TD",
-          "value": 2
         }
       ]
     },
@@ -1165,6 +1165,24 @@
       ]
     },
     {
+      "name": "Sam Darnold",
+      "position": "QB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 7.72,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 43
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Matt Gay",
       "position": "K",
       "team": "LV",
@@ -1172,24 +1190,6 @@
       "manager_display": "GARRETT",
       "points": 7.5,
       "stats": []
-    },
-    {
-      "name": "Sam Darnold",
-      "position": "QB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 7.32,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 33
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "T.J. Hockenson",
@@ -1308,6 +1308,32 @@
       "stats": []
     },
     {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 5.8,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 5
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 45
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "Phi",
@@ -1374,6 +1400,28 @@
       ]
     },
     {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 5.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 41
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Eagles",
       "position": "DEF",
       "team": "Phi",
@@ -1397,32 +1445,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 4.5,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 5
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 32
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -1463,28 +1485,6 @@
       "stats": []
     },
     {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 3.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 26
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Malik Nabers",
       "position": "WR",
       "team": "NYG",
@@ -1519,6 +1519,15 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "Raiders",
+      "position": "DEF",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 3.0,
+      "stats": []
     },
     {
       "name": "Josh Downs",
@@ -1605,15 +1614,6 @@
           "value": 13
         }
       ]
-    },
-    {
-      "name": "Raiders",
-      "position": "DEF",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.0,
-      "stats": []
     },
     {
       "name": "Josh Jacobs",
