@@ -5,7 +5,9 @@ Every piece is its own SVG, cut from the owner's master file at the same coordin
 `x / y / w / h` in kit.json are where it sits on the case artboard (`case.box`).
 
 - `case/back.svg` - the room, cabinets, decorative side shelves (not editable) and the tower's wood back.
-  The side shelves' lights are the groups listed in `case.lightIds` (hidden / dimmed when lights are off).
+  The side shelves' lights are the groups listed in `case.lightIds.on` (hidden when lights are off; the gray strips under
+  them show). `case.sideStrips` = where those lights sit (tap areas). `case.sideLines` = the id of the frame's two side
+  lines in front.svg (drawn under the shelves).
 - `case/front.svg` - the tower frame (crown, sides, base); drawn over everything.
 - `case.inside` - the editable area: the tower's inside (x0..x1, crown bottom `top`, base top `bottom`).
 - `shelves/<type>*.svg` - a movable shelf type: the shelf, its shadow, its light on and off.
@@ -22,3 +24,9 @@ shelf items, front.
 
 Adding an item: export it as its own SVG (or add it to the master file), drop it in `items/`,
 add a line to `kit.json` (`id, name, kind, cat, file, x, y, w, h`, plus `base` for shelf items).
+
+## Blank trophies / medals (years)
+An item with `label` gets the year the member types: `{x, y, size, fill, max, italic}` in the item's own box
+(x = centre, y = baseline, max = widest the text may run before it is squeezed). `many: true` = can be placed more than once.
+Current kit (v4, Dec 2026): New Shelf.svg + Shelf Items.svg (63 items incl. blank gold / silver / bronze / DK trophies and
+blank QB / RB / WR / TE medals).

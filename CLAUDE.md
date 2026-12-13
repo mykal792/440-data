@@ -67,6 +67,7 @@ Each new season: run the workflow with "weekly" ticked after the season ends. Fu
 The trophy shelf builder's parts (README there): `kit.json` (case box + inside, shelf types with shelf/shadow/light-on/light-off
 pieces, every item with kind shelf/wall/hang, base, foot, tuck; the starting layout; rules step/minGap/overlap) and the SVGs,
 cut from the owner's master Illustrator file. The site's /shelf-lab/ reads it. New item = its SVG in items/ + a line in kit.json.
+Blank trophies/medals carry `label` (where the typed year goes) + `many`; the side lights are `case.lightIds.on`.
 
 ## Super Dots / Big Dots
 `animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
