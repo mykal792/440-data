@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T18:20:26Z",
+  "updated": "2026-12-13T18:25:25Z",
   "players": [
     {
       "name": "Vikings",
@@ -49,15 +49,6 @@
       "stats": []
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 10.0,
-      "stats": []
-    },
-    {
       "name": "Browns",
       "position": "DEF",
       "team": "Cle",
@@ -67,13 +58,22 @@
       "stats": []
     },
     {
-      "name": "Bears",
-      "position": "DEF",
-      "team": "Chi",
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 10.0,
-      "stats": []
+      "points": 8.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "T.J. Hockenson",
@@ -94,6 +94,15 @@
       ]
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 7.0,
+      "stats": []
+    },
+    {
       "name": "Nico Collins",
       "position": "WR",
       "team": "Hou",
@@ -112,6 +121,15 @@
       ]
     },
     {
+      "name": "Bears",
+      "position": "DEF",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 7.0,
+      "stats": []
+    },
+    {
       "name": "Will Reichard",
       "position": "K",
       "team": "Min",
@@ -119,6 +137,28 @@
       "manager_display": "SCARPITTI",
       "points": 6.7,
       "stats": []
+    },
+    {
+      "name": "Dylan Sampson",
+      "position": "RB",
+      "team": "Cle",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 5.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 11
+        },
+        {
+          "stat": "REC YD",
+          "value": 28
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
     },
     {
       "name": "Evan McPherson",
@@ -170,6 +210,24 @@
       "stats": []
     },
     {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 3.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 24
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Rome Odunze",
       "position": "WR",
       "team": "Chi",
@@ -188,24 +246,20 @@
       ]
     },
     {
-      "name": "Dylan Sampson",
-      "position": "RB",
-      "team": "Cle",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 3.2,
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.14,
       "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 66
+        },
         {
           "stat": "RUSH YD",
           "value": 5
-        },
-        {
-          "stat": "REC YD",
-          "value": 17
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -246,6 +300,20 @@
       ]
     },
     {
+      "name": "Shedeur Sanders",
+      "position": "QB",
+      "team": "Cle",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 2.6,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 65
+        }
+      ]
+    },
+    {
       "name": "Kenneth Walker III",
       "position": "RB",
       "team": "KC",
@@ -282,20 +350,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 2.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 23
         }
       ]
     },
@@ -354,16 +408,20 @@
       ]
     },
     {
-      "name": "Shedeur Sanders",
+      "name": "Cam Ward",
       "position": "QB",
-      "team": "Cle",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.8,
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.68,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 45
+          "value": 22
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 8
         }
       ]
     },
@@ -404,20 +462,24 @@
       ]
     },
     {
-      "name": "Cam Ward",
-      "position": "QB",
+      "name": "Tony Pollard",
+      "position": "RB",
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 1.52,
+      "points": 1.6,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 18
+          "stat": "RUSH YD",
+          "value": 7
         },
         {
-          "stat": "RUSH YD",
-          "value": 8
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -444,34 +506,16 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 1.46,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 24
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 5
-        }
-      ]
-    },
-    {
-      "name": "Kyle Monangai",
+      "name": "Jonathan Taylor",
       "position": "RB",
-      "team": "Chi",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.3,
+      "team": "Ind",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 1.4,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 13
+          "value": 14
         }
       ]
     },
@@ -503,29 +547,25 @@
       "stats": []
     },
     {
+      "name": "Kyle Monangai",
+      "position": "RB",
+      "team": "Chi",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 9
+        }
+      ]
+    },
+    {
       "name": "Carnell Tate",
       "position": "WR",
       "team": "Ten",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 0.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 4
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
       "points": 0.9,
       "stats": [
         {
@@ -581,20 +621,6 @@
       ]
     },
     {
-      "name": "Jonathan Taylor",
-      "position": "RB",
-      "team": "Ind",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 7
-        }
-      ]
-    },
-    {
       "name": "Woody Marks",
       "position": "RB",
       "team": "Hou",
@@ -623,16 +649,16 @@
       ]
     },
     {
-      "name": "Tony Pollard",
+      "name": "Breece Hall",
       "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.5,
+      "team": "NYJ",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 0.4,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 5
+          "value": 4
         }
       ]
     },
@@ -656,20 +682,6 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 0.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Breece Hall",
-      "position": "RB",
-      "team": "NYJ",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
       "points": 0.1,
       "stats": [
         {
