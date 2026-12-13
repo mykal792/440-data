@@ -1,16 +1,16 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T21:45:30Z",
+  "updated": "2026-12-13T21:50:28Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 46.18,
+        "score": 46.58,
         "projected": 110.93,
         "left": 4,
-        "live_projected": 91.76
+        "live_projected": 91.1
       },
       "away": {
         "name": "HAYDEN",
@@ -18,17 +18,17 @@
         "score": 88.7,
         "projected": 130.02,
         "left": 3,
-        "live_projected": 131.11
+        "live_projected": 130.77
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 86.5,
+        "score": 90.2,
         "projected": 99.45,
         "left": 4,
-        "live_projected": 121.06
+        "live_projected": 124.3
       },
       "away": {
         "name": "GREG",
@@ -43,10 +43,10 @@
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 38.7,
+        "score": 46.5,
         "projected": 125.23,
         "left": 6,
-        "live_projected": 120.39
+        "live_projected": 125.9
       },
       "away": {
         "name": "GRAHAM",
@@ -54,7 +54,7 @@
         "score": 133.34,
         "projected": 125.52,
         "left": 2,
-        "live_projected": 157.91
+        "live_projected": 156.37
       }
     },
     {
@@ -64,25 +64,25 @@
         "score": 78.8,
         "projected": 119.99,
         "left": 3,
-        "live_projected": 119.73
+        "live_projected": 119.36
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 56.94,
+        "score": 66.06,
         "projected": 118.39,
         "left": 3,
-        "live_projected": 94.74
+        "live_projected": 101.86
       }
     },
     {
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 84.3,
+        "score": 85.44,
         "projected": 111.34,
         "left": 3,
-        "live_projected": 124.03
+        "live_projected": 123.46
       },
       "away": {
         "name": "ANTHONY",
@@ -90,7 +90,7 @@
         "score": 105.54,
         "projected": 123.3,
         "left": 2,
-        "live_projected": 130.67
+        "live_projected": 130.23
       }
     }
   ],
@@ -118,10 +118,10 @@
         },
         {
           "rank": 3,
-          "manager": "SCOTTY",
-          "face": "scotty",
-          "value": "7.30",
-          "detail": "T.J. Hockenson"
+          "manager": "SCARPITTI",
+          "face": "scarpitti",
+          "value": "7.80",
+          "detail": "George Kittle"
         }
       ],
       "all": [
@@ -141,59 +141,59 @@
         },
         {
           "rank": 3,
+          "manager": "SCARPITTI",
+          "face": "scarpitti",
+          "value": "7.80",
+          "detail": "George Kittle"
+        },
+        {
+          "rank": 4,
           "manager": "SCOTTY",
           "face": "scotty",
           "value": "7.30",
           "detail": "T.J. Hockenson"
         },
         {
-          "rank": 4,
+          "rank": 5,
           "manager": "ANTHONY",
           "face": "anthony",
           "value": "4.90",
           "detail": "Tyler Warren"
         },
         {
-          "rank": 5,
+          "rank": 6,
           "manager": "COYNE",
           "face": "coyne",
           "value": "4.30",
           "detail": "Sam LaPorta"
         },
         {
-          "rank": 6,
+          "rank": 7,
           "manager": "HAYDEN",
           "face": "hayden",
           "value": "2.00",
           "detail": "Brock Bowers"
         },
         {
-          "rank": 7,
+          "rank": 8,
           "manager": "SCHILLING",
           "face": "schilling",
           "value": "1.50",
           "detail": "AJ Barner"
         },
         {
-          "rank": 8,
+          "rank": 9,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "1.00",
           "detail": "Isaiah Likely"
         },
         {
-          "rank": 9,
+          "rank": 10,
           "manager": "GREG",
           "face": "greg",
           "value": "0.00",
           "detail": "Tucker Kraft"
-        },
-        {
-          "rank": 9,
-          "manager": "SCARPITTI",
-          "face": "scarpitti",
-          "value": "0.00",
-          "detail": "George Kittle"
         }
       ]
     },
@@ -219,10 +219,10 @@
         },
         {
           "rank": 3,
-          "manager": "HAYDEN",
-          "face": "hayden",
-          "value": "88.70",
-          "detail": "3 to play"
+          "manager": "GARRETT",
+          "face": "garrett",
+          "value": "90.20",
+          "detail": "4 to play"
         }
       ]
     }
@@ -918,6 +918,24 @@
       "stats": []
     },
     {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 9.56,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 89
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Ladd McConkey",
       "position": "WR",
       "team": "LAC",
@@ -1038,11 +1056,11 @@
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 9
+          "value": 8
         },
         {
           "stat": "REC YD",
-          "value": 5
+          "value": 6
         },
         {
           "stat": "REC",
@@ -1075,6 +1093,37 @@
           "value": 4
         }
       ]
+    },
+    {
+      "name": "George Kittle",
+      "position": "TE",
+      "team": "SF",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 7.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Matt Gay",
+      "position": "K",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 7.5,
+      "stats": []
     },
     {
       "name": "T.J. Hockenson",
@@ -1171,11 +1220,11 @@
       "team": "Sea",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 6.6,
+      "points": 6.64,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 15
+          "value": 16
         },
         {
           "stat": "TD",
@@ -1345,15 +1394,6 @@
       "stats": []
     },
     {
-      "name": "Matt Gay",
-      "position": "K",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 3.8,
-      "stats": []
-    },
-    {
       "name": "Ashton Jeanty",
       "position": "RB",
       "team": "LV",
@@ -1391,6 +1431,24 @@
         {
           "stat": "REC YD",
           "value": 17
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Malik Nabers",
+      "position": "WR",
+      "team": "NYG",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 2.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 11
         },
         {
           "stat": "REC",
@@ -1480,24 +1538,6 @@
       "stats": []
     },
     {
-      "name": "Malik Nabers",
-      "position": "WR",
-      "team": "NYG",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 1.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 5
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Kyren Williams",
       "position": "RB",
       "team": "LAR",
@@ -1512,16 +1552,16 @@
       ]
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
+      "name": "Christian McCaffrey",
+      "position": "RB",
       "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.44,
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 0.3,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 11
+          "stat": "RUSH YD",
+          "value": 3
         }
       ]
     },
@@ -1634,15 +1674,6 @@
       "stats": []
     },
     {
-      "name": "George Kittle",
-      "position": "TE",
-      "team": "SF",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Jordan Love",
       "position": "QB",
       "team": "GB",
@@ -1686,20 +1717,6 @@
       "manager_display": "ANTHONY",
       "points": 0.0,
       "stats": []
-    },
-    {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": -0.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": -1
-        }
-      ]
     }
   ]
 }
