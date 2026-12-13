@@ -30,3 +30,7 @@ An item with `label` gets the year the member types: `{x, y, size, fill, max, it
 (x = centre, y = baseline, max = widest the text may run before it is squeezed). `many: true` = can be placed more than once.
 Current kit (v4, Dec 2026): New Shelf.svg + Shelf Items.svg (63 items incl. blank gold / silver / bronze / DK trophies and
 blank QB / RB / WR / TE medals).
+
+## Seat + Stuff categories
+`rules.seat` = where things stand on a shelf, in units from the shelf's `top` (-1.5 = on the dark top edge, a hair of overlap).
+`subs` = the Stuff tab's small categories ([key, name], in order); each Stuff item has `sub` (missing = random).

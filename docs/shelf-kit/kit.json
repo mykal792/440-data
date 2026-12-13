@@ -272,7 +272,8 @@
    "foot": [
     30.75,
     66.75
-   ]
+   ],
+   "sub": "plants"
   },
   {
    "id": "trophy-gold-2014",
@@ -564,7 +565,8 @@
    "foot": [
     14.5,
     45.0
-   ]
+   ],
+   "sub": "sports"
   },
   {
    "id": "jersey-polamalu",
@@ -602,7 +604,8 @@
    "foot": [
     14.5,
     45.25
-   ]
+   ],
+   "sub": "sports"
   },
   {
    "id": "xbox",
@@ -623,7 +626,8 @@
     1.8,
     50.5,
     3.8
-   ]
+   ],
+   "sub": "games"
   },
   {
    "id": "bottle-whisky-blue",
@@ -639,7 +643,8 @@
    "foot": [
     0.5,
     31.0
-   ]
+   ],
+   "sub": "bottles"
   },
   {
    "id": "cans",
@@ -655,7 +660,8 @@
    "foot": [
     2.0,
     37.25
-   ]
+   ],
+   "sub": "beer"
   },
   {
    "id": "medal-wr-2021",
@@ -735,7 +741,8 @@
    "foot": [
     1.25,
     40.5
-   ]
+   ],
+   "sub": "bottles"
   },
   {
    "id": "bottle-gin",
@@ -751,7 +758,8 @@
    "foot": [
     5.25,
     41.75
-   ]
+   ],
+   "sub": "bottles"
   },
   {
    "id": "bottle-green",
@@ -767,7 +775,8 @@
    "foot": [
     0.75,
     37.0
-   ]
+   ],
+   "sub": "bottles"
   },
   {
    "id": "bottle-bourbon",
@@ -783,7 +792,8 @@
    "foot": [
     4.25,
     34.5
-   ]
+   ],
+   "sub": "bottles"
   },
   {
    "id": "frame",
@@ -810,7 +820,8 @@
    "foot": [
     0.0,
     71.5
-   ]
+   ],
+   "sub": "books"
   },
   {
    "id": "medal-qb-2013",
@@ -842,7 +853,8 @@
    "foot": [
     0.25,
     13.5
-   ]
+   ],
+   "sub": "random"
   },
   {
    "id": "rubiks-cube",
@@ -863,7 +875,8 @@
     1.5,
     19.0,
     2.0
-   ]
+   ],
+   "sub": "games"
   },
   {
    "id": "book-stack",
@@ -884,7 +897,8 @@
     2.0,
     125.2,
     2.3
-   ]
+   ],
+   "sub": "games"
   },
   {
    "id": "tv",
@@ -905,7 +919,8 @@
     2.8,
     101.2,
     2.8
-   ]
+   ],
+   "sub": "games"
   },
   {
    "id": "medal-qb-2014",
@@ -964,7 +979,8 @@
    "foot": [
     0.5,
     32.75
-   ]
+   ],
+   "sub": "bottles"
   },
   {
    "id": "tape-rack",
@@ -985,7 +1001,8 @@
     1.5,
     48.2,
     3.8
-   ]
+   ],
+   "sub": "games"
   },
   {
    "id": "solo-cup",
@@ -1001,7 +1018,8 @@
    "foot": [
     4.5,
     30.75
-   ]
+   ],
+   "sub": "beer"
   },
   {
    "id": "medal-qb-2023",
@@ -1065,7 +1083,8 @@
    "foot": [
     2.5,
     46.25
-   ]
+   ],
+   "sub": "random"
   },
   {
    "id": "bottle-green-2",
@@ -1081,7 +1100,8 @@
    "foot": [
     0.75,
     36.5
-   ]
+   ],
+   "sub": "bottles"
   },
   {
    "id": "nes",
@@ -1097,7 +1117,8 @@
    "foot": [
     6.25,
     91.0
-   ]
+   ],
+   "sub": "games"
   },
   {
    "id": "cans-bud",
@@ -1113,7 +1134,8 @@
    "foot": [
     2.25,
     50.5
-   ]
+   ],
+   "sub": "beer"
   },
   {
    "id": "book-hail-mary",
@@ -1134,7 +1156,8 @@
     2.5,
     85.5,
     1.8
-   ]
+   ],
+   "sub": "books"
   },
   {
    "id": "book-11-22-63",
@@ -1155,7 +1178,8 @@
     1.8,
     83.0,
     1.8
-   ]
+   ],
+   "sub": "books"
   },
   {
    "id": "book-carl",
@@ -1176,7 +1200,8 @@
     0.8,
     79.5,
     2.6
-   ]
+   ],
+   "sub": "books"
   },
   {
    "id": "flag-we-are",
@@ -1203,7 +1228,8 @@
    "foot": [
     0.0,
     57.5
-   ]
+   ],
+   "sub": "books"
   },
   {
    "id": "cans-lite",
@@ -1219,7 +1245,8 @@
    "foot": [
     2.5,
     47.5
-   ]
+   ],
+   "sub": "beer"
   }
  ],
  "version": 4,
@@ -1247,6 +1274,37 @@
   "step": 2,
   "minGap": 36,
   "overlap": 0.05,
-  "wallStep": 1
- }
+  "wallStep": 1,
+  "seat": -1.5
+ },
+ "subs": [
+  [
+   "bottles",
+   "Bottles"
+  ],
+  [
+   "beer",
+   "Beer"
+  ],
+  [
+   "books",
+   "Books"
+  ],
+  [
+   "games",
+   "Games"
+  ],
+  [
+   "sports",
+   "Sports"
+  ],
+  [
+   "plants",
+   "Plants"
+  ],
+  [
+   "random",
+   "Random"
+  ]
+ ]
 }
