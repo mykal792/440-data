@@ -1,16 +1,16 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T22:10:34Z",
+  "updated": "2026-12-13T22:15:25Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 48.88,
+        "score": 49.98,
         "projected": 110.93,
         "left": 4,
-        "live_projected": 90.62
+        "live_projected": 90.15
       },
       "away": {
         "name": "HAYDEN",
@@ -18,7 +18,7 @@
         "score": 88.7,
         "projected": 130.06,
         "left": 3,
-        "live_projected": 129.71
+        "live_projected": 129.21
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 88.2,
         "projected": 99.43,
         "left": 4,
-        "live_projected": 120.81
+        "live_projected": 120.12
       },
       "away": {
         "name": "GREG",
@@ -46,7 +46,7 @@
         "score": 46.3,
         "projected": 125.23,
         "left": 6,
-        "live_projected": 119.66
+        "live_projected": 116.17
       },
       "away": {
         "name": "GRAHAM",
@@ -54,7 +54,7 @@
         "score": 133.84,
         "projected": 125.52,
         "left": 2,
-        "live_projected": 153.08
+        "live_projected": 151.17
       }
     },
     {
@@ -64,15 +64,15 @@
         "score": 88.7,
         "projected": 120.32,
         "left": 3,
-        "live_projected": 128.3
+        "live_projected": 127.57
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 71.28,
+        "score": 79.24,
         "projected": 118.39,
         "left": 3,
-        "live_projected": 101.68
+        "live_projected": 106.82
       }
     },
     {
@@ -82,7 +82,7 @@
         "score": 88.62,
         "projected": 111.34,
         "left": 3,
-        "live_projected": 121.63
+        "live_projected": 118.25
       },
       "away": {
         "name": "ANTHONY",
@@ -90,7 +90,7 @@
         "score": 105.54,
         "projected": 123.3,
         "left": 2,
-        "live_projected": 128.79
+        "live_projected": 128.13
       }
     }
   ],
@@ -517,6 +517,28 @@
       ]
     },
     {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 18.44,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 121
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 16
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Evan McPherson",
       "position": "K",
       "team": "Cin",
@@ -856,28 +878,6 @@
         {
           "stat": "REC",
           "value": 7
-        }
-      ]
-    },
-    {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 11.78,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 107
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 15
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -1383,6 +1383,32 @@
       "stats": []
     },
     {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 4.9,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 5
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 36
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Tyler Warren",
       "position": "TE",
       "team": "Ind",
@@ -1437,20 +1463,24 @@
       "stats": []
     },
     {
-      "name": "Ashton Jeanty",
+      "name": "Christian McCaffrey",
       "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 3.6,
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.7,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 5
+          "stat": "RUSH YD",
+          "value": 26
         },
         {
-          "stat": "RUSH YD",
-          "value": 34
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -1469,28 +1499,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 2.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 15
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
