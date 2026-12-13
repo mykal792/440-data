@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T21:20:40Z",
+  "updated": "2026-12-13T21:25:29Z",
   "players": [
     {
       "name": "Chuba Hubbard",
@@ -1089,13 +1089,22 @@
       "stats": []
     },
     {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
+      "name": "Brock Bowers",
+      "position": "TE",
+      "team": "LV",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
       "points": 2.0,
-      "stats": []
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Ashton Jeanty",
@@ -1103,13 +1112,26 @@
       "team": "LV",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 0.3,
+      "points": 2.0,
       "stats": [
         {
+          "stat": "PASS YD",
+          "value": 5
+        },
+        {
           "stat": "RUSH YD",
-          "value": 3
+          "value": 18
         }
       ]
+    },
+    {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 2.0,
+      "stats": []
     },
     {
       "name": "Christian McCaffrey",
@@ -1178,15 +1200,6 @@
       "name": "Trevor Lawrence",
       "position": "QB",
       "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Brock Bowers",
-      "position": "TE",
-      "team": "LV",
       "manager": "hayden",
       "manager_display": "HAYDEN",
       "points": 0.0,

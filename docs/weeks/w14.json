@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T21:20:40Z",
+  "updated": "2026-12-13T21:25:29Z",
   "matchups": [
     {
       "home": {
@@ -9,16 +9,16 @@
         "face": "schilling",
         "score": 44.78,
         "projected": 110.93,
-        "left": 5,
-        "live_projected": 93.32
+        "left": 4,
+        "live_projected": 93.31
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 86.7,
+        "score": 88.7,
         "projected": 130.02,
-        "left": 7,
-        "live_projected": 130.57
+        "left": 3,
+        "live_projected": 131.86
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 84.7,
         "projected": 99.45,
         "left": 4,
-        "live_projected": 121.13
+        "live_projected": 120.3
       },
       "away": {
         "name": "GREG",
@@ -45,8 +45,8 @@
         "face": "scarpitti",
         "score": 19.2,
         "projected": 125.23,
-        "left": 7,
-        "live_projected": 107.6
+        "left": 6,
+        "live_projected": 107.48
       },
       "away": {
         "name": "GRAHAM",
@@ -69,10 +69,10 @@
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 52.2,
+        "score": 53.9,
         "projected": 118.39,
-        "left": 4,
-        "live_projected": 95.92
+        "left": 3,
+        "live_projected": 96.72
       }
     },
     {
@@ -89,8 +89,8 @@
         "face": "anthony",
         "score": 105.54,
         "projected": 123.3,
-        "left": 4,
-        "live_projected": 132.68
+        "left": 2,
+        "live_projected": 131.68
       }
     }
   ],
@@ -162,34 +162,34 @@
         },
         {
           "rank": 6,
+          "manager": "HAYDEN",
+          "face": "hayden",
+          "value": "2.00",
+          "detail": "Brock Bowers"
+        },
+        {
+          "rank": 7,
           "manager": "SCHILLING",
           "face": "schilling",
           "value": "0.00",
           "detail": "AJ Barner"
         },
         {
-          "rank": 6,
-          "manager": "HAYDEN",
-          "face": "hayden",
-          "value": "0.00",
-          "detail": "Brock Bowers"
-        },
-        {
-          "rank": 6,
+          "rank": 7,
           "manager": "GREG",
           "face": "greg",
           "value": "0.00",
           "detail": "Tucker Kraft"
         },
         {
-          "rank": 6,
+          "rank": 7,
           "manager": "SCARPITTI",
           "face": "scarpitti",
           "value": "0.00",
           "detail": "George Kittle"
         },
         {
-          "rank": 6,
+          "rank": 7,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "0.00",
@@ -215,14 +215,14 @@
           "manager": "ANTHONY",
           "face": "anthony",
           "value": "105.54",
-          "detail": "4 to play"
+          "detail": "2 to play"
         },
         {
           "rank": 3,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "86.70",
-          "detail": "7 to play"
+          "value": "88.70",
+          "detail": "3 to play"
         }
       ]
     }
@@ -1314,13 +1314,22 @@
       "stats": []
     },
     {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
+      "name": "Brock Bowers",
+      "position": "TE",
+      "team": "LV",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
       "points": 2.0,
-      "stats": []
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Ashton Jeanty",
@@ -1328,13 +1337,26 @@
       "team": "LV",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 0.3,
+      "points": 2.0,
       "stats": [
         {
+          "stat": "PASS YD",
+          "value": 5
+        },
+        {
           "stat": "RUSH YD",
-          "value": 3
+          "value": 18
         }
       ]
+    },
+    {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 2.0,
+      "stats": []
     },
     {
       "name": "Christian McCaffrey",
@@ -1403,15 +1425,6 @@
       "name": "Trevor Lawrence",
       "position": "QB",
       "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Brock Bowers",
-      "position": "TE",
-      "team": "LV",
       "manager": "hayden",
       "manager_display": "HAYDEN",
       "points": 0.0,
