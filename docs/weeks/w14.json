@@ -1,42 +1,42 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T21:10:27Z",
+  "updated": "2026-12-13T21:15:38Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
         "score": 44.78,
-        "projected": 110.95,
-        "left": 8,
-        "live_projected": 93.99
+        "projected": 110.93,
+        "left": 5,
+        "live_projected": 93.46
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
         "score": 86.7,
         "projected": 130.02,
-        "left": 8,
-        "live_projected": 133.41
+        "left": 7,
+        "live_projected": 131.71
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 89.7,
+        "score": 84.7,
         "projected": 99.45,
-        "left": 5,
-        "live_projected": 127.94
+        "left": 4,
+        "live_projected": 121.43
       },
       "away": {
         "name": "GREG",
         "face": "greg",
         "score": 74.02,
         "projected": 114.29,
-        "left": 5,
-        "live_projected": 105.31
+        "left": 3,
+        "live_projected": 105.28
       }
     },
     {
@@ -44,17 +44,17 @@
         "name": "SCARPITTI",
         "face": "scarpitti",
         "score": 19.2,
-        "projected": 125.24,
+        "projected": 125.23,
         "left": 7,
-        "live_projected": 107.92
+        "live_projected": 107.7
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
         "score": 132.54,
-        "projected": 125.53,
-        "left": 6,
-        "live_projected": 161.58
+        "projected": 125.52,
+        "left": 2,
+        "live_projected": 160.59
       }
     },
     {
@@ -62,17 +62,17 @@
         "name": "GANGUS",
         "face": "gangus",
         "score": 77.8,
-        "projected": 120.0,
-        "left": 5,
-        "live_projected": 120.84
+        "projected": 119.99,
+        "left": 3,
+        "live_projected": 120.14
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
         "score": 51.9,
         "projected": 118.39,
-        "left": 5,
-        "live_projected": 97.81
+        "left": 4,
+        "live_projected": 95.99
       }
     },
     {
@@ -80,17 +80,17 @@
         "name": "SCOTTY",
         "face": "scotty",
         "score": 68.8,
-        "projected": 111.35,
-        "left": 6,
-        "live_projected": 115.71
+        "projected": 111.34,
+        "left": 3,
+        "live_projected": 115.1
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 98.04,
-        "projected": 123.29,
-        "left": 5,
-        "live_projected": 127.22
+        "score": 107.54,
+        "projected": 123.3,
+        "left": 4,
+        "live_projected": 135.13
       }
     }
   ],
@@ -208,21 +208,21 @@
           "manager": "GRAHAM",
           "face": "graham",
           "value": "132.54",
-          "detail": "6 to play"
+          "detail": "2 to play"
         },
         {
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "98.04",
-          "detail": "5 to play"
+          "value": "107.54",
+          "detail": "4 to play"
         },
         {
           "rank": 3,
-          "manager": "GARRETT",
-          "face": "garrett",
-          "value": "89.70",
-          "detail": "5 to play"
+          "manager": "HAYDEN",
+          "face": "hayden",
+          "value": "86.70",
+          "detail": "7 to play"
         }
       ]
     }
@@ -900,15 +900,6 @@
       ]
     },
     {
-      "name": "Raiders",
-      "position": "DEF",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 10.0,
-      "stats": []
-    },
-    {
       "name": "Jake Bates",
       "position": "K",
       "team": "Det",
@@ -916,6 +907,28 @@
       "manager_display": "GRAHAM",
       "points": 9.8,
       "stats": []
+    },
+    {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 9.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 25
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Kenneth Walker III",
@@ -1209,6 +1222,15 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "Raiders",
+      "position": "DEF",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 5.0,
+      "stats": []
     },
     {
       "name": "Eagles",
@@ -1583,15 +1605,6 @@
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
