@@ -1,16 +1,16 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T19:30:39Z",
+  "updated": "2026-12-13T19:35:27Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 26.78,
+        "score": 28.78,
         "projected": 110.75,
         "left": 8,
-        "live_projected": 102.34
+        "live_projected": 104.12
       },
       "away": {
         "name": "HAYDEN",
@@ -18,7 +18,7 @@
         "score": 38.0,
         "projected": 130.04,
         "left": 9,
-        "live_projected": 125.66
+        "live_projected": 125.57
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 40.16,
         "projected": 99.45,
         "left": 9,
-        "live_projected": 109.08
+        "live_projected": 109.02
       },
       "away": {
         "name": "GREG",
@@ -36,7 +36,7 @@
         "score": 40.0,
         "projected": 114.24,
         "left": 9,
-        "live_projected": 112.09
+        "live_projected": 111.96
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 14.8,
         "projected": 125.25,
         "left": 8,
-        "live_projected": 117.28
+        "live_projected": 117.09
       },
       "away": {
         "name": "GRAHAM",
@@ -54,7 +54,7 @@
         "score": 70.0,
         "projected": 125.58,
         "left": 8,
-        "live_projected": 140.05
+        "live_projected": 139.57
       }
     },
     {
@@ -64,7 +64,7 @@
         "score": 50.3,
         "projected": 119.99,
         "left": 9,
-        "live_projected": 131.61
+        "live_projected": 131.27
       },
       "away": {
         "name": "COYNE",
@@ -72,25 +72,25 @@
         "score": 20.7,
         "projected": 118.52,
         "left": 9,
-        "live_projected": 103.12
+        "live_projected": 102.71
       }
     },
     {
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 39.7,
+        "score": 41.4,
         "projected": 111.4,
         "left": 7,
-        "live_projected": 107.62
+        "live_projected": 109.07
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 41.26,
+        "score": 42.94,
         "projected": 122.19,
         "left": 9,
-        "live_projected": 117.0
+        "live_projected": 118.27
       }
     }
   ],
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "41.26",
+          "value": "42.94",
           "detail": "9 to play"
         }
       ]
@@ -321,6 +321,28 @@
       ]
     },
     {
+      "name": "Cam Ward",
+      "position": "QB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 12.44,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 101
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 24
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Vikings",
       "position": "DEF",
       "team": "Min",
@@ -370,28 +392,6 @@
         {
           "stat": "REC",
           "value": 7
-        }
-      ]
-    },
-    {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 11.76,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 84
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 24
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -641,6 +641,24 @@
       "stats": []
     },
     {
+      "name": "Chris Olave",
+      "position": "WR",
+      "team": "NO",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 6.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 52
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Ja'Marr Chase",
       "position": "WR",
       "team": "Cin",
@@ -810,24 +828,6 @@
       "stats": []
     },
     {
-      "name": "Chris Olave",
-      "position": "WR",
-      "team": "NO",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 5.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 40
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Travis Kelce",
       "position": "TE",
       "team": "KC",
@@ -900,6 +900,28 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 4.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 21
+        },
+        {
+          "stat": "REC YD",
+          "value": 7
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -1006,28 +1028,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 3.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 21
-        },
-        {
-          "stat": "REC YD",
-          "value": 2
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
