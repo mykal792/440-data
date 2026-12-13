@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T23:25:25Z",
+  "updated": "2026-12-13T23:30:31Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 56.18,
         "projected": 110.93,
         "left": 4,
-        "live_projected": 90.05
+        "live_projected": 89.72
       },
       "away": {
         "name": "HAYDEN",
@@ -18,17 +18,17 @@
         "score": 93.7,
         "projected": 130.06,
         "left": 3,
-        "live_projected": 130.41
+        "live_projected": 130.04
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 100.0,
+        "score": 99.0,
         "projected": 99.43,
         "left": 4,
-        "live_projected": 126.69
+        "live_projected": 125.18
       },
       "away": {
         "name": "GREG",
@@ -43,18 +43,18 @@
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 61.1,
+        "score": 62.2,
         "projected": 125.23,
         "left": 6,
-        "live_projected": 117.05
+        "live_projected": 117.41
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 137.94,
+        "score": 138.04,
         "projected": 125.52,
         "left": 2,
-        "live_projected": 147.28
+        "live_projected": 147.02
       }
     },
     {
@@ -64,7 +64,7 @@
         "score": 90.0,
         "projected": 120.32,
         "left": 3,
-        "live_projected": 126.12
+        "live_projected": 125.95
       },
       "away": {
         "name": "COYNE",
@@ -72,7 +72,7 @@
         "score": 89.34,
         "projected": 118.39,
         "left": 3,
-        "live_projected": 103.11
+        "live_projected": 102.19
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 113.36,
         "projected": 111.34,
         "left": 3,
-        "live_projected": 130.21
+        "live_projected": 129.43
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 110.14,
+        "score": 111.04,
         "projected": 123.3,
         "left": 2,
-        "live_projected": 127.66
+        "live_projected": 128.07
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "GRAHAM",
           "face": "graham",
-          "value": "137.94",
+          "value": "138.04",
           "detail": "2 to play"
         },
         {
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "110.14",
+          "value": "111.04",
           "detail": "2 to play"
         }
       ]
@@ -618,15 +618,6 @@
       ]
     },
     {
-      "name": "Matt Gay",
-      "position": "K",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 16.3,
-      "stats": []
-    },
-    {
       "name": "Kyle Monangai",
       "position": "RB",
       "team": "Chi",
@@ -675,6 +666,15 @@
       ]
     },
     {
+      "name": "Matt Gay",
+      "position": "K",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 15.3,
+      "stats": []
+    },
+    {
       "name": "Zach Charbonnet",
       "position": "RB",
       "team": "Sea",
@@ -710,6 +710,28 @@
       "stats": []
     },
     {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 15.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 60
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
@@ -731,28 +753,6 @@
         },
         {
           "stat": "FUM",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 14.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 56
-        },
-        {
-          "stat": "REC",
-          "value": 5
-        },
-        {
-          "stat": "TD",
           "value": 1
         }
       ]
@@ -1024,11 +1024,11 @@
       "team": "LAR",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 11.2,
+      "points": 11.3,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 89
+          "value": 90
         },
         {
           "stat": "REC YD",
@@ -1039,6 +1039,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Seahawks",
+      "position": "DEF",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 11.0,
+      "stats": []
     },
     {
       "name": "Jonah Coleman",
@@ -1061,15 +1070,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Seahawks",
-      "position": "DEF",
-      "team": "Sea",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 10.0,
-      "stats": []
     },
     {
       "name": "Christian McCaffrey",
@@ -1557,11 +1557,11 @@
       "team": "LAR",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 3.1,
+      "points": 3.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 31
+          "value": 32
         }
       ]
     },
