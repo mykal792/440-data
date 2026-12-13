@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T19:40:30Z",
+  "updated": "2026-12-13T19:45:27Z",
   "players": [
     {
       "name": "Chuba Hubbard",
@@ -118,6 +118,28 @@
       ]
     },
     {
+      "name": "Dylan Sampson",
+      "position": "RB",
+      "team": "Cle",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 12.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 35
+        },
+        {
+          "stat": "REC YD",
+          "value": 56
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        }
+      ]
+    },
+    {
       "name": "Vikings",
       "position": "DEF",
       "team": "Min",
@@ -211,28 +233,6 @@
       ]
     },
     {
-      "name": "Dylan Sampson",
-      "position": "RB",
-      "team": "Cle",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 11.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 26
-        },
-        {
-          "stat": "REC YD",
-          "value": 56
-        },
-        {
-          "stat": "REC",
-          "value": 6
-        }
-      ]
-    },
-    {
       "name": "Evan McPherson",
       "position": "K",
       "team": "Cin",
@@ -260,6 +260,24 @@
       "stats": []
     },
     {
+      "name": "Shedeur Sanders",
+      "position": "QB",
+      "team": "Cle",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 9.58,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 182
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 23
+        }
+      ]
+    },
+    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
@@ -282,24 +300,6 @@
         {
           "stat": "FUM",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Shedeur Sanders",
-      "position": "QB",
-      "team": "Cle",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 9.38,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 182
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 21
         }
       ]
     },
@@ -336,11 +336,11 @@
       "team": "KC",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 7.9,
+      "points": 8.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 48
+          "value": 49
         },
         {
           "stat": "REC YD",
@@ -360,6 +360,24 @@
       "manager_display": "GRAHAM",
       "points": 7.8,
       "stats": []
+    },
+    {
+      "name": "Travis Kelce",
+      "position": "TE",
+      "team": "KC",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 7.6,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 56
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
     },
     {
       "name": "T.J. Hockenson",
@@ -405,6 +423,28 @@
       "manager_display": "SCOTTY",
       "points": 7.0,
       "stats": []
+    },
+    {
+      "name": "Bucky Irving",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 6.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 37
+        },
+        {
+          "stat": "REC YD",
+          "value": 10
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
     },
     {
       "name": "Will Reichard",
@@ -510,28 +550,6 @@
       "stats": []
     },
     {
-      "name": "Bucky Irving",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 5.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 31
-        },
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
       "name": "Tetairoa McMillan",
       "position": "WR",
       "team": "Car",
@@ -619,24 +637,6 @@
       "manager_display": "HAYDEN",
       "points": 5.0,
       "stats": []
-    },
-    {
-      "name": "Travis Kelce",
-      "position": "TE",
-      "team": "KC",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 4.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 34
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
     },
     {
       "name": "Rome Odunze",
@@ -910,25 +910,16 @@
       ]
     },
     {
-      "name": "Chase McLaughlin",
-      "position": "K",
-      "team": "TB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 2.0,
-      "stats": []
-    },
-    {
       "name": "Patrick Mahomes",
       "position": "QB",
       "team": "KC",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 1.2,
+      "points": 2.08,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 60
+          "value": 82
         },
         {
           "stat": "RUSH YD",
@@ -939,6 +930,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Chase McLaughlin",
+      "position": "K",
+      "team": "TB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 2.0,
+      "stats": []
     },
     {
       "name": "Sam LaPorta",
