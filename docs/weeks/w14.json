@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T22:45:24Z",
+  "updated": "2026-12-13T22:50:32Z",
   "matchups": [
     {
       "home": {
@@ -10,25 +10,25 @@
         "score": 52.08,
         "projected": 110.93,
         "left": 4,
-        "live_projected": 89.55
+        "live_projected": 89.44
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 89.8,
+        "score": 93.7,
         "projected": 130.06,
         "left": 3,
-        "live_projected": 129.52
+        "live_projected": 132.75
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 90.2,
+        "score": 93.6,
         "projected": 99.43,
         "left": 4,
-        "live_projected": 121.04
+        "live_projected": 123.51
       },
       "away": {
         "name": "GREG",
@@ -46,7 +46,7 @@
         "score": 48.7,
         "projected": 125.23,
         "left": 6,
-        "live_projected": 112.57
+        "live_projected": 112.25
       },
       "away": {
         "name": "GRAHAM",
@@ -64,25 +64,25 @@
         "score": 90.0,
         "projected": 120.32,
         "left": 3,
-        "live_projected": 127.64
+        "live_projected": 127.51
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 83.94,
+        "score": 86.54,
         "projected": 118.39,
         "left": 3,
-        "live_projected": 106.75
+        "live_projected": 108.35
       }
     },
     {
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 98.16,
+        "score": 101.96,
         "projected": 111.34,
         "left": 3,
-        "live_projected": 122.05
+        "live_projected": 125.25
       },
       "away": {
         "name": "ANTHONY",
@@ -90,7 +90,7 @@
         "score": 105.54,
         "projected": 123.3,
         "left": 2,
-        "live_projected": 127.08
+        "live_projected": 126.18
       }
     }
   ],
@@ -162,24 +162,24 @@
         },
         {
           "rank": 6,
+          "manager": "HAYDEN",
+          "face": "hayden",
+          "value": "7.00",
+          "detail": "Brock Bowers"
+        },
+        {
+          "rank": 7,
           "manager": "ANTHONY",
           "face": "anthony",
           "value": "4.90",
           "detail": "Tyler Warren"
         },
         {
-          "rank": 7,
+          "rank": 8,
           "manager": "COYNE",
           "face": "coyne",
           "value": "4.30",
           "detail": "Sam LaPorta"
-        },
-        {
-          "rank": 8,
-          "manager": "HAYDEN",
-          "face": "hayden",
-          "value": "3.10",
-          "detail": "Brock Bowers"
         },
         {
           "rank": 9,
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "98.16",
+          "value": "101.96",
           "detail": "3 to play"
         }
       ]
@@ -966,6 +966,15 @@
       ]
     },
     {
+      "name": "Matt Gay",
+      "position": "K",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 10.9,
+      "stats": []
+    },
+    {
       "name": "Blake Corum",
       "position": "RB",
       "team": "LAR",
@@ -1037,6 +1046,32 @@
         {
           "stat": "TD",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 9.3,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 5
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 51
+        },
+        {
+          "stat": "REC YD",
+          "value": 25
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -1183,39 +1218,22 @@
       ]
     },
     {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 7.6,
+      "name": "Malik Nabers",
+      "position": "WR",
+      "team": "NYG",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 7.4,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 5
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 54
-        },
-        {
           "stat": "REC YD",
-          "value": 10
+          "value": 49
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 5
         }
       ]
-    },
-    {
-      "name": "Matt Gay",
-      "position": "K",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 7.5,
-      "stats": []
     },
     {
       "name": "T.J. Hockenson",
@@ -1272,6 +1290,24 @@
         {
           "stat": "REC",
           "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Brock Bowers",
+      "position": "TE",
+      "team": "LV",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 7.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 55
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -1483,42 +1519,6 @@
       "manager_display": "COYNE",
       "points": 4.0,
       "stats": []
-    },
-    {
-      "name": "Malik Nabers",
-      "position": "WR",
-      "team": "NYG",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 3.6,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 16
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Brock Bowers",
-      "position": "TE",
-      "team": "LV",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 3.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 21
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
     },
     {
       "name": "Kyren Williams",
