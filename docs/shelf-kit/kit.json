@@ -1,0 +1,651 @@
+{
+ "case": {
+  "back": {
+   "file": "case/back.svg",
+   "x": 48.22,
+   "y": 108.54,
+   "w": 767.18,
+   "h": 929.49
+  },
+  "front": {
+   "file": "case/front.svg",
+   "x": 253.76,
+   "y": 157.67,
+   "w": 356.48,
+   "h": 830.4
+  },
+  "box": [
+   48.22,
+   108.54,
+   815.4,
+   1038.03
+  ],
+  "inside": {
+   "x0": 285.7,
+   "x1": 577.6,
+   "top": 218.2,
+   "bottom": 922.1
+  },
+  "lightIds": {
+   "glow": [
+    "m",
+    "s"
+   ],
+   "strip": [
+    "n",
+    "t"
+   ]
+  },
+  "fixed": {
+   "shadow": {
+    "file": "shelves/crown-shadow.svg",
+    "x": 281.31,
+    "y": 223.41,
+    "w": 301.37,
+    "h": 115.04
+   },
+   "lightOn": {
+    "file": "shelves/crown-light-on.svg",
+    "x": 261.06,
+    "y": 201.39,
+    "w": 341.88,
+    "h": 214.92
+   },
+   "lightOff": {
+    "file": "shelves/crown-light-off.svg",
+    "x": 307.16,
+    "y": 223.71,
+    "w": 249.68,
+    "h": 11.0
+   }
+  }
+ },
+ "shelves": {
+  "full": {
+   "name": "Long shelf",
+   "top": 591.06,
+   "bottom": 602.69,
+   "x0": 275.12,
+   "x1": 588.88,
+   "shelf": {
+    "file": "shelves/full.svg",
+    "x": 272.62,
+    "y": 588.56,
+    "w": 318.76,
+    "h": 16.63
+   },
+   "shadow": {
+    "file": "shelves/full-shadow.svg",
+    "x": 281.31,
+    "y": 598.59,
+    "w": 301.37,
+    "h": 115.04
+   },
+   "lightOn": {
+    "file": "shelves/full-light-on.svg",
+    "x": 261.06,
+    "y": 580.02,
+    "w": 341.88,
+    "h": 214.91
+   },
+   "lightOff": {
+    "file": "shelves/full-light-off.svg",
+    "x": 307.16,
+    "y": 602.34,
+    "w": 249.68,
+    "h": 11.0
+   }
+  },
+  "short": {
+   "name": "Short shelf",
+   "top": 374.92,
+   "bottom": 386.54,
+   "x0": 438.16,
+   "x1": 591.9,
+   "side": "right",
+   "shelf": {
+    "file": "shelves/short.svg",
+    "x": 435.66,
+    "y": 372.42,
+    "w": 158.74,
+    "h": 16.62
+   },
+   "shadow": {
+    "file": "shelves/short-shadow.svg",
+    "x": 442.63,
+    "y": 381.88,
+    "w": 139.13,
+    "h": 105.42
+   },
+   "lightOn": {
+    "file": "shelves/short-light-on.svg",
+    "x": 408.42,
+    "y": 359.76,
+    "w": 211.08,
+    "h": 191.88
+   },
+   "lightOff": {
+    "file": "shelves/short-light-off.svg",
+    "x": 456.28,
+    "y": 384.58,
+    "w": 115.37,
+    "h": 11.0
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "champ-trophy-2024",
+   "file": "items/champ-trophy-2024.svg",
+   "x": 1306.59,
+   "y": 109.35,
+   "w": 100.79,
+   "h": 170.9,
+   "name": "2024 Champion trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.4,
+   "foot": [
+    0.5,
+    93.17
+   ]
+  },
+  {
+   "id": "pennant-7-time",
+   "file": "items/pennant-7-time.svg",
+   "x": 1061.55,
+   "y": 188.99,
+   "w": 129.62,
+   "h": 209.56,
+   "name": "7-Time Champion pennant",
+   "kind": "wall",
+   "cat": "wall"
+  },
+  {
+   "id": "trophy-gold-2014",
+   "file": "items/trophy-gold-2014.svg",
+   "x": 1313.72,
+   "y": 311.02,
+   "w": 72.82,
+   "h": 97.21,
+   "name": "2014 Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.21,
+   "foot": [
+    5.67,
+    58.17
+   ]
+  },
+  {
+   "id": "trophy-silver-2017",
+   "file": "items/trophy-silver-2017.svg",
+   "x": 1392,
+   "y": 324.42,
+   "w": 66.86,
+   "h": 83.03,
+   "name": "2017 Silver trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.03,
+   "foot": [
+    8.17,
+    52.5
+   ]
+  },
+  {
+   "id": "trophy-gold-2013",
+   "file": "items/trophy-gold-2013.svg",
+   "x": 1472.43,
+   "y": 321.08,
+   "w": 72.82,
+   "h": 97.21,
+   "name": "2013 Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.21,
+   "foot": [
+    5.67,
+    58.17
+   ]
+  },
+  {
+   "id": "trophy-gold-2014b",
+   "file": "items/trophy-gold-2014b.svg",
+   "x": 1543.25,
+   "y": 320.84,
+   "w": 72.81,
+   "h": 97.21,
+   "name": "2014 Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.21,
+   "foot": [
+    5.67,
+    58.17
+   ]
+  },
+  {
+   "id": "dk-trophy-2022",
+   "file": "items/dk-trophy-2022.svg",
+   "x": 1183.72,
+   "y": 445.61,
+   "w": 44.57,
+   "h": 56.03,
+   "name": "DraftKings trophy 2022",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 0.53,
+   "foot": [
+    0.5,
+    36.5
+   ]
+  },
+  {
+   "id": "dk-trophy-2024",
+   "file": "items/dk-trophy-2024.svg",
+   "x": 1244.25,
+   "y": 449.34,
+   "w": 44.58,
+   "h": 56.03,
+   "name": "DraftKings trophy 2024",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 0.53,
+   "foot": [
+    0.5,
+    36.5
+   ]
+  },
+  {
+   "id": "jersey-polamalu",
+   "file": "items/jersey-polamalu.svg",
+   "x": 1312.35,
+   "y": 482.34,
+   "w": 145.3,
+   "h": 181.69,
+   "name": "Polamalu jersey",
+   "kind": "wall",
+   "cat": "wall"
+  },
+  {
+   "id": "cans",
+   "file": "items/cans.svg",
+   "x": 1224.91,
+   "y": 558.16,
+   "w": 48.77,
+   "h": 87.45,
+   "name": "Beer cans",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 0.95,
+   "foot": [
+    1.17,
+    37.83
+   ]
+  },
+  {
+   "id": "medal-wr-1",
+   "file": "items/medal-wr-1.svg",
+   "x": 1476.92,
+   "y": 572.45,
+   "w": 34.64,
+   "h": 54.67,
+   "name": "WR medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "medal-wr-2",
+   "file": "items/medal-wr-2.svg",
+   "x": 1509.5,
+   "y": 572.45,
+   "w": 34.64,
+   "h": 54.67,
+   "name": "WR medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "medal-rb-1",
+   "file": "items/medal-rb-1.svg",
+   "x": 1542.3,
+   "y": 572.45,
+   "w": 34.64,
+   "h": 54.67,
+   "name": "RB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "medal-rb-2",
+   "file": "items/medal-rb-2.svg",
+   "x": 1576.94,
+   "y": 572.45,
+   "w": 34.65,
+   "h": 54.67,
+   "name": "RB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "books",
+   "file": "items/books.svg",
+   "x": 1135.85,
+   "y": 655.76,
+   "w": 80.0,
+   "h": 65.04,
+   "name": "Books",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 1.87,
+   "foot": [
+    0.17,
+    71.5
+   ]
+  },
+  {
+   "id": "medal-qb-1",
+   "file": "items/medal-qb-1.svg",
+   "x": 1542.58,
+   "y": 644.29,
+   "w": 34.64,
+   "h": 54.68,
+   "name": "QB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "rubiks-cube",
+   "file": "items/rubiks-cube.svg",
+   "x": 1249.27,
+   "y": 715.77,
+   "w": 27.18,
+   "h": 19.94,
+   "name": "Rubik's Cube",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 0.94,
+   "foot": [
+    0.33,
+    19.17
+   ]
+  },
+  {
+   "id": "book-stack",
+   "file": "items/book-stack.svg",
+   "x": 1347.36,
+   "y": 709.18,
+   "w": 153.8,
+   "h": 42.89,
+   "name": "Book stack",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 1.06,
+   "foot": [
+    7.5,
+    145.67
+   ]
+  },
+  {
+   "id": "tv",
+   "file": "items/tv.svg",
+   "x": 1089.81,
+   "y": 748.24,
+   "w": 107.5,
+   "h": 110.54,
+   "name": "TV",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 1.04,
+   "foot": [
+    1.17,
+    102
+   ]
+  },
+  {
+   "id": "medal-qb-2",
+   "file": "items/medal-qb-2.svg",
+   "x": 1517.51,
+   "y": 741.16,
+   "w": 34.64,
+   "h": 54.66,
+   "name": "QB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "medal-te-1",
+   "file": "items/medal-te-1.svg",
+   "x": 1552.93,
+   "y": 741.16,
+   "w": 34.64,
+   "h": 54.66,
+   "name": "TE medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "tape-rack",
+   "file": "items/tape-rack.svg",
+   "x": 1240.24,
+   "y": 780.01,
+   "w": 54.44,
+   "h": 79.25,
+   "name": "Tape rack",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 0.92,
+   "foot": [
+    1.17,
+    48.33
+   ]
+  },
+  {
+   "id": "solo-cup",
+   "file": "items/solo-cup.svg",
+   "x": 1371.68,
+   "y": 816.67,
+   "w": 39.4,
+   "h": 54.17,
+   "name": "Solo cup",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 0.84,
+   "foot": [
+    4.33,
+    30.67
+   ]
+  },
+  {
+   "id": "medal-qb-3",
+   "file": "items/medal-qb-3.svg",
+   "x": 1470.04,
+   "y": 815.37,
+   "w": 34.64,
+   "h": 54.68,
+   "name": "QB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "medal-qb-4",
+   "file": "items/medal-qb-4.svg",
+   "x": 1502.57,
+   "y": 815.37,
+   "w": 34.64,
+   "h": 54.68,
+   "name": "QB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "medal-qb-5",
+   "file": "items/medal-qb-5.svg",
+   "x": 1535.09,
+   "y": 815.37,
+   "w": 34.64,
+   "h": 54.68,
+   "name": "QB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "tuck": 3,
+   "foot": [
+    2.67,
+    24.5
+   ]
+  },
+  {
+   "id": "nes",
+   "file": "items/nes.svg",
+   "x": 1057.95,
+   "y": 921.17,
+   "w": 98.7,
+   "h": 68.7,
+   "name": "NES",
+   "kind": "shelf",
+   "cat": "stuff",
+   "base": 20.87,
+   "foot": [
+    6,
+    91.17
+   ]
+  },
+  {
+   "id": "trophy-gold-2021",
+   "file": "items/trophy-gold-2021.svg",
+   "x": 1348.75,
+   "y": 901.53,
+   "w": 72.81,
+   "h": 97.2,
+   "name": "2021 Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.2,
+   "foot": [
+    5.67,
+    58.17
+   ]
+  },
+  {
+   "id": "trophy-gold-2020",
+   "file": "items/trophy-gold-2020.svg",
+   "x": 1419.21,
+   "y": 902.18,
+   "w": 72.82,
+   "h": 97.2,
+   "name": "2020 Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.2,
+   "foot": [
+    5.67,
+    58.17
+   ]
+  },
+  {
+   "id": "trophy-gold-2019",
+   "file": "items/trophy-gold-2019.svg",
+   "x": 1489.67,
+   "y": 901.88,
+   "w": 72.82,
+   "h": 97.21,
+   "name": "2019 Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.21,
+   "foot": [
+    5.67,
+    58.17
+   ]
+  },
+  {
+   "id": "trophy-gold-2016",
+   "file": "items/trophy-gold-2016.svg",
+   "x": 1560.13,
+   "y": 901.93,
+   "w": 72.82,
+   "h": 97.2,
+   "name": "2016 Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "base": 1.2,
+   "foot": [
+    5.67,
+    58.17
+   ]
+  }
+ ],
+ "version": 1,
+ "note": "Trophy shelf kit. Coordinates are in the case artboard (case.box). See README.md.",
+ "layout": {
+  "shelves": [
+   {
+    "type": "short",
+    "top": 374.92,
+    "x": 438.16
+   },
+   {
+    "type": "full",
+    "top": 591.06
+   },
+   {
+    "type": "full",
+    "top": 751.67
+   }
+  ],
+  "items": [],
+  "lights": true
+ },
+ "rules": {
+  "step": 2,
+  "minGap": 36,
+  "overlap": 0.05,
+  "wallStep": 1
+ }
+}
