@@ -69,6 +69,7 @@ pieces, every item with kind shelf/wall/hang, base, foot, tuck; the starting lay
 cut from the owner's master Illustrator file. The site's /shelf-lab/ reads it. New item = its SVG in items/ + a line in kit.json.
 Blank trophies/medals carry `label` (where the typed year goes) + `many`; the side lights are `case.lightIds.on`.
 `rules.seat` = how high things stand on a shelf; Stuff items have `sub` (categories in `subs`, missing = random).
+Items with `screen` (the TVs; frames to come) take a member's photo / GIF behind the glass (path `d` or box in the file's units).
 
 ## Super Dots / Big Dots
 `animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
