@@ -1,16 +1,16 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T22:35:25Z",
+  "updated": "2026-12-13T22:40:26Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 51.48,
+        "score": 52.08,
         "projected": 110.93,
         "left": 4,
-        "live_projected": 89.39
+        "live_projected": 89.64
       },
       "away": {
         "name": "HAYDEN",
@@ -46,7 +46,7 @@
         "score": 48.7,
         "projected": 125.23,
         "left": 6,
-        "live_projected": 113.51
+        "live_projected": 112.74
       },
       "away": {
         "name": "GRAHAM",
@@ -54,7 +54,7 @@
         "score": 136.14,
         "projected": 125.52,
         "left": 2,
-        "live_projected": 150.75
+        "live_projected": 150.28
       }
     },
     {
@@ -64,25 +64,25 @@
         "score": 90.0,
         "projected": 120.32,
         "left": 3,
-        "live_projected": 127.81
+        "live_projected": 127.67
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 82.9,
+        "score": 82.94,
         "projected": 118.39,
         "left": 3,
-        "live_projected": 106.34
+        "live_projected": 105.87
       }
     },
     {
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 91.02,
+        "score": 92.06,
         "projected": 111.34,
         "left": 3,
-        "live_projected": 115.7
+        "live_projected": 116.09
       },
       "away": {
         "name": "ANTHONY",
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "91.02",
+          "value": "92.06",
           "detail": "3 to play"
         }
       ]
@@ -470,11 +470,11 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 20.3,
+      "points": 20.34,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 155
+          "value": 156
         },
         {
           "stat": "RUSH YD",
@@ -904,6 +904,32 @@
       ]
     },
     {
+      "name": "Zach Charbonnet",
+      "position": "RB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 11.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 44
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Ja'Marr Chase",
       "position": "WR",
       "team": "Cin",
@@ -918,32 +944,6 @@
         {
           "stat": "REC",
           "value": 7
-        }
-      ]
-    },
-    {
-      "name": "Zach Charbonnet",
-      "position": "RB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 10.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 38
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -1121,6 +1121,24 @@
       ]
     },
     {
+      "name": "Sam Darnold",
+      "position": "QB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 8.16,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 54
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Bucky Irving",
       "position": "RB",
       "team": "TB",
@@ -1157,24 +1175,6 @@
         {
           "stat": "REC",
           "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Sam Darnold",
-      "position": "QB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 7.72,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 43
         },
         {
           "stat": "TD",
@@ -1334,6 +1334,28 @@
       "stats": []
     },
     {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 5.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 41
+        },
+        {
+          "stat": "REC YD",
+          "value": 7
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "Phi",
@@ -1396,28 +1418,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Christian McCaffrey",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 5.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 41
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
