@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T19:35:27Z",
+  "updated": "2026-12-13T19:40:30Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 28.78,
         "projected": 110.75,
         "left": 8,
-        "live_projected": 104.12
+        "live_projected": 104.08
       },
       "away": {
         "name": "HAYDEN",
@@ -25,10 +25,10 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 40.16,
+        "score": 43.18,
         "projected": 99.45,
         "left": 9,
-        "live_projected": 109.02
+        "live_projected": 111.1
       },
       "away": {
         "name": "GREG",
@@ -36,7 +36,7 @@
         "score": 40.0,
         "projected": 114.24,
         "left": 9,
-        "live_projected": 111.96
+        "live_projected": 110.08
       }
     },
     {
@@ -54,7 +54,7 @@
         "score": 70.0,
         "projected": 125.58,
         "left": 8,
-        "live_projected": 139.57
+        "live_projected": 139.51
       }
     },
     {
@@ -64,7 +64,7 @@
         "score": 50.3,
         "projected": 119.99,
         "left": 9,
-        "live_projected": 131.27
+        "live_projected": 130.34
       },
       "away": {
         "name": "COYNE",
@@ -72,7 +72,7 @@
         "score": 20.7,
         "projected": 118.52,
         "left": 9,
-        "live_projected": 102.71
+        "live_projected": 102.44
       }
     },
     {
@@ -82,7 +82,7 @@
         "score": 41.4,
         "projected": 111.4,
         "left": 7,
-        "live_projected": 109.07
+        "live_projected": 109.02
       },
       "away": {
         "name": "ANTHONY",
@@ -90,7 +90,7 @@
         "score": 42.94,
         "projected": 122.19,
         "left": 9,
-        "live_projected": 118.27
+        "live_projected": 117.92
       }
     }
   ],
@@ -111,17 +111,17 @@
         },
         {
           "rank": 2,
+          "manager": "GARRETT",
+          "face": "garrett",
+          "value": "5.00",
+          "detail": "Harold Fannin Jr."
+        },
+        {
+          "rank": 3,
           "manager": "GRAHAM",
           "face": "graham",
           "value": "4.90",
           "detail": "Travis Kelce"
-        },
-        {
-          "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "3.20",
-          "detail": "Tyler Warren"
         }
       ],
       "all": [
@@ -134,24 +134,24 @@
         },
         {
           "rank": 2,
+          "manager": "GARRETT",
+          "face": "garrett",
+          "value": "5.00",
+          "detail": "Harold Fannin Jr."
+        },
+        {
+          "rank": 3,
           "manager": "GRAHAM",
           "face": "graham",
           "value": "4.90",
           "detail": "Travis Kelce"
         },
         {
-          "rank": 3,
+          "rank": 4,
           "manager": "ANTHONY",
           "face": "anthony",
           "value": "3.20",
           "detail": "Tyler Warren"
-        },
-        {
-          "rank": 4,
-          "manager": "GARRETT",
-          "face": "garrett",
-          "value": "2.70",
-          "detail": "Harold Fannin Jr."
         },
         {
           "rank": 5,
@@ -219,9 +219,9 @@
         },
         {
           "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "42.94",
+          "manager": "GARRETT",
+          "face": "garrett",
+          "value": "43.18",
           "detail": "9 to play"
         }
       ]
@@ -516,11 +516,11 @@
       "team": "Cle",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 8.66,
+      "points": 9.38,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 164
+          "value": 182
         },
         {
           "stat": "RUSH YD",
@@ -819,6 +819,24 @@
       ]
     },
     {
+      "name": "Harold Fannin Jr.",
+      "position": "TE",
+      "team": "Cle",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 5.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -1095,24 +1113,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Harold Fannin Jr.",
-      "position": "TE",
-      "team": "Cle",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 2.7,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 12
-        },
-        {
-          "stat": "REC",
-          "value": 3
         }
       ]
     },
