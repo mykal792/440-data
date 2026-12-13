@@ -1,60 +1,60 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-13T19:15:27Z",
+  "updated": "2026-12-13T19:20:32Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 25.6,
+        "score": 25.88,
         "projected": 110.75,
         "left": 8,
-        "live_projected": 104.27
+        "live_projected": 103.36
       },
       "away": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 28.8,
+        "score": 34.9,
         "projected": 130.04,
         "left": 9,
-        "live_projected": 120.38
+        "live_projected": 124.25
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 36.46,
+        "score": 38.46,
         "projected": 99.45,
         "left": 9,
-        "live_projected": 107.1
+        "live_projected": 108.31
       },
       "away": {
         "name": "GREG",
         "face": "greg",
-        "score": 33.58,
+        "score": 35.58,
         "projected": 114.24,
         "left": 9,
-        "live_projected": 109.22
+        "live_projected": 109.93
       }
     },
     {
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 12.1,
+        "score": 13.1,
         "projected": 125.25,
         "left": 8,
-        "live_projected": 116.59
+        "live_projected": 116.52
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 60.88,
+        "score": 61.36,
         "projected": 125.58,
         "left": 8,
-        "live_projected": 137.2
+        "live_projected": 134.6
       }
     },
     {
@@ -64,7 +64,7 @@
         "score": 47.9,
         "projected": 119.99,
         "left": 9,
-        "live_projected": 133.17
+        "live_projected": 131.43
       },
       "away": {
         "name": "COYNE",
@@ -72,25 +72,25 @@
         "score": 14.9,
         "projected": 118.52,
         "left": 9,
-        "live_projected": 101.08
+        "live_projected": 99.32
       }
     },
     {
       "home": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 37.4,
+        "score": 35.4,
         "projected": 111.4,
         "left": 7,
-        "live_projected": 107.92
+        "live_projected": 104.94
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 34.4,
+        "score": 39.0,
         "projected": 122.19,
         "left": 9,
-        "live_projected": 115.54
+        "live_projected": 117.23
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "GRAHAM",
           "face": "graham",
-          "value": "60.88",
+          "value": "61.36",
           "detail": "8 to play"
         },
         {
@@ -219,10 +219,10 @@
         },
         {
           "rank": 3,
-          "manager": "SCOTTY",
-          "face": "scotty",
-          "value": "37.40",
-          "detail": "7 to play"
+          "manager": "ANTHONY",
+          "face": "anthony",
+          "value": "39.00",
+          "detail": "9 to play"
         }
       ]
     }
@@ -260,11 +260,11 @@
       "team": "Det",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 16.78,
+      "points": 17.26,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 117
+          "value": 129
         },
         {
           "stat": "RUSH YD",
@@ -348,6 +348,32 @@
       ]
     },
     {
+      "name": "Kyle Monangai",
+      "position": "RB",
+      "team": "Chi",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 11.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 42
+        },
+        {
+          "stat": "REC YD",
+          "value": 10
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Nico Collins",
       "position": "WR",
       "team": "Hou",
@@ -388,6 +414,15 @@
       ]
     },
     {
+      "name": "Evan McPherson",
+      "position": "K",
+      "team": "Cin",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 11.2,
+      "stats": []
+    },
+    {
       "name": "Ka'imi Fairbairn",
       "position": "K",
       "team": "Hou",
@@ -397,30 +432,13 @@
       "stats": []
     },
     {
-      "name": "Kyle Monangai",
-      "position": "RB",
-      "team": "Chi",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 9.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 22
-        },
-        {
-          "stat": "REC YD",
-          "value": 10
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 10.0,
+      "stats": []
     },
     {
       "name": "Cam Ward",
@@ -450,11 +468,11 @@
       "team": "Cin",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 9.2,
+      "points": 9.48,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 115
+          "value": 122
         },
         {
           "stat": "RUSH YD",
@@ -493,22 +511,22 @@
       ]
     },
     {
-      "name": "Eagles",
-      "position": "DEF",
-      "team": "Phi",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 9.0,
-      "stats": []
-    },
-    {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 8.0,
-      "stats": []
+      "name": "Derrick Henry",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 22
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "T.J. Hockenson",
@@ -529,11 +547,29 @@
       ]
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
+      "name": "Jameson Williams",
+      "position": "WR",
+      "team": "Det",
       "manager": "hayden",
       "manager_display": "HAYDEN",
+      "points": 7.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 62
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Eagles",
+      "position": "DEF",
+      "team": "Phi",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
       "points": 7.0,
       "stats": []
     },
@@ -562,15 +598,6 @@
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
       "points": 6.7,
-      "stats": []
-    },
-    {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 6.6,
       "stats": []
     },
     {
@@ -632,24 +659,6 @@
       ]
     },
     {
-      "name": "Jameson Williams",
-      "position": "WR",
-      "team": "Det",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 5.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 50
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Rhamondre Stevenson",
       "position": "RB",
       "team": "NE",
@@ -692,6 +701,15 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 5.0,
+      "stats": []
     },
     {
       "name": "Chris Olave",
@@ -819,6 +837,28 @@
       "stats": []
     },
     {
+      "name": "Sione Vaki",
+      "position": "RB",
+      "team": "Det",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 3.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 34
+        },
+        {
+          "stat": "REC YD",
+          "value": -1
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Isiah Pacheco",
       "position": "RB",
       "team": "Det",
@@ -939,28 +979,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Sione Vaki",
-      "position": "RB",
-      "team": "Det",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 3.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 26
-        },
-        {
-          "stat": "REC YD",
-          "value": -1
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -1107,20 +1125,6 @@
       "manager_display": "GRAHAM",
       "points": 2.0,
       "stats": []
-    },
-    {
-      "name": "Derrick Henry",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 1.8,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 18
-        }
-      ]
     },
     {
       "name": "Chase McLaughlin",
