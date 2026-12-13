@@ -14,7 +14,8 @@ Every piece is its own SVG, cut from the owner's master file at the same coordin
 - `items/<id>.svg` - one item each. `kind`: `shelf` (sits on a shelf: its bottom minus `base` lands on
   the shelf top; `foot` = the solid part left..right, so trophy shadows may overlap a neighbour),
   `wall` (hangs on the wood back, behind shelf shadows and lights), `hang` (medals: drape over a
-  shelf's front, in front of it and the shelf items; the ribbon starts `tuck` units above the shelf top, under its top stroke). `cat` = the tray tab.
+  shelf's front, in front of it and the shelf items; the ribbon starts `tuck` units above the shelf top, under its top stroke). `top` = [x0, x1, y] in the item's own box: a flat top other items can stand on (board games, TV, tape
+  rack); they ride along with it. `cat` = the tray tab.
 
 Draw order, back to front: back, wall items, shelf shadows, shelf lights, hanging medals, shelves,
 shelf items, front.
