@@ -38,7 +38,10 @@ the tower, the tower's wood back; drawn over background pieces, in the file's ow
 `subs` = the Stuff tab's small categories ([key, name], in order); each Stuff item has `sub` (missing = random).
 `screen` (TVs, frames) = the see-through glass a member's photo / GIF shows behind, in the item file's own units: a path `d`
 (retro TV) or a box `x`/`y`/`w`/`h` (widescreen TV). A new frame = its SVG with the glass left see-through + a `screen` line.
-Blank trophies / medals (`label`) are templates: the site prints the year of what that member won; nobody types one.
+Blank trophies / medals (`label`) are templates (trophies: `box` = the black plate the year is centered on): the site prints the year of what that member won; nobody types one.
+
+`mouth` [x0, x1, y] on a cup = where a piece with `dip` (the flag) goes in, `dip` units below the rim, drawn behind the cup.
+`drape` on a hang piece (Terrible Towel) = it may run down over the shelf and pieces below.
 
 ## Built shelves (built/<key>.json)
 Each member's shelf opens the way the owner drew it. One file per member: `shelves` ({type, top, x, noLight?, dark?}) and
