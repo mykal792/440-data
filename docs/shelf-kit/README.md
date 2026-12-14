@@ -30,8 +30,8 @@ An item with `label` gets the year the member types: `{x, y, size, fill, max, it
 (x = centre, y = baseline, max = widest the text may run before it is squeezed). `many: true` = can be placed more than once.
 Current kit (v5, Dec 2026): Shelf items.svg + Wall Items.svg + Schilling Shelf.svg, each piece once (73 items). Trophies and
 medals are blanks only (gold / silver / bronze / DK / big Champion trophy, QB / RB / WR / TE medals): the site prints the year.
-The back (room + light switch, `case.switch`) and the cabinet fronts (`case/glass.svg`, drawn over background pieces) come from
-Schilling Shelf.svg. Shelf types: full, short, mid (medium), small (its lights are the short shelf's, squeezed).
+The back (room, side shelves, cabinets, light switch `case.switch`) and `case/glass.svg` (cabinet glass + doors, the shading beside
+the tower, the tower's wood back; drawn over background pieces, in the file's own order) come from Schilling Shelf.svg. Shelf types: full, short, mid (medium), small (its lights are the short shelf's, squeezed).
 
 ## Seat + Stuff categories
 `rules.seat` = where things stand on a shelf, in units from the shelf's `top` (-1.5 = on the dark top edge, a hair of overlap).
@@ -47,5 +47,6 @@ Each member's shelf opens the way the owner drew it. One file per member: `shelv
 piece each one stands on. "Back to the original" on the site goes back to this file. No file = an empty case.
 
 ## Background spots (case.bg)
-The side shelves and the upper cabinets (behind the glass): {id, y, x0, x1, ceil, clip?}. Shown on iPad/desktop only (the
-room view); pieces there are drawn darker so they sit in the room's shadow.
+The side shelves, the upper cabinets (behind the glass) and the lower cabinet tops: {id, y, x0, x1, ceil, clip?, shade?}. Shown on
+iPad/desktop only (the room view); pieces there are drawn darker, and `shade` = [dark x, light x, dark alpha, light alpha] lays a
+shadow over the pieces only, darkest by the tower, so they sit back in the room.
