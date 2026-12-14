@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-14T02:40:32Z",
+  "updated": "2026-12-14T02:45:28Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 71.48,
         "projected": 110.94,
         "left": 2,
-        "live_projected": 86.51
+        "live_projected": 85.83
       },
       "away": {
         "name": "HAYDEN",
@@ -28,7 +28,7 @@
         "score": 98.6,
         "projected": 99.45,
         "left": 2,
-        "live_projected": 117.1
+        "live_projected": 116.8
       },
       "away": {
         "name": "GREG",
@@ -36,7 +36,7 @@
         "score": 92.72,
         "projected": 114.31,
         "left": 3,
-        "live_projected": 110.7
+        "live_projected": 109.88
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 105.22,
         "projected": 125.27,
         "left": 2,
-        "live_projected": 127.47
+        "live_projected": 126.46
       },
       "away": {
         "name": "GRAHAM",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 104.12,
+        "score": 112.12,
         "projected": 120.28,
         "left": 2,
-        "live_projected": 126.77
+        "live_projected": 134.17
       },
       "away": {
         "name": "COYNE",
@@ -87,10 +87,10 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 113.54,
+        "score": 123.84,
         "projected": 123.14,
         "left": 1,
-        "live_projected": 121.79
+        "live_projected": 131.71
       }
     }
   ],
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "113.54",
+          "value": "123.84",
           "detail": "1 to play"
         }
       ]
@@ -575,6 +575,28 @@
         {
           "stat": "FUM",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 18.22,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 153
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 2
         }
       ]
     },
@@ -956,6 +978,28 @@
       ]
     },
     {
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 12.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 58
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
@@ -1163,28 +1207,6 @@
         },
         {
           "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 10.22,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 103
-        },
-        {
-          "stat": "RUSH YD",
           "value": 1
         },
         {
@@ -1689,24 +1711,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 20
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
