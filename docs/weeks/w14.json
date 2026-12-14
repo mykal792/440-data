@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-14T02:10:26Z",
+  "updated": "2026-12-14T02:15:28Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 70.58,
         "projected": 110.94,
         "left": 2,
-        "live_projected": 90.15
+        "live_projected": 89.39
       },
       "away": {
         "name": "HAYDEN",
@@ -25,28 +25,28 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 97.6,
+        "score": 98.6,
         "projected": 99.45,
         "left": 2,
-        "live_projected": 118.12
+        "live_projected": 118.78
       },
       "away": {
         "name": "GREG",
         "face": "greg",
-        "score": 91.02,
+        "score": 92.52,
         "projected": 114.31,
         "left": 3,
-        "live_projected": 114.44
+        "live_projected": 115.03
       }
     },
     {
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 106.08,
+        "score": 106.52,
         "projected": 125.27,
         "left": 2,
-        "live_projected": 135.06
+        "live_projected": 134.38
       },
       "away": {
         "name": "GRAHAM",
@@ -64,7 +64,7 @@
         "score": 96.22,
         "projected": 120.28,
         "left": 2,
-        "live_projected": 122.89
+        "live_projected": 122.22
       },
       "away": {
         "name": "COYNE",
@@ -90,7 +90,7 @@
         "score": 111.04,
         "projected": 123.14,
         "left": 1,
-        "live_projected": 121.78
+        "live_projected": 121.37
       }
     }
   ],
@@ -1072,6 +1072,32 @@
       ]
     },
     {
+      "name": "James Cook III",
+      "position": "RB",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 10.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 30
+        },
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Ashton Jeanty",
       "position": "RB",
       "team": "LV",
@@ -1195,32 +1221,6 @@
       ]
     },
     {
-      "name": "James Cook III",
-      "position": "RB",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 9.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 15
-        },
-        {
-          "stat": "REC YD",
-          "value": 13
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Kenneth Walker III",
       "position": "RB",
       "team": "KC",
@@ -1310,6 +1310,24 @@
       ]
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 8.12,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 53
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jason Myers",
       "position": "K",
       "team": "Sea",
@@ -1337,24 +1355,6 @@
         {
           "stat": "REC",
           "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 7.68,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 42
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -1740,6 +1740,28 @@
       "stats": []
     },
     {
+      "name": "Khalil Shakir",
+      "position": "WR",
+      "team": "Buf",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 1.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": -5
+        },
+        {
+          "stat": "REC YD",
+          "value": 11
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "AJ Barner",
       "position": "TE",
       "team": "Sea",
@@ -1765,28 +1787,6 @@
       "manager_display": "GREG",
       "points": 1.0,
       "stats": []
-    },
-    {
-      "name": "Khalil Shakir",
-      "position": "WR",
-      "team": "Buf",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": -5
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Jaylen Warren",
