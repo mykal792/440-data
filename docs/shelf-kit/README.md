@@ -28,8 +28,10 @@ add a line to `kit.json` (`id, name, kind, cat, file, x, y, w, h`, plus `base` f
 ## Blank trophies / medals (years)
 An item with `label` gets the year the member types: `{x, y, size, fill, max, italic}` in the item's own box
 (x = centre, y = baseline, max = widest the text may run before it is squeezed). `many: true` = can be placed more than once.
-Current kit (v4, Dec 2026): New Shelf.svg + Shelf Items.svg (63 items incl. blank gold / silver / bronze / DK trophies and
-blank QB / RB / WR / TE medals).
+Current kit (v5, Dec 2026): Shelf items.svg + Wall Items.svg + Schilling Shelf.svg, each piece once (73 items). Trophies and
+medals are blanks only (gold / silver / bronze / DK / big Champion trophy, QB / RB / WR / TE medals): the site prints the year.
+The back (room + light switch, `case.switch`) and the cabinet fronts (`case/glass.svg`, drawn over background pieces) come from
+Schilling Shelf.svg. Shelf types: full, short, mid (medium), small (its lights are the short shelf's, squeezed).
 
 ## Seat + Stuff categories
 `rules.seat` = where things stand on a shelf, in units from the shelf's `top` (-1.5 = on the dark top edge, a hair of overlap).
@@ -37,3 +39,13 @@ blank QB / RB / WR / TE medals).
 `screen` (TVs, frames) = the see-through glass a member's photo / GIF shows behind, in the item file's own units: a path `d`
 (retro TV) or a box `x`/`y`/`w`/`h` (widescreen TV). A new frame = its SVG with the glass left see-through + a `screen` line.
 Blank trophies / medals (`label`) are templates: the site prints the year of what that member won; nobody types one.
+
+## Built shelves (built/<key>.json)
+Each member's shelf opens the way the owner drew it. One file per member: `shelves` ({type, top, x, noLight?, dark?}) and
+`items`, each at its spot on the case artboard: `x` = left edge, `b` = bottom (shelf pieces), `t` = top (hanging pieces),
+`y` = top (wall pieces), with ids like `trophy-gold-2016` / `medal-qb-2021` for won pieces. The site works out which shelf or
+piece each one stands on. "Back to the original" on the site goes back to this file. No file = an empty case.
+
+## Background spots (case.bg)
+The side shelves and the upper cabinets (behind the glass): {id, y, x0, x1, ceil, clip?}. Shown on iPad/desktop only (the
+room view); pieces there are drawn darker so they sit in the room's shadow.

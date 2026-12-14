@@ -28,8 +28,8 @@
   },
   "lightIds": {
    "on": [
-    "n",
-    "u"
+    "q",
+    "x"
    ]
   },
   "fixed": {
@@ -43,9 +43,9 @@
    "lightOn": {
     "file": "shelves/crown-light-on.svg",
     "x": 261.06,
-    "y": 201.39,
+    "y": 198.66,
     "w": 341.87,
-    "h": 214.83
+    "h": 186.36
    },
    "lightOff": {
     "file": "shelves/crown-light-off.svg",
@@ -69,7 +69,98 @@
     "h": 8.0
    }
   ],
-  "sideLines": "ch"
+  "sideLines": "ch",
+  "switch": {
+   "x": 154.35,
+   "y": 574.54,
+   "w": 27.67,
+   "h": 38.12
+  },
+  "glass": {
+   "file": "case/glass.svg",
+   "x": 48.22,
+   "y": 108.54,
+   "w": 767.17,
+   "h": 929.49
+  },
+  "bg": [
+   {
+    "id": "side0",
+    "name": "Right side shelf",
+    "y": 526.07,
+    "x0": 602.55,
+    "x1": 733.97,
+    "ceil": 447
+   },
+   {
+    "id": "side1",
+    "name": "Left side shelf",
+    "y": 526.07,
+    "x0": 130.86,
+    "x1": 262.27,
+    "ceil": 447
+   },
+   {
+    "id": "cab0a",
+    "name": "Right cabinet, top",
+    "y": 352,
+    "x0": 586,
+    "x1": 728,
+    "ceil": 274,
+    "clip": [
+     583.1,
+     272.3,
+     147.4,
+     160.7
+    ],
+    "glass": true
+   },
+   {
+    "id": "cab0b",
+    "name": "Right cabinet, bottom",
+    "y": 401,
+    "x0": 586,
+    "x1": 728,
+    "ceil": 354,
+    "clip": [
+     583.1,
+     272.3,
+     147.4,
+     160.7
+    ],
+    "glass": true
+   },
+   {
+    "id": "cab1a",
+    "name": "Left cabinet, top",
+    "y": 352,
+    "x0": 132,
+    "x1": 274,
+    "ceil": 274,
+    "clip": [
+     129.1,
+     272.3,
+     147.4,
+     160.7
+    ],
+    "glass": true
+   },
+   {
+    "id": "cab1b",
+    "name": "Left cabinet, bottom",
+    "y": 401,
+    "x0": 132,
+    "x1": 274,
+    "ceil": 354,
+    "clip": [
+     129.1,
+     272.3,
+     147.4,
+     160.7
+    ],
+    "glass": true
+   }
+  ]
  },
  "shelves": {
   "full": {
@@ -95,9 +186,9 @@
    "lightOn": {
     "file": "shelves/full-light-on.svg",
     "x": 261.06,
-    "y": 580.02,
+    "y": 577.34,
     "w": 341.87,
-    "h": 214.91
+    "h": 186.59
    },
    "lightOff": {
     "file": "shelves/full-light-off.svg",
@@ -130,9 +221,9 @@
    },
    "lightOn": {
     "file": "shelves/short-light-on.svg",
-    "x": 408.41,
-    "y": 359.94,
-    "w": 211.08,
+    "x": 408.29,
+    "y": 359.86,
+    "w": 211.31,
     "h": 191.88
    },
    "lightOff": {
@@ -142,470 +233,1310 @@
     "w": 115.37,
     "h": 11.0
    }
+  },
+  "mid": {
+   "name": "Medium shelf",
+   "top": 803.28,
+   "bottom": 814.9,
+   "x0": 417.82,
+   "x1": 590.03,
+   "shelf": {
+    "file": "shelves/mid.svg",
+    "x": 415.32,
+    "y": 800.78,
+    "w": 177.21,
+    "h": 16.62
+   },
+   "shadow": {
+    "file": "shelves/mid-shadow.svg",
+    "x": 424.08,
+    "y": 810.24,
+    "w": 157.59,
+    "h": 105.42
+   },
+   "lightOn": {
+    "file": "shelves/mid-light-on.svg",
+    "x": 388.02,
+    "y": 788.33,
+    "w": 229.55,
+    "h": 191.64
+   },
+   "lightOff": {
+    "file": "shelves/mid-light-off.svg",
+    "x": 437.72,
+    "y": 812.94,
+    "w": 133.83,
+    "h": 11.0
+   }
+  },
+  "small": {
+   "name": "Small shelf",
+   "top": 739.05,
+   "bottom": 750.67,
+   "x0": 275.52,
+   "x1": 409.88,
+   "shelf": {
+    "file": "shelves/small.svg",
+    "x": 273.02,
+    "y": 736.55,
+    "w": 139.36,
+    "h": 16.62
+   },
+   "shadow": {
+    "file": "shelves/small-shadow.svg",
+    "x": 281.76,
+    "y": 746.01,
+    "w": 119.75,
+    "h": 105.42
+   },
+   "lightOn": {
+    "file": "shelves/small-light-on.svg",
+    "x": 249.53,
+    "y": 724.07,
+    "w": 184.47,
+    "h": 191.88
+   },
+   "lightOff": {
+    "file": "shelves/small-light-off.svg",
+    "x": 291.36,
+    "y": 748.71,
+    "w": 100.83,
+    "h": 11.0
+   }
   }
  },
  "items": [
   {
-   "id": "squid-belt",
-   "file": "items/squid-belt.svg",
-   "x": 744.94,
-   "y": 61.96,
-   "w": 131.47,
-   "h": 86.97,
-   "name": "Squid Game belt",
-   "kind": "wall",
-   "cat": "trophy"
-  },
-  {
-   "id": "bb-gun",
-   "file": "items/bb-gun.svg",
-   "x": 174.64,
-   "y": 123.76,
-   "w": 324.94,
-   "h": 60.95,
-   "name": "BB gun",
-   "kind": "wall",
-   "cat": "wall"
-  },
-  {
-   "id": "champ-trophy-2024",
-   "file": "items/champ-trophy-2024.svg",
-   "x": 528.68,
-   "y": 108.77,
-   "w": 100.79,
-   "h": 170.91,
-   "name": "2024 Champion trophy",
+   "id": "hot-sauce",
+   "name": "5-hour Energy",
    "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
+   "cat": "stuff",
+   "file": "items/hot-sauce.svg",
+   "x": 1022.52,
+   "y": 813.79,
+   "w": 17.48,
+   "h": 27.49,
+   "sub": "random",
+   "base": 0.88,
    "foot": [
-    0.5,
-    93.25
+    0.25,
+    13.38
    ]
   },
   {
-   "id": "pennant-7-time",
-   "file": "items/pennant-7-time.svg",
-   "x": 283.65,
-   "y": 188.42,
-   "w": 129.61,
-   "h": 209.55,
-   "name": "7-Time Champion pennant",
-   "kind": "wall",
-   "cat": "wall"
-  },
-  {
-   "id": "trophy-gold-2021",
-   "file": "items/trophy-gold-2021.svg",
-   "x": 659.71,
-   "y": 195.78,
-   "w": 72.82,
-   "h": 97.21,
-   "name": "2021 Gold trophy",
+   "id": "nerds",
+   "name": "Nerds",
    "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
+   "cat": "stuff",
+   "file": "items/nerds.svg",
+   "x": 978.97,
+   "y": 1013.44,
+   "w": 48.38,
+   "h": 50.81,
+   "sub": "random",
+   "base": 0.5,
    "foot": [
-    5.75,
-    58.25
-   ]
-  },
-  {
-   "id": "trophy-gold-2020",
-   "file": "items/trophy-gold-2020.svg",
-   "x": 730.17,
-   "y": 196.43,
-   "w": 72.82,
-   "h": 97.21,
-   "name": "2020 Gold trophy",
-   "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
-   "foot": [
-    5.75,
-    58.25
-   ]
-  },
-  {
-   "id": "trophy-gold-2019",
-   "file": "items/trophy-gold-2019.svg",
-   "x": 800.63,
-   "y": 196.14,
-   "w": 72.82,
-   "h": 97.2,
-   "name": "2019 Gold trophy",
-   "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
-   "foot": [
-    5.75,
-    58.25
-   ]
-  },
-  {
-   "id": "trophy-gold-2016",
-   "file": "items/trophy-gold-2016.svg",
-   "x": 871.09,
-   "y": 196.18,
-   "w": 72.82,
-   "h": 97.21,
-   "name": "2016 Gold trophy",
-   "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
-   "foot": [
-    5.75,
-    58.25
+    2.38,
+    41.38
    ]
   },
   {
    "id": "plant",
-   "file": "items/plant.svg",
-   "x": 153.6,
-   "y": 254.12,
-   "w": 103.65,
-   "h": 94.59,
    "name": "Plant",
    "kind": "shelf",
    "cat": "stuff",
+   "file": "items/plant.svg",
+   "x": 196.48,
+   "y": 31.92,
+   "w": 103.65,
+   "h": 94.6,
+   "sub": "plants",
    "base": 1.75,
    "foot": [
-    30.75,
-    66.75
+    30.88,
+    66.62
+   ]
+  },
+  {
+   "id": "nes",
+   "name": "NES",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/nes.svg",
+   "x": 618.52,
+   "y": 590.39,
+   "w": 98.69,
+   "h": 68.71,
+   "sub": "games",
+   "base": 20.88,
+   "foot": [
+    34.5,
+    90.25
+   ]
+  },
+  {
+   "id": "board-games",
+   "name": "Board games",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/board-games.svg",
+   "x": 644.68,
+   "y": 660.74,
+   "w": 136.77,
+   "h": 39.52,
+   "sub": "games",
+   "base": 0.5,
+   "foot": [
+    0.0,
+    123.75
    ],
-   "sub": "plants"
-  },
-  {
-   "id": "trophy-gold-2014",
-   "file": "items/trophy-gold-2014.svg",
-   "x": 535.81,
-   "y": 310.45,
-   "w": 72.82,
-   "h": 97.2,
-   "name": "2014 Gold trophy",
-   "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
-   "foot": [
-    5.75,
-    58.25
+   "top": [
+    1.75,
+    91.75,
+    0.4
    ]
   },
   {
-   "id": "trophy-silver-2017",
-   "file": "items/trophy-silver-2017.svg",
-   "x": 614.11,
-   "y": 323.85,
-   "w": 66.84,
-   "h": 83.03,
-   "name": "2017 Silver trophy",
+   "id": "book-hail-mary",
+   "name": "Project Hail Mary",
    "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.0,
+   "cat": "stuff",
+   "file": "items/book-hail-mary.svg",
+   "x": 693.63,
+   "y": 911.91,
+   "w": 62.98,
+   "h": 11.09,
+   "sub": "books",
+   "base": 0.0,
    "foot": [
-    8.25,
-    52.5
+    0.5,
+    59.0
+   ],
+   "top": [
+    1.0,
+    58.5,
+    0.65
    ]
   },
   {
-   "id": "trophy-gold-2013",
-   "file": "items/trophy-gold-2013.svg",
-   "x": 694.52,
-   "y": 320.51,
-   "w": 72.82,
-   "h": 97.2,
-   "name": "2013 Gold trophy",
+   "id": "book-11-22-63",
+   "name": "11/22/63",
    "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
+   "cat": "stuff",
+   "file": "items/book-11-22-63.svg",
+   "x": 758.66,
+   "y": 909.16,
+   "w": 62.75,
+   "h": 14.33,
+   "sub": "books",
+   "base": 0.25,
    "foot": [
-    5.75,
-    58.25
+    0.5,
+    57.25
+   ],
+   "top": [
+    1.0,
+    56.75,
+    0.52
    ]
   },
   {
-   "id": "trophy-gold",
-   "file": "items/trophy-gold.svg",
-   "x": 796,
-   "y": 320.51,
-   "w": 72.82,
-   "h": 97.2,
-   "name": "Blank gold",
+   "id": "book-carl",
+   "name": "Dungeon Crawler Carl",
    "kind": "shelf",
-   "cat": "trophy",
-   "base": 1.25,
+   "cat": "stuff",
+   "file": "items/book-carl.svg",
+   "x": 708.08,
+   "y": 893.69,
+   "w": 59.0,
+   "h": 10.65,
+   "sub": "books",
+   "base": 0.88,
    "foot": [
-    5.75,
-    58.25
+    0.38,
+    54.62
+   ],
+   "top": [
+    1.0,
+    54.0,
+    0.52
+   ]
+  },
+  {
+   "id": "helmet-bears",
+   "name": "Bears helmet",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/helmet-bears.svg",
+   "x": 371.78,
+   "y": 687.41,
+   "w": 54.69,
+   "h": 40.71,
+   "sub": "sports",
+   "base": 1.12,
+   "foot": [
+    17.75,
+    44.38
+   ]
+  },
+  {
+   "id": "helmet-steelers",
+   "name": "Steelers helmet",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/helmet-steelers.svg",
+   "x": 316.67,
+   "y": 689.32,
+   "w": 52.98,
+   "h": 40.34,
+   "sub": "sports",
+   "base": 0.5,
+   "foot": [
+    17.75,
+    44.88
+   ]
+  },
+  {
+   "id": "books-2",
+   "name": "Books (standing)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-2.svg",
+   "x": 642.07,
+   "y": 864.13,
+   "w": 45.28,
+   "h": 59.65,
+   "sub": "books",
+   "base": 0.0,
+   "foot": [
+    0.25,
+    38.0
+   ]
+  },
+  {
+   "id": "medal-rb",
+   "name": "RB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "file": "items/medal-rb.svg",
+   "x": 278.43,
+   "y": 170.48,
+   "w": 34.35,
+   "h": 54.28,
+   "foot": [
+    0.0,
+    27.25
    ],
    "label": {
-    "x": 31.8,
-    "y": 85.2,
-    "size": 7.1,
+    "x": 13.38,
+    "y": 48.0,
+    "size": 4.0,
+    "fill": "#946b29",
+    "max": 9.5,
+    "italic": true
+   },
+   "many": true,
+   "tuck": 1.4
+  },
+  {
+   "id": "medal-wr",
+   "name": "WR medal",
+   "kind": "hang",
+   "cat": "medal",
+   "file": "items/medal-wr.svg",
+   "x": 199.97,
+   "y": 169.85,
+   "w": 34.36,
+   "h": 54.28,
+   "foot": [
+    0.0,
+    27.12
+   ],
+   "label": {
+    "x": 13.38,
+    "y": 48.0,
+    "size": 4.0,
+    "fill": "#946b29",
+    "max": 9.5,
+    "italic": true
+   },
+   "many": true,
+   "tuck": 1.4
+  },
+  {
+   "id": "medal-qb",
+   "name": "QB medal",
+   "kind": "hang",
+   "cat": "medal",
+   "file": "items/medal-qb.svg",
+   "x": 239.97,
+   "y": 170.48,
+   "w": 34.36,
+   "h": 54.28,
+   "foot": [
+    0.0,
+    27.12
+   ],
+   "label": {
+    "x": 13.38,
+    "y": 48.0,
+    "size": 4.0,
+    "fill": "#946b29",
+    "max": 9.5,
+    "italic": true
+   },
+   "many": true,
+   "tuck": 1.4
+  },
+  {
+   "id": "medal-te",
+   "name": "TE medal",
+   "kind": "hang",
+   "cat": "medal",
+   "file": "items/medal-te.svg",
+   "x": 163.09,
+   "y": 169.85,
+   "w": 34.35,
+   "h": 54.28,
+   "foot": [
+    0.0,
+    27.25
+   ],
+   "label": {
+    "x": 13.38,
+    "y": 48.0,
+    "size": 4.0,
+    "fill": "#946b29",
+    "max": 9.5,
+    "italic": true
+   },
+   "many": true,
+   "tuck": 1.4
+  },
+  {
+   "id": "champ-trophy",
+   "name": "Champion trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "file": "items/champ-trophy.svg",
+   "x": 650.38,
+   "y": 378.6,
+   "w": 93.01,
+   "h": 157.61,
+   "base": 1.25,
+   "foot": [
+    0.5,
+    86.12
+   ],
+   "label": {
+    "x": 43.57,
+    "y": 98.7,
+    "size": 4.3,
     "fill": "#ffffff",
-    "max": 21
+    "max": 14.4
    },
    "many": true
   },
   {
    "id": "trophy-silver",
-   "file": "items/trophy-silver.svg",
-   "x": 881.65,
-   "y": 334.42,
-   "w": 66.85,
-   "h": 83.03,
-   "name": "Blank silver",
+   "name": "Silver trophy",
    "kind": "shelf",
    "cat": "trophy",
+   "file": "items/trophy-silver.svg",
+   "x": 811.36,
+   "y": 449.19,
+   "w": 62.58,
+   "h": 81.66,
    "base": 1.0,
    "foot": [
-    8.25,
-    52.5
+    6.75,
+    50.38
    ],
    "label": {
-    "x": 30.33,
-    "y": 74.96,
-    "size": 6.1,
+    "x": 28.75,
+    "y": 74.12,
+    "size": 5.6,
     "fill": "#ffffff",
-    "max": 18
+    "max": 15.3
    },
    "many": true
   },
   {
    "id": "trophy-bronze",
-   "file": "items/trophy-bronze.svg",
-   "x": 953.9,
-   "y": 338.38,
-   "w": 51.28,
-   "h": 78.53,
-   "name": "Blank bronze",
+   "name": "Bronze trophy",
    "kind": "shelf",
    "cat": "trophy",
+   "file": "items/trophy-bronze.svg",
+   "x": 878.01,
+   "y": 466.64,
+   "w": 41.99,
+   "h": 63.61,
    "base": 1.0,
    "foot": [
-    8.5,
-    37.5
+    7.0,
+    30.25
    ],
    "label": {
-    "x": 22.95,
-    "y": 69.93,
-    "size": 5.1,
+    "x": 18.69,
+    "y": 56.9,
+    "size": 4.1,
     "fill": "#ffffff",
-    "max": 15
+    "max": 10.8
+   },
+   "many": true
+  },
+  {
+   "id": "trophy-gold",
+   "name": "Gold trophy",
+   "kind": "shelf",
+   "cat": "trophy",
+   "file": "items/trophy-gold.svg",
+   "x": 738.38,
+   "y": 437.3,
+   "w": 71.16,
+   "h": 94.97,
+   "base": 1.12,
+   "foot": [
+    5.5,
+    57.0
+   ],
+   "label": {
+    "x": 31.31,
+    "y": 84.25,
+    "size": 7.1,
+    "fill": "#ffffff",
+    "max": 21.6
    },
    "many": true
   },
   {
    "id": "dk-trophy",
+   "name": "DraftKings trophy",
+   "kind": "shelf",
+   "cat": "trophy",
    "file": "items/dk-trophy.svg",
-   "x": 443.51,
-   "y": 368.35,
-   "w": 44.57,
-   "h": 56.04,
-   "name": "Blank DK",
-   "kind": "shelf",
-   "cat": "trophy",
+   "x": 933.8,
+   "y": 474.16,
+   "w": 43.56,
+   "h": 54.77,
    "base": 0.5,
    "foot": [
     0.5,
-    36.75
+    35.75
    ],
    "label": {
-    "x": 18.1,
-    "y": 29.2,
-    "size": 4.3,
+    "x": 18.12,
+    "y": 28.5,
+    "size": 4.1,
     "fill": "#9b9c9e",
-    "max": 15
+    "max": 14.75
    },
    "many": true
   },
   {
-   "id": "medal-te",
-   "file": "items/medal-te.svg",
-   "x": 225.36,
-   "y": 419.9,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "Blank TE medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.2,
-    27.4
-   ],
-   "tuck": 1.2,
-   "label": {
-    "x": 14,
-    "y": 48.3,
-    "size": 4.1,
-    "fill": "#946b29",
-    "max": 12,
-    "italic": true
-   },
-   "many": true
-  },
-  {
-   "id": "medal-wr",
-   "file": "items/medal-wr.svg",
-   "x": 262.53,
-   "y": 419.9,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "Blank WR medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.2,
-    27.4
-   ],
-   "tuck": 1.2,
-   "label": {
-    "x": 14,
-    "y": 48.3,
-    "size": 4.1,
-    "fill": "#946b29",
-    "max": 12,
-    "italic": true
-   },
-   "many": true
-  },
-  {
-   "id": "medal-qb",
-   "file": "items/medal-qb.svg",
-   "x": 302.84,
-   "y": 420.53,
-   "w": 34.64,
-   "h": 54.68,
-   "name": "Blank QB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.2,
-    27.4
-   ],
-   "tuck": 1.2,
-   "label": {
-    "x": 14,
-    "y": 48.3,
-    "size": 4.1,
-    "fill": "#946b29",
-    "max": 12,
-    "italic": true
-   },
-   "many": true
-  },
-  {
-   "id": "medal-rb",
-   "file": "items/medal-rb.svg",
-   "x": 341.59,
-   "y": 420.53,
-   "w": 34.64,
-   "h": 54.68,
-   "name": "Blank RB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.2,
-    27.4
-   ],
-   "tuck": 1.2,
-   "label": {
-    "x": 14,
-    "y": 48.3,
-    "size": 4.1,
-    "fill": "#946b29",
-    "max": 12,
-    "italic": true
-   },
-   "many": true
-  },
-  {
-   "id": "dk-trophy-2022",
-   "file": "items/dk-trophy-2022.svg",
-   "x": 405.82,
-   "y": 445.03,
-   "w": 44.57,
-   "h": 56.04,
-   "name": "2022 DraftKings trophy",
-   "kind": "shelf",
-   "cat": "trophy",
-   "base": 0.5,
-   "foot": [
-    0.5,
-    36.75
-   ]
-  },
-  {
-   "id": "dk-trophy-2024",
-   "file": "items/dk-trophy-2024.svg",
-   "x": 466.36,
-   "y": 448.77,
-   "w": 44.56,
-   "h": 56.03,
-   "name": "2024 DraftKings trophy",
-   "kind": "shelf",
-   "cat": "trophy",
-   "base": 0.5,
-   "foot": [
-    0.5,
-    36.75
-   ]
-  },
-  {
-   "id": "helmet-bears",
-   "file": "items/helmet-bears.svg",
-   "x": 987.6,
-   "y": 444.52,
-   "w": 54.69,
-   "h": 40.7,
-   "name": "Bears helmet",
+   "id": "spoon",
+   "name": "Wooden spoon",
    "kind": "shelf",
    "cat": "stuff",
-   "base": 2.25,
+   "file": "items/spoon.svg",
+   "x": 182.21,
+   "y": 341.94,
+   "w": 59.68,
+   "h": 67.75,
+   "sub": "random",
+   "base": 1.88,
    "foot": [
-    14.5,
-    45.0
+    45.88,
+    56.38
+   ]
+  },
+  {
+   "id": "books-3",
+   "name": "Books",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-3.svg",
+   "x": 214.91,
+   "y": 874.24,
+   "w": 53.86,
+   "h": 62.31,
+   "sub": "books",
+   "base": 0.25,
+   "foot": [
+    0.12,
+    48.75
+   ]
+  },
+  {
+   "id": "army-man",
+   "name": "Army man",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/army-man.svg",
+   "x": 319.67,
+   "y": 351.7,
+   "w": 15.73,
+   "h": 18.72,
+   "sub": "random",
+   "base": 1.0,
+   "foot": [
+    1.12,
+    10.0
+   ]
+  },
+  {
+   "id": "army-man-2",
+   "name": "Army man (kneeling)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/army-man-2.svg",
+   "x": 351.05,
+   "y": 389.5,
+   "w": 17.05,
+   "h": 16.28,
+   "sub": "random",
+   "base": 1.0,
+   "foot": [
+    1.0,
+    10.0
+   ]
+  },
+  {
+   "id": "army-man-3",
+   "name": "Army man (crawling)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/army-man-3.svg",
+   "x": 316.08,
+   "y": 389.33,
+   "w": 22.88,
+   "h": 16.6,
+   "sub": "random",
+   "base": 1.0,
+   "foot": [
+    4.25,
+    17.88
+   ]
+  },
+  {
+   "id": "ammo-box",
+   "name": "Remington ammo",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/ammo-box.svg",
+   "x": 258.13,
+   "y": 364.38,
+   "w": 42.6,
+   "h": 40.41,
+   "sub": "sports",
+   "base": 0.25,
+   "foot": [
+    0.0,
+    38.0
+   ]
+  },
+  {
+   "id": "bobblehead",
+   "name": "Bobblehead",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bobblehead.svg",
+   "x": 388.64,
+   "y": 313.75,
+   "w": 30.77,
+   "h": 43.42,
+   "sub": "sports",
+   "base": 0.0,
+   "foot": [
+    0.38,
+    24.38
+   ]
+  },
+  {
+   "id": "necklace",
+   "name": "Cross necklace",
+   "kind": "hang",
+   "cat": "stuff",
+   "file": "items/necklace.svg",
+   "x": 384.14,
+   "y": 352.77,
+   "w": 37.3,
+   "h": 61.69,
+   "sub": "random",
+   "foot": [
+    1.0,
+    32.0
    ],
-   "sub": "sports"
+   "tuck": 1.4
+  },
+  {
+   "id": "books",
+   "name": "Books (websites)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books.svg",
+   "x": 313.83,
+   "y": 869.63,
+   "w": 78.15,
+   "h": 63.53,
+   "sub": "books",
+   "base": 1.0,
+   "foot": [
+    2.88,
+    69.25
+   ]
+  },
+  {
+   "id": "toolbox",
+   "name": "Toolbox",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/toolbox.svg",
+   "x": 595.28,
+   "y": 144.01,
+   "w": 111.6,
+   "h": 82.52,
+   "sub": "random",
+   "base": 0.75,
+   "foot": [
+    3.88,
+    102.38
+   ]
+  },
+  {
+   "id": "dumbbell",
+   "name": "Dumbbell",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/dumbbell.svg",
+   "x": 610.59,
+   "y": 255.97,
+   "w": 82.97,
+   "h": 31.74,
+   "sub": "sports",
+   "base": 0.5,
+   "foot": [
+    10.12,
+    67.88
+   ]
+  },
+  {
+   "id": "terrible-towel",
+   "name": "Terrible Towel",
+   "kind": "hang",
+   "cat": "stuff",
+   "file": "items/terrible-towel.svg",
+   "x": 377.84,
+   "y": 162.43,
+   "w": 79.63,
+   "h": 71.87,
+   "sub": "sports",
+   "foot": [
+    1.0,
+    68.38
+   ],
+   "tuck": 1.4
+  },
+  {
+   "id": "cans-bud",
+   "name": "Budweiser cans",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cans-bud.svg",
+   "x": 940.84,
+   "y": 773.57,
+   "w": 48.34,
+   "h": 70.12,
+   "sub": "beer",
+   "base": 1.0,
+   "foot": [
+    2.5,
+    40.12
+   ]
+  },
+  {
+   "id": "books-4",
+   "name": "Books (basketball)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-4.svg",
+   "x": 150.69,
+   "y": 871.92,
+   "w": 64.24,
+   "h": 65.69,
+   "sub": "books",
+   "base": 1.25,
+   "foot": [
+    0.0,
+    56.38
+   ]
+  },
+  {
+   "id": "plant-fern",
+   "name": "Fern",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/plant-fern.svg",
+   "x": 61.99,
+   "y": 41.81,
+   "w": 109.18,
+   "h": 90.05,
+   "sub": "plants",
+   "base": 1.5,
+   "foot": [
+    42.38,
+    66.88
+   ]
+  },
+  {
+   "id": "old-spice",
+   "name": "Old Spice",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/old-spice.svg",
+   "x": 767.14,
+   "y": 807.22,
+   "w": 25.02,
+   "h": 38.63,
+   "sub": "random",
+   "base": 0.5,
+   "foot": [
+    1.12,
+    18.75
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Axe body spray",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/axe.svg",
+   "x": 731.01,
+   "y": 800.44,
+   "w": 21.86,
+   "h": 44.8,
+   "sub": "random",
+   "base": 1.0,
+   "foot": [
+    0.25,
+    16.38
+   ]
+  },
+  {
+   "id": "chips",
+   "name": "Chips",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/chips.svg",
+   "x": 859.86,
+   "y": 984.41,
+   "w": 108.27,
+   "h": 82.9,
+   "sub": "random",
+   "base": 1.75,
+   "foot": [
+    0.25,
+    101.62
+   ]
+  },
+  {
+   "id": "cans-bud-light",
+   "name": "Bud Light cans",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cans-bud-light.svg",
+   "x": 948.1,
+   "y": 596.94,
+   "w": 49.79,
+   "h": 71.11,
+   "sub": "beer",
+   "base": 1.0,
+   "foot": [
+    2.75,
+    38.5
+   ]
+  },
+  {
+   "id": "computer",
+   "name": "Computer",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/computer.svg",
+   "x": 466.68,
+   "y": 953.39,
+   "w": 201.15,
+   "h": 116.31,
+   "sub": "games",
+   "base": 0.0,
+   "foot": [
+    2.12,
+    199.12
+   ]
+  },
+  {
+   "id": "hat-coyne",
+   "name": "Coyne Computers hat",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/hat-coyne.svg",
+   "x": 560.84,
+   "y": 887.18,
+   "w": 58.59,
+   "h": 40.86,
+   "sub": "random",
+   "base": 0.75,
+   "foot": [
+    1.62,
+    50.75
+   ]
+  },
+  {
+   "id": "books-5",
+   "name": "Books (malware)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-5.svg",
+   "x": 407.84,
+   "y": 866.75,
+   "w": 52.5,
+   "h": 64.39,
+   "sub": "books",
+   "base": 0.0,
+   "foot": [
+    0.0,
+    46.88
+   ]
+  },
+  {
+   "id": "helmet-eagles",
+   "name": "Eagles helmet",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/helmet-eagles.svg",
+   "x": 255.88,
+   "y": 689.67,
+   "w": 53.9,
+   "h": 39.99,
+   "sub": "sports",
+   "base": 0.0,
+   "foot": [
+    25.38,
+    50.88
+   ]
+  },
+  {
+   "id": "bottle-gin",
+   "name": "Gin",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-gin.svg",
+   "x": 456.36,
+   "y": 593.52,
+   "w": 45.95,
+   "h": 73.25,
+   "sub": "bottles",
+   "base": 1.0,
+   "foot": [
+    5.25,
+    33.88
+   ]
+  },
+  {
+   "id": "bottle-whiskey",
+   "name": "Whiskey",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-whiskey.svg",
+   "x": 356.38,
+   "y": 580.2,
+   "w": 41.63,
+   "h": 86.57,
+   "sub": "bottles",
+   "base": 1.0,
+   "foot": [
+    2.0,
+    32.88
+   ]
+  },
+  {
+   "id": "bottle-bourbon",
+   "name": "Bourbon",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-bourbon.svg",
+   "x": 406.61,
+   "y": 588.59,
+   "w": 41.15,
+   "h": 78.17,
+   "sub": "bottles",
+   "base": 0.62,
+   "foot": [
+    4.0,
+    28.25
+   ]
+  },
+  {
+   "id": "bottle-whisky-blue",
+   "name": "Blue Label",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-whisky-blue.svg",
+   "x": 257.87,
+   "y": 583.95,
+   "w": 35.39,
+   "h": 82.82,
+   "sub": "bottles",
+   "base": 0.75,
+   "foot": [
+    1.38,
+    25.0
+   ]
+  },
+  {
+   "id": "bottle-green-2",
+   "name": "Green bottle",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-green-2.svg",
+   "x": 303.75,
+   "y": 595.48,
+   "w": 40.09,
+   "h": 71.28,
+   "sub": "bottles",
+   "base": 1.0,
+   "foot": [
+    1.62,
+    29.5
+   ]
+  },
+  {
+   "id": "bottle-gin-blue",
+   "name": "Blue gin",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-gin-blue.svg",
+   "x": 195.6,
+   "y": 589.81,
+   "w": 34.06,
+   "h": 76.95,
+   "sub": "bottles",
+   "base": 1.0,
+   "foot": [
+    1.38,
+    26.38
+   ]
+  },
+  {
+   "id": "candy-bars",
+   "name": "Candy bars",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/candy-bars.svg",
+   "x": 729.4,
+   "y": 1028.71,
+   "w": 114.65,
+   "h": 33.29,
+   "sub": "random",
+   "base": 0.0,
+   "foot": [
+    9.0,
+    112.62
+   ]
+  },
+  {
+   "id": "football",
+   "name": "Football",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/football.svg",
+   "x": 1028.87,
+   "y": 290.12,
+   "w": 73.0,
+   "h": 42.93,
+   "sub": "sports",
+   "base": 1.0,
+   "foot": [
+    26.75,
+    49.0
+   ]
+  },
+  {
+   "id": "squid-belt",
+   "name": "Squid Game belt",
+   "kind": "wall",
+   "cat": "trophy",
+   "file": "items/squid-belt.svg",
+   "x": 272.21,
+   "y": 185.27,
+   "w": 131.49,
+   "h": 86.98
+  },
+  {
+   "id": "jersey-cameron",
+   "name": "Cameron jersey",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/jersey-cameron.svg",
+   "x": 454.8,
+   "y": 100.21,
+   "w": 130.04,
+   "h": 163.8
+  },
+  {
+   "id": "newspaper",
+   "name": "New Castle News",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/newspaper.svg",
+   "x": 190.32,
+   "y": 409.6,
+   "w": 83.88,
+   "h": 96.06
+  },
+  {
+   "id": "plaque-excel",
+   "name": "Excel Champion plaque",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/plaque-excel.svg",
+   "x": 562.91,
+   "y": 312.07,
+   "w": 69.67,
+   "h": 85.46
+  },
+  {
+   "id": "flag-we-are",
+   "name": "We Are flag",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/flag-we-are.svg",
+   "x": 52.05,
+   "y": 432.21,
+   "w": 106.8,
+   "h": 69.77
+  },
+  {
+   "id": "jersey-owens",
+   "name": "Owens jersey",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/jersey-owens.svg",
+   "x": 414.82,
+   "y": 310.7,
+   "w": 131.82,
+   "h": 166.07
+  },
+  {
+   "id": "bb-gun",
+   "name": "BB gun",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/bb-gun.svg",
+   "x": 116.22,
+   "y": 658.7,
+   "w": 261.95,
+   "h": 49.45
+  },
+  {
+   "id": "pennant-raiders",
+   "name": "Raiders pennant",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/pennant-raiders.svg",
+   "x": 65.11,
+   "y": 74.22,
+   "w": 125.39,
+   "h": 52.56
+  },
+  {
+   "id": "poster-deer-hunter",
+   "name": "Deer Hunter poster",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/poster-deer-hunter.svg",
+   "x": 127.12,
+   "y": 129.87,
+   "w": 102.78,
+   "h": 147.47
   },
   {
    "id": "jersey-polamalu",
-   "file": "items/jersey-polamalu.svg",
-   "x": 534.45,
-   "y": 481.77,
-   "w": 145.3,
-   "h": 181.69,
    "name": "Polamalu jersey",
    "kind": "wall",
-   "cat": "wall"
+   "cat": "wall",
+   "file": "items/jersey-polamalu.svg",
+   "x": 604.36,
+   "y": 101.34,
+   "w": 131.1,
+   "h": 163.9
+  },
+  {
+   "id": "pennant-7-time",
+   "name": "7-Time Champion pennant",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/pennant-7-time.svg",
+   "x": 309.47,
+   "y": 238.27,
+   "w": 119.92,
+   "h": 193.8
   },
   {
    "id": "license-plate",
-   "file": "items/license-plate.svg",
-   "x": 751.07,
-   "y": 488.93,
-   "w": 88.37,
-   "h": 46.69,
    "name": "License plate",
    "kind": "wall",
-   "cat": "wall"
+   "cat": "wall",
+   "file": "items/license-plate.svg",
+   "x": 491.02,
+   "y": 269.61,
+   "w": 72.0,
+   "h": 38.21
   },
   {
-   "id": "helmet-steelers",
-   "file": "items/helmet-steelers.svg",
-   "x": 989.72,
-   "y": 495.13,
-   "w": 52.98,
-   "h": 40.34,
-   "name": "Steelers helmet",
+   "id": "tv",
+   "name": "Retro TV",
    "kind": "shelf",
    "cat": "stuff",
-   "base": 1.5,
+   "file": "items/tv.svg",
+   "x": 299.48,
+   "y": 813.49,
+   "w": 107.5,
+   "h": 110.55,
+   "sub": "games",
+   "base": 1.0,
    "foot": [
-    14.5,
-    45.25
+    1.75,
+    101.38
    ],
-   "sub": "sports"
+   "top": [
+    2.62,
+    100.38,
+    0.4
+   ],
+   "screen": {
+    "d": "M391.68,883.2c-.06,1.18-1.01,2.12-2.2,2.18-12.83.59-25.65.9-38.45.9-12.8,0-25.62-.31-38.45-.9-1.18-.05-2.13-1-2.2-2.18-.98-18.45-1.01-37.37,0-56.82.06-1.18,1.01-2.13,2.19-2.18,12.77-.6,25.59-.9,38.45-.9,12.86,0,25.68.3,38.45.9,1.18.06,2.13,1,2.19,2.18,1.01,19.44.99,38.37,0,56.82Z"
+   }
+  },
+  {
+   "id": "rubiks-cube",
+   "name": "Rubik's cube",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/rubiks-cube.svg",
+   "x": 357.33,
+   "y": 794.47,
+   "w": 26.91,
+   "h": 19.76,
+   "sub": "games",
+   "base": 0.88,
+   "foot": [
+    0.25,
+    19.0
+   ],
+   "top": [
+    0.75,
+    18.5,
+    0.65
+   ]
+  },
+  {
+   "id": "tape-rack",
+   "name": "Tape rack",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/tape-rack.svg",
+   "x": 421.65,
+   "y": 724.4,
+   "w": 53.88,
+   "h": 78.44,
+   "sub": "games",
+   "base": 1.0,
+   "foot": [
+    1.25,
+    47.75
+   ],
+   "top": [
+    1.88,
+    47.12,
+    1.4
+   ]
+  },
+  {
+   "id": "cans",
+   "name": "Rolling Rock cans",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cans.svg",
+   "x": 528.99,
+   "y": 716.13,
+   "w": 48.29,
+   "h": 86.56,
+   "sub": "beer",
+   "base": 1.0,
+   "foot": [
+    2.38,
+    36.25
+   ]
+  },
+  {
+   "id": "board-games-2",
+   "name": "Board games (two)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/board-games-2.svg",
+   "x": 407.8,
+   "y": 895.33,
+   "w": 123.67,
+   "h": 27.16,
+   "sub": "games",
+   "base": 0.0,
+   "foot": [
+    0.0,
+    123.75
+   ],
+   "top": [
+    11.12,
+    101.12,
+    0.4
+   ]
+  },
+  {
+   "id": "rival-gateway",
+   "name": "Solo Cup",
+   "kind": "shelf",
+   "cat": "trophy",
+   "file": "items/rival-gateway.svg",
+   "x": 525.25,
+   "y": 354.12,
+   "w": 35.59,
+   "h": 48.83,
+   "base": 0.88,
+   "foot": [
+    4.0,
+    29.25
+   ],
+   "top": [
+    1.62,
+    30.25,
+    1.4
+   ]
+  },
+  {
+   "id": "flag-usa",
+   "name": "Flag",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/flag-usa.svg",
+   "x": 538.18,
+   "y": 327.53,
+   "w": 27.69,
+   "h": 28.19,
+   "sub": "random",
+   "base": 0.0,
+   "foot": [
+    0.88,
+    23.88
+   ]
   },
   {
    "id": "xbox",
@@ -630,172 +1561,6 @@
    "sub": "games"
   },
   {
-   "id": "bottle-whisky-blue",
-   "file": "items/bottle-whisky-blue.svg",
-   "x": 932.91,
-   "y": 503.21,
-   "w": 42.45,
-   "h": 99.9,
-   "name": "Whisky bottle",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.75,
-   "foot": [
-    0.5,
-    31.0
-   ],
-   "sub": "bottles"
-  },
-  {
-   "id": "cans",
-   "file": "items/cans.svg",
-   "x": 447.01,
-   "y": 557.59,
-   "w": 48.76,
-   "h": 87.45,
-   "name": "Beer cans",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    2.0,
-    37.25
-   ],
-   "sub": "beer"
-  },
-  {
-   "id": "medal-wr-2021",
-   "file": "items/medal-wr-2021.svg",
-   "x": 699.02,
-   "y": 571.88,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "2021 WR medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "medal-wr-2020",
-   "file": "items/medal-wr-2020.svg",
-   "x": 731.59,
-   "y": 571.88,
-   "w": 34.65,
-   "h": 54.67,
-   "name": "2020 WR medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "medal-rb-2022",
-   "file": "items/medal-rb-2022.svg",
-   "x": 764.4,
-   "y": 571.88,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "2022 RB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "medal-rb-2019",
-   "file": "items/medal-rb-2019.svg",
-   "x": 799.04,
-   "y": 571.88,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "2019 RB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "bottle-whiskey",
-   "file": "items/bottle-whiskey.svg",
-   "x": 881.7,
-   "y": 608.92,
-   "w": 50.0,
-   "h": 104.46,
-   "name": "Whiskey bottle",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    1.25,
-    40.5
-   ],
-   "sub": "bottles"
-  },
-  {
-   "id": "bottle-gin",
-   "file": "items/bottle-gin.svg",
-   "x": 925.28,
-   "y": 624.61,
-   "w": 55.25,
-   "h": 88.3,
-   "name": "Gin bottle",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    5.25,
-    41.75
-   ],
-   "sub": "bottles"
-  },
-  {
-   "id": "bottle-green",
-   "file": "items/bottle-green.svg",
-   "x": 960.89,
-   "y": 625.06,
-   "w": 48.94,
-   "h": 87.38,
-   "name": "Green bottle",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    0.75,
-    37.0
-   ],
-   "sub": "bottles"
-  },
-  {
-   "id": "bottle-bourbon",
-   "file": "items/bottle-bourbon.svg",
-   "x": 1017.08,
-   "y": 618.42,
-   "w": 49.42,
-   "h": 94.28,
-   "name": "Bourbon bottle",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.75,
-   "foot": [
-    4.25,
-    34.5
-   ],
-   "sub": "bottles"
-  },
-  {
    "id": "frame",
    "file": "items/frame.svg",
    "x": 60.9,
@@ -811,434 +1576,6 @@
     "w": 216.5,
     "h": 123.3
    }
-  },
-  {
-   "id": "books",
-   "file": "items/books.svg",
-   "x": 357.95,
-   "y": 655.2,
-   "w": 80.0,
-   "h": 65.02,
-   "name": "Books",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.75,
-   "foot": [
-    0.0,
-    71.5
-   ],
-   "sub": "books"
-  },
-  {
-   "id": "medal-qb-2013",
-   "file": "items/medal-qb-2013.svg",
-   "x": 764.67,
-   "y": 643.72,
-   "w": 34.64,
-   "h": 54.66,
-   "name": "2013 QB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "hot-sauce",
-   "file": "items/hot-sauce.svg",
-   "x": 849.62,
-   "y": 685.92,
-   "w": 17.48,
-   "h": 27.49,
-   "name": "Hot sauce",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    0.25,
-    13.5
-   ],
-   "sub": "random"
-  },
-  {
-   "id": "rubiks-cube",
-   "file": "items/rubiks-cube.svg",
-   "x": 471.38,
-   "y": 715.19,
-   "w": 27.16,
-   "h": 19.94,
-   "name": "Rubik's cube",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    0.25,
-    19.25
-   ],
-   "top": [
-    1.5,
-    19.0,
-    2.0
-   ],
-   "sub": "games"
-  },
-  {
-   "id": "book-stack",
-   "file": "items/book-stack.svg",
-   "x": 537.87,
-   "y": 706.84,
-   "w": 185.69,
-   "h": 53.18,
-   "name": "Board games",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.5,
-   "foot": [
-    0.0,
-    168.25
-   ],
-   "top": [
-    2.0,
-    125.2,
-    2.3
-   ],
-   "sub": "games"
-  },
-  {
-   "id": "tv",
-   "file": "items/tv.svg",
-   "x": 311.9,
-   "y": 747.66,
-   "w": 107.5,
-   "h": 110.55,
-   "name": "TV",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    1.25,
-    102.0
-   ],
-   "top": [
-    2.8,
-    101.2,
-    2.8
-   ],
-   "sub": "games",
-   "screen": {
-    "d": "M404.1,817.37c-.06,1.18-1.01,2.12-2.2,2.18-12.83.59-25.65.9-38.45.9-12.8,0-25.62-.31-38.45-.9-1.18-.05-2.13-1-2.2-2.18-.98-18.45-1.01-37.37,0-56.82.06-1.18,1.01-2.13,2.19-2.18,12.77-.6,25.59-.9,38.45-.9,12.86,0,25.68.3,38.45.9,1.18.06,2.13,1,2.19,2.18,1.01,19.44.99,38.37,0,56.82Z"
-   }
-  },
-  {
-   "id": "medal-qb-2014",
-   "file": "items/medal-qb-2014.svg",
-   "x": 739.61,
-   "y": 740.58,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "2014 QB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "medal-te-2018",
-   "file": "items/medal-te-2018.svg",
-   "x": 775.02,
-   "y": 740.58,
-   "w": 34.65,
-   "h": 54.67,
-   "name": "2018 TE medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "terrible-towel",
-   "file": "items/terrible-towel.svg",
-   "x": 887.72,
-   "y": 760.92,
-   "w": 98.42,
-   "h": 88.84,
-   "name": "Terrible Towel",
-   "kind": "wall",
-   "cat": "wall"
-  },
-  {
-   "id": "bottle-gin-blue",
-   "file": "items/bottle-gin-blue.svg",
-   "x": 1006.73,
-   "y": 748.98,
-   "w": 40.83,
-   "h": 92.81,
-   "name": "Blue gin bottle",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    0.5,
-    32.75
-   ],
-   "sub": "bottles"
-  },
-  {
-   "id": "tape-rack",
-   "file": "items/tape-rack.svg",
-   "x": 462.34,
-   "y": 779.44,
-   "w": 54.43,
-   "h": 79.25,
-   "name": "Tape rack",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    1.0,
-    48.25
-   ],
-   "top": [
-    1.5,
-    48.2,
-    3.8
-   ],
-   "sub": "games"
-  },
-  {
-   "id": "solo-cup",
-   "file": "items/solo-cup.svg",
-   "x": 593.77,
-   "y": 816.09,
-   "w": 39.4,
-   "h": 54.18,
-   "name": "Solo cup",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    4.5,
-    30.75
-   ],
-   "sub": "beer"
-  },
-  {
-   "id": "medal-qb-2023",
-   "file": "items/medal-qb-2023.svg",
-   "x": 692.14,
-   "y": 814.8,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "2023 QB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "medal-qb-2021",
-   "file": "items/medal-qb-2021.svg",
-   "x": 724.66,
-   "y": 814.8,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "2021 QB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "medal-qb-2019",
-   "file": "items/medal-qb-2019.svg",
-   "x": 757.18,
-   "y": 814.8,
-   "w": 34.64,
-   "h": 54.67,
-   "name": "2019 QB medal",
-   "kind": "hang",
-   "cat": "medal",
-   "foot": [
-    -0.19,
-    27.41
-   ],
-   "tuck": 1.2
-  },
-  {
-   "id": "nerds",
-   "file": "items/nerds.svg",
-   "x": 818.72,
-   "y": 806.32,
-   "w": 53.91,
-   "h": 56.63,
-   "name": "Nerds",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.5,
-   "foot": [
-    2.5,
-    46.25
-   ],
-   "sub": "random"
-  },
-  {
-   "id": "bottle-green-2",
-   "file": "items/bottle-green-2.svg",
-   "x": 988.96,
-   "y": 879.89,
-   "w": 48.16,
-   "h": 85.94,
-   "name": "Green bottle 2",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    0.75,
-    36.5
-   ],
-   "sub": "bottles"
-  },
-  {
-   "id": "nes",
-   "file": "items/nes.svg",
-   "x": 280.05,
-   "y": 920.59,
-   "w": 98.7,
-   "h": 68.71,
-   "name": "NES",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 21.0,
-   "foot": [
-    6.25,
-    91.0
-   ],
-   "sub": "games"
-  },
-  {
-   "id": "cans-bud",
-   "file": "items/cans-bud.svg",
-   "x": 447.89,
-   "y": 920.56,
-   "w": 59.68,
-   "h": 86.61,
-   "name": "Budweiser cans",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 1.0,
-   "foot": [
-    2.25,
-    50.5
-   ],
-   "sub": "beer"
-  },
-  {
-   "id": "book-hail-mary",
-   "file": "items/book-hail-mary.svg",
-   "x": 730.06,
-   "y": 934.07,
-   "w": 91.26,
-   "h": 15.3,
-   "name": "Project Hail Mary (lying)",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.0,
-   "foot": [
-    0.0,
-    86.25
-   ],
-   "top": [
-    2.5,
-    85.5,
-    1.8
-   ],
-   "sub": "books"
-  },
-  {
-   "id": "book-11-22-63",
-   "file": "items/book-11-22-63.svg",
-   "x": 825.26,
-   "y": 930.04,
-   "w": 90.86,
-   "h": 20.04,
-   "name": "11/22/63 (lying)",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.0,
-   "foot": [
-    0.25,
-    83.5
-   ],
-   "top": [
-    1.8,
-    83.0,
-    1.8
-   ],
-   "sub": "books"
-  },
-  {
-   "id": "book-carl",
-   "file": "items/book-carl.svg",
-   "x": 833.62,
-   "y": 908.51,
-   "w": 85.34,
-   "h": 14.68,
-   "name": "Dungeon Crawler Carl (lying)",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.75,
-   "foot": [
-    0.0,
-    79.75
-   ],
-   "top": [
-    0.8,
-    79.5,
-    2.6
-   ],
-   "sub": "books"
-  },
-  {
-   "id": "flag-we-are",
-   "file": "items/flag-we-are.svg",
-   "x": 558.36,
-   "y": 959.63,
-   "w": 121.54,
-   "h": 77.93,
-   "name": "We Are flag",
-   "kind": "wall",
-   "cat": "wall"
-  },
-  {
-   "id": "books-2",
-   "file": "items/books-2.svg",
-   "x": 822.62,
-   "y": 974.88,
-   "w": 65.27,
-   "h": 86.32,
-   "name": "Books 2",
-   "kind": "shelf",
-   "cat": "stuff",
-   "base": 0.0,
-   "foot": [
-    0.0,
-    57.5
-   ],
-   "sub": "books"
   },
   {
    "id": "cans-lite",
@@ -1258,8 +1595,8 @@
    "sub": "beer"
   }
  ],
- "version": 4,
- "note": "Trophy shelf kit. Coordinates are in the case artboard (case.box). See README.md.",
+ "version": 5,
+ "note": "v5 (Dec 2026): items from Shelf items.svg + Wall Items.svg + Schilling Shelf.svg (each piece once); back from Schilling Shelf.svg (light switch); built shelves in built/<key>.json.",
  "layout": {
   "shelves": [
    {
