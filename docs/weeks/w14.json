@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-14T04:35:26Z",
+  "updated": "2026-12-14T04:40:33Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 88.78,
         "projected": 110.94,
         "left": 2,
-        "live_projected": 88.96
+        "live_projected": 88.88
       },
       "away": {
         "name": "HAYDEN",
@@ -28,25 +28,25 @@
         "score": 113.8,
         "projected": 99.45,
         "left": 2,
-        "live_projected": 125.72
+        "live_projected": 125.69
       },
       "away": {
         "name": "GREG",
         "face": "greg",
-        "score": 108.92,
+        "score": 107.92,
         "projected": 106.25,
         "left": 3,
-        "live_projected": 109.12
+        "live_projected": 108.04
       }
     },
     {
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 152.44,
+        "score": 158.54,
         "projected": 125.27,
         "left": 2,
-        "live_projected": 152.71
+        "live_projected": 158.69
       },
       "away": {
         "name": "GRAHAM",
@@ -64,7 +64,7 @@
         "score": 128.26,
         "projected": 120.28,
         "left": 2,
-        "live_projected": 137.76
+        "live_projected": 137.69
       },
       "away": {
         "name": "COYNE",
@@ -90,7 +90,7 @@
         "score": 134.44,
         "projected": 123.14,
         "left": 1,
-        "live_projected": 134.54
+        "live_projected": 134.5
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "152.44",
+          "value": "158.54",
           "detail": "2 to play"
         },
         {
@@ -228,6 +228,32 @@
     }
   },
   "top_players": [
+    {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 43.14,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 256
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 49
+        },
+        {
+          "stat": "TD",
+          "value": 5
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
     {
       "name": "Jaxon Smith-Njigba",
       "position": "WR",
@@ -291,32 +317,6 @@
         {
           "stat": "TD",
           "value": 5
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 37.04,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 256
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 48
-        },
-        {
-          "stat": "TD",
-          "value": 4
-        },
-        {
-          "stat": "INT",
-          "value": 1
         }
       ]
     },
@@ -1771,15 +1771,6 @@
       ]
     },
     {
-      "name": "Tyler Bass",
-      "position": "K",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 3.0,
-      "stats": []
-    },
-    {
       "name": "Josh Downs",
       "position": "WR",
       "team": "KC",
@@ -1830,6 +1821,15 @@
       "team": "LV",
       "manager": "garrett",
       "manager_display": "GARRETT",
+      "points": 2.0,
+      "stats": []
+    },
+    {
+      "name": "Tyler Bass",
+      "position": "K",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
       "points": 2.0,
       "stats": []
     },
