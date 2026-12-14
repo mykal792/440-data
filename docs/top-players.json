@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-14T02:50:27Z",
+  "updated": "2026-12-14T02:55:25Z",
   "players": [
     {
       "name": "Jaxon Smith-Njigba",
@@ -1071,6 +1071,32 @@
       "stats": []
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 8.92,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 98
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Derrick Henry",
       "position": "RB",
       "team": "Bal",
@@ -1258,32 +1284,6 @@
       ]
     },
     {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 6.82,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 68
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Tucker Kraft",
       "position": "TE",
       "team": "GB",
@@ -1431,6 +1431,28 @@
       ]
     },
     {
+      "name": "Khalil Shakir",
+      "position": "WR",
+      "team": "Buf",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 4.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": -5
+        },
+        {
+          "stat": "REC YD",
+          "value": 23
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
+    },
+    {
       "name": "Sam LaPorta",
       "position": "TE",
       "team": "Det",
@@ -1553,24 +1575,28 @@
       "stats": []
     },
     {
-      "name": "Khalil Shakir",
+      "name": "DJ Moore",
       "position": "WR",
       "team": "Buf",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.6,
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 1.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": -5
+          "value": -8
         },
         {
           "stat": "REC YD",
-          "value": 11
+          "value": 36
         },
         {
           "stat": "REC",
           "value": 2
+        },
+        {
+          "stat": "FUM",
+          "value": 1
         }
       ]
     },
@@ -1645,32 +1671,6 @@
       "manager_display": "COYNE",
       "points": 0.0,
       "stats": []
-    },
-    {
-      "name": "DJ Moore",
-      "position": "WR",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": -0.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": -8
-        },
-        {
-          "stat": "REC YD",
-          "value": 18
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "FUM",
-          "value": 1
-        }
-      ]
     }
   ]
 }
