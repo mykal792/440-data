@@ -53,8 +53,13 @@ case (Gangus's is the artboard + 58.0, 108.37, matched on the light switch and t
 Wall pieces drawn on top in a file still go behind the shadows on the site (kind 'wall' is a layer under them).
 
 ## Size variants
-A piece drawn smaller on a member's shelf is an item with `of` (the kit piece) + `scale` (e.g. plant-small = plant x 0.81): the
-same drawing, its size, base, foot and top scaled; it shows in the tray as its own piece ("Plant (small)").
+Owner (Dec 2026): one size per piece, no large duplicates. A piece is drawn at its kit w/h whatever its file's size, so a smaller
+version = smaller w/h/base/foot/top in kit.json (plant, cans-lite, helmet-bears, xbox, nerds were scaled that way). Retired ids go in
+`alias` (old id -> kit id) so saved shelves keep them. The site still reads `of` + `scale` items if one is ever needed again.
+
+## Shelves
+The tray offers only `trayShelves` (Large = full, Small). Every shelf but full stretches: the site stores its width and draws the
+shelf art nearest that width stretched sideways (all the shelf drawings are the same plank). short / mid stay for built files.
 
 ## Background spots (case.bg)
 The side shelves, the upper cabinets (behind the glass) and the lower cabinet tops: {id, y, x0, x1, ceil, clip?, shade?}. Shown on
