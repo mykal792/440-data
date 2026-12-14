@@ -1,16 +1,16 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-14T01:55:27Z",
+  "updated": "2026-12-14T02:00:44Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 60.98,
+        "score": 64.28,
         "projected": 110.94,
         "left": 2,
-        "live_projected": 82.77
+        "live_projected": 84.58
       },
       "away": {
         "name": "HAYDEN",
@@ -25,28 +25,28 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 98.1,
+        "score": 97.6,
         "projected": 99.45,
         "left": 2,
-        "live_projected": 119.6
+        "live_projected": 118.44
       },
       "away": {
         "name": "GREG",
         "face": "greg",
-        "score": 88.12,
+        "score": 91.02,
         "projected": 114.31,
         "left": 3,
-        "live_projected": 114.2
+        "live_projected": 115.31
       }
     },
     {
       "home": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 105.88,
+        "score": 106.08,
         "projected": 125.27,
         "left": 2,
-        "live_projected": 138.15
+        "live_projected": 136.15
       },
       "away": {
         "name": "GRAHAM",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 95.22,
+        "score": 96.22,
         "projected": 120.28,
         "left": 2,
-        "live_projected": 123.86
+        "live_projected": 123.54
       },
       "away": {
         "name": "COYNE",
@@ -90,7 +90,7 @@
         "score": 111.04,
         "projected": 123.14,
         "left": 1,
-        "live_projected": 123.0
+        "live_projected": 122.18
       }
     }
   ],
@@ -169,24 +169,24 @@
         },
         {
           "rank": 7,
+          "manager": "GREG",
+          "face": "greg",
+          "value": "6.70",
+          "detail": "Tucker Kraft"
+        },
+        {
+          "rank": 8,
           "manager": "ANTHONY",
           "face": "anthony",
           "value": "4.90",
           "detail": "Tyler Warren"
         },
         {
-          "rank": 8,
+          "rank": 9,
           "manager": "COYNE",
           "face": "coyne",
           "value": "4.30",
           "detail": "Sam LaPorta"
-        },
-        {
-          "rank": 9,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "3.80",
-          "detail": "Tucker Kraft"
         },
         {
           "rank": 10,
@@ -1320,11 +1320,11 @@
       "team": "Buf",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 7.48,
+      "points": 7.68,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 37
+          "value": 42
         },
         {
           "stat": "TD",
@@ -1427,6 +1427,24 @@
         {
           "stat": "REC",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Tucker Kraft",
+      "position": "TE",
+      "team": "GB",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 6.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 47
+        },
+        {
+          "stat": "REC",
+          "value": 4
         }
       ]
     },
@@ -1587,20 +1605,24 @@
       "stats": []
     },
     {
-      "name": "Tucker Kraft",
-      "position": "TE",
+      "name": "Josh Jacobs",
+      "position": "RB",
       "team": "GB",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 3.8,
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.6,
       "stats": [
         {
+          "stat": "RUSH YD",
+          "value": 33
+        },
+        {
           "stat": "REC YD",
-          "value": 28
+          "value": -2
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 1
         }
       ]
     },
@@ -1629,6 +1651,38 @@
         {
           "stat": "REC YD",
           "value": 17
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 2.32,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 58
+        }
+      ]
+    },
+    {
+      "name": "Christian Watson",
+      "position": "WR",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 2.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 13
         },
         {
           "stat": "REC",
@@ -1700,78 +1754,6 @@
       ]
     },
     {
-      "name": "Josh Jacobs",
-      "position": "RB",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 1.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 11
-        },
-        {
-          "stat": "REC YD",
-          "value": -2
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 1.32,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 33
-        }
-      ]
-    },
-    {
-      "name": "Christian Watson",
-      "position": "WR",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 1.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 7
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Khalil Shakir",
-      "position": "WR",
-      "team": "Buf",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 1
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Tyler Bass",
       "position": "K",
       "team": "Buf",
@@ -1779,6 +1761,28 @@
       "manager_display": "GREG",
       "points": 1.0,
       "stats": []
+    },
+    {
+      "name": "Khalil Shakir",
+      "position": "WR",
+      "team": "Buf",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 0.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": -5
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Jaylen Warren",
