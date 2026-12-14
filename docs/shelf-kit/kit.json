@@ -742,8 +742,8 @@
    },
    "many": true,
    "mouth": [
-    13.5,
-    23.3,
+    10.5,
+    28.5,
     1.6
    ]
   },
@@ -1668,10 +1668,227 @@
     47.5
    ],
    "sub": "beer"
+  },
+  {
+   "id": "jersey-spurs",
+   "name": "Spurs jersey",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/jersey-spurs.svg",
+   "x": 367.56,
+   "y": 143.78,
+   "w": 142.42,
+   "h": 177.7
+  },
+  {
+   "id": "banner-bears",
+   "name": "Bears banner",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/banner-bears.svg",
+   "x": 244.88,
+   "y": 269.88,
+   "w": 91.35,
+   "h": 128.34
+  },
+  {
+   "id": "tv-wall",
+   "name": "Wall TV",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/tv-wall.svg",
+   "x": 284.58,
+   "y": 470.79,
+   "w": 189.18,
+   "h": 166.29,
+   "screen": {
+    "x": 291.39,
+    "y": 477.19,
+    "w": 169.8,
+    "h": 94.64
+   }
+  },
+  {
+   "id": "flag-masters",
+   "name": "Masters flag",
+   "kind": "hang",
+   "cat": "stuff",
+   "file": "items/flag-masters.svg",
+   "x": 425.38,
+   "y": 333.35,
+   "w": 89.18,
+   "h": 76.88,
+   "sub": "sports",
+   "foot": [
+    0.0,
+    77.62
+   ],
+   "tuck": 1.4,
+   "drape": true
+  },
+  {
+   "id": "flag-eu",
+   "name": "Europe flag",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/flag-eu.svg",
+   "x": 453.81,
+   "y": 237.89,
+   "w": 30.46,
+   "h": 49.34,
+   "sub": "random",
+   "base": 1.0,
+   "foot": [
+    7.12,
+    11.88
+   ],
+   "dip": 12.97
+  },
+  {
+   "id": "piggy-bank",
+   "name": "Piggy bank",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/piggy-bank.svg",
+   "x": 358.32,
+   "y": 347.82,
+   "w": 68.88,
+   "h": 85.23,
+   "sub": "random",
+   "base": 1.25,
+   "foot": [
+    18.25,
+    49.38
+   ]
+  },
+  {
+   "id": "crumbl-box",
+   "name": "Crumbl box",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/crumbl-box.svg",
+   "x": 386.23,
+   "y": 648.47,
+   "w": 121.87,
+   "h": 21.6,
+   "sub": "random",
+   "base": 0.12,
+   "foot": [
+    0.0,
+    121.5
+   ],
+   "top": [
+    0.5,
+    121.12,
+    0.4
+   ]
+  },
+  {
+   "id": "pizza-boxes",
+   "name": "Pizza boxes",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/pizza-boxes.svg",
+   "x": 241.21,
+   "y": 768.73,
+   "w": 88.91,
+   "h": 45.84,
+   "sub": "random",
+   "base": 0.12,
+   "foot": [
+    0.0,
+    74.0
+   ],
+   "top": [
+    7.88,
+    81.12,
+    0.4
+   ]
+  },
+  {
+   "id": "spatula",
+   "name": "Spatula",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/spatula.svg",
+   "x": 330.23,
+   "y": 696.03,
+   "w": 30.93,
+   "h": 111.49,
+   "sub": "random",
+   "base": 1.75,
+   "foot": [
+    4.38,
+    23.88
+   ]
+  },
+  {
+   "id": "tongs",
+   "name": "Tongs",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/tongs.svg",
+   "x": 360.68,
+   "y": 706.45,
+   "w": 36.06,
+   "h": 99.75,
+   "sub": "random",
+   "base": 1.38,
+   "foot": [
+    2.5,
+    29.5
+   ]
+  },
+  {
+   "id": "books-6",
+   "name": "Books (Life)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-6.svg",
+   "x": 409.45,
+   "y": 740.99,
+   "w": 94.15,
+   "h": 77.06,
+   "sub": "books",
+   "base": 3.5,
+   "foot": [
+    2.12,
+    84.62
+   ]
+  },
+  {
+   "id": "plant-small",
+   "name": "Plant (small)",
+   "of": "plant",
+   "scale": 0.81
+  },
+  {
+   "id": "cans-lite-small",
+   "name": "Miller Lite cans (small)",
+   "of": "cans-lite",
+   "scale": 0.81
+  },
+  {
+   "id": "helmet-bears-small",
+   "name": "Bears helmet (small)",
+   "of": "helmet-bears",
+   "scale": 0.815
+  },
+  {
+   "id": "xbox-small",
+   "name": "Xbox (small)",
+   "of": "xbox",
+   "scale": 0.81
+  },
+  {
+   "id": "nerds-small",
+   "name": "Nerds (small)",
+   "of": "nerds",
+   "scale": 0.907
   }
  ],
  "version": 5,
- "note": "v5 (Dec 2026): items from Shelf items.svg + Wall Items.svg + Schilling Shelf.svg (each piece once); back from Schilling Shelf.svg (light switch); built shelves in built/<key>.json.",
+ "note": "v5 (Dec 2026): items from Shelf items.svg + Wall Items.svg + Schilling Shelf.svg + Gangus Shelf.svg (each piece once); items with `of` + `scale` = the same drawing at another size (as drawn on a member's shelf); back from Schilling Shelf.svg (light switch); built shelves in built/<key>.json.",
  "layout": {
   "shelves": [
    {

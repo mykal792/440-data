@@ -48,6 +48,13 @@ Each member's shelf opens the way the owner drew it. One file per member: `shelv
 `items`, each at its spot on the case artboard: `x` = left edge, `b` = bottom (shelf pieces), `t` = top (hanging pieces),
 `y` = top (wall pieces), with ids like `trophy-gold-2016` / `medal-qb-2021` for won pieces. The site works out which shelf or
 piece each one stands on. "Back to the original" on the site goes back to this file. No file = an empty case.
+Files: schilling (Schilling Shelf.svg), gangus (Gangus Shelf.svg). A member file may be cropped differently: line it up on the
+case (Gangus's is the artboard + 58.0, 108.37, matched on the light switch and the tower's sides), never on a shelf.
+Wall pieces drawn on top in a file still go behind the shadows on the site (kind 'wall' is a layer under them).
+
+## Size variants
+A piece drawn smaller on a member's shelf is an item with `of` (the kit piece) + `scale` (e.g. plant-small = plant x 0.81): the
+same drawing, its size, base, foot and top scaled; it shows in the tray as its own piece ("Plant (small)").
 
 ## Background spots (case.bg)
 The side shelves, the upper cabinets (behind the glass) and the lower cabinet tops: {id, y, x0, x1, ceil, clip?, shade?}. Shown on
