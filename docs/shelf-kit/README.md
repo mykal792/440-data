@@ -48,7 +48,7 @@ Each member's shelf opens the way the owner drew it. One file per member: `shelv
 `items`, each at its spot on the case artboard: `x` = left edge, `b` = bottom (shelf pieces), `t` = top (hanging pieces),
 `y` = top (wall pieces), with ids like `trophy-gold-2016` / `medal-qb-2021` for won pieces. The site works out which shelf or
 piece each one stands on. "Back to the original" on the site goes back to this file. No file = an empty case.
-Files: schilling (Schilling Shelf.svg), gangus (Gangus Shelf.svg). A member file may be cropped differently: line it up on the
+Files: schilling (Schilling Shelf.svg), gangus (Gangus Shelf.svg), graham (Graham Shelf.svg; same + 58.0, 108.37). A member file may be cropped differently: line it up on the
 case (Gangus's is the artboard + 58.0, 108.37, matched on the light switch and the tower's sides), never on a shelf.
 Wall pieces drawn on top in a file still go behind the shadows on the site (kind 'wall' is a layer under them).
 
@@ -65,3 +65,11 @@ shelf art nearest that width stretched sideways (all the shelf drawings are the 
 The side shelves, the upper cabinets (behind the glass) and the lower cabinet tops: {id, y, x0, x1, ceil, clip?, shade?}. Shown on
 iPad/desktop only (the room view); pieces there are drawn darker, and `shade` = [dark x, light x, dark alpha, light alpha] lays a
 shadow over the pieces only, darkest by the tower, so they sit back in the room.
+
+## Animated pieces
+A piece may move on its own with SMIL inside its SVG (it plays through the site's <use>): `bobblehead-mahomes` wraps the head in
+`g.bob` with an `animateTransform` rotate around the neck. Keep any such motion inside the piece's own file.
+
+## Case updates from Graham Shelf.svg (Dec 2026)
+The upper cabinets' top shadows (glass.svg `ba` / `ay`) now come from his file and sit OVER the doors (they were under them), and
+the light switch (back.svg `g#l`, kit `case.switch`) moved 42 units right so phones still show it.
