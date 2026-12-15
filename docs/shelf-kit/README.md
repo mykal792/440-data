@@ -71,7 +71,8 @@ shadow over the pieces only, darkest by the tower, so they sit back in the room.
 
 ## Animated pieces
 A piece may move on its own with SMIL inside its SVG (it plays through the site's <use>): `bobblehead-mahomes` wraps the head in
-`g.bob` with an `animateTransform` rotate around the neck. Keep any such motion inside the piece's own file.
+`g.bob` with an `animateTransform` rotate around the neck. Keep any such motion inside the piece's own file (the site draws a moving piece as a real copy, not a <use>, since Safari
+freezes motion inside a <use>).
 `newtons-cradle`: the end balls swing (rotate about the bar, 15 deg, 1.3 s). `spider` (a wall piece, file = its 132 x 44 patrol box):
 `animateMotion` walks a loop (walk, stop, turn around, walk back), legs step while it walks.
 
@@ -89,3 +90,6 @@ Drawn so far: 2020, 2022, 2024 (Graham), 2025 (Schilling).
 ## Inventory Items.svg (Dec 2026)
 Frames (`frame-*`, the mat has a hole + `screen` so a photo shows), the Steelers banner, the Zeppelin poster and the megaphone are wall
 pieces; card boxes, cups, Sparks, bottles, the saucer plant and the Newton's cradle are shelf pieces.
+
+Flat tops (owner): anything boxy takes a `top` so pieces can stack on it: the Pokémon card boxes (card-box-1..4), the candy bars,
+the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl and pizza boxes from before.
