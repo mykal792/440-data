@@ -103,3 +103,4 @@ the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl an
 - An item with `"bgHang": false` (the Masters flag) never hangs on a background spot.
 - `built/greg.json` = Greg's shelf (his drawing on the kit case). New piece from it: `bottle-black-label`.
 - `bobblehead-necklace` = the bobblehead and cross necklace as one hang piece (the chain wraps behind the base); a hang piece's `tuck` is how far above the shelf top its box starts (medals 1.4, towel 3.5, this one 43.73). The separate bobblehead and necklace were removed.
+- `built/scarpitti.json` = Scarpitti's shelf. New pieces from it (src "scarpitti"): his 2018 Champion banner (`who: "scarpitti"` = only his), plate-2021, baseball-cube, plant-blue-pot, books-into-the-wild (flat top), can-american-light, cans-american-light, hat-boonie, five-hour-energy, jersey-pirates, bat, books-8.
