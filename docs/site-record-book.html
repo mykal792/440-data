@@ -920,8 +920,11 @@ function spotlightWide(g, x, y, w, h, who){
   var ag = el("g", {style: "cursor:pointer"}, g);
   ag.addEventListener("click", function(){ STATE.who = null; render(); });
   boxAvatar(ag, who, L + ins, top + ins + head, fw);
+  // TAP TO CLEAR tucked into the box's top right corner, the same inset from the top and the side
+  var cin = 7, cpg = el("g", {}, g); clearPill(cpg, Rr - cin, top + cin, 11.5, 5.2, 0.36, true);
+  var cpw = cpg.getBBox().width;
   var tx = L + ins + fw + 14, lw = Rr - 10 - tx, mid = top + hb / 2;
-  fitLine(R(g, tx, mid - 6, "s", NAMES[who], 9.6, K.ink, 0.3), lw, 6);
+  fitLine(R(g, tx, mid - 6, "s", NAMES[who], 9.6, K.ink, 0.3), Math.min(lw, Rr - cin - cpw - 6 - tx), 6);
   fitLine(Wx(g, tx, mid + 6, "s", played ? ordinal(rank) + " ALL-TIME" : "NEW IN 2027", 6.2, K.ink, true, {"letter-spacing": 0.2}), lw, 5);
   fitLine(Wx(g, tx, mid + 17, "s", played ? pctS(s.pct) + " WIN %  •  ON THE BOOK " + b.on + " TIMES" : "No games in the league yet", 5.5, "#6f6f6c", false, {"letter-spacing": 0.1}), lw, 4.6);
   // four stat boxes: label, a rule, the number (the profile bento look)
@@ -993,11 +996,11 @@ function drawWide(svg){
   // line; the spotlight a gray box of white boxes with its title inside
   y -= 21.5;                                   // the header's gap below = its gap above (the page's top margin)
   var rowTop = y;
-  R(body, X + 12, y + 19, "s", "ALL-TIME STANDINGS", 8.2, K.ink, 0.3);
-  if (D.through) Wx(body, X + sW - 12, y + 18.5, "e", "THROUGH " + D.through, 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
-  R(body, pX + 12, y + 19, "s", "PLAYER SPOTLIGHT", 8.2, K.ink, 0.3);   // the same title line, over its gray box
-  if (STATE.who) clearPill(body, pX + pW - 3, y + 8.5, 11.5, 5.2, 0.36, true);
-  else Wx(body, pX + pW - 12, y + 18.5, "e", "TAP A FACE", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
+  // titles sit 8 above their boxes, the same as RECORDS and BOX SCORE
+  R(body, X + 12, y + 14, "s", "ALL-TIME STANDINGS", 8.2, K.ink, 0.3);
+  if (D.through) Wx(body, X + sW - 12, y + 13.5, "e", "THROUGH " + D.through, 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
+  R(body, pX + 12, y + 14, "s", "PLAYER SPOTLIGHT", 8.2, K.ink, 0.3);   // TAP TO CLEAR sits inside his box (spotlightWide)
+  if (!STATE.who) Wx(body, pX + pW - 12, y + 13.5, "e", "TAP A FACE", 5.5, "#6f6f6c", true, {"letter-spacing": 0.2});
   y += 22;
   var sh = standings(body, X, y, sW, SW.stand);
   spotlightWide(body, pX, y, pW, sh, STATE.who);   // top and bottom level with the standings box
