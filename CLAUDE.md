@@ -47,7 +47,9 @@ week) and live rushing + receiving TDs (ESPN box scores). Picks are in Supabase 
 season (manager, player, position, NFL team, season points) plus each season's medalists = top scorer
 at QB/RB/WR/TE over the league's fantasy weeks (1-16 through 2020, 1-17 after; never week 18), which
 star the picks. Where the commish's MEDALS tab differs, `docs/history/medalists-overrides.json` wins.
-Run it with "medalists" ticked to redo just the stars. The site's profile DRAFT drawer reads it.
+Run it with "medalists" ticked to redo just the stars. The season going on keeps fresh points: `pull_drafts.py --points --every 30` (a live-update.yml step,
+~8 Yahoo calls, at most every 30 min, `points_at` in the file; stops after the last fantasy week) re-pulls each pick's season points,
+which the Dot Pot page's Big Dots race and the draft grades read (a finished season's draft is pulled once, so they froze before). The site's profile DRAFT drawer reads it.
 The site's Draft page (/draft/) also reads it. `docs/Draft/` holds the owner's draft widgets: `<year>-first-round-picks.html`
 (first-round flip cards; the site shows them on /draft/<year>/ for any year that has one) and `first-overall/<year>.svg`
 (each year's 1st overall pick drawing, for the No. 1 Picks list; add next year's after the draft).
