@@ -23,6 +23,13 @@ the file are kept and only new ones are pulled (use --all to pull everything aga
     python3 pull_drafts.py --dry-run
     python3 pull_drafts.py               # new seasons only
     python3 pull_drafts.py --all
+    python3 pull_drafts.py --points --every 30   # the season going on: fresh season points
+
+--points re-pulls each pick's season points for the season still going (its draft is in the
+file but the points froze on the day it was pulled). It runs in live-update.yml, at most once
+every --every minutes (the time is kept as "points_at" in the file), about 8 Yahoo calls. The
+Dot Pot page's Big Dots race and the draft grades read these points. It stops after the last
+fantasy week, so week 18 never counts.
 """
 
 import argparse
@@ -228,6 +235,52 @@ def player_info_small_week(key, keys, w, token):
     return out
 
 
+def refresh_points(have, seasons, every, dry_run):
+    """fresh season points for every pick of the season still going (matched by pick number)"""
+    import datetime as dt
+    data = load(OUT, {})
+    last = data.get("points_at")
+    if last and every:
+        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        if age < dt.timedelta(minutes=every):
+            print("Draft points pulled %d min ago; next after %d." % (age.total_seconds() // 60, every))
+            return
+    live = [s for s in seasons if not s.get("finished") and (have.get(s["season"]) or {}).get("picks")]
+    if not live:
+        print("No season going with a draft in the file.")
+        return
+    token = yc.get_token()
+    changed = 0
+    for s in live:
+        end = s.get("end_week") or 17
+        try:
+            wk = yc.current_week(token)
+        except Exception as e:
+            print("%d: current week unknown (%s), skipped" % (s["season"], e))
+            continue
+        if wk > end:                              # past the fantasy weeks: Yahoo's total would add week 18
+            print("%d: week %d is past the fantasy weeks (%d), points kept" % (s["season"], wk, end))
+            continue
+        picks = draft_picks(s["league_key"], token)
+        info = player_info(s["league_key"], [p["player_key"] for p in picks], token) if picks else {}
+        by_pick = {p["pick"]: info.get(p["player_key"], {}).get("pts") for p in picks}
+        n = 0
+        for r in have[s["season"]]["picks"]:
+            v = by_pick.get(r["pick"])
+            if v is not None and v != r.get("pts"):
+                r["pts"] = v
+                n += 1
+        changed += n
+        print("%d: %d of %d picks' points changed (week %d)" % (s["season"], n, len(picks), wk))
+    if dry_run:
+        return
+    now = yc.now_iso()
+    out = {"updated": now, "points_at": now,
+           "seasons": [have[k] for k in sorted(have)]}
+    OUT.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    print("Wrote %s" % OUT)
+
+
 def apply_overrides(season, med):
     """swap in the commish's medalist where the MEDALS tab differs from the computed one"""
     for pos, name in (load(OVERRIDES, {}).get(str(season)) or {}).items():
@@ -275,6 +328,8 @@ def main():
     ap.add_argument("--medalists", action="store_true", help="only redo the medalist stars of the seasons in the file")
     ap.add_argument("--teams", action="store_true", help="only redo each pick's NFL team that season (nflverse)")
     ap.add_argument("--weekly", action="store_true", help="pull each finished season's weekly league points (draft value)")
+    ap.add_argument("--points", action="store_true", help="fresh season points for the season going on")
+    ap.add_argument("--every", type=int, default=0, help="with --points: skip if pulled less than this many minutes ago")
     args = ap.parse_args()
 
     seasons = load(SEASONS, {}).get("seasons", [])
@@ -292,6 +347,9 @@ def main():
                 continue
             weekly_points(s, token)
             token = yc.get_token()      # refresh: a full pull runs long
+        return
+    if args.points:
+        refresh_points(have, seasons, args.every, args.dry_run)
         return
     if args.teams:
         for k in sorted(have):

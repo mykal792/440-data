@@ -105,6 +105,12 @@ jobs:
         # corrections. Most runs print "up to date" and do nothing.
         continue-on-error: true
         run: python pull_history.py --if-behind
+      - name: This season's draft points
+        # docs/history/drafts.json: fresh season points for every pick of the
+        # season going on (pull_drafts.py --points), at most every 30 minutes,
+        # about 8 Yahoo calls. The Dot Pot page's Big Dots race reads them.
+        continue-on-error: true
+        run: python pull_drafts.py --points --every 30
       - name: Build player profiles
         # No Yahoo calls. Runs last because it reads history, standings,
         # dots and the bank. Only rewrites files whose numbers changed.
