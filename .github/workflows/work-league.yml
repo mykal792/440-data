@@ -1,0 +1,50 @@
+name: Work league bonuses
+
+# One-off for the owner's work league: High Score + weekly bonus winners
+# (440 schedule) for weeks 1-14. Read-only on Yahoo; writes only work-league/.
+# Runs on a push that changes it (branch only) or by hand.
+
+permissions:
+  contents: write
+
+on:
+  push:
+    paths:
+      - 'work_league.py'
+      - '.github/workflows/work-league.yml'
+  workflow_dispatch:
+    inputs:
+      league:
+        description: 'Yahoo league id'
+        default: '63527'
+      weeks:
+        description: 'Weeks, e.g. 1-14'
+        default: '1-14'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install 'yahoofantasy==1.4.9'
+      - name: Restore Yahoo token
+        env:
+          YAHOO_TOKEN_B64: ${{ secrets.YAHOO_TOKEN_B64 }}
+        run: echo "$YAHOO_TOKEN_B64" | tr -d '[:space:]' | base64 -d > "$GITHUB_WORKSPACE/.yahoofantasy"
+      - name: Pull
+        run: |
+          python work_league.py "${{ inputs.league || '63527' }}" --weeks "${{ inputs.weeks || '1-14' }}" 2>&1 | tee work-league-log.txt
+      - name: Commit results
+        if: always()
+        run: |
+          mkdir -p work-league && mv work-league-log.txt work-league/log.txt
+          git config user.name  "league-bot"
+          git config user.email "league-bot@users.noreply.github.com"
+          git add work-league
+          git commit -m "Work league bonuses" || exit 0
+          git push
