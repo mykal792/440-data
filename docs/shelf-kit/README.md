@@ -34,13 +34,16 @@ The back (room, side shelves, cabinets, light switch `case.switch`) and `case/gl
 the tower, the tower's wood back; drawn over background pieces, in the file's own order) come from Schilling Shelf.svg. Shelf types: full, short, mid (medium), small (its lights are the short shelf's, squeezed).
 
 ## Seat + Stuff categories
-`rules.seat` = where things stand on a shelf, in units from the shelf's `top` (-1.5 = on the dark top edge, a hair of overlap).
+`rules.seat` = where things stand on a shelf, in units from the shelf's `top` (0, owner Dec 2026: pieces stand a hair INTO the shelf and the site draws
+the shelf in front of them, so nothing floats). `rules.bgSeat` = the same for background spots (-1.5). Each item's `base` = how far its
+resting line sits above the file's bottom (per column the lowest dark pixel; columns within 6 units of the lowest; the 40th percentile),
+so a cup stands on its base, not its rim, and tipped books rest on their low corner.
 `subs` = the Stuff tab's small categories ([key, name], in order); each Stuff item has `sub` (missing = random).
 `screen` (TVs, frames) = the see-through glass a member's photo / GIF shows behind, in the item file's own units: a path `d`
 (retro TV) or a box `x`/`y`/`w`/`h` (widescreen TV, wall TV, the computer monitor). A new frame = its SVG with the glass left see-through + a `screen` line.
 Blank trophies / medals (`label`) are templates (trophies: `box` = the black plate the year is centered on): the site prints the year of what that member won; nobody types one.
 
-`mouth` [x0, x1, y] on a cup = where a piece with `dip` (the flag) goes in, `dip` units below the rim, drawn behind the cup.
+`mouth` [x0, x1, y] on a cup = where a piece with `dip` (the flag) goes in, `dip` units below the rim, drawn IN FRONT of the cup (owner: flags layer on the outside).
 `drape` on a hang piece (Terrible Towel) = it may run down over the shelf and pieces below.
 
 ## Built shelves (built/<key>.json)
@@ -69,7 +72,20 @@ shadow over the pieces only, darkest by the tower, so they sit back in the room.
 ## Animated pieces
 A piece may move on its own with SMIL inside its SVG (it plays through the site's <use>): `bobblehead-mahomes` wraps the head in
 `g.bob` with an `animateTransform` rotate around the neck. Keep any such motion inside the piece's own file.
+`newtons-cradle`: the end balls swing (rotate about the bar, 15 deg, 1.3 s). `spider` (a wall piece, file = its 132 x 44 patrol box):
+`animateMotion` walks a loop (walk, stop, turn around, walk back), legs step while it walks.
 
 ## Case updates from Graham Shelf.svg (Dec 2026)
 The upper cabinets' top shadows (glass.svg `ba` / `ay`) now come from his file and sit OVER the doors (they were under them), and
 the light switch (back.svg `g#l`, kit `case.switch`) moved 42 units right so phones still show it.
+The molding bars over the upper cabinets moved from back.svg to glass.svg (`g#mold`, after the doors), so they sit in front of them.
+
+## Earned pieces besides trophies + medals
+`rival-redhair` = the Cyber Trophy (the branding iron, a wall piece; Graham's file, was "mic stand"); a kit `rival-<key>` beats the
+Rivalry page art. The Plate: `plate-<year>` (kind wall, cat trophy) = the license plate of that year's regular-season last place
+(fewest wins, then points for). Only he gets it. A year with no plate drawing gives nothing: add `items/plate-<year>.svg` + a kit line.
+Drawn so far: 2020, 2022, 2024 (Graham), 2025 (Schilling).
+
+## Inventory Items.svg (Dec 2026)
+Frames (`frame-*`, the mat has a hole + `screen` so a photo shows), the Steelers banner, the Zeppelin poster and the megaphone are wall
+pieces; card boxes, cups, Sparks, bottles, the saucer plant and the Newton's cradle are shelf pieces.

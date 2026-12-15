@@ -69,9 +69,9 @@ pieces, every item with kind shelf/wall/hang, base, foot, tuck; the starting lay
 cut from the owner's master Illustrator file. The site's /shelf-lab/ reads it. New item = its SVG in items/ + a line in kit.json.
 Blank trophies/medals carry `label` (where the typed year goes) + `many`; the side lights are `case.lightIds.on`.
 `rules.seat` = how high things stand on a shelf; Stuff items have `sub` (categories in `subs`, missing = random).
-Items with `screen` (the TVs; frames to come) take a member's photo / GIF behind the glass (path `d` or box in the file's units).
+Items with `screen` (the TVs, the monitor, the frames) take a member's photo / GIF behind the glass (path `d` or box in the file's units).
 v5 (Dec 2026): pieces from the owner's Shelf items / Wall Items / Schilling Shelf files, each once; trophies + medals are blanks only.
-`built/<key>.json` = that member's shelf as the owner drew it (schilling, gangus, graham; items with `of` + `scale` = a smaller copy of a kit piece) (the site opens it built); `case.bg` = side shelves, cabinets (behind `case/glass.svg`) and lower cabinet tops, each with a `shade` over its pieces.
+The Plate = `plate-<year>` (last place that regular season, only his); the Cyber Trophy = `rival-redhair` (wall). `built/<key>.json` = that member's shelf as the owner drew it (schilling, gangus, graham; items with `of` + `scale` = a smaller copy of a kit piece) (the site opens it built); `case.bg` = side shelves, cabinets (behind `case/glass.svg`) and lower cabinet tops, each with a `shade` over its pieces.
 
 ## Super Dots / Big Dots
 `animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
