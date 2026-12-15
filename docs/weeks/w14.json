@@ -1,7 +1,7 @@
 {
   "week": 14,
   "status": "live",
-  "updated": "2026-12-15T03:40:26Z",
+  "updated": "2026-12-15T03:45:36Z",
   "matchups": [
     {
       "home": {
@@ -18,17 +18,17 @@
         "score": 105.9,
         "projected": 130.22,
         "left": 2,
-        "live_projected": 112.57
+        "live_projected": 111.02
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 120.7,
+        "score": 121.1,
         "projected": 99.8,
         "left": 1,
-        "live_projected": 123.01
+        "live_projected": 122.87
       },
       "away": {
         "name": "GREG",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 138.18,
+        "score": 140.18,
         "projected": 119.95,
         "left": 1,
-        "live_projected": 139.99
+        "live_projected": 141.57
       },
       "away": {
         "name": "COYNE",
@@ -212,17 +212,17 @@
         },
         {
           "rank": 2,
+          "manager": "GANGUS",
+          "face": "gangus",
+          "value": "140.18",
+          "detail": "1 to play"
+        },
+        {
+          "rank": 3,
           "manager": "GRAHAM",
           "face": "graham",
           "value": "138.34",
           "detail": "All played"
-        },
-        {
-          "rank": 3,
-          "manager": "GANGUS",
-          "face": "gangus",
-          "value": "138.18",
-          "detail": "1 to play"
         }
       ]
     }
@@ -1268,6 +1268,15 @@
       ]
     },
     {
+      "name": "Jaguars",
+      "position": "DEF",
+      "team": "Jax",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 11.0,
+      "stats": []
+    },
+    {
       "name": "Ashton Jeanty",
       "position": "RB",
       "team": "LV",
@@ -1396,15 +1405,6 @@
       "stats": []
     },
     {
-      "name": "Jaguars",
-      "position": "DEF",
-      "team": "Jax",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 9.0,
-      "stats": []
-    },
-    {
       "name": "Derrick Henry",
       "position": "RB",
       "team": "Bal",
@@ -1490,6 +1490,28 @@
         {
           "stat": "REC",
           "value": 4
+        }
+      ]
+    },
+    {
+      "name": "Jaylen Warren",
+      "position": "RB",
+      "team": "Pit",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 7.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 42
+        },
+        {
+          "stat": "REC YD",
+          "value": 21
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -1597,28 +1619,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Jaylen Warren",
-      "position": "RB",
-      "team": "Pit",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 6.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 38
-        },
-        {
-          "stat": "REC YD",
-          "value": 21
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
