@@ -68,6 +68,8 @@ shelf art nearest that width stretched sideways (all the shelf drawings are the 
 The side shelves, the upper cabinets (behind the glass) and the lower cabinet tops: {id, y, x0, x1, ceil, clip?, shade?}. Shown on
 iPad/desktop only (the room view); pieces there are drawn darker, and `shade` = [dark x, light x, dark alpha, light alpha] lays a
 shadow over the pieces only, darkest by the tower, so they sit back in the room.
+`hang: true` (side shelves, lower cabinet tops) = medals, flags and towels can hang over that edge, drawn in front of what
+stands there. Pieces in a cabinet's bottom compartment may rise past the divider (`ceil` 274 = the cabinet's top); pieces overlap there too.
 
 ## Animated pieces
 A piece may move on its own with SMIL inside its SVG (it plays through the site's <use>): `bobblehead-mahomes` wraps the head in
