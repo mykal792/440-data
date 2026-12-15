@@ -98,3 +98,7 @@ pieces; card boxes, cups, Sparks, bottles, the saucer plant and the Newton's cra
 
 Flat tops (owner): anything boxy takes a `top` so pieces can stack on it: the Pokémon card boxes (card-box-1..4), the candy bars,
 the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl and pizza boxes from before.
+
+- `case.switch.cols` = the shiplap board centers; a moved switch snaps to the nearest one that fits its wall.
+- An item with `"bgHang": false` (the Masters flag) never hangs on a background spot.
+- `built/greg.json` = Greg's shelf (his drawing on the kit case). New piece from it: `bottle-black-label`.

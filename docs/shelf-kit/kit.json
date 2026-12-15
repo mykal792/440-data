@@ -75,7 +75,7 @@
    "x": 196.47,
    "y": 574.37,
    "w": 27.67,
-   "h": 38.12, "part": "l", "walls": [[60, 440, 252, 632], [612, 440, 802, 632]]},
+   "h": 38.12, "part": "l", "walls": [[60, 440, 252, 632], [612, 440, 802, 632]], "cols": [81.2, 125.0, 168.8, 212.5, 256.3, 606.6, 650.4, 694.2, 738.0, 781.8]},
   "glass": {
    "file": "case/glass.svg",
    "x": 48.22,
@@ -1273,6 +1273,24 @@
    ]
   },
   {
+   "id": "bottle-black-label",
+   "name": "Black Label",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-black-label.svg",
+   "x": 544.58,
+   "y": 471.43,
+   "w": 34.33,
+   "h": 80.22,
+   "sub": "bottles",
+   "base": 0.8,
+   "foot": [
+    1.0,
+    25.3
+   ],
+   "src": "greg"
+  },
+  {
    "id": "bottle-green-2",
    "name": "Green bottle",
    "kind": "shelf",
@@ -1720,7 +1738,7 @@
    }
   },
   {
-   "id": "flag-masters",
+   "id": "flag-masters", "bgHang": false,
    "name": "Masters flag",
    "kind": "hang",
    "cat": "stuff",
