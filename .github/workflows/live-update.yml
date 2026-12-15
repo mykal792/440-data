@@ -155,11 +155,15 @@ jobs:
           git config user.name  "league-bot"
           git config user.email "league-bot@users.noreply.github.com"
           git commit -m "Live update $(date -u +'%H:%M UTC')"
-          # The site builds the Dot Pot leaderboard and Weekly Winners cards
-          # from the ledger, so a settled week should rebuild it now
-          # rather than wait on its own 30-minute timer (GitHub skips that
-          # timer for hours at a time - week 13's results sat unbuilt).
-          if git diff --name-only HEAD~1 HEAD | grep -qx 'bank-ledger.json'; then
+          # The site builds the Dot Pot leaderboard, Weekly Winners cards
+          # and the whole Standings page from the ledger + season.json, so a
+          # settled week or new standings should rebuild it now rather than
+          # wait on its own 30-minute timer (GitHub skips that timer for hours
+          # at a time - week 13's results sat unbuilt, and week 14's standings
+          # showed on the home page but not on /standings/ for 9 hours).
+          # season.json only changes when the standings do, so this is a few
+          # rebuilds a week, not one every 10 minutes.
+          if git diff --name-only HEAD~1 HEAD | grep -qxE 'bank-ledger.json|docs/season.json'; then
             echo "REBUILD_SITE=1" >> "$GITHUB_ENV"
           fi
           # If the remote moved while we were working - another run, or a file
@@ -176,7 +180,7 @@ jobs:
           done
           echo "::error::push failed after 3 attempts"; exit 1
 
-      - name: Rebuild the site after a settle
+      - name: Rebuild the site after a settle or new standings
         # Needs the SITE_DEPLOY_TOKEN secret: a fine-grained GitHub token for
         # mykal792/440andfriends with "Actions: read and write". Without it
         # this step just says so and the site waits for its own timer.
