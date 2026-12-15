@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-09T12:03:19Z",
+ "updated": "2026-12-15T12:00:56Z",
  "through": {
   "season": 2026,
-  "week": 13
+  "week": 14
  },
  "rules": {
   "ppr_from": 2018
@@ -25,15 +25,15 @@
  "team_url": "https://football.fantasysports.yahoo.com/f1/63529/3",
  "season": {
   "season": 2026,
-  "weeks_played": 13,
-  "standing": 5,
-  "wins": 7,
+  "weeks_played": 14,
+  "standing": 4,
+  "wins": 8,
   "losses": 6,
   "ties": 0,
-  "avg": 129.61,
-  "avg_against": 120.91,
+  "avg": 128.28,
+  "avg_against": 118.61,
   "high_scores": 2,
-  "streak": "L1",
+  "streak": "W1",
   "high": {
    "value": 184.0,
    "season": 2026,
@@ -340,12 +340,19 @@
     "points": 75.86,
     "opp_points": 94.22,
     "opponent_name": "GARRETT"
+   },
+   {
+    "week": 14,
+    "result": "W",
+    "points": 110.9,
+    "opp_points": 88.78,
+    "opponent_name": "SCHILLING"
    }
   ],
   "ranks": {
    "avg": "2",
-   "avg_against": "4",
-   "high_scores": "T-2",
+   "avg_against": "5",
+   "high_scores": "T-3",
    "dots": "1",
    "high": "1",
    "low": "4",
@@ -353,10 +360,10 @@
   }
  },
  "career": {
-  "wins": 95,
+  "wins": 96,
   "losses": 77,
   "ties": 0,
-  "win_pct": 0.552,
+  "win_pct": 0.555,
   "high_scores": 18,
   "weeks_first": 21,
   "blowout": {
@@ -418,8 +425,8 @@
    "dots_total": 11,
    "dots_since": 2026
   },
-  "avg": 120.3,
-  "avg_against": 117.21,
+  "avg": 120.23,
+  "avg_against": 116.99,
   "high": {
    "value": 184.0,
    "season": 2026,
@@ -436,16 +443,16 @@
   },
   "ranks": {
    "win_pct": "2",
-   "high_scores": "5",
+   "high_scores": "T-5",
    "weeks_first": "T-3",
    "blowout": "9",
    "earnings": "4",
    "bank": "4",
-   "bonus_weekly": "T-8",
+   "bonus_weekly": "9",
    "bonus_dots": "1",
    "combined": "1",
    "avg": "3",
-   "avg_against": "7",
+   "avg_against": "8",
    "high": "3",
    "low": "10"
   }
@@ -454,13 +461,13 @@
   {
    "season": 2026,
    "team_name": "Brian the MG",
-   "wins": 7,
+   "wins": 8,
    "losses": 6,
    "ties": 0,
    "playoffs": false,
-   "avg": 129.61,
-   "avg_against": 120.91,
-   "finish": 5,
+   "avg": 128.28,
+   "avg_against": 118.61,
+   "finish": 4,
    "in_progress": true,
    "champion": false,
    "high": {
@@ -479,7 +486,7 @@
    },
    "ranks": {
     "avg": "2",
-    "avg_against": "4",
+    "avg_against": "5",
     "high": "1",
     "low": "4",
     "bank": "T-1"
@@ -618,6 +625,16 @@
      "points": 75.86,
      "opp_points": 94.22,
      "result": "L",
+     "high_score": false
+    },
+    {
+     "week": 14,
+     "type": "regular",
+     "opponent": "schilling",
+     "opponent_name": "SCHILLING",
+     "points": 110.9,
+     "opp_points": 88.78,
+     "result": "W",
      "high_score": false
     }
    ]
@@ -3077,10 +3094,20 @@
   {
    "opponent": "schilling",
    "opponent_name": "SCHILLING",
-   "wins": 14,
+   "wins": 15,
    "losses": 12,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 14,
+     "type": "regular",
+     "result": "W",
+     "champ": false,
+     "round": null,
+     "points": 110.9,
+     "opp_points": 88.78
+    },
     {
      "season": 2026,
      "week": 6,
@@ -3342,11 +3369,11 @@
      "opp_points": 115.04
     }
    ],
-   "points_for": 3205.12,
-   "points_against": 3295.5,
-   "avg_for": 123.27,
-   "avg_against": 126.75,
-   "diff": -90.38,
+   "points_for": 3316.02,
+   "points_against": 3384.28,
+   "avg_for": 122.82,
+   "avg_against": 125.34,
+   "diff": -68.26,
    "biggest_win": {
     "season": 2017,
     "week": 11,
@@ -3387,7 +3414,7 @@
     "points": 181.22,
     "opp_points": 103.58
    },
-   "streak": "L1"
+   "streak": "W1"
   },
   {
    "opponent": "garrett",
@@ -5570,7 +5597,7 @@
  "bonus": {
   "weekly_category": 12,
   "ranks": {
-   "weekly_category": "T-8"
+   "weekly_category": "9"
   }
  }
 }
