@@ -100,7 +100,8 @@ Flat tops (owner): anything boxy takes a `top` so pieces can stack on it: the Po
 the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl and pizza boxes from before.
 
 - `case.switch.cols` = the shiplap board centers; a moved switch snaps to the nearest one that fits its wall.
-- An item with `"bgHang": false` (the Masters flag) never hangs on a background spot.
+- An item with `"bgHang": false` never hangs on a background spot.
+- A hanging item with `"shadow": "<group id>"` (the Masters flag, `hs`): that group is its drop shadow; the site cuts it off at the shelf's bottom edge so it seems to fall from behind the shelf (no lining it up). A rect `<id>x` in the group (opacity 0 in the file) runs the shadow up behind the shelf. Background spots give their front's depth as `edge` (side shelves 11.3, countertops 8.4).
 - No `mix-blend-mode: multiply` inside a clipped group in an item: a clip makes its own blend group, so the multiply has nothing to darken and the shading comes out white. The Masters flag's fabric shadows were turned into black at alpha (1 - gray) for that reason.
 - `built/greg.json` = Greg's shelf (his drawing on the kit case). New piece from it: `bottle-black-label`.
 - `bobblehead-necklace` = the bobblehead and cross necklace as one hang piece (the chain wraps behind the base); a hang piece's `tuck` is how far above the shelf top its box starts (medals 1.4, towel 3.5, this one 43.73). The separate bobblehead and necklace were removed.

@@ -86,7 +86,7 @@
   },
   "bg": [
    {
-    "id": "side0", "hang": true,
+    "id": "side0", "hang": true, "edge": 11.3,
     "name": "Right side shelf",
     "y": 526.07,
     "x0": 602.55,
@@ -100,7 +100,7 @@
     ]
    },
    {
-    "id": "side1", "hang": true,
+    "id": "side1", "hang": true, "edge": 11.3,
     "name": "Left side shelf",
     "y": 526.07,
     "x0": 130.86,
@@ -114,7 +114,7 @@
     ]
    },
    {
-    "id": "low0", "hang": true,
+    "id": "low0", "hang": true, "edge": 8.4,
     "name": "Right lower cabinet",
     "y": 758.45,
     "x0": 590,
@@ -128,7 +128,7 @@
     ]
    },
    {
-    "id": "low1", "hang": true,
+    "id": "low1", "hang": true, "edge": 8.4,
     "name": "Left lower cabinet",
     "y": 758.45,
     "x0": 118,
@@ -1723,7 +1723,7 @@
    }
   },
   {
-   "id": "flag-masters", "bgHang": false,
+   "id": "flag-masters", "shadow": "hs",
    "name": "Masters flag",
    "kind": "hang",
    "cat": "stuff",
