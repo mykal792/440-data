@@ -106,3 +106,4 @@ the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl an
 - `built/scarpitti.json` = Scarpitti's shelf. New pieces from it (src "scarpitti"): his 2018 Champion banner (`who: "scarpitti"` = only his), plate-2021, baseball-cube, plant-blue-pot, books-into-the-wild (flat top), can-american-light, cans-american-light, hat-boonie, five-hour-energy, jersey-pirates, bat, books-8.
 
 - Frames (Dec 2026): the matted frames' mat path no longer has the sub-path that filled the opening (it hid the photo); `screen` = the mat opening. Wall pieces can hang on the side walls (`case.sideWalls`, else `case.switch.walls`).
+- Chair rail (Dec 2026): back.svg has ids `rail`, `panels`, `wsc` for the rail, wainscot panels and fill; kit `case.rail` (y, h, max, panels, bg, grab) lets it drag down in the lab.
