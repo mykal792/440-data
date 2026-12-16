@@ -12,6 +12,8 @@ It can't publish: only the commish's Publish button puts an update on the site.
     python3 update_inbox.py waiting             # drafts sent back with notes + published ones not yet copied for Wix
     python3 update_inbox.py waiting --html DIR  # same, and writes each draft's current page to DIR/<id>.html
     python3 update_inbox.py wix <id> <url>      # tell the inbox where the Wix copy is
+    python3 update_inbox.py style               # print the style notes (what Claude has learned; the commish can edit them)
+    python3 update_inbox.py style-set FILE      # replace the style notes with FILE's text
 
 Uses the site's PUBLIC publishable key (same as pull_overrides.py) plus the bot key.
 """
@@ -62,6 +64,9 @@ def main():
     x = sub.add_parser("wix")
     x.add_argument("id", type=int)
     x.add_argument("url")
+    sub.add_parser("style")
+    ss = sub.add_parser("style-set")
+    ss.add_argument("file")
     a = ap.parse_args()
 
     if a.cmd == "put":
@@ -75,10 +80,17 @@ def main():
         for r in rows:
             if a.html:
                 Path(a.html, "%d.html" % r["id"]).write_text(r["html"], encoding="utf-8")
-            r = {k: v for k, v in r.items() if k != "html"}
+                if r.get("bot_html"):   # Claude's own last version, to compare with what he kept
+                    Path(a.html, "%d.bot.html" % r["id"]).write_text(r["bot_html"], encoding="utf-8")
+            r = {k: v for k, v in r.items() if k not in ("html", "bot_html")}
             print(json.dumps(r))
         if not rows:
             print("Nothing waiting.")
+    elif a.cmd == "style":
+        print(rpc("bot_style", {}) or "(no notes yet)")
+    elif a.cmd == "style-set":
+        rpc("bot_style_set", {"p_notes": Path(a.file).read_text(encoding="utf-8").strip()})
+        print("Style notes saved.")
     else:
         rpc("bot_draft_wix", {"p_id": a.id, "p_url": a.url})
         print("Saved the Wix link on draft %d." % a.id)
