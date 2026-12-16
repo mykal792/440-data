@@ -55,7 +55,36 @@
     "h": 11.0
    }
   },
-  "sideShelves": [{"bg": "side0", "parts": ["o", "p", "q", "t"], "y": [460, 600], "cabBottom": 437}, {"bg": "side1", "parts": ["v", "w", "x", "aa"], "y": [460, 600], "cabBottom": 437}],
+  "sideShelves": [
+   {
+    "bg": "side0",
+    "parts": [
+     "o",
+     "p",
+     "q",
+     "t"
+    ],
+    "y": [
+     460,
+     600
+    ],
+    "cabBottom": 437
+   },
+   {
+    "bg": "side1",
+    "parts": [
+     "v",
+     "w",
+     "x",
+     "aa"
+    ],
+    "y": [
+     460,
+     600
+    ],
+    "cabBottom": 437
+   }
+  ],
   "sideStrips": [
    {
     "x": 612.08,
@@ -71,12 +100,67 @@
    }
   ],
   "sideLines": "ch",
-  "rail": {"parts": {"rail": "rail", "panels": "panels", "bg": "wsc"}, "y": 634.26, "h": 34.17, "max": 45, "panels": [679.57, 885.2], "bg": [650.28, 935.84], "grab": [[58, 254], [610, 804]]},
+  "rail": {
+   "parts": {
+    "rail": "rail",
+    "panels": "panels",
+    "bg": "wsc"
+   },
+   "y": 634.26,
+   "h": 34.17,
+   "max": 45,
+   "panels": [
+    679.57,
+    885.2
+   ],
+   "bg": [
+    650.28,
+    935.84
+   ],
+   "grab": [
+    [
+     58,
+     254
+    ],
+    [
+     610,
+     804
+    ]
+   ]
+  },
   "switch": {
    "x": 196.47,
    "y": 574.37,
    "w": 27.67,
-   "h": 38.12, "part": "l", "walls": [[60, 440, 252, 632], [612, 440, 802, 632]], "cols": [81.2, 125.0, 168.8, 212.5, 256.3, 606.6, 650.4, 694.2, 738.0, 781.8]},
+   "h": 38.12,
+   "part": "l",
+   "walls": [
+    [
+     60,
+     440,
+     252,
+     632
+    ],
+    [
+     612,
+     440,
+     802,
+     632
+    ]
+   ],
+   "cols": [
+    81.2,
+    125.0,
+    168.8,
+    212.5,
+    256.3,
+    606.6,
+    650.4,
+    694.2,
+    738.0,
+    781.8
+   ]
+  },
   "glass": {
    "file": "case/glass.svg",
    "x": 48.22,
@@ -86,7 +170,10 @@
   },
   "bg": [
    {
-    "id": "side0", "hang": true, "lift": 1.15, "edge": 11.3,
+    "id": "side0",
+    "hang": true,
+    "lift": 1.15,
+    "edge": 11.3,
     "name": "Right side shelf",
     "y": 526.07,
     "x0": 602.55,
@@ -100,7 +187,10 @@
     ]
    },
    {
-    "id": "side1", "hang": true, "lift": 1.15, "edge": 11.3,
+    "id": "side1",
+    "hang": true,
+    "lift": 1.15,
+    "edge": 11.3,
     "name": "Left side shelf",
     "y": 526.07,
     "x0": 130.86,
@@ -114,7 +204,10 @@
     ]
    },
    {
-    "id": "low0", "hang": true, "lift": 1.32, "edge": 8.4,
+    "id": "low0",
+    "hang": true,
+    "lift": 1.32,
+    "edge": 8.4,
     "name": "Right lower cabinet",
     "y": 758.45,
     "x0": 590,
@@ -128,7 +221,10 @@
     ]
    },
    {
-    "id": "low1", "hang": true, "lift": 1.32, "edge": 8.4,
+    "id": "low1",
+    "hang": true,
+    "lift": 1.32,
+    "edge": 8.4,
     "name": "Left lower cabinet",
     "y": 758.45,
     "x0": 118,
@@ -1030,7 +1126,23 @@
     56.38
    ]
   },
-  {"id": "plant-fern", "name": "Fern", "kind": "shelf", "cat": "stuff", "file": "items/plant-fern.svg", "x": 52.38, "y": 335.41, "w": 98.42, "h": 80.64, "sub": "plants", "base": 0.5, "foot": [39.27, 59.14]},
+  {
+   "id": "plant-fern",
+   "name": "Fern",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/plant-fern.svg",
+   "x": 52.38,
+   "y": 335.41,
+   "w": 98.42,
+   "h": 80.64,
+   "sub": "plants",
+   "base": 0.5,
+   "foot": [
+    39.27,
+    59.14
+   ]
+  },
   {
    "id": "old-spice",
    "name": "Old Spice",
@@ -1099,7 +1211,29 @@
     38.5
    ]
   },
-  {"id": "computer", "name": "Computer", "kind": "shelf", "cat": "stuff", "file": "items/computer.svg", "x": 119.25, "y": 442.05, "w": 201.16, "h": 116.29, "sub": "games", "screen": {"x": 156.49, "y": 476.09, "w": 75.2, "h": 56.01}, "base": 0.5, "foot": [2.12, 199.12]},
+  {
+   "id": "computer",
+   "name": "Computer",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/computer.svg",
+   "x": 119.25,
+   "y": 442.05,
+   "w": 201.16,
+   "h": 116.29,
+   "sub": "games",
+   "screen": {
+    "x": 156.49,
+    "y": 476.09,
+    "w": 75.2,
+    "h": 56.01
+   },
+   "base": 0.5,
+   "foot": [
+    2.12,
+    199.12
+   ]
+  },
   {
    "id": "hat-coyne",
    "name": "Coyne Computers hat",
@@ -1685,7 +1819,8 @@
    }
   },
   {
-   "id": "flag-masters", "shadow": "hs",
+   "id": "flag-masters",
+   "shadow": "hs",
    "name": "Masters flag",
    "kind": "hang",
    "cat": "stuff",
@@ -2495,7 +2630,7 @@
     "x": 448.79,
     "y": 720.72,
     "w": 75.95,
-    "h": 51.70
+    "h": 51.7
    }
   },
   {
@@ -2511,7 +2646,7 @@
    "src": "inventory",
    "screen": {
     "x": 225.73,
-    "y": 714.10,
+    "y": 714.1,
     "w": 72.39,
     "h": 106.57
    }
@@ -2583,8 +2718,8 @@
    "src": "inventory",
    "screen": {
     "x": 592.92,
-    "y": 882.70,
-    "w": 51.70,
+    "y": 882.7,
+    "w": 51.7,
     "h": 75.95
    }
   },
@@ -2606,18 +2741,210 @@
     "h": 74.92
    }
   },
-  {"id": "banner-champ-2018-scarpitti", "name": "2018 Champion banner", "kind": "wall", "cat": "trophy", "file": "items/banner-champ-2018-scarpitti.svg", "x": 456.98, "y": 227.37, "w": 111.92, "h": 193.49, "src": "scarpitti", "who": "scarpitti"},
-  {"id": "plate-2021", "name": "2021 Plate", "kind": "wall", "cat": "trophy", "file": "items/plate-2021.svg", "x": 356.64, "y": 473.68, "w": 71.97, "h": 39.47, "src": "scarpitti"},
-  {"id": "baseball-cube", "name": "Baseball in a case", "kind": "shelf", "cat": "stuff", "file": "items/baseball-cube.svg", "x": 366.55, "y": 399.58, "w": 48.85, "h": 36.74, "src": "scarpitti", "sub": "sports", "base": 0.5, "foot": [2.0, 32.0]},
-  {"id": "plant-blue-pot", "name": "Plant (blue pot)", "kind": "shelf", "cat": "stuff", "file": "items/plant-blue-pot.svg", "x": 307.92, "y": 486.31, "w": 70.73, "h": 77.25, "src": "scarpitti", "sub": "plants", "base": 1.64, "foot": [14.0, 48.0]},
-  {"id": "books-into-the-wild", "name": "Books (Into the Wild)", "kind": "shelf", "cat": "stuff", "file": "items/books-into-the-wild.svg", "x": 443.75, "y": 537.91, "w": 74.09, "h": 24.38, "src": "scarpitti", "sub": "books", "base": 0.5, "foot": [1.5, 46.0], "top": [1.5, 72.5, 1.6]},
-  {"id": "hat-boonie", "name": "Boonie hat", "kind": "shelf", "cat": "stuff", "file": "items/hat-boonie.svg", "x": 396.75, "y": 511.48, "w": 86.16, "h": 54.32, "src": "scarpitti", "sub": "random", "base": 3.88, "foot": [4.0, 82.0]},
-  {"id": "cans-american-light", "name": "American Light cans", "kind": "shelf", "cat": "stuff", "file": "items/cans-american-light.svg", "x": 526.49, "y": 602.94, "w": 49.82, "h": 69.3, "src": "scarpitti", "sub": "beer", "base": 0.84, "foot": [2.0, 40.0]},
-  {"id": "can-american-light", "name": "American Light can (on its side)", "kind": "shelf", "cat": "stuff", "file": "items/can-american-light.svg", "x": 482.82, "y": 518.93, "w": 43.13, "h": 21.1, "src": "scarpitti", "sub": "beer", "base": 1.0, "foot": [2.0, 38.0]},
-  {"id": "five-hour-energy", "name": "5-hour Energy", "kind": "shelf", "cat": "stuff", "file": "items/five-hour-energy.svg", "x": 557.92, "y": 769.39, "w": 23.61, "h": 11.8, "src": "scarpitti", "sub": "random", "base": 0.5, "foot": [1.0, 20.0]},
-  {"id": "jersey-pirates", "name": "Pirates jersey", "kind": "wall", "cat": "wall", "file": "items/jersey-pirates.svg", "x": 305.64, "y": 596.14, "w": 140.7, "h": 177.24, "src": "scarpitti"},
-  {"id": "bat", "name": "Baseball bat", "kind": "shelf", "cat": "stuff", "file": "items/bat.svg", "x": 368.43, "y": 644.49, "w": 103.58, "h": 143.97, "src": "scarpitti", "sub": "sports", "base": 6.75, "foot": [1.0, 14.0]},
-  {"id": "books-8", "name": "Books (row)", "kind": "shelf", "cat": "stuff", "file": "items/books-8.svg", "x": 316.89, "y": 843.4, "w": 153.48, "h": 67.08, "src": "scarpitti", "sub": "books", "base": 1.18, "foot": [1.0, 152.0]},
+  {
+   "id": "banner-champ-2018-scarpitti",
+   "name": "2018 Champion banner",
+   "kind": "wall",
+   "cat": "trophy",
+   "file": "items/banner-champ-2018-scarpitti.svg",
+   "x": 456.98,
+   "y": 227.37,
+   "w": 111.92,
+   "h": 193.49,
+   "src": "scarpitti",
+   "who": "scarpitti"
+  },
+  {
+   "id": "plate-2021",
+   "name": "2021 Plate",
+   "kind": "wall",
+   "cat": "trophy",
+   "file": "items/plate-2021.svg",
+   "x": 356.64,
+   "y": 473.68,
+   "w": 71.97,
+   "h": 39.47,
+   "src": "scarpitti"
+  },
+  {
+   "id": "baseball-cube",
+   "name": "Baseball in a case",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/baseball-cube.svg",
+   "x": 366.55,
+   "y": 399.58,
+   "w": 48.85,
+   "h": 36.74,
+   "src": "scarpitti",
+   "sub": "sports",
+   "base": 0.5,
+   "foot": [
+    2.0,
+    32.0
+   ]
+  },
+  {
+   "id": "plant-blue-pot",
+   "name": "Plant (blue pot)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/plant-blue-pot.svg",
+   "x": 307.92,
+   "y": 486.31,
+   "w": 70.73,
+   "h": 77.25,
+   "src": "scarpitti",
+   "sub": "plants",
+   "base": 1.64,
+   "foot": [
+    14.0,
+    48.0
+   ]
+  },
+  {
+   "id": "books-into-the-wild",
+   "name": "Books (Into the Wild)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-into-the-wild.svg",
+   "x": 443.75,
+   "y": 537.91,
+   "w": 74.09,
+   "h": 24.38,
+   "src": "scarpitti",
+   "sub": "books",
+   "base": 0.5,
+   "foot": [
+    1.5,
+    46.0
+   ],
+   "top": [
+    1.5,
+    72.5,
+    1.6
+   ]
+  },
+  {
+   "id": "hat-boonie",
+   "name": "Boonie hat",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/hat-boonie.svg",
+   "x": 396.75,
+   "y": 511.48,
+   "w": 86.16,
+   "h": 54.32,
+   "src": "scarpitti",
+   "sub": "random",
+   "base": 3.88,
+   "foot": [
+    4.0,
+    82.0
+   ]
+  },
+  {
+   "id": "cans-american-light",
+   "name": "American Light cans",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cans-american-light.svg",
+   "x": 526.49,
+   "y": 602.94,
+   "w": 49.82,
+   "h": 69.3,
+   "src": "scarpitti",
+   "sub": "beer",
+   "base": 0.84,
+   "foot": [
+    2.0,
+    40.0
+   ]
+  },
+  {
+   "id": "can-american-light",
+   "name": "American Light can (on its side)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/can-american-light.svg",
+   "x": 482.82,
+   "y": 518.93,
+   "w": 43.13,
+   "h": 21.1,
+   "src": "scarpitti",
+   "sub": "beer",
+   "base": 1.0,
+   "foot": [
+    2.0,
+    38.0
+   ]
+  },
+  {
+   "id": "five-hour-energy",
+   "name": "5-hour Energy",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/five-hour-energy.svg",
+   "x": 557.92,
+   "y": 769.39,
+   "w": 23.61,
+   "h": 11.8,
+   "src": "scarpitti",
+   "sub": "random",
+   "base": 0.5,
+   "foot": [
+    1.0,
+    20.0
+   ]
+  },
+  {
+   "id": "jersey-pirates",
+   "name": "Pirates jersey",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/jersey-pirates.svg",
+   "x": 305.64,
+   "y": 596.14,
+   "w": 140.7,
+   "h": 177.24,
+   "src": "scarpitti"
+  },
+  {
+   "id": "bat",
+   "name": "Baseball bat",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bat.svg",
+   "x": 368.43,
+   "y": 644.49,
+   "w": 103.58,
+   "h": 143.97,
+   "src": "scarpitti",
+   "sub": "sports",
+   "base": 6.75,
+   "foot": [
+    1.0,
+    14.0
+   ]
+  },
+  {
+   "id": "books-8",
+   "name": "Books (row)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-8.svg",
+   "x": 316.89,
+   "y": 843.4,
+   "w": 153.48,
+   "h": 67.08,
+   "src": "scarpitti",
+   "sub": "books",
+   "base": 1.18,
+   "foot": [
+    1.0,
+    152.0
+   ]
+  },
   {
    "id": "pennant-penn-state",
    "name": "Penn State pennant",
@@ -2876,10 +3203,293 @@
     37.81
    ],
    "src": "scotty"
+  },
+  {
+   "id": "banner-anderton",
+   "name": "Anderton's Revenge banner",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/banner-anderton.svg",
+   "x": 61.07,
+   "y": 85.62,
+   "w": 104.88,
+   "h": 177.64,
+   "src": "garrett",
+   "who": "garrett"
+  },
+  {
+   "id": "wordle-board",
+   "name": "Wordle board",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/wordle-board.svg",
+   "x": 184.94,
+   "y": 109.09,
+   "w": 56.67,
+   "h": 66.78,
+   "src": "garrett"
+  },
+  {
+   "id": "glass-ice",
+   "name": "Rocks glass with ice",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/glass-ice.svg",
+   "x": 227.6,
+   "y": 206.84,
+   "w": 29.74,
+   "h": 25.61,
+   "src": "garrett",
+   "sub": "bottles",
+   "base": 0.75,
+   "foot": [
+    2.38,
+    21.38
+   ]
+  },
+  {
+   "id": "helmet-cowboys",
+   "name": "Cowboys helmet",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/helmet-cowboys.svg",
+   "x": 51.64,
+   "y": 248.53,
+   "w": 44.15,
+   "h": 32.91,
+   "src": "garrett",
+   "sub": "sports",
+   "base": 1.25,
+   "foot": [
+    13.88,
+    23.0
+   ]
+  },
+  {
+   "id": "sign-texas",
+   "name": "God Bless Texas sign",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/sign-texas.svg",
+   "x": 209.59,
+   "y": 270.03,
+   "w": 107.8,
+   "h": 76.17,
+   "src": "garrett"
+  },
+  {
+   "id": "frame-polo",
+   "name": "Big Onion polo (framed)",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/frame-polo.svg",
+   "x": 173.77,
+   "y": 456.06,
+   "w": 157.47,
+   "h": 186.99,
+   "src": "garrett"
+  },
+  {
+   "id": "cert-onion",
+   "name": "Big Onion certificate",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/cert-onion.svg",
+   "x": 61.08,
+   "y": 458.33,
+   "w": 88.77,
+   "h": 68.54,
+   "src": "garrett",
+   "who": "garrett"
+  },
+  {
+   "id": "bobblehead-spurs",
+   "name": "Spurs bobblehead",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bobblehead-spurs.svg",
+   "x": 104.49,
+   "y": 508.03,
+   "w": 31.58,
+   "h": 50.54,
+   "src": "garrett",
+   "sub": "sports",
+   "base": 0.38,
+   "foot": [
+    1.62,
+    26.25
+   ]
+  },
+  {
+   "id": "cup-tipped-blue",
+   "name": "Blue cup (tipped)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cup-tipped-blue.svg",
+   "x": 78.73,
+   "y": 629.29,
+   "w": 48.12,
+   "h": 31.62,
+   "src": "garrett",
+   "sub": "beer",
+   "base": 1.5,
+   "foot": [
+    1.12,
+    36.25
+   ]
+  },
+  {
+   "id": "pom-pom-cup-blue",
+   "name": "Pom-pom in a blue cup",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/pom-pom-cup-blue.svg",
+   "x": 48.65,
+   "y": 493.29,
+   "w": 53.72,
+   "h": 65.46,
+   "src": "garrett",
+   "sub": "sports",
+   "base": 1.0,
+   "foot": [
+    23.88,
+    42.38
+   ]
+  },
+  {
+   "id": "cup-balls-blue",
+   "name": "Blue cup + balls",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cup-balls-blue.svg",
+   "x": 117.95,
+   "y": 617.39,
+   "w": 38.08,
+   "h": 42.13,
+   "src": "garrett",
+   "sub": "beer",
+   "base": 1.12,
+   "foot": [
+    6.38,
+    24.88
+   ]
+  },
+  {
+   "id": "cans-coors",
+   "name": "Coors Light cans",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cans-coors.svg",
+   "x": 153.13,
+   "y": 555.58,
+   "w": 63.34,
+   "h": 104.23,
+   "src": "garrett",
+   "sub": "beer",
+   "base": 1.12,
+   "foot": [
+    3.0,
+    54.12
+   ]
+  },
+  {
+   "id": "hat-cowboy",
+   "name": "Cowboy hat",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/hat-cowboy.svg",
+   "x": 182.02,
+   "y": 371.78,
+   "w": 95.7,
+   "h": 46.28,
+   "src": "garrett",
+   "sub": "random",
+   "base": 1.0,
+   "foot": [
+    33.5,
+    54.62
+   ]
+  },
+  {
+   "id": "cactus-2",
+   "name": "Cactus (orange pot)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/cactus-2.svg",
+   "x": 275.03,
+   "y": 343.47,
+   "w": 51.01,
+   "h": 72.61,
+   "src": "garrett",
+   "sub": "plants",
+   "base": 0.0,
+   "foot": [
+    8.75,
+    30.12
+   ]
+  },
+  {
+   "id": "bottle-jack",
+   "name": "Jack Daniel's",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/bottle-jack.svg",
+   "x": 122.35,
+   "y": 345.72,
+   "w": 31.21,
+   "h": 71.2,
+   "src": "garrett",
+   "sub": "bottles",
+   "base": 1.12,
+   "foot": [
+    0.88,
+    23.88
+   ]
+  },
+  {
+   "id": "books-9",
+   "name": "Books (Big Things)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-9.svg",
+   "x": 60.25,
+   "y": 692.61,
+   "w": 104.83,
+   "h": 73.8,
+   "src": "garrett",
+   "sub": "books",
+   "base": 0.12,
+   "foot": [
+    0.0,
+    65.75
+   ]
+  },
+  {
+   "id": "books-stack",
+   "name": "Book stack",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/books-stack.svg",
+   "x": 175.24,
+   "y": 732.79,
+   "w": 72.21,
+   "h": 31.37,
+   "src": "garrett",
+   "sub": "books",
+   "base": 0.0,
+   "foot": [
+    0.0,
+    71.62
+   ],
+   "top": [
+    8.25,
+    71.75,
+    0.4
+   ]
   }
  ],
  "version": 5,
- "note": "v5 (Dec 2026): items from Shelf items.svg + Wall Items.svg + Schilling Shelf.svg + Gangus Shelf.svg (each piece once); items with `of` + `scale` = the same drawing at another size (as drawn on a member's shelf); back from Schilling Shelf.svg (light switch); built shelves in built/<key>.json; Graham Shelf.svg pieces (Dec 2026), the football redrawn at his smaller size.",
+ "note": "v5 (Dec 2026): items from Shelf items.svg + Wall Items.svg + Schilling Shelf.svg + Gangus Shelf.svg (each piece once); items with `of` + `scale` = the same drawing at another size (as drawn on a member's shelf); back from Schilling Shelf.svg (light switch); built shelves in built/<key>.json; Graham Shelf.svg pieces (Dec 2026), the football redrawn at his smaller size; Garrett Shelf.svg pieces (Dec 2026).",
  "layout": {
   "shelves": [
    {
