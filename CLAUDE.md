@@ -44,6 +44,13 @@ skipping any week whose #1 doesn't match the saved one. Weeks 1-12 of 2026 were 
 (nflverse), FanDuel anytime-TD odds (The Odds API, `ODDS_API_KEY` secret, throttled to ~6 pulls a
 week) and live rushing + receiving TDs (ESPN box scores). Picks are in Supabase (`td_picks`), not here.
 
+## Weekly update (commish's inbox)
+Claude writes the week's update on Tuesday morning and drops it in the site's commish inbox (440andfriends migration 066), never
+straight onto the site: `update_inbox.py put|waiting|wix` with the env secret INBOX_BOT_KEY (the commish makes it in Settings >
+Commissioner > Inbox). He edits / sends back / publishes there; after he publishes, the published page is copied to
+`docs/updates/week<N>-update.html` for Wix. How to write it: `.claude/skills/weekly-league-update/SKILL.md` (the scheduled
+runs read this copy; keep it in step with the owner's account skill). Drafts are never committed here (public site).
+
 ## Drafts
 `pull_drafts.py` (manual workflow pull-drafts.yml) writes `docs/history/drafts.json`: every pick of every
 season (manager, player, position, NFL team, season points) plus each season's medalists = top scorer
