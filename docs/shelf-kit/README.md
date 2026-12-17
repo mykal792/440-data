@@ -116,3 +116,9 @@ the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl an
 
 - Frames (Dec 2026): the matted frames' mat path no longer has the sub-path that filled the opening (it hid the photo); `screen` = the mat opening. Wall pieces can hang on the side walls (`case.sideWalls`, else `case.switch.walls`).
 - Chair rail (Dec 2026): back.svg has ids `rail`, `panels`, `wsc` for the rail, wainscot panels and fill; kit `case.rail` (y, h, max, panels, bg, grab) lets it drag down in the lab.
+
+## Fridge (fridge/)
+`fridge-l.svg` / `fridge-r.svg` = the owner's fridge (open file + the closed file's door), in groups: back, glow, s1 + s2 (the two
+movable shelves, each with its shade, light off/on and shelf), drinks (empty, for the drinks library), l0-off / l0-on (top light),
+top, closed, open, shadow (tower shade, drawn last). kit.json `case.fridge` places each side (x, y, door, hinge, shelf tops, light
+boxes) and names the back.svg group it replaces (`cabL` / `cabR`, the lower cabinets, wrapped in case/back.svg #ab).

@@ -297,7 +297,92 @@
     ],
     "glass": true
    }
-  ]
+  ],
+  "fridge": {
+   "note": "Owner, Dec 2026: either lower cabinet can be swapped for a mini fridge (layout room.fridge.L / .R). Files are in the open art's units; x/y = where that file's (0,0) sits on the case. Groups: back, glow, s1/s2 (movable shelves: -shade, -off, -on, -shelf), drinks, l0-off/l0-on (top light), top, closed, open, shadow.",
+   "L": {
+    "file": "fridge/fridge-l.svg",
+    "cab": "cabL",
+    "bg": "low1",
+    "x": 63.76,
+    "y": 719.49,
+    "hit": [
+     46.0,
+     1.6,
+     233.4,
+     249.9
+    ],
+    "door": [
+     1.2,
+     16.0,
+     75.0,
+     256.5
+    ],
+    "hinge": {
+     "closed": 73.44,
+     "open": 74.88
+    },
+    "lx": 105.6,
+    "sx": [
+     75.6,
+     198.7
+    ],
+    "max": 253.76,
+    "spot": {
+     "y": 721.12,
+     "x0": 114,
+     "x1": 276,
+     "edge": 8.8
+    }
+   },
+   "R": {
+    "file": "fridge/fridge-r.svg",
+    "cab": "cabR",
+    "bg": "low0",
+    "x": 560.34,
+    "y": 719.49,
+    "hit": [
+     1.6,
+     1.6,
+     189.0,
+     249.9
+    ],
+    "door": [
+     160.2,
+     16.0,
+     233.8,
+     256.5
+    ],
+    "hinge": {
+     "closed": 161.6,
+     "open": 160.2
+    },
+    "lx": 63.7,
+    "sx": [
+     36.4,
+     159.4
+    ],
+    "min": 610.23,
+    "spot": {
+     "y": 721.12,
+     "x0": 590,
+     "x1": 744,
+     "edge": 8.8
+    }
+   },
+   "shelves": [
+    83.24,
+    136.31
+   ],
+   "l0": 22.0,
+   "lw": 65.7,
+   "lh": 7.8,
+   "ldy": 4.79,
+   "sh": 7.54,
+   "floor": 198.57,
+   "ceil": 34,
+   "gap": 24
+  }
  },
  "shelves": {
   "full": {
