@@ -92,9 +92,14 @@ README there has the steps to add one.
 
 ## Super Dots / Big Dots
 `animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
-`docs/super-dots/<name>.svg` + `dots.json`. Each drawing's parts are named in ROLES (in drawing order); a new drawing needs a ROLES line.
-Motion: hops with lagging hair, drift, look around, blink; on the far look the whole face snaps to its mirror image. Mouths never change
-shape (owner). The body color is `var(--dc)` so the site paints any dot in any position color. Re-run after adding or changing a drawing.
+`docs/super-dots/<name>.svg` + `dots.json`. ONE dot per position (owner, Dec 2026): qb (red), rb (blue), wr (green), te (orange);
+dots.json gives each its `pos` and the site uses only that one. The old 12 characters sit in `docs/super-dots/retired-drawings/`, not built.
+Each drawing's parts are named in DOTS (in drawing order). Motion: hops with lagging hair, drift, blink, plus one mood timeline of faces
+(cocked brow look, surprised double take, mirrored look with an eyebrow wiggle, a laugh where the mouth opens and closes, a look up).
+Mouths now change size (owner, Dec 2026: the big smile grows and shrinks as he laughs). The body color is `var(--dc)`. Re-run after
+adding or changing a drawing.
+`pull_race_stats.py` (stand-alone, run by hand) writes `docs/history/race.json`: the season going on's top 8 drafted players per
+position with nflverse season stats + their NFL player library drawing (the Dot Pot page's Big Dots race cards + race list).
 
 ## Future: a multi-league platform (owner's goal)
 The owner plans to turn this into ONE hosted platform any Yahoo league can join: connect their
