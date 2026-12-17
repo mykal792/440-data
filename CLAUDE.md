@@ -84,6 +84,12 @@ Items with `screen` (the TVs, the monitor, the frames) take a member's photo / G
 v5 (Dec 2026): pieces from the owner's Shelf items / Wall Items / Schilling Shelf files, each once; trophies + medals are blanks only.
 The Plate = `plate-<year>` (last place that regular season, only his); the Cyber Trophy = `rival-redhair` (wall). `built/<key>.json` = that member's shelf as the owner drew it (schilling, gangus, graham, greg, scarpitti, scotty, coyne, garrett, hayden, anthony; items with `of` + `scale` = a smaller copy of a kit piece) (the site opens it built); `case.bg` = side shelves, cabinets (behind `case/glass.svg`) and lower cabinet tops, each with a `shade` over its pieces (`lift` = brighten that spot's pieces, side shelves 1.15, counters 1.32). A shelf piece with `lean` (the foam finger) rests on the wall: drawn under the shelf shadows like wall pieces. `items/lava-lamp.svg` holds its moving lava (animated WebP clipped to the glass) so lamp + lava are one piece.
 
+## Illustrations (docs/illustrations/)
+Every drawing of every member for the site's Illustrations page (download one for a profile picture anywhere), moved from the
+Wix gallery (Dec 2026): `<style>/<key>.jpg` (1800px, what downloads), `thumbs/<style>/<key>.jpg` (420px), `illustrations.json`
+(styles in page order + who has one). Cam + Chipper's 2024 pictures were rendered from their avatars-profile / avatars-head SVGs.
+README there has the steps to add one.
+
 ## Super Dots / Big Dots
 `animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
 `docs/super-dots/<name>.svg` + `dots.json`. Each drawing's parts are named in ROLES (in drawing order); a new drawing needs a ROLES line.
