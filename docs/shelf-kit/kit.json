@@ -299,7 +299,7 @@
    }
   ],
   "fridge": {
-   "note": "Owner, Dec 2026: either lower cabinet can be swapped for a mini fridge (layout room.fridge.L / .R). Files are in the open art's units; x/y = where that file's (0,0) sits on the case. Groups: back, glow, s1/s2 (movable shelves: -shade, -off, -on, -shelf), drinks, l0-off/l0-on (top light), top, closed, open, shadow.",
+   "note": "Owner, Dec 2026: either lower cabinet can be swapped for a mini fridge (layout room.fridge.L / .R). Files are in the open art's units; x/y = where that file's (0,0) sits on the case. Groups: back, glow, s1/s2 (movable shelves: -shade, -off, -on, -shelf), drinks, l0-off/l0-on (top light), top, closed, open, shadow. shade = [reach, darkest alpha] of the shadow over the fridge's side by the tower (from cut). The fridge files' shades are black at an alpha (were multiply grays, which showed as a white haze outside the fridge).",
    "L": {
     "file": "fridge/fridge-l.svg",
     "cab": "cabL",
@@ -385,7 +385,11 @@
    "cut": {
     "L": 282.4,
     "R": 578.6
-   }
+   },
+   "shade": [
+    80,
+    0.45
+   ]
   }
  },
  "shelves": {
