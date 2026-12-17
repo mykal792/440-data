@@ -43,14 +43,14 @@
    "lightOn": {
     "file": "shelves/crown-light-on.svg",
     "x": 261.06,
-    "y": 198.66,
+    "y": 197.19,
     "w": 341.87,
     "h": 186.36
    },
    "lightOff": {
     "file": "shelves/crown-light-off.svg",
     "x": 307.16,
-    "y": 223.71,
+    "y": 222.24,
     "w": 249.67,
     "h": 11.0
    }
@@ -88,13 +88,13 @@
   "sideStrips": [
    {
     "x": 612.08,
-    "y": 534.58,
+    "y": 535.21,
     "w": 112.37,
     "h": 8.0
    },
    {
     "x": 140.38,
-    "y": 534.58,
+    "y": 535.21,
     "w": 112.37,
     "h": 8.0
    }
@@ -412,14 +412,14 @@
    "lightOn": {
     "file": "shelves/full-light-on.svg",
     "x": 261.06,
-    "y": 577.34,
+    "y": 575.77,
     "w": 341.87,
     "h": 186.59
    },
    "lightOff": {
     "file": "shelves/full-light-off.svg",
     "x": 307.16,
-    "y": 602.34,
+    "y": 600.73,
     "w": 249.67,
     "h": 11.0
    }
@@ -1096,7 +1096,7 @@
   },
   {
    "id": "bobblehead-necklace",
-   "name": "Bobblehead + necklace",
+   "name": "Bo Jackson + necklace",
    "kind": "hang",
    "cat": "stuff",
    "file": "items/bobblehead-necklace.svg",
@@ -1269,7 +1269,7 @@
   },
   {
    "id": "chips",
-   "name": "Chips",
+   "name": "Unsanctioned Chips",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/chips.svg",
@@ -1378,7 +1378,7 @@
   },
   {
    "id": "bottle-gin",
-   "name": "Gin",
+   "name": "Tanqueray Gin",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/bottle-gin.svg",
@@ -1414,7 +1414,7 @@
   },
   {
    "id": "bottle-bourbon",
-   "name": "Bourbon",
+   "name": "Makers Mark",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/bottle-bourbon.svg",
@@ -1505,7 +1505,7 @@
   },
   {
    "id": "candy-bars",
-   "name": "Candy bars",
+   "name": "Hawiian Buns",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/candy-bars.svg",
@@ -1544,7 +1544,7 @@
   },
   {
    "id": "squid-belt",
-   "name": "Squid Game belt",
+   "name": "Squid Game Belt",
    "kind": "wall",
    "cat": "trophy",
    "file": "items/squid-belt.svg",
@@ -1589,7 +1589,7 @@
   },
   {
    "id": "flag-we-are",
-   "name": "We Are flag",
+   "name": "We Are Penn State",
    "kind": "wall",
    "cat": "wall",
    "file": "items/flag-we-are.svg",
@@ -1662,7 +1662,9 @@
    "x": 309.47,
    "y": 238.27,
    "w": 119.92,
-   "h": 193.8
+   "h": 193.8,
+   "sub": "banner",
+   "who": "schilling"
   },
   {
    "id": "plate-2025",
@@ -1673,7 +1675,8 @@
    "x": 491.02,
    "y": 269.61,
    "w": 72.0,
-   "h": 38.21
+   "h": 38.21,
+   "sub": "plate"
   },
   {
    "id": "tv",
@@ -1724,7 +1727,7 @@
   },
   {
    "id": "tape-rack",
-   "name": "Tape rack",
+   "name": "Nintendo Games",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/tape-rack.svg",
@@ -1761,28 +1764,6 @@
     36.25
    ],
    "drink": true
-  },
-  {
-   "id": "board-games-2",
-   "name": "Board games (two)",
-   "kind": "shelf",
-   "cat": "stuff",
-   "file": "items/board-games-2.svg",
-   "x": 407.8,
-   "y": 895.33,
-   "w": 123.67,
-   "h": 27.16,
-   "sub": "games",
-   "base": 0.0,
-   "foot": [
-    0.0,
-    123.75
-   ],
-   "top": [
-    11.12,
-    101.12,
-    0.4
-   ]
   },
   {
    "id": "rival-gateway",
@@ -1882,7 +1863,7 @@
   },
   {
    "id": "jersey-spurs",
-   "name": "Spurs jersey",
+   "name": "Tottenham Hotspur jersey",
    "kind": "wall",
    "cat": "wall",
    "file": "items/jersey-spurs.svg",
@@ -1997,7 +1978,7 @@
   },
   {
    "id": "pizza-boxes",
-   "name": "Pizza boxes",
+   "name": "Sirloin Steak",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/pizza-boxes.svg",
@@ -2114,7 +2095,8 @@
    "y": 371.25,
    "w": 72.02,
    "h": 39.49,
-   "src": "graham"
+   "src": "graham",
+   "sub": "plate"
   },
   {
    "id": "plate-2022",
@@ -2126,7 +2108,8 @@
    "y": 491.78,
    "w": 72.01,
    "h": 39.49,
-   "src": "graham"
+   "src": "graham",
+   "sub": "plate"
   },
   {
    "id": "plate-2024",
@@ -2138,11 +2121,12 @@
    "y": 735.21,
    "w": 71.77,
    "h": 39.36,
-   "src": "graham"
+   "src": "graham",
+   "sub": "plate"
   },
   {
    "id": "bottle-clear",
-   "name": "Clear bottle",
+   "name": "Absolute Vodka",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/bottle-clear.svg",
@@ -2161,7 +2145,7 @@
   },
   {
    "id": "bottle-slim",
-   "name": "Slim bottle",
+   "name": "Grey Goose",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/bottle-slim.svg",
@@ -2366,7 +2350,7 @@
   },
   {
    "id": "shot-glass",
-   "name": "Shot glass",
+   "name": "Glow Sticks",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/shot-glass.svg",
@@ -2862,7 +2846,8 @@
    "w": 111.92,
    "h": 193.49,
    "src": "scarpitti",
-   "who": "scarpitti"
+   "who": "scarpitti",
+   "sub": "banner"
   },
   {
    "id": "plate-2021",
@@ -2874,7 +2859,8 @@
    "y": 473.68,
    "w": 71.97,
    "h": 39.47,
-   "src": "scarpitti"
+   "src": "scarpitti",
+   "sub": "plate"
   },
   {
    "id": "baseball-cube",
@@ -3145,7 +3131,7 @@
   },
   {
    "id": "bottle-scotch",
-   "name": "Scotch",
+   "name": "Red Label",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/bottle-scotch.svg",
@@ -3201,7 +3187,7 @@
   },
   {
    "id": "tv-stand",
-   "name": "TV stand",
+   "name": "Book Stack 4",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/tv-stand.svg",
@@ -3330,7 +3316,8 @@
    "w": 104.88,
    "h": 177.64,
    "src": "garrett",
-   "who": "garrett"
+   "who": "garrett",
+   "sub": "banner"
   },
   {
    "id": "wordle-board",
@@ -3438,7 +3425,7 @@
   },
   {
    "id": "cup-tipped-blue",
-   "name": "Blue cup (tipped)",
+   "name": "Blue Solo Cup (tipped)",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/cup-tipped-blue.svg",
@@ -3618,7 +3605,8 @@
    "w": 111.87,
    "h": 195.96,
    "src": "hayden",
-   "who": "hayden"
+   "who": "hayden",
+   "sub": "banner"
   },
   {
    "id": "frame-orange",
