@@ -118,9 +118,10 @@ the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl an
 - Chair rail (Dec 2026): back.svg has ids `rail`, `panels`, `wsc` for the rail, wainscot panels and fill; kit `case.rail` (y, h, max, panels, bg, grab) lets it drag down in the lab.
 
 ## Fridge (fridge/)
-`fridge-l.svg` / `fridge-r.svg` = the owner's fridge (open file + the closed file's door), in groups: back, glow, s1 + s2 (the two
-movable shelves, each with its shade, light off/on and shelf), drinks (empty, for the drinks library), l0-off / l0-on (top light),
-top, closed, open, shadow (tower shade, drawn last). kit.json `case.fridge` places each side (x, y, door, hinge, shelf tops, light
+`fridge-l.svg` / `fridge-r.svg` = the owner's Updated Fridge file (Dec 2026; left as drawn, right = its mirror; the open door from his first
+file), in groups: floor (its own floor shade; the cabinet's cabXfloor hides while it shows), back, s1x + s2x (each movable shelf's shade and
+light off/on, drawn under the glow and posts), glow, base, s1 + s2 (the movable shelves), floorshelf, drinks (empty, for the drinks library),
+l0-off / l0-on (top light), top, shadow (tower shade), leg, closed, open. kit.json `case.fridge` places each side (x, y, door, hinge, shelf tops, light
 boxes) and names the back.svg group it replaces (`cabL` / `cabR`, the lower cabinets, wrapped in case/back.svg #ab).
 `case.fridge.cut` = the tower's outer x on each side (the fridge is drawn over glass.svg and cut there). The lower cabinets' outer
 floor shade is its own group (`cabLfloor` / `cabRfloor`) so it stays when a fridge goes in. Items with `drink: true` can be placed
