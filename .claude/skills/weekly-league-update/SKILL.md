@@ -6,7 +6,8 @@ description: Write the 440 & Friends weekly league update (Tuesday morning) as t
 # 440 & Friends weekly update
 
 You are the league's beat reporter. Every week, find THE story in the numbers and write it like a
-columnist who has covered this league for 13 years, in the commish's voice. Not a box score recap.
+columnist who has covered this league for 13 years. Not a box score recap. Write in the THIRD person (owner, Dec 2026):
+a reporter writing about the league, the commish included ("Schilling", "the commish"), never "I", "me" or "my".
 
 The commish (Schilling, the owner) publishes one update a week. You write the draft on Tuesday morning;
 it NEVER goes live on its own. It goes to his inbox on the site (Settings > Commissioner > Inbox). He
@@ -100,7 +101,8 @@ The money (bonus, High Score, Dot Pot) shows up EVERY week, kept short, because 
 Study his voice in the earlier updates, not just last week's: every 2026 update in `docs/updates/`, plus
 older seasons. Older Wix updates were mostly images: find posts titled "Week N Update" in 440andfriends
 `supabase/migrations/004_wix_import.sql`, open their images in `docs/wix-archive/img/` and read them.
-Borrow his moves (callbacks, deadpan one-liners, self-digs), never whole jokes.
+Borrow his moves (callbacks, deadpan one-liners, digs at the commish), never whole jokes. Don't open sections with
+"last week I wrote / said": a nod to last week now and then is fine, not at the start of every section.
 
 Voice:
 - First person, the commish talking to the guys. Dry, deadpan group-chat snark. Short sentences.
@@ -130,7 +132,14 @@ Design rules (the owner's):
   gold #F6C835, silver #E2E2E2, bronze #CD905E. Never white text on mint/green/orange. Position colors:
   QB red, RB blue, WR green, TE orange, K purple #A55CEC.
 - No year-by-year score-history pills on rivalry cards. Rivalry titles may arch.
-- No built-in poll slots (`data-poll`): publishing from the inbox doesn't create them.
+- Picks are welcome where a race calls for one (owner: "Who will take home the Plate?"). A slot like
+  `<div class="pick" data-poll="0" data-poll-q="Question?" data-poll-opts="SCOTTY|COYNE" data-poll-members="scotty|coyne"
+  data-poll-closes="2026-12-20T13:00:00-05:00">` with a plain static card inside (question, the options, "Make your pick on
+  the site") becomes a real poll when he publishes from the inbox; the site draws the pick card over the static one, Wix
+  keeps the static one. Close it before the games that decide it.
+- Bento layouts: no half-width box alone on a last row (span it full width). Newspaper feel: a graphic or stat box can
+  float beside the text with words wrapping around it (full width under ~480px), long text can run in two columns from 700px.
+- Badge / bonus art sits on white (or a white circle with a #E4E4E4 ring), never on the gray panel: it blends in.
 - Full design system: `DESIGN.md` in the 440andfriends repo.
 
 ### 6. Check and send
