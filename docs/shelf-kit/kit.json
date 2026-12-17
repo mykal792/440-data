@@ -588,20 +588,20 @@
    ]
   },
   {
-   "id": "nes",
+   "id": "nes-console",
    "name": "NES",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/nes.svg",
-   "x": 618.52,
+   "x": 637.4,
    "y": 590.39,
-   "w": 98.69,
-   "h": 68.71,
+   "w": 79.81,
+   "h": 48.01,
    "sub": "games",
-   "base": 20.88,
+   "base": 0.18,
    "foot": [
-    34.5,
-    90.25
+    15.62,
+    71.37
    ]
   },
   {
@@ -1877,6 +1877,18 @@
    "h": 177.7
   },
   {
+   "id": "jersey-spurs-away",
+   "name": "Tottenham Hotspur away jersey",
+   "kind": "wall",
+   "cat": "wall",
+   "file": "items/jersey-spurs-away.svg",
+   "x": 0,
+   "y": 0,
+   "w": 143.99,
+   "h": 178.29,
+   "src": "request"
+  },
+  {
    "id": "banner-bears",
    "name": "Bears banner",
    "kind": "wall",
@@ -2508,6 +2520,29 @@
     0.88,
     41.25,
     0.45
+   ]
+  },
+  {
+   "id": "card-box-5",
+   "name": "Pokémon Ultra-Premium box (green)",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/card-box-5.svg",
+   "x": 0,
+   "y": 0,
+   "w": 74.02,
+   "h": 40.74,
+   "src": "inventory",
+   "sub": "games",
+   "base": 0.57,
+   "foot": [
+    0.5,
+    67.8
+   ],
+   "top": [
+    1.0,
+    67.3,
+    0.55
    ]
   },
   {
@@ -3994,7 +4029,7 @@
    "w": 29.58,
    "h": 71.97,
    "src": "fridge",
-   "sub": "fridge",
+   "sub": "bottles",
    "base": 0,
    "foot": [
     0.99,
@@ -4592,6 +4627,25 @@
    "drink": true
   },
   {
+   "id": "drink-genesee",
+   "name": "Genesee Cream Ale can",
+   "kind": "shelf",
+   "cat": "stuff",
+   "file": "items/drink-genesee.svg",
+   "x": 0,
+   "y": 0,
+   "w": 26.13,
+   "h": 33.24,
+   "src": "request",
+   "sub": "fridge",
+   "base": 0.47,
+   "foot": [
+    0.76,
+    18.81
+   ],
+   "drink": true
+  },
+  {
    "id": "drink-untold",
    "name": "Untold Brewing can",
    "kind": "shelf",
@@ -4643,15 +4697,13 @@
  "subs": [
   [
    "bottles",
-   "Bottles"
+   "Bottles",
+   "bottle-whiskey"
   ],
   [
    "beer",
-   "Beer"
-  ],
-  [
-   "fridge",
-   "Fridge"
+   "Fridge",
+   "cans-bud-light"
   ],
   [
    "books",
@@ -4659,11 +4711,13 @@
   ],
   [
    "games",
-   "Games"
+   "Games",
+   "rubiks-cube"
   ],
   [
    "sports",
-   "Sports"
+   "Sports",
+   "football"
   ],
   [
    "plants",
@@ -4671,9 +4725,16 @@
   ],
   [
    "random",
-   "Random"
+   "Random",
+   "nerds"
   ]
  ],
+ "subAlias": {
+  "fridge": "beer"
+ },
+ "catPics": {
+  "trophy": "trophy-gold"
+ },
  "alias": {
   "plant-small": "plant",
   "cans-lite-small": "cans-lite",
@@ -4685,7 +4746,11 @@
   "plate-go-3lon": "plate-2020",
   "plate-gaslame": "plate-2022",
   "plate-zippyyy": "plate-2024",
-  "cactus-2": "cactus"
+  "cactus-2": "cactus",
+  "nes": [
+   "nes-console",
+   18.88
+  ]
  },
  "trayShelves": [
   "full",
