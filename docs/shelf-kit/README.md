@@ -122,3 +122,6 @@ the terrarium, plus the books, board games, TV, tape rack, cube, Xbox, Crumbl an
 movable shelves, each with its shade, light off/on and shelf), drinks (empty, for the drinks library), l0-off / l0-on (top light),
 top, closed, open, shadow (tower shade, drawn last). kit.json `case.fridge` places each side (x, y, door, hinge, shelf tops, light
 boxes) and names the back.svg group it replaces (`cabL` / `cabR`, the lower cabinets, wrapped in case/back.svg #ab).
+`case.fridge.cut` = the tower's outer x on each side (the fridge is drawn over glass.svg and cut there). The lower cabinets' outer
+floor shade is its own group (`cabLfloor` / `cabRfloor`) so it stays when a fridge goes in. Items with `drink: true` can be placed
+any number of times (fridge drinks).

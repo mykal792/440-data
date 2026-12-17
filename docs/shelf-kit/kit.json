@@ -381,7 +381,11 @@
    "sh": 7.54,
    "floor": 198.57,
    "ceil": 34,
-   "gap": 24
+   "gap": 24,
+   "cut": {
+    "L": 282.4,
+    "R": 578.6
+   }
   }
  },
  "shelves": {
@@ -1192,7 +1196,8 @@
    "foot": [
     2.5,
     40.12
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "books-4",
@@ -1294,7 +1299,8 @@
    "foot": [
     2.75,
     38.5
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "computer",
@@ -1385,7 +1391,8 @@
    "foot": [
     5.25,
     33.88
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "bottle-whiskey",
@@ -1402,7 +1409,8 @@
    "foot": [
     2.0,
     32.88
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "bottle-bourbon",
@@ -1419,7 +1427,8 @@
    "foot": [
     4.0,
     28.25
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "bottle-whisky-blue",
@@ -1436,7 +1445,8 @@
    "foot": [
     1.38,
     25.0
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "bottle-black-label",
@@ -1454,7 +1464,8 @@
     1.0,
     25.3
    ],
-   "src": "greg"
+   "src": "greg",
+   "drink": true
   },
   {
    "id": "bottle-green-2",
@@ -1471,7 +1482,8 @@
    "foot": [
     1.62,
     29.5
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "bottle-gin-blue",
@@ -1488,7 +1500,8 @@
    "foot": [
     1.38,
     26.38
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "candy-bars",
@@ -1746,7 +1759,8 @@
    "foot": [
     2.38,
     36.25
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "board-games-2",
@@ -1863,7 +1877,8 @@
     2.03,
     38.48
    ],
-   "sub": "beer"
+   "sub": "beer",
+   "drink": true
   },
   {
    "id": "jersey-spurs",
@@ -2141,7 +2156,8 @@
     0.88,
     25.25
    ],
-   "src": "graham"
+   "src": "graham",
+   "drink": true
   },
   {
    "id": "bottle-slim",
@@ -2159,7 +2175,8 @@
     1.25,
     21.62
    ],
-   "src": "graham"
+   "src": "graham",
+   "drink": true
   },
   {
    "id": "bottle-red-cap",
@@ -2177,7 +2194,8 @@
     1.12,
     28.88
    ],
-   "src": "graham"
+   "src": "graham",
+   "drink": true
   },
   {
    "id": "spark-cups",
@@ -2195,7 +2213,8 @@
     72.75,
     128.75
    ],
-   "src": "graham"
+   "src": "graham",
+   "drink": true
   },
   {
    "id": "basketball",
@@ -2413,7 +2432,7 @@
   },
   {
    "id": "card-box-1",
-   "name": "Pok\u00e9mon card box (gray)",
+   "name": "Pokémon card box (gray)",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/card-box-1.svg",
@@ -2436,7 +2455,7 @@
   },
   {
    "id": "card-box-2",
-   "name": "Pok\u00e9mon Ultra-Premium box",
+   "name": "Pokémon Ultra-Premium box",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/card-box-2.svg",
@@ -2459,7 +2478,7 @@
   },
   {
    "id": "card-box-3",
-   "name": "Pok\u00e9mon card box (yellow)",
+   "name": "Pokémon card box (yellow)",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/card-box-3.svg",
@@ -2482,7 +2501,7 @@
   },
   {
    "id": "card-box-4",
-   "name": "Pok\u00e9mon card box (green)",
+   "name": "Pokémon card box (green)",
    "kind": "shelf",
    "cat": "stuff",
    "file": "items/card-box-4.svg",
@@ -2519,7 +2538,8 @@
    "foot": [
     4.38,
     40.75
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "spark-battery",
@@ -2555,7 +2575,8 @@
    "foot": [
     3.25,
     17.75
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "cup-balls",
@@ -2573,7 +2594,8 @@
    "foot": [
     6.75,
     27.12
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "spider",
@@ -2651,7 +2673,8 @@
    "foot": [
     1.5,
     28.5
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "bottle-orange",
@@ -2669,7 +2692,8 @@
    "foot": [
     4.38,
     27.75
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "poster-zeppelin",
@@ -2945,7 +2969,8 @@
    "foot": [
     2.0,
     40.0
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "can-american-light",
@@ -2963,7 +2988,8 @@
    "foot": [
     2.0,
     38.0
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "five-hour-energy",
@@ -3114,7 +3140,8 @@
    "foot": [
     1.0,
     45.04
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "bottle-scotch",
@@ -3132,7 +3159,8 @@
    "foot": [
     1.0,
     33.33
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "glass-rocks",
@@ -3150,7 +3178,8 @@
    "foot": [
     1.0,
     30.76
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "lava-lamp",
@@ -3331,7 +3360,8 @@
    "foot": [
     2.38,
     21.38
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "helmet-cowboys",
@@ -3422,7 +3452,8 @@
    "foot": [
     1.12,
     36.25
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "pom-pom-cup-blue",
@@ -3458,7 +3489,8 @@
    "foot": [
     6.38,
     24.88
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "cans-coors",
@@ -3476,7 +3508,8 @@
    "foot": [
     3.0,
     54.12
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "hat-cowboy",
@@ -3512,7 +3545,8 @@
    "foot": [
     0.88,
     23.88
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "books-9",
@@ -3750,7 +3784,8 @@
    "foot": [
     4.38,
     39.25
-   ]
+   ],
+   "drink": true
   },
   {
    "id": "hat-maga",
