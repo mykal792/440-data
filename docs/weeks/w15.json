@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-18T03:05:27Z",
+  "updated": "2026-12-18T03:10:29Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 21.2,
         "projected": 132.21,
         "left": 9,
-        "live_projected": 144.64
+        "live_projected": 144.34
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 27.84,
+        "score": 28.16,
         "projected": 116.46,
         "left": 9,
-        "live_projected": 131.82
+        "live_projected": 131.71
       }
     },
     {
@@ -33,10 +33,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 9.0,
+        "score": 11.0,
         "projected": 117.1,
         "left": 9,
-        "live_projected": 121.04
+        "live_projected": 122.86
       }
     },
     {
@@ -54,7 +54,7 @@
         "score": 9.4,
         "projected": 134.53,
         "left": 9,
-        "live_projected": 137.72
+        "live_projected": 137.51
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 15.1,
         "projected": 113.89,
         "left": 9,
-        "live_projected": 122.37
+        "live_projected": 122.14
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 0.0,
+        "score": 0.5,
         "projected": 127.22,
         "left": 9,
-        "live_projected": 118.97
+        "live_projected": 119.18
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "27.84",
+          "value": "28.16",
           "detail": "9 to play"
         },
         {
@@ -234,11 +234,11 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 27.84,
+      "points": 28.16,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 271
+          "value": 279
         },
         {
           "stat": "RUSH YD",
@@ -299,6 +299,15 @@
       ]
     },
     {
+      "name": "49ers",
+      "position": "DEF",
+      "team": "SF",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 11.0,
+      "stats": []
+    },
+    {
       "name": "George Kittle",
       "position": "TE",
       "team": "SF",
@@ -321,13 +330,26 @@
       ]
     },
     {
-      "name": "49ers",
-      "position": "DEF",
-      "team": "SF",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 9.0,
-      "stats": []
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 20
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Joe Burrow",
@@ -1044,15 +1066,6 @@
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
