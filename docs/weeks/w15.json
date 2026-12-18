@@ -1,24 +1,24 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-18T03:00:41Z",
+  "updated": "2026-12-18T03:05:27Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 21.0,
+        "score": 21.2,
         "projected": 132.21,
         "left": 9,
-        "live_projected": 145.29
+        "live_projected": 144.64
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 18.92,
+        "score": 27.84,
         "projected": 116.46,
         "left": 9,
-        "live_projected": 124.11
+        "live_projected": 131.82
       }
     },
     {
@@ -36,7 +36,7 @@
         "score": 9.0,
         "projected": 117.1,
         "left": 9,
-        "live_projected": 121.53
+        "live_projected": 121.04
       }
     },
     {
@@ -54,7 +54,7 @@
         "score": 9.4,
         "projected": 134.53,
         "left": 9,
-        "live_projected": 138.33
+        "live_projected": 137.72
       }
     },
     {
@@ -79,10 +79,10 @@
       "home": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 8.4,
+        "score": 15.1,
         "projected": 113.89,
         "left": 9,
-        "live_projected": 116.31
+        "live_projected": 122.37
       },
       "away": {
         "name": "ANTHONY",
@@ -90,7 +90,7 @@
         "score": 0.0,
         "projected": 127.22,
         "left": 9,
-        "live_projected": 119.77
+        "live_projected": 118.97
       }
     }
   ],
@@ -205,23 +205,23 @@
       "leaders": [
         {
           "rank": 1,
-          "manager": "SCHILLING",
-          "face": "schilling",
-          "value": "21.00",
+          "manager": "COYNE",
+          "face": "coyne",
+          "value": "27.84",
           "detail": "9 to play"
         },
         {
           "rank": 2,
-          "manager": "COYNE",
-          "face": "coyne",
-          "value": "18.92",
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "21.20",
           "detail": "9 to play"
         },
         {
           "rank": 3,
-          "manager": "SCARPITTI",
-          "face": "scarpitti",
-          "value": "9.40",
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "15.10",
           "detail": "9 to play"
         }
       ]
@@ -229,16 +229,42 @@
   },
   "top_players": [
     {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 27.84,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 271
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        },
+        {
+          "stat": "TD",
+          "value": 3
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 21.0,
+      "points": 21.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 23
+          "value": 25
         },
         {
           "stat": "REC YD",
@@ -255,24 +281,20 @@
       ]
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
+      "name": "Mike Evans",
+      "position": "WR",
       "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 18.92,
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 15.1,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 223
+          "stat": "REC YD",
+          "value": 106
         },
         {
-          "stat": "TD",
-          "value": 2
-        },
-        {
-          "stat": "INT",
-          "value": 1
+          "stat": "REC",
+          "value": 5
         }
       ]
     },
@@ -306,24 +328,6 @@
       "manager_display": "GANGUS",
       "points": 9.0,
       "stats": []
-    },
-    {
-      "name": "Mike Evans",
-      "position": "WR",
-      "team": "SF",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 8.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 64
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
     },
     {
       "name": "Joe Burrow",
