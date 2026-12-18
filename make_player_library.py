@@ -69,8 +69,14 @@ for y, picks in sorted(drafts.items()):
         p = next(p for p in picks if p['pick'] == 1); seen.append((p['player'], int(y), 'no1', f'n{y}-0.svg', p['pos'], p['nfl']))
 for name, y, pos, team, fn in FR: seen.append((name, y, 'first-round', fn, pos, team))
 known = {slug(x[0]): x for x in seen}
-for k, y, team, fn in NEW:  # name + position from the other art when we know him, else from the file name
-    x = known.get(slug(k)); seen.append((x[0] if x else k.replace('-', ' ').title(), y, 'drawing', fn, x[4] if x else None, team))
+# a player with no other art: his name + position from any season's draft (newest first), else the file name
+drafted = {}
+for y, picks in sorted(drafts.items()):
+    for p in picks: drafted[slug(p['player'])] = (p['player'], p['pos'])
+for k, y, team, fn in NEW:
+    x = known.get(slug(k)); dp = drafted.get(slug(k))
+    name = x[0] if x else dp[0] if dp else k.replace('-', ' ').title()
+    seen.append((name, y, 'drawing', fn, x[4] if x else dp[1] if dp else None, team))
 # docs/nfl-players/looks.json: players redrawn in the SAME uniform with a new look (hair): {"<slug>": {"<year>": "note"}}
 # = drawings from that year on are a new look, kept as well. Anything else in one uniform = one drawing (newest).
 LOOKS = json.load(open(f'{DEST}/looks.json')) if os.path.exists(f'{DEST}/looks.json') else {}
