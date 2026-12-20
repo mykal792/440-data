@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T21:30:36Z",
+  "updated": "2026-12-20T21:35:35Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 94.48,
         "projected": 134.31,
         "left": 2,
-        "live_projected": 119.8
+        "live_projected": 118.91
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 88.28,
+        "score": 91.28,
         "projected": 116.96,
         "left": 4,
-        "live_projected": 126.5
+        "live_projected": 130.95
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 78.4,
         "projected": 113.88,
         "left": 3,
-        "live_projected": 119.14
+        "live_projected": 118.92
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 106.7,
         "projected": 119.27,
         "left": 3,
-        "live_projected": 142.34
+        "live_projected": 141.39
       }
     },
     {
@@ -46,25 +46,25 @@
         "score": 88.1,
         "projected": 126.19,
         "left": 5,
-        "live_projected": 124.73
+        "live_projected": 125.57
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 125.34,
+        "score": 127.24,
         "projected": 138.41,
         "left": 3,
-        "live_projected": 164.67
+        "live_projected": 165.4
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 83.9,
+        "score": 84.0,
         "projected": 118.6,
         "left": 1,
-        "live_projected": 84.12
+        "live_projected": 84.06
       },
       "away": {
         "name": "SCOTTY",
@@ -72,7 +72,7 @@
         "score": 100.84,
         "projected": 113.02,
         "left": 4,
-        "live_projected": 131.56
+        "live_projected": 130.96
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 59.8,
         "projected": 117.41,
         "left": 6,
-        "live_projected": 136.63
+        "live_projected": 135.83
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 91.46,
+        "score": 92.46,
         "projected": 126.92,
         "left": 2,
-        "live_projected": 110.81
+        "live_projected": 114.96
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "125.34",
+          "value": "127.24",
           "detail": "3 to play"
         },
         {
@@ -852,6 +852,15 @@
       ]
     },
     {
+      "name": "Jets",
+      "position": "DEF",
+      "team": "NYJ",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 14.0,
+      "stats": []
+    },
+    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -936,15 +945,6 @@
       "stats": []
     },
     {
-      "name": "Jets",
-      "position": "DEF",
-      "team": "NYJ",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 12.0,
-      "stats": []
-    },
-    {
       "name": "Derrick Henry",
       "position": "RB",
       "team": "Bal",
@@ -991,6 +991,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 11.0,
+      "stats": []
     },
     {
       "name": "C.J. Stroud",
@@ -1107,15 +1116,6 @@
       ]
     },
     {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 10.0,
-      "stats": []
-    },
-    {
       "name": "Tyler Bass",
       "position": "K",
       "team": "Buf",
@@ -1209,25 +1209,16 @@
       ]
     },
     {
-      "name": "Ka'imi Fairbairn",
-      "position": "K",
-      "team": "Hou",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 6.9,
-      "stats": []
-    },
-    {
       "name": "Pat Freiermuth",
       "position": "TE",
       "team": "Pit",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 6.8,
+      "points": 6.9,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 1
+          "value": 2
         },
         {
           "stat": "REC YD",
@@ -1238,6 +1229,15 @@
           "value": 5
         }
       ]
+    },
+    {
+      "name": "Ka'imi Fairbairn",
+      "position": "K",
+      "team": "Hou",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 6.9,
+      "stats": []
     },
     {
       "name": "Saquon Barkley",
@@ -1415,11 +1415,33 @@
       "team": "Ari",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 2.3,
+      "points": 2.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 23
+          "value": 25
+        }
+      ]
+    },
+    {
+      "name": "Blake Corum",
+      "position": "RB",
+      "team": "LAR",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 2.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 14
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -1469,6 +1491,20 @@
       ]
     },
     {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 0.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 8
+        }
+      ]
+    },
+    {
       "name": "Javonte Williams",
       "position": "RB",
       "team": "Dal",
@@ -1479,20 +1515,6 @@
         {
           "stat": "RUSH YD",
           "value": 6
-        }
-      ]
-    },
-    {
-      "name": "Blake Corum",
-      "position": "RB",
-      "team": "LAR",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 2
         }
       ]
     },
@@ -1660,15 +1682,6 @@
       "team": "KC",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
       "points": 0.0,
       "stats": []
     },
