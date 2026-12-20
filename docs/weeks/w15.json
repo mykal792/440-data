@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T22:55:29Z",
+  "updated": "2026-12-20T23:05:34Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 96.18,
         "projected": 134.33,
         "left": 2,
-        "live_projected": 114.43
+        "live_projected": 113.01
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 117.88,
+        "score": 118.08,
         "projected": 117.0,
         "left": 4,
-        "live_projected": 144.4
+        "live_projected": 142.89
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 103.64,
         "projected": 113.95,
         "left": 3,
-        "live_projected": 132.25
+        "live_projected": 130.26
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 118.2,
         "projected": 119.34,
         "left": 3,
-        "live_projected": 143.78
+        "live_projected": 141.7
       }
     },
     {
@@ -51,10 +51,10 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 140.84,
+        "score": 143.04,
         "projected": 138.46,
         "left": 3,
-        "live_projected": 166.63
+        "live_projected": 166.01
       }
     },
     {
@@ -72,17 +72,17 @@
         "score": 101.84,
         "projected": 113.12,
         "left": 3,
-        "live_projected": 128.73
+        "live_projected": 127.99
       }
     },
     {
       "home": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 62.9,
+        "score": 63.4,
         "projected": 117.64,
         "left": 6,
-        "live_projected": 133.54
+        "live_projected": 132.77
       },
       "away": {
         "name": "ANTHONY",
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "140.84",
+          "value": "143.04",
           "detail": "3 to play"
         },
         {
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "117.88",
+          "value": "118.08",
           "detail": "4 to play"
         }
       ]
@@ -794,6 +794,32 @@
       ]
     },
     {
+      "name": "Blake Corum",
+      "position": "RB",
+      "team": "LAR",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 16.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 86
+        },
+        {
+          "stat": "REC YD",
+          "value": 5
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
@@ -941,32 +967,6 @@
         {
           "stat": "REC",
           "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Blake Corum",
-      "position": "RB",
-      "team": "LAR",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 13.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 55
-        },
-        {
-          "stat": "REC YD",
-          "value": 5
-        },
-        {
-          "stat": "REC",
-          "value": 2
         },
         {
           "stat": "TD",
@@ -1358,28 +1358,6 @@
       "stats": []
     },
     {
-      "name": "Breece Hall",
-      "position": "RB",
-      "team": "NYJ",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 6.8,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 54
-        },
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Trey McBride",
       "position": "TE",
       "team": "Ari",
@@ -1460,6 +1438,28 @@
       ]
     },
     {
+      "name": "Breece Hall",
+      "position": "RB",
+      "team": "NYJ",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 5.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 45
+        },
+        {
+          "stat": "REC YD",
+          "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Javonte Williams",
       "position": "RB",
       "team": "Dal",
@@ -1482,6 +1482,28 @@
       ]
     },
     {
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 5.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 41
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -1498,28 +1520,6 @@
       "manager_display": "GREG",
       "points": 5.0,
       "stats": []
-    },
-    {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 5.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 39
-        },
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Cade Otton",
@@ -1567,6 +1567,28 @@
       ]
     },
     {
+      "name": "Kyren Williams",
+      "position": "RB",
+      "team": "LAR",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 3.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 18
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Jalen Coker",
       "position": "WR",
       "team": "Car",
@@ -1581,28 +1603,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Kyren Williams",
-      "position": "RB",
-      "team": "LAR",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 3.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 18
-        },
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
