@@ -1,24 +1,24 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T19:25:35Z",
+  "updated": "2026-12-20T19:30:39Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 53.44,
+        "score": 55.16,
         "projected": 134.28,
         "left": 8,
-        "live_projected": 126.5
+        "live_projected": 127.78
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 67.08,
+        "score": 67.28,
         "projected": 116.68,
         "left": 6,
-        "live_projected": 126.53
+        "live_projected": 126.33
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 67.0,
         "projected": 99.68,
         "left": 6,
-        "live_projected": 119.04
+        "live_projected": 118.99
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 86.32,
         "projected": 119.27,
         "left": 6,
-        "live_projected": 147.26
+        "live_projected": 146.76
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 54.72,
         "projected": 125.97,
         "left": 9,
-        "live_projected": 138.38
+        "live_projected": 137.43
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,25 +54,25 @@
         "score": 111.04,
         "projected": 138.38,
         "left": 4,
-        "live_projected": 162.08
+        "live_projected": 161.6
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 57.0,
+        "score": 63.9,
         "projected": 118.6,
         "left": 7,
-        "live_projected": 108.93
+        "live_projected": 113.82
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 50.84,
+        "score": 50.24,
         "projected": 113.05,
         "left": 7,
-        "live_projected": 105.84
+        "live_projected": 104.84
       }
     },
     {
@@ -82,7 +82,7 @@
         "score": 42.5,
         "projected": 117.39,
         "left": 7,
-        "live_projected": 127.43
+        "live_projected": 127.21
       },
       "away": {
         "name": "ANTHONY",
@@ -90,7 +90,7 @@
         "score": 48.02,
         "projected": 126.87,
         "left": 8,
-        "live_projected": 118.45
+        "live_projected": 117.66
       }
     }
   ],
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "67.08",
+          "value": "67.28",
           "detail": "6 to play"
         }
       ]
@@ -513,6 +513,28 @@
       ]
     },
     {
+      "name": "Tee Higgins",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 16.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 82
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
@@ -620,6 +642,15 @@
       ]
     },
     {
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 13.0,
+      "stats": []
+    },
+    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -655,6 +686,24 @@
       ]
     },
     {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 12.36,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 159
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
@@ -662,28 +711,6 @@
       "manager_display": "SCARPITTI",
       "points": 12.0,
       "stats": []
-    },
-    {
-      "name": "Tee Higgins",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 11.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 48
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "George Kittle",
@@ -726,33 +753,6 @@
       ]
     },
     {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 11.0,
-      "stats": []
-    },
-    {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 10.64,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 116
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -760,6 +760,24 @@
       "manager_display": "HAYDEN",
       "points": 10.0,
       "stats": []
+    },
+    {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 9.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 73
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
     },
     {
       "name": "Derrick Henry",
@@ -837,24 +855,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 8.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 64
-        },
-        {
-          "stat": "REC",
-          "value": 4
         }
       ]
     },
@@ -956,15 +956,6 @@
       ]
     },
     {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 7.0,
-      "stats": []
-    },
-    {
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "Phi",
@@ -1015,6 +1006,15 @@
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 5.3,
+      "stats": []
+    },
+    {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 5.0,
       "stats": []
     },
     {
@@ -1175,6 +1175,28 @@
       ]
     },
     {
+      "name": "Jonathan Taylor",
+      "position": "RB",
+      "team": "Ind",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 13
+        },
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Cade Otton",
       "position": "TE",
       "team": "TB",
@@ -1185,28 +1207,6 @@
         {
           "stat": "REC YD",
           "value": 15
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jonathan Taylor",
-      "position": "RB",
-      "team": "Ind",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 1.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 11
-        },
-        {
-          "stat": "REC YD",
-          "value": 3
         },
         {
           "stat": "REC",
