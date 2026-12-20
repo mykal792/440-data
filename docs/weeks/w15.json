@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T03:20:31Z",
+  "updated": "2026-12-20T03:25:46Z",
   "matchups": [
     {
       "home": {
@@ -25,10 +25,10 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 20.8,
+        "score": 24.6,
         "projected": 113.15,
         "left": 9,
-        "live_projected": 109.49
+        "live_projected": 110.67
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 29.7,
         "projected": 117.71,
         "left": 7,
-        "live_projected": 115.53
+        "live_projected": 114.6
       }
     },
     {
@@ -51,20 +51,20 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 71.62,
+        "score": 73.94,
         "projected": 138.24,
         "left": 6,
-        "live_projected": 144.42
+        "live_projected": 143.83
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 7.1,
+        "score": 8.5,
         "projected": 118.47,
         "left": 9,
-        "live_projected": 111.2
+        "live_projected": 111.07
       },
       "away": {
         "name": "SCOTTY",
@@ -82,7 +82,7 @@
         "score": 21.4,
         "projected": 116.94,
         "left": 8,
-        "live_projected": 117.47
+        "live_projected": 116.54
       },
       "away": {
         "name": "ANTHONY",
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "71.62",
+          "value": "73.94",
           "detail": "6 to play"
         },
         {
@@ -400,6 +400,32 @@
       ]
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 13.74,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 181
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -461,32 +487,6 @@
         },
         {
           "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 11.42,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 123
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 25
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
           "value": 1
         }
       ]
@@ -594,16 +594,38 @@
       ]
     },
     {
+      "name": "Khalil Shakir",
+      "position": "WR",
+      "team": "Buf",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 5.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        },
+        {
+          "stat": "REC YD",
+          "value": 38
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 4.4,
+      "points": 5.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 44
+          "value": 58
         }
       ]
     },
@@ -637,28 +659,6 @@
       "manager_display": "GREG",
       "points": 2.7,
       "stats": []
-    },
-    {
-      "name": "Khalil Shakir",
-      "position": "WR",
-      "team": "Buf",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 2.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 10
-        },
-        {
-          "stat": "REC YD",
-          "value": 5
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Joe Burrow",
