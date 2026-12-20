@@ -1,24 +1,24 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T19:50:42Z",
+  "updated": "2026-12-20T19:55:30Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 59.16,
+        "score": 59.86,
         "projected": 134.28,
         "left": 8,
-        "live_projected": 125.49
+        "live_projected": 124.18
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 67.58,
+        "score": 67.38,
         "projected": 116.68,
         "left": 6,
-        "live_projected": 126.12
+        "live_projected": 125.12
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 67.0,
         "projected": 99.68,
         "left": 6,
-        "live_projected": 115.73
+        "live_projected": 115.17
       },
       "away": {
         "name": "GANGUS",
@@ -36,17 +36,17 @@
         "score": 95.08,
         "projected": 119.27,
         "left": 6,
-        "live_projected": 153.07
+        "live_projected": 152.71
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 63.12,
+        "score": 67.02,
         "projected": 125.97,
         "left": 9,
-        "live_projected": 143.14
+        "live_projected": 143.21
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 69.64,
+        "score": 66.64,
         "projected": 118.6,
         "left": 7,
-        "live_projected": 116.4
+        "live_projected": 111.72
       },
       "away": {
         "name": "SCOTTY",
@@ -72,7 +72,7 @@
         "score": 51.74,
         "projected": 113.05,
         "left": 7,
-        "live_projected": 103.97
+        "live_projected": 102.02
       }
     },
     {
@@ -87,10 +87,10 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 56.82,
+        "score": 57.82,
         "projected": 126.87,
         "left": 8,
-        "live_projected": 121.82
+        "live_projected": 119.73
       }
     }
   ],
@@ -219,10 +219,10 @@
         },
         {
           "rank": 3,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "69.64",
-          "detail": "7 to play"
+          "manager": "COYNE",
+          "face": "coyne",
+          "value": "67.38",
+          "detail": "6 to play"
         }
       ]
     }
@@ -668,15 +668,6 @@
       ]
     },
     {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 13.0,
-      "stats": []
-    },
-    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -704,6 +695,24 @@
         {
           "stat": "REC",
           "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Sean Tucker",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 12.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 63
         },
         {
           "stat": "TD",
@@ -741,24 +750,6 @@
       "manager_display": "SCARPITTI",
       "points": 12.0,
       "stats": []
-    },
-    {
-      "name": "Sean Tucker",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 11.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 59
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "George Kittle",
@@ -810,6 +801,15 @@
       "team": "TB",
       "manager": "hayden",
       "manager_display": "HAYDEN",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
       "points": 10.0,
       "stats": []
     },
@@ -1040,6 +1040,24 @@
       "stats": []
     },
     {
+      "name": "Zay Flowers",
+      "position": "WR",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 5.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 33
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Ravens",
       "position": "DEF",
       "team": "Bal",
@@ -1108,6 +1126,24 @@
         {
           "stat": "REC",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Cade Otton",
+      "position": "TE",
+      "team": "TB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 4.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 32
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -1215,11 +1251,11 @@
       "team": "Ind",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 2.4,
+      "points": 2.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 16
+          "value": 14
         },
         {
           "stat": "REC YD",
@@ -1228,56 +1264,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jacory Croskey-Merritt",
-      "position": "RB",
-      "team": "Was",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 2.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 23
-        }
-      ]
-    },
-    {
-      "name": "Cade Otton",
-      "position": "TE",
-      "team": "TB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 2.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 15
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Zay Flowers",
-      "position": "WR",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 1.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -1307,6 +1293,46 @@
       "manager_display": "HAYDEN",
       "points": 1.0,
       "stats": []
+    },
+    {
+      "name": "Tyler Warren",
+      "position": "TE",
+      "team": "Ind",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 10
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jacory Croskey-Merritt",
+      "position": "RB",
+      "team": "Was",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 0.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 28
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "CeeDee Lamb",
@@ -1568,28 +1594,6 @@
       "manager_display": "ANTHONY",
       "points": 0.0,
       "stats": []
-    },
-    {
-      "name": "Tyler Warren",
-      "position": "TE",
-      "team": "Ind",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 5
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "FUM",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Broncos",
