@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T22:05:31Z",
+  "updated": "2026-12-20T22:10:37Z",
   "matchups": [
     {
       "home": {
@@ -10,25 +10,25 @@
         "score": 96.18,
         "projected": 134.31,
         "left": 2,
-        "live_projected": 117.37
+        "live_projected": 117.2
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 93.18,
+        "score": 94.28,
         "projected": 116.96,
         "left": 4,
-        "live_projected": 125.88
+        "live_projected": 126.53
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 83.94,
+        "score": 91.04,
         "projected": 113.88,
         "left": 3,
-        "live_projected": 118.41
+        "live_projected": 125.17
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 108.3,
         "projected": 119.27,
         "left": 3,
-        "live_projected": 138.02
+        "live_projected": 137.73
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 94.7,
         "projected": 126.16,
         "left": 3,
-        "live_projected": 130.04
+        "live_projected": 129.91
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 131.64,
         "projected": 138.41,
         "left": 3,
-        "live_projected": 162.99
+        "live_projected": 162.6
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 101.84,
+        "score": 100.84,
         "projected": 113.09,
         "left": 3,
-        "live_projected": 130.24
+        "live_projected": 129.16
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 61.1,
         "projected": 117.44,
         "left": 6,
-        "live_projected": 134.25
+        "live_projected": 134.1
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 99.66,
+        "score": 97.66,
         "projected": 126.92,
         "left": 2,
-        "live_projected": 117.51
+        "live_projected": 115.21
       }
     }
   ],
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "SCOTTY",
           "face": "scotty",
-          "value": "101.84",
+          "value": "100.84",
           "detail": "3 to play"
         }
       ]
@@ -1133,6 +1133,28 @@
       ]
     },
     {
+      "name": "Dak Prescott",
+      "position": "QB",
+      "team": "Dal",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 9.44,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 81
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Tyler Bass",
       "position": "K",
       "team": "Buf",
@@ -1162,15 +1184,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 8.0,
-      "stats": []
     },
     {
       "name": "Zay Flowers",
@@ -1368,6 +1381,15 @@
       ]
     },
     {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 6.0,
+      "stats": []
+    },
+    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -1418,6 +1440,28 @@
       ]
     },
     {
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 4.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 30
+        },
+        {
+          "stat": "REC YD",
+          "value": 6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Carnell Tate",
       "position": "WR",
       "team": "Ten",
@@ -1436,22 +1480,13 @@
       ]
     },
     {
-      "name": "Dak Prescott",
-      "position": "QB",
-      "team": "Dal",
+      "name": "Matt Gay",
+      "position": "K",
+      "team": "LV",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 3.34,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 81
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        }
-      ]
+      "points": 3.3,
+      "stats": []
     },
     {
       "name": "Jalen Coker",
@@ -1468,20 +1503,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 3.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 30
         }
       ]
     },
@@ -1506,15 +1527,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Matt Gay",
-      "position": "K",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 2.3,
-      "stats": []
     },
     {
       "name": "Javonte Williams",
@@ -1765,7 +1777,7 @@
       "team": "Dal",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 0.0,
+      "points": -1.0,
       "stats": []
     }
   ]
