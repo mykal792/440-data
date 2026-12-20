@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T21:00:40Z",
+  "updated": "2026-12-20T21:05:31Z",
   "matchups": [
     {
       "home": {
@@ -9,16 +9,16 @@
         "face": "schilling",
         "score": 94.48,
         "projected": 134.33,
-        "left": 6,
-        "live_projected": 123.07
+        "left": 5,
+        "live_projected": 122.1
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 72.88,
+        "score": 83.98,
         "projected": 116.97,
         "left": 6,
-        "live_projected": 118.97
+        "live_projected": 129.65
       }
     },
     {
@@ -27,8 +27,8 @@
         "face": "garrett",
         "score": 78.3,
         "projected": 99.83,
-        "left": 5,
-        "live_projected": 116.62
+        "left": 3,
+        "live_projected": 116.54
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 106.1,
         "projected": 119.45,
         "left": 5,
-        "live_projected": 145.51
+        "live_projected": 144.87
       }
     },
     {
@@ -46,33 +46,33 @@
         "score": 88.1,
         "projected": 126.19,
         "left": 9,
-        "live_projected": 129.72
+        "live_projected": 128.36
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 118.84,
+        "score": 119.04,
         "projected": 138.38,
         "left": 4,
-        "live_projected": 162.92
+        "live_projected": 162.45
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 83.84,
+        "score": 84.84,
         "projected": 103.88,
-        "left": 7,
-        "live_projected": 88.33
+        "left": 6,
+        "live_projected": 87.14
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
         "score": 100.84,
         "projected": 113.03,
-        "left": 7,
-        "live_projected": 133.27
+        "left": 6,
+        "live_projected": 132.66
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 59.8,
         "projected": 117.39,
         "left": 7,
-        "live_projected": 138.02
+        "live_projected": 137.74
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
         "score": 79.76,
         "projected": 126.83,
-        "left": 7,
-        "live_projected": 106.87
+        "left": 6,
+        "live_projected": 106.07
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "118.84",
+          "value": "119.04",
           "detail": "4 to play"
         },
         {
@@ -222,7 +222,7 @@
           "manager": "SCOTTY",
           "face": "scotty",
           "value": "100.84",
-          "detail": "7 to play"
+          "detail": "6 to play"
         }
       ]
     }
@@ -967,11 +967,11 @@
       "team": "Jax",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 11.2,
+      "points": 11.4,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 48
+          "value": 50
         },
         {
           "stat": "REC YD",
@@ -1063,6 +1063,15 @@
       "stats": []
     },
     {
+      "name": "Jets",
+      "position": "DEF",
+      "team": "NYJ",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Ravens",
       "position": "DEF",
       "team": "Bal",
@@ -1147,6 +1156,28 @@
         {
           "stat": "REC",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jonathan Taylor",
+      "position": "RB",
+      "team": "Ind",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 7.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 16
+        },
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 5
         }
       ]
     },
@@ -1267,26 +1298,13 @@
       ]
     },
     {
-      "name": "Jonathan Taylor",
-      "position": "RB",
-      "team": "Ind",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 6.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 15
-        },
-        {
-          "stat": "REC YD",
-          "value": 25
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 5.0,
+      "stats": []
     },
     {
       "name": "Cade Otton",
@@ -1305,15 +1323,6 @@
           "value": 2
         }
       ]
-    },
-    {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 4.0,
-      "stats": []
     },
     {
       "name": "Carnell Tate",
@@ -1611,15 +1620,6 @@
       "name": "Tyler Allgeier",
       "position": "RB",
       "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jets",
-      "position": "DEF",
-      "team": "NYJ",
       "manager": "coyne",
       "manager_display": "COYNE",
       "points": 0.0,
