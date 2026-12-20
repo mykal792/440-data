@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T03:00:46Z",
+  "updated": "2026-12-20T03:05:34Z",
   "matchups": [
     {
       "home": {
@@ -25,10 +25,10 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 19.7,
+        "score": 20.7,
         "projected": 113.15,
         "left": 9,
-        "live_projected": 113.62
+        "live_projected": 113.35
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 28.0,
         "projected": 117.71,
         "left": 7,
-        "live_projected": 115.7
+        "live_projected": 115.25
       }
     },
     {
@@ -54,17 +54,17 @@
         "score": 71.5,
         "projected": 138.24,
         "left": 6,
-        "live_projected": 150.1
+        "live_projected": 148.69
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 5.4,
+        "score": 7.1,
         "projected": 118.47,
         "left": 9,
-        "live_projected": 112.57
+        "live_projected": 113.53
       },
       "away": {
         "name": "SCOTTY",
@@ -82,7 +82,7 @@
         "score": 18.9,
         "projected": 116.94,
         "left": 8,
-        "live_projected": 116.82
+        "live_projected": 116.37
       },
       "away": {
         "name": "ANTHONY",
@@ -576,6 +576,20 @@
       ]
     },
     {
+      "name": "James Cook III",
+      "position": "RB",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 4.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 44
+        }
+      ]
+    },
+    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -616,20 +630,6 @@
       ]
     },
     {
-      "name": "James Cook III",
-      "position": "RB",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 2.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 27
-        }
-      ]
-    },
-    {
       "name": "Tyler Bass",
       "position": "K",
       "team": "Buf",
@@ -644,8 +644,12 @@
       "team": "Buf",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 1.0,
+      "points": 2.0,
       "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        },
         {
           "stat": "REC YD",
           "value": 5
