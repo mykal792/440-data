@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T18:50:40Z",
+  "updated": "2026-12-20T18:55:32Z",
   "players": [
     {
       "name": "Josh Allen",
@@ -479,13 +479,22 @@
       ]
     },
     {
-      "name": "Packers",
-      "position": "DEF",
-      "team": "GB",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 11.0,
-      "stats": []
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 10.64,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 116
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Sean Tucker",
@@ -542,20 +551,20 @@
       "stats": []
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
+      "name": "Ja'Marr Chase",
+      "position": "WR",
       "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 8.8,
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 8.4,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 70
+          "stat": "REC YD",
+          "value": 64
         },
         {
-          "stat": "TD",
-          "value": 1
+          "stat": "REC",
+          "value": 4
         }
       ]
     },
@@ -644,16 +653,25 @@
       ]
     },
     {
+      "name": "Packers",
+      "position": "DEF",
+      "team": "GB",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 6.0,
+      "stats": []
+    },
+    {
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 5.5,
+      "points": 5.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 46
+          "value": 47
         },
         {
           "stat": "REC YD",
@@ -671,7 +689,7 @@
       "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 5.0,
+      "points": 5.4,
       "stats": [
         {
           "stat": "RUSH YD",
@@ -679,11 +697,11 @@
         },
         {
           "stat": "REC YD",
-          "value": 4
+          "value": 3
         },
         {
           "stat": "REC",
-          "value": 1
+          "value": 2
         }
       ]
     },
@@ -720,24 +738,6 @@
         {
           "stat": "REC YD",
           "value": 21
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 3.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 17
         },
         {
           "stat": "REC",
@@ -818,6 +818,34 @@
       ]
     },
     {
+      "name": "C.J. Stroud",
+      "position": "QB",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 1.52,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 38
+        }
+      ]
+    },
+    {
+      "name": "Jacory Croskey-Merritt",
+      "position": "RB",
+      "team": "Was",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 1.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 15
+        }
+      ]
+    },
+    {
       "name": "Chuba Hubbard",
       "position": "RB",
       "team": "Car",
@@ -828,20 +856,6 @@
         {
           "stat": "RUSH YD",
           "value": 15
-        }
-      ]
-    },
-    {
-      "name": "C.J. Stroud",
-      "position": "QB",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 1.2,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 30
         }
       ]
     },
@@ -862,20 +876,6 @@
       "manager_display": "ANTHONY",
       "points": 1.0,
       "stats": []
-    },
-    {
-      "name": "Jacory Croskey-Merritt",
-      "position": "RB",
-      "team": "Was",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 9
-        }
-      ]
     },
     {
       "name": "Jalen Coker",
