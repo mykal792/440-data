@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T03:45:31Z",
+  "updated": "2026-12-20T03:50:48Z",
   "matchups": [
     {
       "home": {
@@ -25,10 +25,10 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 33.1,
+        "score": 45.2,
         "projected": 113.19,
         "left": 9,
-        "live_projected": 115.85
+        "live_projected": 127.18
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 29.7,
         "projected": 117.76,
         "left": 7,
-        "live_projected": 113.44
+        "live_projected": 113.17
       }
     },
     {
@@ -51,20 +51,20 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 92.14,
+        "score": 99.68,
         "projected": 138.27,
         "left": 6,
-        "live_projected": 158.33
+        "live_projected": 165.02
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 8.7,
+        "score": 9.7,
         "projected": 118.47,
         "left": 9,
-        "live_projected": 109.3
+        "live_projected": 109.85
       },
       "away": {
         "name": "SCOTTY",
@@ -82,7 +82,7 @@
         "score": 21.4,
         "projected": 117.06,
         "left": 8,
-        "live_projected": 115.45
+        "live_projected": 115.18
       },
       "away": {
         "name": "ANTHONY",
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "92.14",
+          "value": "99.68",
           "detail": "6 to play"
         },
         {
@@ -221,13 +221,39 @@
           "rank": 3,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "33.10",
+          "value": "45.20",
           "detail": "9 to play"
         }
       ]
     }
   },
   "top_players": [
+    {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 32.58,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 277
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 35
+        },
+        {
+          "stat": "TD",
+          "value": 3
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
     {
       "name": "Brock Purdy",
       "position": "QB",
@@ -307,27 +333,27 @@
       ]
     },
     {
-      "name": "Josh Allen",
-      "position": "QB",
+      "name": "Khalil Shakir",
+      "position": "WR",
       "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 25.04,
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 24.5,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 241
+          "stat": "RUSH YD",
+          "value": 10
         },
         {
-          "stat": "RUSH YD",
-          "value": 34
+          "stat": "REC YD",
+          "value": 130
+        },
+        {
+          "stat": "REC",
+          "value": 5
         },
         {
           "stat": "TD",
-          "value": 2
-        },
-        {
-          "stat": "INT",
           "value": 1
         }
       ]
@@ -433,28 +459,6 @@
       "manager_display": "GANGUS",
       "points": 13.0,
       "stats": []
-    },
-    {
-      "name": "Khalil Shakir",
-      "position": "WR",
-      "team": "Buf",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 12.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 10
-        },
-        {
-          "stat": "REC YD",
-          "value": 94
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
     },
     {
       "name": "Kyle Monangai",
@@ -630,6 +634,15 @@
       ]
     },
     {
+      "name": "Tyler Bass",
+      "position": "K",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 3.7,
+      "stats": []
+    },
+    {
       "name": "Ladd McConkey",
       "position": "WR",
       "team": "LAC",
@@ -650,15 +663,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Tyler Bass",
-      "position": "K",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 2.7,
-      "stats": []
     },
     {
       "name": "Joe Burrow",
