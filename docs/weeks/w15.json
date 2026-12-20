@@ -1,16 +1,16 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T18:00:39Z",
+  "updated": "2026-12-20T18:05:34Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 26.7,
+        "score": 26.9,
         "projected": 134.18,
         "left": 8,
-        "live_projected": 144.9
+        "live_projected": 144.08
       },
       "away": {
         "name": "COYNE",
@@ -18,35 +18,35 @@
         "score": 63.58,
         "projected": 116.69,
         "left": 6,
-        "live_projected": 135.87
+        "live_projected": 135.36
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 51.4,
+        "score": 61.4,
         "projected": 113.77,
         "left": 6,
-        "live_projected": 126.49
+        "live_projected": 136.21
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 34.3,
+        "score": 34.78,
         "projected": 119.28,
         "left": 6,
-        "live_projected": 116.22
+        "live_projected": 115.99
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 0.0,
+        "score": 10.0,
         "projected": 126.0,
         "left": 9,
-        "live_projected": 126.0
+        "live_projected": 134.95
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,25 +54,25 @@
         "score": 107.64,
         "projected": 138.38,
         "left": 4,
-        "live_projected": 164.95
+        "live_projected": 164.57
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 22.7,
+        "score": 34.2,
         "projected": 118.49,
         "left": 7,
-        "live_projected": 118.6
+        "live_projected": 128.15
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 27.94,
+        "score": 38.94,
         "projected": 112.46,
         "left": 7,
-        "live_projected": 105.37
+        "live_projected": 115.83
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 33.3,
         "projected": 117.44,
         "left": 7,
-        "live_projected": 124.8
+        "live_projected": 124.51
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 2.8,
+        "score": 6.48,
         "projected": 126.85,
         "left": 8,
-        "live_projected": 114.87
+        "live_projected": 117.34
       }
     }
   ],
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "51.40",
+          "value": "61.40",
           "detail": "6 to play"
         }
       ]
@@ -598,6 +598,42 @@
       ]
     },
     {
+      "name": "Packers",
+      "position": "DEF",
+      "team": "GB",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Tyler Bass",
       "position": "K",
       "team": "Buf",
@@ -673,13 +709,120 @@
       ]
     },
     {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 2.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "name": "Chase Brown",
+      "position": "RB",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 1.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 13
+        }
+      ]
+    },
+    {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 1.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 5
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Bijan Robinson",
+      "position": "RB",
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "name": "Cam Ward",
+      "position": "QB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.52,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 13
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 0.48,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 12
+        }
+      ]
+    },
+    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
+      "points": 0.2,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "C.J. Stroud",
+      "position": "QB",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.2,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 5
+        }
+      ]
     },
     {
       "name": "Josh Jacobs",
@@ -790,15 +933,6 @@
       "stats": []
     },
     {
-      "name": "Packers",
-      "position": "DEF",
-      "team": "GB",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Bryce Young",
       "position": "QB",
       "team": "Car",
@@ -871,33 +1005,6 @@
       "stats": []
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "C.J. Stroud",
-      "position": "QB",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Chase Brown",
-      "position": "RB",
-      "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Nico Collins",
       "position": "WR",
       "team": "Hou",
@@ -928,15 +1035,6 @@
       "name": "Carnell Tate",
       "position": "WR",
       "team": "Ten",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
@@ -975,15 +1073,6 @@
       "team": "Min",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
       "points": 0.0,
       "stats": []
     },
@@ -1159,15 +1248,6 @@
       "stats": []
     },
     {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Chris Olave",
       "position": "WR",
       "team": "NO",
@@ -1204,36 +1284,9 @@
       "stats": []
     },
     {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Jonah Coleman",
       "position": "RB",
       "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Bijan Robinson",
-      "position": "RB",
-      "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
@@ -1252,15 +1305,6 @@
       "name": "Tyler Warren",
       "position": "TE",
       "team": "Ind",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
