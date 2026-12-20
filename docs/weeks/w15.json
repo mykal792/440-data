@@ -1,42 +1,42 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T21:50:43Z",
+  "updated": "2026-12-20T21:54:44Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 94.48,
+        "score": 96.28,
         "projected": 134.31,
         "left": 2,
-        "live_projected": 117.32
+        "live_projected": 118.77
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 91.48,
+        "score": 92.48,
         "projected": 116.96,
         "left": 4,
-        "live_projected": 127.13
+        "live_projected": 127.58
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 80.7,
+        "score": 81.78,
         "projected": 113.88,
         "left": 3,
-        "live_projected": 118.01
+        "live_projected": 118.35
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 106.7,
+        "score": 107.6,
         "projected": 119.27,
         "left": 3,
-        "live_projected": 138.85
+        "live_projected": 139.39
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 88.1,
         "projected": 126.19,
         "left": 3,
-        "live_projected": 124.15
+        "live_projected": 123.81
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 131.04,
         "projected": 138.41,
         "left": 3,
-        "live_projected": 165.69
+        "live_projected": 165.24
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 101.84,
         "projected": 113.02,
         "left": 3,
-        "live_projected": 131.08
+        "live_projected": 130.9
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 61.2,
         "projected": 117.41,
         "left": 6,
-        "live_projected": 135.8
+        "live_projected": 135.5
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 89.76,
+        "score": 93.46,
         "projected": 126.92,
         "left": 2,
-        "live_projected": 109.28
+        "live_projected": 112.19
       }
     }
   ],
@@ -214,7 +214,7 @@
           "rank": 2,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "106.70",
+          "value": "107.60",
           "detail": "3 to play"
         },
         {
@@ -786,6 +786,15 @@
       ]
     },
     {
+      "name": "Jets",
+      "position": "DEF",
+      "team": "NYJ",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 15.0,
+      "stats": []
+    },
+    {
       "name": "Rome Odunze",
       "position": "WR",
       "team": "Chi",
@@ -1324,6 +1333,28 @@
       ]
     },
     {
+      "name": "Jonah Coleman",
+      "position": "RB",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 5.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 29
+        },
+        {
+          "stat": "REC YD",
+          "value": 19
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -1455,17 +1486,22 @@
       "stats": []
     },
     {
-      "name": "Jonah Coleman",
-      "position": "RB",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.1,
+      "name": "Spencer Shrader",
+      "position": "K",
+      "team": "Ind",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 2.0,
+      "stats": []
+    },
+    {
+      "name": "CeeDee Lamb",
+      "position": "WR",
+      "team": "Dal",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 1.8,
       "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 3
-        },
         {
           "stat": "REC YD",
           "value": 13
@@ -1477,13 +1513,26 @@
       ]
     },
     {
-      "name": "Spencer Shrader",
-      "position": "K",
-      "team": "Ind",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 2.0,
-      "stats": []
+      "name": "Javonte Williams",
+      "position": "RB",
+      "team": "Dal",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 1.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 6
+        },
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Jacory Croskey-Merritt",
@@ -1522,6 +1571,24 @@
       ]
     },
     {
+      "name": "Dak Prescott",
+      "position": "QB",
+      "team": "Dal",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 1.18,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 27
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Ashton Jeanty",
       "position": "RB",
       "team": "LV",
@@ -1534,43 +1601,6 @@
           "value": 10
         }
       ]
-    },
-    {
-      "name": "Javonte Williams",
-      "position": "RB",
-      "team": "Dal",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 6
-        }
-      ]
-    },
-    {
-      "name": "Dak Prescott",
-      "position": "QB",
-      "team": "Dal",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "CeeDee Lamb",
-      "position": "WR",
-      "team": "Dal",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
     },
     {
       "name": "Vikings",
