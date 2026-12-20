@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T02:25:30Z",
+  "updated": "2026-12-20T02:30:38Z",
   "matchups": [
     {
       "home": {
@@ -26,9 +26,9 @@
         "name": "GARRETT",
         "face": "garrett",
         "score": 17.2,
-        "projected": 113.14,
+        "projected": 113.15,
         "left": 9,
-        "live_projected": 116.46
+        "live_projected": 114.58
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 25.3,
         "projected": 117.71,
         "left": 7,
-        "live_projected": 114.9
+        "live_projected": 114.23
       }
     },
     {
@@ -51,20 +51,20 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 70.8,
+        "score": 73.3,
         "projected": 138.24,
         "left": 6,
-        "live_projected": 155.34
+        "live_projected": 155.75
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 5.1,
-        "projected": 118.46,
+        "score": 5.4,
+        "projected": 118.47,
         "left": 9,
-        "live_projected": 115.41
+        "live_projected": 114.61
       },
       "away": {
         "name": "SCOTTY",
@@ -82,7 +82,7 @@
         "score": 18.9,
         "projected": 116.94,
         "left": 8,
-        "live_projected": 118.71
+        "live_projected": 118.05
       },
       "away": {
         "name": "ANTHONY",
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "70.80",
+          "value": "73.30",
           "detail": "6 to play"
         },
         {
@@ -400,6 +400,28 @@
       ]
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 13.1,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 115
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -458,24 +480,6 @@
         {
           "stat": "REC",
           "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 10.6,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 115
         },
         {
           "stat": "TD",
@@ -608,6 +612,20 @@
       ]
     },
     {
+      "name": "James Cook III",
+      "position": "RB",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 2.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 27
+        }
+      ]
+    },
+    {
       "name": "Tyler Bass",
       "position": "K",
       "team": "Buf",
@@ -615,20 +633,6 @@
       "manager_display": "GREG",
       "points": 2.7,
       "stats": []
-    },
-    {
-      "name": "James Cook III",
-      "position": "RB",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 2.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 24
-        }
-      ]
     },
     {
       "name": "Joe Burrow",
