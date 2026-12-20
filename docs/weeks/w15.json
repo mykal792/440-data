@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T21:10:32Z",
+  "updated": "2026-12-20T21:15:34Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 94.48,
         "projected": 134.33,
         "left": 4,
-        "live_projected": 121.16
+        "live_projected": 120.97
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 84.68,
-        "projected": 116.97,
+        "score": 87.28,
+        "projected": 116.96,
         "left": 4,
-        "live_projected": 128.97
+        "live_projected": 130.93
       }
     },
     {
@@ -26,33 +26,33 @@
         "name": "GARRETT",
         "face": "garrett",
         "score": 78.3,
-        "projected": 99.83,
+        "projected": 113.93,
         "left": 3,
-        "live_projected": 116.54
+        "live_projected": 121.95
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
         "score": 106.1,
-        "projected": 119.45,
+        "projected": 119.29,
         "left": 4,
-        "live_projected": 144.13
+        "live_projected": 143.54
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 86.1,
+        "score": 86.9,
         "projected": 126.19,
         "left": 7,
-        "live_projected": 130.11
+        "live_projected": 129.7
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 120.54,
-        "projected": 138.38,
+        "score": 121.44,
+        "projected": 138.37,
         "left": 4,
         "live_projected": 163.4
       }
@@ -62,17 +62,17 @@
         "name": "GREG",
         "face": "greg",
         "score": 84.84,
-        "projected": 103.88,
+        "projected": 118.6,
         "left": 3,
-        "live_projected": 87.34
+        "live_projected": 86.34
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
         "score": 100.84,
-        "projected": 113.03,
+        "projected": 113.04,
         "left": 5,
-        "live_projected": 133.6
+        "live_projected": 133.2
       }
     },
     {
@@ -88,9 +88,9 @@
         "name": "ANTHONY",
         "face": "anthony",
         "score": 79.66,
-        "projected": 126.83,
+        "projected": 126.92,
         "left": 2,
-        "live_projected": 104.61
+        "live_projected": 104.63
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "120.54",
+          "value": "121.44",
           "detail": "4 to play"
         },
         {
@@ -866,25 +866,16 @@
       ]
     },
     {
-      "name": "49ers",
-      "position": "DEF",
-      "team": "SF",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 13.0,
-      "stats": []
-    },
-    {
       "name": "Bhayshul Tuten",
       "position": "RB",
       "team": "Jax",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 12.5,
+      "points": 13.4,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 61
+          "value": 70
         },
         {
           "stat": "REC YD",
@@ -899,6 +890,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "49ers",
+      "position": "DEF",
+      "team": "SF",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 13.0,
+      "stats": []
     },
     {
       "name": "Kyle Monangai",
@@ -993,7 +993,7 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 10.8,
+      "points": 11.6,
       "stats": [
         {
           "stat": "RUSH YD",
@@ -1001,17 +1001,26 @@
         },
         {
           "stat": "REC YD",
-          "value": 1
+          "value": 4
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 3
         },
         {
           "stat": "TD",
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Jets",
+      "position": "DEF",
+      "team": "NYJ",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 11.0,
+      "stats": []
     },
     {
       "name": "Chase McLaughlin",
@@ -1059,15 +1068,6 @@
       "team": "GB",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 10.0,
-      "stats": []
-    },
-    {
-      "name": "Jets",
-      "position": "DEF",
-      "team": "NYJ",
-      "manager": "coyne",
-      "manager_display": "COYNE",
       "points": 10.0,
       "stats": []
     },
@@ -1383,6 +1383,20 @@
       ]
     },
     {
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 23
+        }
+      ]
+    },
+    {
       "name": "Spencer Shrader",
       "position": "K",
       "team": "Ind",
@@ -1406,20 +1420,6 @@
         {
           "stat": "FUM",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 7
         }
       ]
     },
