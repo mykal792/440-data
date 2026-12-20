@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T01:50:35Z",
+  "updated": "2026-12-20T01:55:43Z",
   "matchups": [
     {
       "home": {
@@ -28,7 +28,7 @@
         "score": 14.8,
         "projected": 113.11,
         "left": 9,
-        "live_projected": 120.49
+        "live_projected": 119.68
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 22.8,
         "projected": 117.44,
         "left": 7,
-        "live_projected": 114.5
+        "live_projected": 114.21
       }
     },
     {
@@ -51,20 +51,20 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 44.38,
+        "score": 59.96,
         "projected": 138.23,
         "left": 6,
-        "live_projected": 136.08
+        "live_projected": 150.77
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 0.3,
+        "score": 0.5,
         "projected": 118.46,
         "left": 9,
-        "live_projected": 114.4
+        "live_projected": 114.13
       },
       "away": {
         "name": "SCOTTY",
@@ -82,7 +82,7 @@
         "score": 18.9,
         "projected": 116.94,
         "left": 8,
-        "live_projected": 121.0
+        "live_projected": 120.72
       },
       "away": {
         "name": "ANTHONY",
@@ -214,7 +214,7 @@
           "rank": 2,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "44.38",
+          "value": "59.96",
           "detail": "6 to play"
         },
         {
@@ -387,6 +387,28 @@
       "stats": []
     },
     {
+      "name": "DJ Moore",
+      "position": "WR",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 12.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 53
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
@@ -436,6 +458,24 @@
         {
           "stat": "REC",
           "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 8.36,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 59
         },
         {
           "stat": "TD",
@@ -510,24 +550,6 @@
       ]
     },
     {
-      "name": "DJ Moore",
-      "position": "WR",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 4.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 31
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -586,30 +608,16 @@
       ]
     },
     {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 1.48,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 37
-        }
-      ]
-    },
-    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 0.3,
+      "points": 1.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 3
+          "value": 15
         }
       ]
     },
@@ -878,15 +886,6 @@
       "name": "Carnell Tate",
       "position": "WR",
       "team": "Ten",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Tyler Bass",
-      "position": "K",
-      "team": "Buf",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
@@ -1241,6 +1240,15 @@
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
+      "stats": []
+    },
+    {
+      "name": "Tyler Bass",
+      "position": "K",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": -1.0,
       "stats": []
     }
   ]
