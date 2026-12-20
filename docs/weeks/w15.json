@@ -1,24 +1,24 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T18:10:36Z",
+  "updated": "2026-12-20T18:15:34Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
         "score": 29.14,
-        "projected": 134.18,
+        "projected": 134.28,
         "left": 8,
-        "live_projected": 142.59
+        "live_projected": 139.34
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 63.58,
-        "projected": 116.69,
+        "score": 64.48,
+        "projected": 116.68,
         "left": 6,
-        "live_projected": 134.2
+        "live_projected": 134.66
       }
     },
     {
@@ -28,33 +28,33 @@
         "score": 67.6,
         "projected": 113.77,
         "left": 6,
-        "live_projected": 140.64
+        "live_projected": 139.83
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 35.22,
-        "projected": 119.28,
+        "score": 47.32,
+        "projected": 119.27,
         "left": 6,
-        "live_projected": 114.68
+        "live_projected": 125.26
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 12.6,
-        "projected": 126.0,
+        "score": 22.48,
+        "projected": 125.97,
         "left": 9,
-        "live_projected": 135.36
+        "live_projected": 142.57
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 107.64,
+        "score": 108.94,
         "projected": 138.38,
         "left": 4,
-        "live_projected": 164.42
+        "live_projected": 165.28
       }
     },
     {
@@ -62,35 +62,35 @@
         "name": "GREG",
         "face": "greg",
         "score": 37.3,
-        "projected": 118.49,
+        "projected": 118.6,
         "left": 7,
-        "live_projected": 128.75
+        "live_projected": 126.47
       },
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
         "score": 38.94,
-        "projected": 112.46,
+        "projected": 112.52,
         "left": 7,
-        "live_projected": 114.46
+        "live_projected": 112.88
       }
     },
     {
       "home": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 33.3,
-        "projected": 117.44,
+        "score": 33.6,
+        "projected": 117.4,
         "left": 7,
-        "live_projected": 124.14
+        "live_projected": 124.03
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 16.72,
-        "projected": 126.85,
+        "score": 15.92,
+        "projected": 126.87,
         "left": 8,
-        "live_projected": 122.82
+        "live_projected": 120.78
       }
     }
   ],
@@ -207,7 +207,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "107.64",
+          "value": "108.94",
           "detail": "4 to play"
         },
         {
@@ -221,7 +221,7 @@
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "63.58",
+          "value": "64.48",
           "detail": "6 to play"
         }
       ]
@@ -532,6 +532,15 @@
       ]
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 13.0,
+      "stats": []
+    },
+    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -567,13 +576,26 @@
       ]
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 12.0,
-      "stats": []
+      "name": "Tetairoa McMillan",
+      "position": "WR",
+      "team": "Car",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 12.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 56
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Seahawks",
@@ -641,6 +663,24 @@
       "manager_display": "GREG",
       "points": 9.2,
       "stats": []
+    },
+    {
+      "name": "Bryce Young",
+      "position": "QB",
+      "team": "Car",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.88,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 72
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
     },
     {
       "name": "Cam Ward",
@@ -831,6 +871,20 @@
       ]
     },
     {
+      "name": "Bhayshul Tuten",
+      "position": "RB",
+      "team": "Jax",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 1.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 13
+        }
+      ]
+    },
+    {
       "name": "Tee Higgins",
       "position": "WR",
       "team": "Cin",
@@ -881,6 +935,24 @@
       ]
     },
     {
+      "name": "Jalen Coker",
+      "position": "WR",
+      "team": "Car",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Sean Tucker",
       "position": "RB",
       "team": "TB",
@@ -919,6 +991,20 @@
         {
           "stat": "RUSH YD",
           "value": 4
+        }
+      ]
+    },
+    {
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 0.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 3
         }
       ]
     },
@@ -1018,15 +1104,6 @@
       "stats": []
     },
     {
-      "name": "Bryce Young",
-      "position": "QB",
-      "team": "Car",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Derrick Henry",
       "position": "RB",
       "team": "Bal",
@@ -1117,15 +1194,6 @@
       "stats": []
     },
     {
-      "name": "Bhayshul Tuten",
-      "position": "RB",
-      "team": "Jax",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Will Reichard",
       "position": "K",
       "team": "Min",
@@ -1162,15 +1230,6 @@
       "stats": []
     },
     {
-      "name": "Tetairoa McMillan",
-      "position": "WR",
-      "team": "Car",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Ka'imi Fairbairn",
       "position": "K",
       "team": "Hou",
@@ -1183,15 +1242,6 @@
       "name": "Jared Goff",
       "position": "QB",
       "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
       "manager": "graham",
       "manager_display": "GRAHAM",
       "points": 0.0,
@@ -1255,15 +1305,6 @@
       "name": "Ashton Jeanty",
       "position": "RB",
       "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jalen Coker",
-      "position": "WR",
-      "team": "Car",
       "manager": "coyne",
       "manager_display": "COYNE",
       "points": 0.0,
@@ -1360,15 +1401,6 @@
       "stats": []
     },
     {
-      "name": "Tyler Warren",
-      "position": "TE",
-      "team": "Ind",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Evan McPherson",
       "position": "K",
       "team": "Cin",
@@ -1385,6 +1417,28 @@
       "manager_display": "ANTHONY",
       "points": 0.0,
       "stats": []
+    },
+    {
+      "name": "Tyler Warren",
+      "position": "TE",
+      "team": "Ind",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": -0.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 7
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
     }
   ]
 }
