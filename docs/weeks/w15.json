@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T23:05:34Z",
+  "updated": "2026-12-20T23:10:34Z",
   "matchups": [
     {
       "home": {
@@ -10,33 +10,33 @@
         "score": 96.18,
         "projected": 134.33,
         "left": 2,
-        "live_projected": 113.01
+        "live_projected": 112.7
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 118.08,
+        "score": 117.88,
         "projected": 117.0,
         "left": 4,
-        "live_projected": 142.89
+        "live_projected": 141.67
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 103.64,
+        "score": 101.64,
         "projected": 113.95,
         "left": 3,
-        "live_projected": 130.26
+        "live_projected": 127.51
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 118.2,
+        "score": 118.7,
         "projected": 119.34,
         "left": 3,
-        "live_projected": 141.7
+        "live_projected": 141.68
       }
     },
     {
@@ -46,15 +46,15 @@
         "score": 98.6,
         "projected": 126.22,
         "left": 3,
-        "live_projected": 131.71
+        "live_projected": 131.32
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 143.04,
+        "score": 142.54,
         "projected": 138.46,
         "left": 3,
-        "live_projected": 166.01
+        "live_projected": 164.79
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 101.84,
         "projected": 113.12,
         "left": 3,
-        "live_projected": 127.99
+        "live_projected": 127.83
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 63.4,
         "projected": 117.64,
         "left": 6,
-        "live_projected": 132.77
+        "live_projected": 132.49
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 95.66,
+        "score": 96.66,
         "projected": 126.92,
         "left": 2,
-        "live_projected": 108.14
+        "live_projected": 108.22
       }
     }
   ],
@@ -207,21 +207,21 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "143.04",
+          "value": "142.54",
           "detail": "3 to play"
         },
         {
           "rank": 2,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "118.20",
+          "value": "118.70",
           "detail": "3 to play"
         },
         {
           "rank": 3,
           "manager": "COYNE",
           "face": "coyne",
-          "value": "118.08",
+          "value": "117.88",
           "detail": "4 to play"
         }
       ]
@@ -592,32 +592,6 @@
       ]
     },
     {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 18.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 35
-        },
-        {
-          "stat": "REC YD",
-          "value": 79
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
@@ -636,6 +610,32 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 18.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 33
+        },
+        {
+          "stat": "REC YD",
+          "value": 79
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
         }
       ]
     },
@@ -702,28 +702,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Dak Prescott",
-      "position": "QB",
-      "team": "Dal",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 18.04,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 111
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 16
-        },
-        {
-          "stat": "TD",
-          "value": 2
         }
       ]
     },
@@ -815,6 +793,32 @@
         },
         {
           "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Dak Prescott",
+      "position": "QB",
+      "team": "Dal",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 16.04,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 111
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 16
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        },
+        {
+          "stat": "FUM",
           "value": 1
         }
       ]
@@ -1438,38 +1442,16 @@
       ]
     },
     {
-      "name": "Breece Hall",
-      "position": "RB",
-      "team": "NYJ",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 5.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 45
-        },
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Javonte Williams",
       "position": "RB",
       "team": "Dal",
       "manager": "gangus",
       "manager_display": "GANGUS",
-      "points": 5.4,
+      "points": 5.9,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 31
+          "value": 36
         },
         {
           "stat": "REC YD",
@@ -1478,6 +1460,28 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Breece Hall",
+      "position": "RB",
+      "team": "NYJ",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 5.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 40
+        },
+        {
+          "stat": "REC YD",
+          "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -1522,6 +1526,15 @@
       "stats": []
     },
     {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 5.0,
+      "stats": []
+    },
+    {
       "name": "Cade Otton",
       "position": "TE",
       "team": "TB",
@@ -1538,15 +1551,6 @@
           "value": 2
         }
       ]
-    },
-    {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 4.0,
-      "stats": []
     },
     {
       "name": "Carnell Tate",
