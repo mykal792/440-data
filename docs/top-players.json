@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T20:45:51Z",
+  "updated": "2026-12-20T20:50:36Z",
   "players": [
     {
       "name": "Josh Allen",
@@ -226,20 +226,60 @@
       ]
     },
     {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 24.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 120
+        },
+        {
+          "stat": "REC",
+          "value": 9
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Cam Ward",
       "position": "QB",
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 22.82,
+      "points": 22.86,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 248
+          "value": 249
         },
         {
           "stat": "RUSH YD",
           "value": 9
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Sean Tucker",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 20.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 89
         },
         {
           "stat": "TD",
@@ -270,20 +310,28 @@
       ]
     },
     {
-      "name": "Sean Tucker",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 20.0,
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 20.14,
       "stats": [
         {
+          "stat": "PASS YD",
+          "value": 256
+        },
+        {
           "stat": "RUSH YD",
-          "value": 80
+          "value": -1
         },
         {
           "stat": "TD",
           "value": 2
+        },
+        {
+          "stat": "INT",
+          "value": 1
         }
       ]
     },
@@ -306,6 +354,28 @@
         {
           "stat": "TD",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 18.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 143
+        },
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -372,28 +442,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 18.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 136
-        },
-        {
-          "stat": "REC YD",
-          "value": 15
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -593,50 +641,6 @@
       ]
     },
     {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 13.3,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 93
-        },
-        {
-          "stat": "REC",
-          "value": 8
-        }
-      ]
-    },
-    {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 13.06,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 229
-        },
-        {
-          "stat": "RUSH YD",
-          "value": -1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "49ers",
       "position": "DEF",
       "team": "SF",
@@ -703,6 +707,36 @@
       ]
     },
     {
+      "name": "C.J. Stroud",
+      "position": "QB",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 11.58,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 202
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 15
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Bhayshul Tuten",
       "position": "RB",
       "team": "Jax",
@@ -729,41 +763,20 @@
       ]
     },
     {
-      "name": "C.J. Stroud",
-      "position": "QB",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 10.58,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 177
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 15
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
-          "value": 1
-        },
-        {
-          "stat": "FUM",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Chase McLaughlin",
       "position": "K",
       "team": "TB",
       "manager": "schilling",
       "manager_display": "SCHILLING",
+      "points": 10.4,
+      "stats": []
+    },
+    {
+      "name": "Evan McPherson",
+      "position": "K",
+      "team": "Cin",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
       "points": 10.4,
       "stats": []
     },
@@ -858,15 +871,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 9.4,
-      "stats": []
     },
     {
       "name": "Tyler Bass",
@@ -989,6 +993,46 @@
       ]
     },
     {
+      "name": "Nico Collins",
+      "position": "WR",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 6.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 37
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Tyler Warren",
+      "position": "TE",
+      "team": "Ind",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 6.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 46
+        },
+        {
+          "stat": "REC",
+          "value": 7
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jonathan Taylor",
       "position": "RB",
       "team": "Ind",
@@ -1007,46 +1051,6 @@
         {
           "stat": "REC",
           "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Nico Collins",
-      "position": "WR",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 5.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 34
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Tyler Warren",
-      "position": "TE",
-      "team": "Ind",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 5.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 42
-        },
-        {
-          "stat": "REC",
-          "value": 6
-        },
-        {
-          "stat": "FUM",
-          "value": 1
         }
       ]
     },
