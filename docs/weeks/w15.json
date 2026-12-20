@@ -1,16 +1,16 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T18:20:55Z",
+  "updated": "2026-12-20T18:25:29Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 29.42,
+        "score": 37.4,
         "projected": 134.28,
         "left": 8,
-        "live_projected": 136.92
+        "live_projected": 143.13
       },
       "away": {
         "name": "COYNE",
@@ -18,7 +18,7 @@
         "score": 64.48,
         "projected": 116.68,
         "left": 6,
-        "live_projected": 133.75
+        "live_projected": 133.38
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 67.6,
         "projected": 113.77,
         "left": 6,
-        "live_projected": 138.73
+        "live_projected": 137.98
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 47.32,
         "projected": 119.27,
         "left": 6,
-        "live_projected": 123.39
+        "live_projected": 122.84
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 22.88,
         "projected": 125.97,
         "left": 9,
-        "live_projected": 141.08
+        "live_projected": 138.86
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,17 +54,17 @@
         "score": 108.84,
         "projected": 138.38,
         "left": 4,
-        "live_projected": 164.03
+        "live_projected": 163.98
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 39.8,
+        "score": 50.7,
         "projected": 118.6,
         "left": 7,
-        "live_projected": 124.23
+        "live_projected": 133.84
       },
       "away": {
         "name": "SCOTTY",
@@ -72,7 +72,7 @@
         "score": 40.14,
         "projected": 112.52,
         "left": 7,
-        "live_projected": 112.92
+        "live_projected": 111.69
       }
     },
     {
@@ -82,15 +82,15 @@
         "score": 33.6,
         "projected": 117.4,
         "left": 7,
-        "live_projected": 123.57
+        "live_projected": 123.38
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 24.94,
+        "score": 25.74,
         "projected": 126.87,
         "left": 8,
-        "live_projected": 126.86
+        "live_projected": 126.32
       }
     }
   ],
@@ -629,6 +629,28 @@
       "stats": []
     },
     {
+      "name": "Tee Higgins",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 11.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 48
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "George Kittle",
       "position": "TE",
       "team": "SF",
@@ -697,6 +719,24 @@
         {
           "stat": "PASS YD",
           "value": 72
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 8.4,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 60
         },
         {
           "stat": "TD",
@@ -808,11 +848,11 @@
       "team": "Atl",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 3.3,
+      "points": 3.1,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 17
+          "value": 15
         },
         {
           "stat": "REC YD",
@@ -915,22 +955,13 @@
       ]
     },
     {
-      "name": "Tee Higgins",
-      "position": "WR",
+      "name": "Evan McPherson",
+      "position": "K",
       "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 1.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 6
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.0,
+      "stats": []
     },
     {
       "name": "Jordan Love",
@@ -979,16 +1010,30 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
+      "name": "Jacory Croskey-Merritt",
+      "position": "RB",
+      "team": "Was",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 0.72,
+      "points": 0.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "name": "C.J. Stroud",
+      "position": "QB",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.4,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 18
+          "value": 10
         }
       ]
     },
@@ -998,11 +1043,11 @@
       "team": "GB",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 0.4,
+      "points": 0.3,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 4
+          "value": 3
         }
       ]
     },
@@ -1035,20 +1080,6 @@
       ]
     },
     {
-      "name": "C.J. Stroud",
-      "position": "QB",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.2,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 5
-        }
-      ]
-    },
-    {
       "name": "CeeDee Lamb",
       "position": "WR",
       "team": "Dal",
@@ -1061,15 +1092,6 @@
       "name": "Cade Otton",
       "position": "TE",
       "team": "TB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jacory Croskey-Merritt",
-      "position": "RB",
-      "team": "Was",
       "manager": "schilling",
       "manager_display": "SCHILLING",
       "points": 0.0,
@@ -1412,15 +1434,6 @@
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
