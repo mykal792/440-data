@@ -1,24 +1,24 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T19:45:37Z",
+  "updated": "2026-12-20T19:50:42Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 55.86,
+        "score": 59.16,
         "projected": 134.28,
         "left": 8,
-        "live_projected": 124.44
+        "live_projected": 125.49
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 67.28,
+        "score": 67.58,
         "projected": 116.68,
         "left": 6,
-        "live_projected": 125.82
+        "live_projected": 126.12
       }
     },
     {
@@ -28,25 +28,25 @@
         "score": 67.0,
         "projected": 99.68,
         "left": 6,
-        "live_projected": 117.44
+        "live_projected": 115.73
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 94.32,
+        "score": 95.08,
         "projected": 119.27,
         "left": 6,
-        "live_projected": 153.25
+        "live_projected": 153.07
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 62.82,
+        "score": 63.12,
         "projected": 125.97,
         "left": 9,
-        "live_projected": 143.71
+        "live_projected": 143.14
       },
       "away": {
         "name": "SCARPITTI",
@@ -64,7 +64,7 @@
         "score": 69.64,
         "projected": 118.6,
         "left": 7,
-        "live_projected": 117.4
+        "live_projected": 116.4
       },
       "away": {
         "name": "SCOTTY",
@@ -72,7 +72,7 @@
         "score": 51.74,
         "projected": 113.05,
         "left": 7,
-        "live_projected": 105.21
+        "live_projected": 103.97
       }
     },
     {
@@ -87,10 +87,10 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 54.92,
+        "score": 56.82,
         "projected": 126.87,
         "left": 8,
-        "live_projected": 121.47
+        "live_projected": 121.82
       }
     }
   ],
@@ -214,7 +214,7 @@
           "rank": 2,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "94.32",
+          "value": "95.08",
           "detail": "6 to play"
         },
         {
@@ -403,6 +403,28 @@
       ]
     },
     {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 21.28,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 122
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 44
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Cam Ward",
       "position": "QB",
       "team": "Ten",
@@ -439,28 +461,6 @@
         {
           "stat": "RUSH YD",
           "value": -1
-        },
-        {
-          "stat": "TD",
-          "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 20.52,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 103
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 44
         },
         {
           "stat": "TD",
@@ -743,6 +743,24 @@
       "stats": []
     },
     {
+      "name": "Sean Tucker",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 11.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 59
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "George Kittle",
       "position": "TE",
       "team": "SF",
@@ -765,20 +783,24 @@
       ]
     },
     {
-      "name": "Sean Tucker",
+      "name": "Bijan Robinson",
       "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 11.6,
+      "team": "Atl",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 10.1,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 56
+          "value": 63
         },
         {
-          "stat": "TD",
-          "value": 1
+          "stat": "REC YD",
+          "value": 28
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -846,28 +868,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Bijan Robinson",
-      "position": "RB",
-      "team": "Atl",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 9.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 57
-        },
-        {
-          "stat": "REC YD",
-          "value": 28
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -956,6 +956,28 @@
       ]
     },
     {
+      "name": "Josh Jacobs",
+      "position": "RB",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 7.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 42
+        },
+        {
+          "stat": "REC YD",
+          "value": 23
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Packers",
       "position": "DEF",
       "team": "GB",
@@ -1018,28 +1040,6 @@
       "stats": []
     },
     {
-      "name": "Josh Jacobs",
-      "position": "RB",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 5.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 25
-        },
-        {
-          "stat": "REC YD",
-          "value": 23
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Ravens",
       "position": "DEF",
       "team": "Bal",
@@ -1063,6 +1063,24 @@
         {
           "stat": "REC",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Christian Watson",
+      "position": "WR",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 4.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -1112,6 +1130,28 @@
       ]
     },
     {
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 3.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 6
+        },
+        {
+          "stat": "REC YD",
+          "value": 21
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Carnell Tate",
       "position": "WR",
       "team": "Ten",
@@ -1126,24 +1166,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Christian Watson",
-      "position": "WR",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 2.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 19
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -1188,20 +1210,20 @@
       ]
     },
     {
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
+      "name": "Jonathan Taylor",
+      "position": "RB",
+      "team": "Ind",
+      "manager": "coyne",
+      "manager_display": "COYNE",
       "points": 2.4,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 6
+          "value": 16
         },
         {
           "stat": "REC YD",
-          "value": 13
+          "value": 3
         },
         {
           "stat": "REC",
@@ -1220,28 +1242,6 @@
         {
           "stat": "RUSH YD",
           "value": 23
-        }
-      ]
-    },
-    {
-      "name": "Jonathan Taylor",
-      "position": "RB",
-      "team": "Ind",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 2.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 13
-        },
-        {
-          "stat": "REC YD",
-          "value": 3
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
