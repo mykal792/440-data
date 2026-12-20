@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-20T21:35:35Z",
+  "updated": "2026-12-20T21:40:35Z",
   "players": [
     {
       "name": "Josh Allen",
@@ -768,6 +768,15 @@
       ]
     },
     {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 11.0,
+      "stats": []
+    },
+    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
@@ -852,15 +861,6 @@
       "team": "GB",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 10.0,
-      "stats": []
-    },
-    {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
       "points": 10.0,
       "stats": []
     },
@@ -1077,6 +1077,28 @@
       ]
     },
     {
+      "name": "Blake Corum",
+      "position": "RB",
+      "team": "LAR",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 5.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 49
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -1199,20 +1221,20 @@
       ]
     },
     {
-      "name": "Blake Corum",
+      "name": "Jonah Coleman",
       "position": "RB",
-      "team": "LAR",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
       "points": 2.1,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 14
+          "value": 3
         },
         {
           "stat": "REC YD",
-          "value": 2
+          "value": 13
         },
         {
           "stat": "REC",
@@ -1228,24 +1250,6 @@
       "manager_display": "HAYDEN",
       "points": 2.0,
       "stats": []
-    },
-    {
-      "name": "Jonah Coleman",
-      "position": "RB",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 1.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 13
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Jacory Croskey-Merritt",
@@ -1271,11 +1275,11 @@
       "team": "LV",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 0.8,
+      "points": 1.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 8
+          "value": 10
         }
       ]
     },
