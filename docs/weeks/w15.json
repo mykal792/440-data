@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-21T04:10:38Z",
+  "updated": "2026-12-21T04:15:30Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 99.58,
         "projected": 134.36,
         "left": 1,
-        "live_projected": 99.91
+        "live_projected": 99.69
       },
       "away": {
         "name": "COYNE",
@@ -18,17 +18,17 @@
         "score": 119.18,
         "projected": 117.01,
         "left": 1,
-        "live_projected": 119.49
+        "live_projected": 119.29
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 150.24,
+        "score": 150.64,
         "projected": 113.93,
         "left": 1,
-        "live_projected": 150.67
+        "live_projected": 150.79
       },
       "away": {
         "name": "GANGUS",
@@ -36,7 +36,7 @@
         "score": 129.9,
         "projected": 103.75,
         "left": 1,
-        "live_projected": 130.29
+        "live_projected": 130.03
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 116.4,
         "projected": 126.2,
         "left": 2,
-        "live_projected": 130.05
+        "live_projected": 129.74
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 158.74,
         "projected": 138.51,
         "left": 1,
-        "live_projected": 159.06
+        "live_projected": 158.85
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "SCOTTY",
         "face": "scotty",
-        "score": 119.04,
+        "score": 119.84,
         "projected": 113.07,
         "left": 2,
-        "live_projected": 132.8
+        "live_projected": 133.41
       }
     },
     {
@@ -82,7 +82,7 @@
         "score": 106.18,
         "projected": 119.34,
         "left": 5,
-        "live_projected": 126.79
+        "live_projected": 125.83
       },
       "away": {
         "name": "ANTHONY",
@@ -214,7 +214,7 @@
           "rank": 2,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "150.24",
+          "value": "150.64",
           "detail": "1 to play"
         },
         {
@@ -321,6 +321,32 @@
       ]
     },
     {
+      "name": "Jahmyr Gibbs",
+      "position": "RB",
+      "team": "Det",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 30.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 133
+        },
+        {
+          "stat": "REC YD",
+          "value": 19
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Brock Purdy",
       "position": "QB",
       "team": "SF",
@@ -347,32 +373,6 @@
         {
           "stat": "FUM",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jahmyr Gibbs",
-      "position": "RB",
-      "team": "Det",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 30.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 129
-        },
-        {
-          "stat": "REC YD",
-          "value": 19
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 2
         }
       ]
     },
@@ -1141,6 +1141,28 @@
       ]
     },
     {
+      "name": "T.J. Hockenson",
+      "position": "TE",
+      "team": "Min",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 12.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 32
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
@@ -1199,28 +1221,6 @@
         {
           "stat": "REC",
           "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "T.J. Hockenson",
-      "position": "TE",
-      "team": "Min",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 11.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 29
-        },
-        {
-          "stat": "REC",
-          "value": 5
         },
         {
           "stat": "TD",
