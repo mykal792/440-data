@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-21T02:15:35Z",
+  "updated": "2026-12-21T02:20:36Z",
   "matchups": [
     {
       "home": {
@@ -10,25 +10,25 @@
         "score": 102.58,
         "projected": 134.36,
         "left": 1,
-        "live_projected": 109.77
+        "live_projected": 109.21
       },
       "away": {
         "name": "COYNE",
         "face": "coyne",
-        "score": 116.28,
+        "score": 117.08,
         "projected": 117.01,
         "left": 1,
-        "live_projected": 122.96
+        "live_projected": 123.23
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 131.94,
+        "score": 132.04,
         "projected": 113.93,
         "left": 1,
-        "live_projected": 141.29
+        "live_projected": 140.65
       },
       "away": {
         "name": "GANGUS",
@@ -36,17 +36,17 @@
         "score": 129.9,
         "projected": 119.35,
         "left": 1,
-        "live_projected": 139.48
+        "live_projected": 138.73
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 108.8,
+        "score": 110.4,
         "projected": 126.22,
         "left": 2,
-        "live_projected": 132.11
+        "live_projected": 132.91
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 151.84,
         "projected": 138.51,
         "left": 1,
-        "live_projected": 158.67
+        "live_projected": 158.14
       }
     },
     {
@@ -72,17 +72,17 @@
         "score": 107.64,
         "projected": 113.14,
         "left": 2,
-        "live_projected": 127.57
+        "live_projected": 127.06
       }
     },
     {
       "home": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 83.08,
+        "score": 83.64,
         "projected": 117.71,
         "left": 5,
-        "live_projected": 132.83
+        "live_projected": 130.97
       },
       "away": {
         "name": "ANTHONY",
@@ -214,7 +214,7 @@
           "rank": 2,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "131.94",
+          "value": "132.04",
           "detail": "1 to play"
         },
         {
@@ -1093,6 +1093,32 @@
       ]
     },
     {
+      "name": "Jahmyr Gibbs",
+      "position": "RB",
+      "team": "Det",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 12.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 37
+        },
+        {
+          "stat": "REC YD",
+          "value": 14
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
@@ -1142,32 +1168,6 @@
         {
           "stat": "REC",
           "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jahmyr Gibbs",
-      "position": "RB",
-      "team": "Det",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 11.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 32
-        },
-        {
-          "stat": "REC YD",
-          "value": 14
-        },
-        {
-          "stat": "REC",
-          "value": 2
         },
         {
           "stat": "TD",
@@ -1623,6 +1623,24 @@
       ]
     },
     {
+      "name": "Jameson Williams",
+      "position": "WR",
+      "team": "Det",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 4.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 28
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Jake Bates",
       "position": "K",
       "team": "Det",
@@ -1630,6 +1648,20 @@
       "manager_display": "GRAHAM",
       "points": 4.6,
       "stats": []
+    },
+    {
+      "name": "Jared Goff",
+      "position": "QB",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 4.24,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 106
+        }
+      ]
     },
     {
       "name": "Cade Otton",
@@ -1646,20 +1678,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Jared Goff",
-      "position": "QB",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 3.68,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 92
         }
       ]
     },
@@ -1692,24 +1710,6 @@
         {
           "stat": "REC YD",
           "value": 18
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Jameson Williams",
-      "position": "WR",
-      "team": "Det",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 3.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 17
         },
         {
           "stat": "REC",
@@ -1785,6 +1785,24 @@
       "stats": []
     },
     {
+      "name": "Sam LaPorta",
+      "position": "TE",
+      "team": "Det",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 1.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 7
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Jacory Croskey-Merritt",
       "position": "RB",
       "team": "Was",
@@ -1810,24 +1828,6 @@
       "manager_display": "SCARPITTI",
       "points": 1.0,
       "stats": []
-    },
-    {
-      "name": "Sam LaPorta",
-      "position": "TE",
-      "team": "Det",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 4
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Drake London",
