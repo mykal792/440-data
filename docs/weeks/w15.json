@@ -1,7 +1,7 @@
 {
   "week": 15,
   "status": "live",
-  "updated": "2026-12-21T00:15:35Z",
+  "updated": "2026-12-21T00:20:49Z",
   "matchups": [
     {
       "home": {
@@ -9,8 +9,8 @@
         "face": "schilling",
         "score": 97.58,
         "projected": 134.33,
-        "left": 2,
-        "live_projected": 108.53
+        "left": 1,
+        "live_projected": 108.01
       },
       "away": {
         "name": "COYNE",
@@ -18,7 +18,7 @@
         "score": 115.38,
         "projected": 117.0,
         "left": 2,
-        "live_projected": 125.84
+        "live_projected": 125.41
       }
     },
     {
@@ -27,16 +27,16 @@
         "face": "garrett",
         "score": 119.94,
         "projected": 113.95,
-        "left": 3,
-        "live_projected": 134.68
+        "left": 2,
+        "live_projected": 133.7
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
         "score": 125.0,
         "projected": 119.34,
-        "left": 2,
-        "live_projected": 139.37
+        "left": 1,
+        "live_projected": 138.9
       }
     },
     {
@@ -46,15 +46,15 @@
         "score": 104.4,
         "projected": 126.22,
         "left": 3,
-        "live_projected": 132.85
+        "live_projected": 132.53
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 150.24,
+        "score": 150.94,
         "projected": 138.46,
-        "left": 2,
-        "live_projected": 160.7
+        "left": 1,
+        "live_projected": 160.86
       }
     },
     {
@@ -71,8 +71,8 @@
         "face": "scotty",
         "score": 107.64,
         "projected": 113.12,
-        "left": 3,
-        "live_projected": 130.75
+        "left": 2,
+        "live_projected": 130.48
       }
     },
     {
@@ -81,16 +81,16 @@
         "face": "graham",
         "score": 72.2,
         "projected": 117.64,
-        "left": 6,
-        "live_projected": 136.3
+        "left": 5,
+        "live_projected": 135.84
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 98.36,
+        "score": 99.86,
         "projected": 126.92,
         "left": 2,
-        "live_projected": 99.73
+        "live_projected": 100.46
       }
     }
   ],
@@ -207,22 +207,22 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "150.24",
-          "detail": "2 to play"
+          "value": "150.94",
+          "detail": "1 to play"
         },
         {
           "rank": 2,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "125.00",
-          "detail": "2 to play"
+          "detail": "1 to play"
         },
         {
           "rank": 3,
           "manager": "GARRETT",
           "face": "garrett",
           "value": "119.94",
-          "detail": "3 to play"
+          "detail": "2 to play"
         }
       ]
     }
@@ -504,11 +504,11 @@
       "team": "LAR",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 23.8,
+      "points": 24.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 143
+          "value": 150
         },
         {
           "stat": "REC YD",
@@ -833,6 +833,32 @@
       ]
     },
     {
+      "name": "Jonah Coleman",
+      "position": "RB",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 16.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 48
+        },
+        {
+          "stat": "REC YD",
+          "value": 34
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
@@ -905,32 +931,6 @@
         {
           "stat": "REC",
           "value": 5
-        }
-      ]
-    },
-    {
-      "name": "Jonah Coleman",
-      "position": "RB",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 14.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 46
-        },
-        {
-          "stat": "REC YD",
-          "value": 26
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
