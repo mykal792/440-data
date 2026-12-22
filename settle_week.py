@@ -153,7 +153,8 @@ def settle(week, yf_dir=None, apply_it=False, force=False):
                  "W" if won else "L", margin))
 
     print()
-    high = yc.rank_rows(yc.high_score_rows(rosters, matchups, standings), limit=1)
+    # top 3 for the week archive's High Score board; only rank 1 is paid
+    high = yc.rank_rows(yc.high_score_rows(rosters, matchups, standings))
     top = [h for h in high if h["rank"] == 1]
     if high:
         print("  HIGH SCORE  ($%d)  ->  %s  (%s)"
@@ -163,12 +164,14 @@ def settle(week, yf_dir=None, apply_it=False, force=False):
             print("     !! tie - the $%d is split"
                   % meta["high_score"]["amount"])
 
-    winners = []
+    winners, cat_all = [], []
     if not cat:
         print("  CATEGORY    ->  no bonus defined for week %d" % week)
     else:
         rows, ascending = yc.compute_bonus(week, rosters, matchups, standings, status)
         leaders = yc.rank_rows(rows, ascending=ascending)
+        # every team's number, for the Bonus page's "Show all"
+        cat_all = yc.rank_rows(list(rows), ascending=ascending, limit=len(rows))
         # League rule: a tie for first goes to whoever scored more fantasy
         # points that week; only an identical team score splits the $25.
         winners = yc.break_tie_by_team_score(
@@ -194,8 +197,10 @@ def settle(week, yf_dir=None, apply_it=False, force=False):
         rosters, team_scores=yc.team_scores_from_matchups(matchups))
     dots_entry = {}
     for pos in yc.DOT_POSITIONS:
-        leaders = dot_by_pos.get(pos) or []
-        pos_winners = [l for l in leaders if l["rank"] == 1]
+        # not `leaders`: that name is the bonus category's, saved in the week
+        # archive below (reusing it put week 15's TE winner on its bonus board)
+        pos_leaders = dot_by_pos.get(pos) or []
+        pos_winners = [l for l in pos_leaders if l["rank"] == 1]
         if not pos_winners:
             print("     %-3s  no starter found" % pos)
             dots_entry[pos] = None
@@ -263,6 +268,7 @@ def settle(week, yf_dir=None, apply_it=False, force=False):
                                "description": cat.get("description", "") if cat else "",
                                "amount": meta.get("category_amount", 25),
                                "leaders": leaders if cat else [],
+                               "all": cat_all,
                            },
                            bonus_high={
                                "key": "high-score",
