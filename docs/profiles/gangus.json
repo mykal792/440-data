@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16T12:05:47Z",
+ "updated": "2026-12-22T12:01:09Z",
  "through": {
   "season": 2026,
-  "week": 14
+  "week": 15
  },
  "rules": {
   "ppr_from": 2018
@@ -25,15 +25,15 @@
  "team_url": "https://football.fantasysports.yahoo.com/f1/63529/6",
  "season": {
   "season": 2026,
-  "weeks_played": 14,
+  "weeks_played": 15,
   "standing": 6,
   "wins": 7,
-  "losses": 7,
+  "losses": 8,
   "ties": 0,
-  "avg": 124.5,
-  "avg_against": 115.01,
+  "avg": 124.86,
+  "avg_against": 117.39,
   "high_scores": 3,
-  "streak": "W2",
+  "streak": "L1",
   "high": {
    "value": 151.68,
    "season": 2026,
@@ -48,13 +48,13 @@
    "opponent": "scarpitti",
    "opponent_name": "SCARPITTI"
   },
-  "dots": 7,
-  "bank": 180,
+  "dots": 8,
+  "bank": 185,
   "buy_in": 210,
   "dots_by_pos": {
    "QB": 1,
    "RB": 0,
-   "WR": 1,
+   "WR": 2,
    "TE": 5
   },
   "dot_list": [
@@ -113,6 +113,14 @@
     "points": "25.20",
     "team": "NYG",
     "stats": "127 REC YD \u00b7 9 REC \u00b7 1 TD"
+   },
+   {
+    "week": 15,
+    "pos": "WR",
+    "player": "Tetairoa McMillan",
+    "points": "33.60",
+    "team": "CAR",
+    "stats": "171 REC YD \u00b7 5 REC \u00b7 2 TD"
    }
   ],
   "bonuses": [
@@ -213,6 +221,13 @@
     "pos": null,
     "label": "High Score",
     "amount": 15
+   },
+   {
+    "week": 15,
+    "type": "dot",
+    "pos": "WR",
+    "label": "Dot Pot - WR",
+    "amount": 5
    }
   ],
   "regular_weeks": 15,
@@ -314,13 +329,20 @@
     "points": 142.18,
     "opp_points": 93.88,
     "opponent_name": "COYNE"
+   },
+   {
+    "week": 15,
+    "result": "L",
+    "points": 129.9,
+    "opp_points": 150.64,
+    "opponent_name": "GARRETT"
    }
   ],
   "ranks": {
    "avg": "3",
-   "avg_against": "9",
-   "high_scores": "T-1",
-   "dots": "4",
+   "avg_against": "7",
+   "high_scores": "2",
+   "dots": "T-3",
    "high": "6",
    "low": "9",
    "bank": "2"
@@ -328,9 +350,9 @@
  },
  "career": {
   "wins": 93,
-  "losses": 108,
+  "losses": 109,
   "ties": 0,
-  "win_pct": 0.463,
+  "win_pct": 0.46,
   "high_scores": 16,
   "weeks_first": 18,
   "blowout": {
@@ -340,7 +362,7 @@
    "opponent": "garrett",
    "opponent_name": "GARRETT"
   },
-  "earnings": -287.0,
+  "earnings": -282.0,
   "combined": {
    "value": 331.58,
    "season": 2022,
@@ -351,17 +373,17 @@
    "opp_points": 150.28
   },
   "bank": {
-   "total": 1677.5,
+   "total": 1682.5,
    "won": {
     "weekly_bonus": 325.0,
     "high_score": 100.0,
     "squid_game": 200.0,
     "draftkings": 97.5,
-    "dot_pot": 35.0,
+    "dot_pot": 40.0,
     "playoffs": 920.0
    },
    "since": 2013,
-   "net": -287.0,
+   "net": -282.0,
    "paid": 1964.5
   },
   "bonus": {
@@ -393,14 +415,14 @@
    "dots": {
     "QB": 1,
     "RB": 0,
-    "WR": 1,
+    "WR": 2,
     "TE": 5
    },
-   "dots_total": 7,
+   "dots_total": 8,
    "dots_since": 2026
   },
-  "avg": 118.85,
-  "avg_against": 115.71,
+  "avg": 118.93,
+  "avg_against": 115.98,
   "high": {
    "value": 182.5,
    "season": 2020,
@@ -423,7 +445,7 @@
    "earnings": "6",
    "bank": "6",
    "bonus_weekly": "6",
-   "bonus_dots": "4",
+   "bonus_dots": "T-3",
    "combined": "5",
    "avg": "4",
    "avg_against": "10",
@@ -436,11 +458,11 @@
    "season": 2026,
    "team_name": "Gangus",
    "wins": 7,
-   "losses": 7,
+   "losses": 8,
    "ties": 0,
    "playoffs": false,
-   "avg": 124.5,
-   "avg_against": 115.01,
+   "avg": 124.86,
+   "avg_against": 117.39,
    "finish": 6,
    "in_progress": true,
    "champion": false,
@@ -460,7 +482,7 @@
    },
    "ranks": {
     "avg": "3",
-    "avg_against": "9",
+    "avg_against": "7",
     "high": "6",
     "low": "9",
     "bank": "T-1"
@@ -609,6 +631,16 @@
      "points": 142.18,
      "opp_points": 93.88,
      "result": "W",
+     "high_score": false
+    },
+    {
+     "week": 15,
+     "type": "regular",
+     "opponent": "garrett",
+     "opponent_name": "GARRETT",
+     "points": 129.9,
+     "opp_points": 150.64,
+     "result": "L",
      "high_score": false
     }
    ]
@@ -3709,9 +3741,19 @@
    "opponent": "garrett",
    "opponent_name": "GARRETT",
    "wins": 11,
-   "losses": 9,
+   "losses": 10,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 15,
+     "type": "regular",
+     "result": "L",
+     "champ": false,
+     "round": null,
+     "points": 129.9,
+     "opp_points": 150.64
+    },
     {
      "season": 2026,
      "week": 1,
@@ -3913,11 +3955,11 @@
      "opp_points": 142.32
     }
    ],
-   "points_for": 2483.64,
-   "points_against": 2219.44,
-   "avg_for": 124.18,
-   "avg_against": 110.97,
-   "diff": 264.2,
+   "points_for": 2613.54,
+   "points_against": 2370.08,
+   "avg_for": 124.45,
+   "avg_against": 112.86,
+   "diff": 243.46,
    "biggest_win": {
     "season": 2020,
     "week": 13,
@@ -3958,7 +4000,7 @@
     "points": 182.5,
     "opp_points": 103.74
    },
-   "streak": "W3"
+   "streak": "L1"
   },
   {
    "opponent": "hayden",
