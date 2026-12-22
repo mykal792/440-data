@@ -70,7 +70,8 @@ RECENT_WEEKS = 4                                 # board ranking: points over th
 BOARD_EVERY = timedelta(hours=3)
 MIN_CREDITS = 30
 STUDS = 15                                       # the top scorers list: how many players
-STUDS_LAST_SEASON_WEEKS = 4                      # weeks 1-4 use last season's list, then this season's
+STUDS_LAST_SEASON_WEEKS = 4                      # weeks 1-4 use last season's list, then this season's (the board ranks the same way)
+ROOKIE_PICKS = 64                                # weeks 1-4: rookies drafted this high are always searchable
 
 # ESPN / The Odds API team names -> nflverse codes
 ESPN_FIX = {"WSH": "WAS", "LAR": "LA", "JAC": "JAX"}
@@ -159,8 +160,47 @@ def lock_time(sun_games):
 
 # --- the board ---------------------------------------------------------------
 
+def opening_board(season, week, teams, stats):
+    """Weeks 1-4: too few games to go on, so players rank by last season's points (plus this
+    season's so far) and show last season's touchdowns, on the team they play for now (nflverse
+    roster). Rookies have no last season: they rank by what they've done, then by draft spot.
+    -> (cands like build_board's, latest)"""
+    def f(r, k):
+        try:
+            return float(r.get(k) or 0)
+        except ValueError:
+            return 0.0
+    pts, tds = defaultdict(float), defaultdict(int)
+    for r in nflverse_csv("stats_player/stats_player_week_%d.csv" % (season - 1)):
+        if r["season_type"] == "REG":
+            pts[r["player_id"]] += f(r, "fantasy_points_ppr")
+            tds[r["player_id"]] += int(f(r, "rushing_tds") + f(r, "receiving_tds"))
+    for r in stats:
+        if r["season_type"] == "REG" and int(r["week"]) < week:
+            pts[r["player_id"]] += f(r, "fantasy_points_ppr")
+    cands, latest = defaultdict(list), {}
+    for r in nflverse_csv("rosters/roster_%d.csv" % season):
+        pid, pos, team = r["gsis_id"], r["position"], r["team"]
+        if not pid or pos not in SHOW or r["status"] in ("CUT", "RET", "DEV"):
+            continue
+        latest[pid] = {"player_id": pid, "player_display_name": r["full_name"], "position": pos, "team": team, "td": tds[pid]}
+        if team not in teams:
+            continue
+        spot = int(f(r, "draft_number")) if r["rookie_year"] == str(season) else 0
+        p = {"id": pid, "n": r["full_name"], "p": pos, "t": team, "td": tds[pid]}
+        cands[(team, pos)].append((pts[pid], -(spot or 999), p, 0 < spot <= ROOKIE_PICKS))
+    return cands, latest
+
+
 def build_board(season, week, sun_games):
-    stats = nflverse_csv("stats_player/stats_player_week_%d.csv" % season)
+    early = week <= STUDS_LAST_SEASON_WEEKS
+    try:
+        stats = nflverse_csv("stats_player/stats_player_week_%d.csv" % season)
+    except Exception as e:
+        if not early:
+            raise
+        log("no %d stats yet:" % season, e)      # normal before week 1's games are in
+        stats = []
     try:
         injuries = nflverse_csv("injuries/injuries_%d.csv" % season)
     except Exception as e:                       # the injury report is a bonus, never a blocker
@@ -190,6 +230,12 @@ def build_board(season, week, sun_games):
         except ValueError:
             return 0.0
 
+    if early:
+        cands, latest = opening_board(season, week, teams, stats)
+        rookies = {c[2]["id"] for lst in cands.values() for c in lst if c[3]}
+        cands = {k: [c[:3] for c in lst] for k, lst in cands.items()}
+        return finish_board(cands, status, teams, rookies), latest
+
     cands = defaultdict(list)                    # (team, pos) -> [(score, season pts, player)]
     for pid, last in latest.items():
         pos, team = last["position"], last["team"]
@@ -203,6 +249,11 @@ def build_board(season, week, sun_games):
         cands[(team, pos)].append((score, total, {
             "id": pid, "n": last["player_display_name"], "p": pos, "t": team, "td": tds}))
 
+    return finish_board(cands, status, teams), latest
+
+
+def finish_board(cands, status, teams, always=()):
+    """Ranks each team's players at each position; `always` = ids kept as search-only extras"""
     players = {}
     for (team, pos), lst in cands.items():
         lst.sort(key=lambda x: (-x[0], -x[1]))
@@ -211,7 +262,8 @@ def build_board(season, week, sun_games):
             if status.get(p["id"]) == "Out":     # kept so a pick on him is still tracked; not pickable
                 p.update(r=99, x=1, inj="O")
                 players[p["id"]] = p
-        for i, (_, _, p) in enumerate(out[: SHOW[pos] + MORE[pos]]):
+        cut = SHOW[pos] + MORE[pos]
+        for i, (_, _, p) in enumerate(out[:cut] + [c for c in out[cut:] if c[2]["id"] in always]):
             p["r"] = i
             if i >= SHOW[pos]:
                 p["x"] = 1                       # search-only
@@ -219,7 +271,7 @@ def build_board(season, week, sun_games):
                 p["inj"] = status[p["id"]][0]    # Q / D
             players[p["id"]] = p
     log("board: %d players for %d teams" % (len(players), len(teams)))
-    return players, latest
+    return players
 
 
 # --- the top scorers list --------------------------------------------------------
@@ -290,7 +342,7 @@ def update_studs(season, week, sun_games, games, now, write=True):
 # --- odds ----------------------------------------------------------------------
 
 def odds_due(state, lock, now):
-    if now >= lock:
+    if now >= lock or lock - now > timedelta(days=7):   # nothing months ahead of week 1
         return False
     et = now.astimezone(ET)
     last = parse_iso(state.get("odds_updated"))
@@ -348,7 +400,7 @@ def pull_odds(key, sun_games, players, latest):
                         r = pool[a].get(nm) or pool[h].get(nm)
                         if r:                     # posted by FanDuel but not on the board: searchable extra
                             hit = {"id": r["player_id"], "n": r["player_display_name"], "p": r["position"],
-                                   "t": r["team"], "td": 0, "x": 1, "r": 9}
+                                   "t": r["team"], "td": r.get("td", 0), "x": 1, "r": 9}
                             extra[hit["id"]] = hit
                     if hit:
                         odds[hit["id"]] = ("+%d" % price) if price > 0 else str(int(price))
@@ -658,6 +710,8 @@ def main():
     lock = lock_time(sun)
     path = OUT / ("w%d.json" % week)
     state = json.loads(path.read_text()) if path.exists() else {}
+    if state.get("season") != season:            # last year's file for this week: start clean
+        state = {}
     log("week %d, %d Sunday games, lock %s" % (week, len(sun), iso(lock)))
 
     # 0. the top scorers list (the pick cap); never a blocker for the board
@@ -733,6 +787,7 @@ def main():
     prev = {g["id"]: g for g in state.get("games", [])}
 
     state.update({
+        "td_season": season - 1 if week <= STUDS_LAST_SEASON_WEEKS else season,   # whose touchdowns "td" counts
         "season": season, "week": week, "lock": iso(lock), "updated": iso(now),
         "games": [{
             "id": g["game_id"], "a": g["away_team"], "h": g["home_team"], "kick": iso(kickoff(g)),

@@ -45,6 +45,7 @@ skipping any week whose #1 doesn't match the saved one. Weeks 1-12 of 2026 were 
 week) and live rushing + receiving TDs (ESPN box scores). Picks are in Supabase (`td_picks`), not here.
 `docs/td/studs.json` = the top 15 TD scorers, the players the site caps at 3 picks a member a season (from 2027): weeks 1-4 last
 season's leaders, then this season's, redone Tuesday once Monday's stats are in (`build_studs`), set until the next Tuesday. The database reads it too.
+The pick board ranks the same way: weeks 1-4 on last season's points + touchdowns with the current nflverse roster (`opening_board`, `td_season` in the file), then this season's.
 
 ## Weekly update (commish's inbox)
 Claude writes the week's update on Tuesday morning and drops it in the site's commish inbox (440andfriends migration 066), never
