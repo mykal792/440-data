@@ -7,8 +7,6 @@ Writes:
                             from, FanDuel anytime-TD odds, and live touchdowns
     docs/td/w<N>.json       the same file, kept for every week (Results tab)
     docs/td/index.json      list of weeks with a file
-    docs/td/studs.json      this week's top 15 touchdown scorers (the site caps how
-                            often one member can pick each of them, see build_studs)
 
 The site (440andfriends, /td-syndicate) reads these. The PICKS themselves live in
 Supabase (td_picks, migration 015) - this script never sees them and needs no
@@ -69,8 +67,7 @@ MORE = {"QB": 0, "RB": 2, "WR": 2, "TE": 1}      # extra names, found by search 
 RECENT_WEEKS = 4                                 # board ranking: points over the team's last 4 games
 BOARD_EVERY = timedelta(hours=3)
 MIN_CREDITS = 30
-STUDS = 15                                       # the top scorers list: how many players
-STUDS_LAST_SEASON_WEEKS = 4                      # weeks 1-4 use last season's list, then this season's (the board ranks the same way)
+LAST_SEASON_WEEKS = 4                            # weeks 1-4 the board ranks on last season's numbers, then this season's
 ROOKIE_PICKS = 64                                # weeks 1-4: rookies drafted this high are always searchable
 
 # ESPN / The Odds API team names -> nflverse codes
@@ -193,7 +190,7 @@ def opening_board(season, week, teams, stats):
 
 
 def build_board(season, week, sun_games):
-    early = week <= STUDS_LAST_SEASON_WEEKS
+    early = week <= LAST_SEASON_WEEKS
     try:
         stats = nflverse_csv("stats_player/stats_player_week_%d.csv" % season)
     except Exception as e:
@@ -272,71 +269,6 @@ def finish_board(cands, status, teams, always=()):
             players[p["id"]] = p
     log("board: %d players for %d teams" % (len(players), len(teams)))
     return players
-
-
-# --- the top scorers list --------------------------------------------------------
-# The site lets a member pick each player on this list only so many times a season
-# (440andfriends src/lib/td.js + migration 071; the database reads studs.json itself).
-# Weeks 1-4: last season's leaders. Week 5 on: this season's, redone every Tuesday
-# morning once Monday night's game is in the stats, then left alone until the next
-# Tuesday. Until it is redone the file keeps the week before's list, and so does the site.
-
-def td_leaders(stats, before=None):
-    """The STUDS players with the most rushing + receiving TDs in the regular season
-    (weeks before `before`); ties go to more PPR points, then the player id."""
-    def f(r, k):
-        try:
-            return float(r.get(k) or 0)
-        except ValueError:
-            return 0.0
-    sums = {}
-    for r in sorted(stats, key=lambda r: int(r["week"])):
-        if r["season_type"] != "REG" or (before and int(r["week"]) >= before):
-            continue
-        x = sums.setdefault(r["player_id"], {"td": 0, "pts": 0.0})
-        x["td"] += int(f(r, "rushing_tds") + f(r, "receiving_tds"))
-        x["pts"] += f(r, "fantasy_points_ppr")
-        x.update(n=r["player_display_name"], p=r["position"], t=r["team"])
-    top = sorted((i for i in sums if sums[i]["td"] > 0), key=lambda i: (-sums[i]["td"], -sums[i]["pts"], i))[:STUDS]
-    return [{"id": i, "n": sums[i]["n"], "p": sums[i]["p"], "t": sums[i]["t"], "td": sums[i]["td"]} for i in top]
-
-
-def build_studs(season, week, sun_games, games, now):
-    """-> this week's studs.json, or None when it isn't time to redo it yet"""
-    if week <= STUDS_LAST_SEASON_WEEKS:
-        src, stats = season - 1, nflverse_csv("stats_player/stats_player_week_%d.csv" % (season - 1))
-        players = td_leaders(stats)
-    else:
-        tue = datetime.strptime(min(g["gameday"] for g in sun_games), "%Y-%m-%d") - timedelta(days=5)
-        if now < datetime(tue.year, tue.month, tue.day, 6, 30, tzinfo=ET):
-            return None
-        src, stats = season, nflverse_csv("stats_player/stats_player_week_%d.csv" % season)
-        played = {t for g in games if g["season"] == str(season) and g["game_type"] == "REG" and int(g["week"]) == week - 1
-                  for t in (g["away_team"], g["home_team"])}
-        have = {r["team"] for r in stats if r["season_type"] == "REG" and int(r["week"]) == week - 1}
-        # last week's stats not all posted: wait for them, but not past Wednesday 9 AM
-        if played - have and now < datetime(tue.year, tue.month, tue.day, 9, 0, tzinfo=ET) + timedelta(days=1):
-            log("top scorers: waiting on last week's stats for", ", ".join(sorted(played - have)))
-            return None
-        players = td_leaders(stats, before=week)
-    if len(players) < STUDS:
-        log("top scorers: only %d found, list left alone" % len(players))
-        return None
-    return {"season": season, "week": week, "from_season": src, "updated": iso(now), "players": players}
-
-
-def update_studs(season, week, sun_games, games, now, write=True):
-    path = OUT / "studs.json"
-    old = json.loads(path.read_text()) if path.exists() else {}
-    if (old.get("season"), old.get("week")) == (season, week):
-        return                                   # this week's list is set
-    new = build_studs(season, week, sun_games, games, now)
-    if not new:
-        return
-    log("top scorers, week %d (from %d): %s" % (week, new["from_season"], ", ".join("%s %d" % (p["n"], p["td"]) for p in new["players"])))
-    if write:
-        OUT.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(new, separators=(",", ":"), sort_keys=True) + "\n")
 
 
 # --- odds ----------------------------------------------------------------------
@@ -714,13 +646,6 @@ def main():
         state = {}
     log("week %d, %d Sunday games, lock %s" % (week, len(sun), iso(lock)))
 
-    # 0. the top scorers list (the pick cap); never a blocker for the board
-    if not args.yahoo_probe:
-        try:
-            update_studs(season, week, sun, games, now, write=not args.dry_run)
-        except Exception as e:
-            log("top scorers skipped:", e)
-
     # 1. the board: rebuilt every 3 hours until the lock, then frozen
     built = parse_iso(state.get("board_updated"))
     if not state.get("players") or (now < lock and (not built or now - built > BOARD_EVERY)):
@@ -787,7 +712,7 @@ def main():
     prev = {g["id"]: g for g in state.get("games", [])}
 
     state.update({
-        "td_season": season - 1 if week <= STUDS_LAST_SEASON_WEEKS else season,   # whose touchdowns "td" counts
+        "td_season": season - 1 if week <= LAST_SEASON_WEEKS else season,   # whose touchdowns "td" counts
         "season": season, "week": week, "lock": iso(lock), "updated": iso(now),
         "games": [{
             "id": g["game_id"], "a": g["away_team"], "h": g["home_team"], "kick": iso(kickoff(g)),
