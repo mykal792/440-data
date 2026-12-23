@@ -47,9 +47,9 @@ The pick board ranks weeks 1-4 on last season's points + touchdowns with the cur
 
 ## Weekly update (commish's inbox)
 Claude writes the week's update on Tuesday morning and drops it in the site's commish inbox (440andfriends migration 066), never
-straight onto the site: `update_inbox.py put|waiting|wix` with the env secret INBOX_BOT_KEY (the commish makes it in Settings >
-Commissioner > Inbox). He edits / sends back / publishes there; after he publishes, the published page is copied to
-`docs/updates/week<N>-update.html` for Wix. How to write it: `.claude/skills/weekly-league-update/SKILL.md` (the scheduled
+straight onto the site: `update_inbox.py put|waiting|done|recent` with the env secret INBOX_BOT_KEY (the commish makes it in Settings >
+Commissioner > Inbox). He edits / sends back / publishes there; after he publishes, Claude
+learns from his edits and marks the draft `done`. No more Wix copies in `docs/updates/` (owner, Dec 2026); the files there stay for old links. How to write it: `.claude/skills/weekly-league-update/SKILL.md` (the scheduled
 runs read this copy; keep it in step with the owner's account skill). Drafts are never committed here (public site).
 
 ## Drafts

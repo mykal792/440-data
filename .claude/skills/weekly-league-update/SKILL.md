@@ -1,6 +1,6 @@
 ---
 name: weekly-league-update
-description: Write the 440 & Friends weekly league update (Tuesday morning) as the league's beat reporter, drop it in the commish's site inbox for proofreading, redo it from his notes, learn from his edits, and copy the published one to 440-data for Wix.
+description: Write the 440 & Friends weekly league update (Tuesday morning) as the league's beat reporter, drop it in the commish's site inbox for proofreading, redo it from his notes, and learn from his edits.
 ---
 
 # 440 & Friends weekly update
@@ -19,7 +19,7 @@ Only his Publish button posts it.
 In the 440-data repo, run `python3 update_inbox.py waiting --html /tmp/inbox`. One JSON line per draft
 that needs you:
 - `status: "changes"`: he sent it back. Do **Redo from notes**.
-- `status: "published"`: he published it. Do **Learn from what he published**, then **Copy for Wix**.
+- `status: "published"`: he published it. Do **Learn from what he published**, then **Mark it done**.
 - Nothing waiting and it's Tuesday morning with no draft for the week yet: do **Write the draft**.
 - Nothing waiting otherwise: stop. Say nothing, change nothing.
 
@@ -70,7 +70,8 @@ matchup needs a write-up every week; a matchup earns space only if it's part of 
 
 ### 3. Pick this week's angle
 
-Each update should feel different from last week's. Read the last 3 updates in `docs/updates/` (each has
+Each update should feel different from last week's. Read the last 3 updates: `python3 update_inbox.py recent --html /tmp/recent`
+saves them from the site, newest first (each has
 `<meta name="s4-angle" content="...">`; older ones don't) and don't use the same angle twice in a row.
 
 The calendar sets some weeks (check the season's actual weeks in the data, they move with the team count):
@@ -98,7 +99,8 @@ The money (bonus, High Score, Dot Pot) shows up EVERY week, kept short, because 
 
 ### 4. Write
 
-Study his voice in the earlier updates, not just last week's: every 2026 update in `docs/updates/`, plus
+Study his voice in the earlier updates, not just last week's: `recent --n 20 --html /tmp/recent` for
+the ones on the site, 440-data `docs/updates/` for 2026 weeks up to 16, plus
 older seasons. Older Wix updates were mostly images: find posts titled "Week N Update" in 440andfriends
 `supabase/migrations/004_wix_import.sql`, open their images in `docs/wix-archive/img/` and read them.
 Borrow his moves (callbacks, deadpan one-liners, digs at the commish), never whole jokes. Don't open sections with
@@ -123,7 +125,7 @@ CSS; build the sections this week's angle needs. The pieces it already has: the 
 faces, the rivalry cards and results box, "Who got paid" (bonus, High Score, Dot Pot at $5 a dot), the
 playoff race tiers with odds, next week's games. Make new pieces in the same style when an angle needs
 one (a power rankings list, a stat block). Art loads from full `https://mykal792.github.io/440-data/...`
-addresses so it works on both sites.
+addresses.
 
 Design rules (the owner's):
 - Rotundo only for headers and names; body, tags and captions in Madefor. Hierarchy over decoration.
@@ -135,8 +137,7 @@ Design rules (the owner's):
 - Picks are welcome where a race calls for one (owner: "Who will take home the Plate?"). A slot like
   `<div class="pick" data-poll="0" data-poll-q="Question?" data-poll-opts="SCOTTY|COYNE" data-poll-members="scotty|coyne"
   data-poll-closes="2026-12-20T13:00:00-05:00">` with a plain static card inside (question, the options, "Make your pick on
-  the site") becomes a real poll when he publishes from the inbox; the site draws the pick card over the static one, Wix
-  keeps the static one. Close it before the games that decide it.
+  the site") becomes a real poll when he publishes from the inbox; the site draws the pick card over the static one. Close it before the games that decide it.
 - Bento layouts: no half-width box alone on a last row (span it full width). Newspaper feel: a graphic or stat box can
   float beside the text with words wrapping around it (full width under ~480px), long text can run in two columns from 700px.
 - Badge / bonus art sits on white (or a white circle with a #E4E4E4 ring), never on the gray panel: it blends in.
@@ -175,10 +176,10 @@ merge repeats, drop anything he's since contradicted; keep it under ~60 lines, g
 Structure / Don't / Running bits), and `python3 update_inbox.py style-set /tmp/style.txt`. Never remove
 or rewrite a line he wrote himself unless it repeats another one.
 
-## Copy for Wix (after he publishes)
+## Mark it done (after he publishes)
 
-The Wix site still shows updates from 440-data. For each published draft:
-1. Copy `/tmp/inbox/<id>.html` to 440-data `docs/updates/week<N>-update.html` (exactly as published).
-2. Commit and push to 440-data main ("Week N update").
-3. `python3 update_inbox.py wix <id> https://mykal792.github.io/440-data/updates/week<N>-update.html`.
-   The inbox then shows him a "Copy the Wix link" button.
+Once you've learned from a published draft, run `python3 update_inbox.py done <id>` so it stops showing up
+in `waiting`. Do this even when there was nothing new to learn.
+
+Don't copy updates into 440-data `docs/updates/` or save Wix links (owner, Dec 2026: Wix is retired). The files
+already there stay: old links open them.

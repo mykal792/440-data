@@ -9,9 +9,10 @@ Inbox, only its hash is in the database). The key can drop drafts and read the o
 It can't publish: only the commish's Publish button puts an update on the site.
 
     python3 update_inbox.py put docs/updates/drafts/week15-update.html --week 15 --title "Week 15 Update" --note "What I wrote / changed"
-    python3 update_inbox.py waiting             # drafts sent back with notes + published ones not yet copied for Wix
+    python3 update_inbox.py waiting             # drafts sent back with notes + published ones Claude hasn't learned from yet
     python3 update_inbox.py waiting --html DIR  # same, and writes each draft's current page to DIR/<id>.html
-    python3 update_inbox.py wix <id> <url>      # tell the inbox where the Wix copy is
+    python3 update_inbox.py done <id>           # finished with a published draft: it stops showing up in waiting
+    python3 update_inbox.py recent --html DIR   # the last 3 published updates from the site (--n for more), saved to DIR
     python3 update_inbox.py style               # print the style notes (what Claude has learned; the commish can edit them)
     python3 update_inbox.py style-set FILE      # replace the style notes with FILE's text
 
@@ -50,6 +51,18 @@ def rpc(name, args):
         sys.exit("%s failed (%s): %s" % (name, e.code, e.read().decode()[:400]))
 
 
+def published(n):
+    """The newest n weekly updates on the site (public). Leaves out the old Wix imports (their body is only a link)."""
+    url = ("%s/rest/v1/posts?kind=eq.update&legacy=is.false&private=is.false&week=gt.0"
+           "&select=season,week,title,created_at,body_html&order=created_at.desc&limit=%d" % (SUPABASE_URL, n))
+    req = urllib.request.Request(url, headers={"apikey": PUBLISHABLE_KEY, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        sys.exit("Reading updates failed (%s): %s" % (e.code, e.read().decode()[:400]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -61,9 +74,11 @@ def main():
     p.add_argument("--season", type=int, default=yc.SEASON)
     w = sub.add_parser("waiting")
     w.add_argument("--html", default=None)
-    x = sub.add_parser("wix")
+    x = sub.add_parser("done")
     x.add_argument("id", type=int)
-    x.add_argument("url")
+    r = sub.add_parser("recent")
+    r.add_argument("--n", type=int, default=3)
+    r.add_argument("--html", required=True)
     sub.add_parser("style")
     ss = sub.add_parser("style-set")
     ss.add_argument("file")
@@ -86,14 +101,23 @@ def main():
             print(json.dumps(r))
         if not rows:
             print("Nothing waiting.")
+    elif a.cmd == "recent":
+        out = Path(a.html)
+        out.mkdir(parents=True, exist_ok=True)
+        for i, p in enumerate(published(a.n), 1):
+            f = out / ("%02d-%s-week%s.html" % (i, p["season"], p["week"]))
+            f.write_text(p["body_html"] or "", encoding="utf-8")
+            print("%s  %s  %s" % (f, p["created_at"][:10], p["title"]))
     elif a.cmd == "style":
         print(rpc("bot_style", {}) or "(no notes yet)")
     elif a.cmd == "style-set":
         rpc("bot_style_set", {"p_notes": Path(a.file).read_text(encoding="utf-8").strip()})
         print("Style notes saved.")
     else:
-        rpc("bot_draft_wix", {"p_id": a.id, "p_url": a.url})
-        print("Saved the Wix link on draft %d." % a.id)
+        # bot_drafts lists a published draft until its wix_url is set. There are no Wix copies any more (owner,
+        # Dec 2026), so an empty one means "done" (and the inbox shows no Wix button for it).
+        rpc("bot_draft_wix", {"p_id": a.id, "p_url": ""})
+        print("Draft %d is done." % a.id)
 
 
 if __name__ == "__main__":
