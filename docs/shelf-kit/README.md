@@ -90,7 +90,8 @@ The molding bars over the upper cabinets moved from back.svg to glass.svg (`g#mo
 `rival-redhair` = the Cyber Trophy (the branding iron, a wall piece; Graham's file, was "mic stand"); a kit `rival-<key>` beats the
 Rivalry page art. The Plate: `plate-<year>` (kind wall, cat trophy) = the license plate of that year's regular-season last place
 (fewest wins, then points for). Only he gets it. A year with no plate drawing gives nothing: add `items/plate-<year>.svg` + a kit line.
-Drawn so far: 2020, 2022, 2024 (Graham), 2025 (Schilling).
+Given out once every team has played its last regular-season game (the site works it out; no need to wait for the playoffs).
+Drawn so far: 2020, 2022, 2024 (Graham), 2021 (Scarpitti), 2025 (Schilling), 2026 (Scotty). 2023 (Scarpitti) has no drawing yet.
 
 ## Inventory Items.svg (Dec 2026)
 Frames (`frame-*`, the mat has a hole + `screen` so a photo shows), the Steelers banner, the Zeppelin poster and the megaphone are wall
