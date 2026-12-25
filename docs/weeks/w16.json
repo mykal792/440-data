@@ -1,16 +1,16 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T18:00:41Z",
+  "updated": "2026-12-25T18:05:31Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 0.0,
+        "score": 0.4,
         "projected": 133.45,
         "left": 9,
-        "live_projected": 133.45
+        "live_projected": 133.34
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 0.0,
         "projected": 113.11,
         "left": 9,
-        "live_projected": 113.11
+        "live_projected": 112.95
       }
     },
     {
@@ -28,15 +28,15 @@
         "score": 11.0,
         "projected": 122.42,
         "left": 8,
-        "live_projected": 123.91
+        "live_projected": 123.59
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 12.7,
+        "score": 22.7,
         "projected": 117.86,
         "left": 8,
-        "live_projected": 116.53
+        "live_projected": 126.25
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 6.2,
+        "score": 6.48,
         "projected": 115.18,
         "left": 8,
-        "live_projected": 113.13
+        "live_projected": 113.0
       }
     }
   ],
@@ -116,17 +116,17 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "22.70",
+          "detail": "8 to play"
+        },
+        {
+          "rank": 2,
           "manager": "GREG",
           "face": "greg",
           "value": "20.86",
           "detail": "7 to play"
-        },
-        {
-          "rank": 2,
-          "manager": "GRAHAM",
-          "face": "graham",
-          "value": "12.70",
-          "detail": "8 to play"
         },
         {
           "rank": 3,
@@ -197,6 +197,15 @@
       "stats": []
     },
     {
+      "name": "Bears",
+      "position": "DEF",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Ka'imi Fairbairn",
       "position": "K",
       "team": "Hou",
@@ -246,6 +255,34 @@
       ]
     },
     {
+      "name": "Josh Jacobs",
+      "position": "RB",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 0.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 0.28,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 7
+        }
+      ]
+    },
+    {
       "name": "Joe Burrow",
       "position": "QB",
       "team": "Cin",
@@ -258,15 +295,6 @@
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Josh Jacobs",
-      "position": "RB",
-      "team": "GB",
       "manager": "schilling",
       "manager_display": "SCHILLING",
       "points": 0.0,
@@ -624,15 +652,6 @@
       "stats": []
     },
     {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Javonte Williams",
       "position": "RB",
       "team": "Dal",
@@ -753,15 +772,6 @@
       "name": "Jake Bates",
       "position": "K",
       "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Bears",
-      "position": "DEF",
-      "team": "Chi",
       "manager": "graham",
       "manager_display": "GRAHAM",
       "points": 0.0,
