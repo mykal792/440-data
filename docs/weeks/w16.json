@@ -1,7 +1,7 @@
 {
   "week": 16,
-  "status": "pregame",
-  "updated": "2026-12-25T01:15:48Z",
+  "status": "live",
+  "updated": "2026-12-25T01:20:33Z",
   "matchups": [
     {
       "home": {
@@ -25,18 +25,18 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 0.0,
+        "score": 10.0,
         "projected": 122.24,
         "left": 9,
-        "live_projected": 122.24
+        "live_projected": 131.88
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 0.0,
+        "score": 0.1,
         "projected": 117.65,
         "left": 9,
-        "live_projected": 117.65
+        "live_projected": 117.22
       }
     },
     {
@@ -64,7 +64,7 @@
         "score": 0.0,
         "projected": 102.82,
         "left": 9,
-        "live_projected": 102.82
+        "live_projected": 101.61
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 0.0,
         "projected": 117.2,
         "left": 9,
-        "live_projected": 117.2
+        "live_projected": 116.88
       }
     }
   ],
@@ -116,29 +116,60 @@
       "leaders": [
         {
           "rank": 1,
-          "manager": "TBD",
-          "face": "",
-          "value": "--",
-          "detail": ""
+          "manager": "GARRETT",
+          "face": "garrett",
+          "value": "10.00",
+          "detail": "9 to play"
         },
         {
           "rank": 2,
-          "manager": "TBD",
-          "face": "",
-          "value": "--",
-          "detail": ""
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "0.10",
+          "detail": "9 to play"
         },
         {
           "rank": 3,
-          "manager": "TBD",
-          "face": "",
-          "value": "--",
-          "detail": ""
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "0.00",
+          "detail": "9 to play"
         }
       ]
     }
   },
   "top_players": [
+    {
+      "name": "Texans",
+      "position": "DEF",
+      "team": "Hou",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Tank Bigsby",
+      "position": "RB",
+      "team": "Phi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 0.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 2
+        },
+        {
+          "stat": "REC YD",
+          "value": -6
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
     {
       "name": "Joe Burrow",
       "position": "QB",
@@ -287,15 +318,6 @@
       "name": "Matt Gay",
       "position": "K",
       "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Texans",
-      "position": "DEF",
-      "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
       "points": 0.0,
@@ -638,15 +660,6 @@
       "name": "Chuba Hubbard",
       "position": "RB",
       "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Tank Bigsby",
-      "position": "RB",
-      "team": "Phi",
       "manager": "graham",
       "manager_display": "GRAHAM",
       "points": 0.0,
