@@ -1,24 +1,24 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T21:55:27Z",
+  "updated": "2026-12-25T22:00:44Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
         "score": 16.36,
-        "projected": 133.93,
+        "projected": 133.89,
         "left": 6,
-        "live_projected": 107.65
+        "live_projected": 107.62
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 24.9,
-        "projected": 105.24,
+        "score": 22.9,
+        "projected": 105.3,
         "left": 8,
-        "live_projected": 115.46
+        "live_projected": 112.1
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 39.3,
         "projected": 119.91,
         "left": 6,
-        "live_projected": 121.47
+        "live_projected": 120.52
       },
       "away": {
         "name": "GRAHAM",
@@ -44,27 +44,27 @@
         "name": "HAYDEN",
         "face": "hayden",
         "score": 0.0,
-        "projected": 131.87,
+        "projected": 131.8,
         "left": 9,
-        "live_projected": 131.87
+        "live_projected": 131.8
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 1.7,
+        "score": 2.78,
         "projected": 132.59,
         "left": 9,
-        "live_projected": 131.31
+        "live_projected": 130.65
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 21.26,
-        "projected": 96.81,
+        "score": 27.36,
+        "projected": 96.78,
         "left": 7,
-        "live_projected": 86.01
+        "live_projected": 90.83
       },
       "away": {
         "name": "GANGUS",
@@ -130,10 +130,10 @@
         },
         {
           "rank": 3,
-          "manager": "GRAHAM",
-          "face": "graham",
-          "value": "25.40",
-          "detail": "6 to play"
+          "manager": "GREG",
+          "face": "greg",
+          "value": "27.36",
+          "detail": "7 to play"
         }
       ]
     }
@@ -271,15 +271,6 @@
       "stats": []
     },
     {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 10.0,
-      "stats": []
-    },
-    {
       "name": "Bears",
       "position": "DEF",
       "team": "Chi",
@@ -331,6 +322,15 @@
           "value": 4
         }
       ]
+    },
+    {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 8.0,
+      "stats": []
     },
     {
       "name": "Kyle Monangai",
@@ -404,6 +404,15 @@
       ]
     },
     {
+      "name": "Tyler Bass",
+      "position": "K",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 4.3,
+      "stats": []
+    },
+    {
       "name": "Colston Loveland",
       "position": "TE",
       "team": "Chi",
@@ -467,11 +476,11 @@
       "team": "Buf",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
-      "points": 2.22,
+      "points": 2.78,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 13
+          "value": 27
         },
         {
           "stat": "RUSH YD",
@@ -485,11 +494,19 @@
       "team": "Buf",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 0.4,
+      "points": 2.2,
       "stats": [
         {
           "stat": "RUSH YD",
           "value": 4
+        },
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -727,15 +744,6 @@
       "name": "Carnell Tate",
       "position": "WR",
       "team": "Ten",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Tyler Bass",
-      "position": "K",
-      "team": "Buf",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
