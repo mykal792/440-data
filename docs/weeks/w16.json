@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T18:45:35Z",
+  "updated": "2026-12-25T18:50:34Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 8.6,
         "projected": 133.69,
         "left": 9,
-        "live_projected": 131.65
+        "live_projected": 129.61
       },
       "away": {
         "name": "ANTHONY",
@@ -18,25 +18,25 @@
         "score": 1.7,
         "projected": 113.1,
         "left": 9,
-        "live_projected": 111.51
+        "live_projected": 110.87
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 15.5,
+        "score": 17.7,
         "projected": 122.42,
         "left": 8,
-        "live_projected": 121.57
+        "live_projected": 122.46
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 22.7,
+        "score": 24.7,
         "projected": 117.86,
         "left": 8,
-        "live_projected": 120.81
+        "live_projected": 121.71
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 15.2,
+        "score": 13.2,
         "projected": 115.17,
         "left": 8,
-        "live_projected": 113.58
+        "live_projected": 109.94
       }
     }
   ],
@@ -118,7 +118,7 @@
           "rank": 1,
           "manager": "GRAHAM",
           "face": "graham",
-          "value": "22.70",
+          "value": "24.70",
           "detail": "8 to play"
         },
         {
@@ -132,7 +132,7 @@
           "rank": 3,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "15.50",
+          "value": "17.70",
           "detail": "8 to play"
         }
       ]
@@ -188,21 +188,21 @@
       ]
     },
     {
+      "name": "Bears",
+      "position": "DEF",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 12.0,
+      "stats": []
+    },
+    {
       "name": "Texans",
       "position": "DEF",
       "team": "Hou",
       "manager": "garrett",
       "manager_display": "GARRETT",
       "points": 11.0,
-      "stats": []
-    },
-    {
-      "name": "Bears",
-      "position": "DEF",
-      "team": "Chi",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 10.0,
       "stats": []
     },
     {
@@ -295,6 +295,20 @@
       ]
     },
     {
+      "name": "Kyle Monangai",
+      "position": "RB",
+      "team": "Chi",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 3.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 32
+        }
+      ]
+    },
+    {
       "name": "Colston Loveland",
       "position": "TE",
       "team": "Chi",
@@ -335,20 +349,6 @@
       ]
     },
     {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 2.4,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 60
-        }
-      ]
-    },
-    {
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
@@ -367,20 +367,6 @@
       ]
     },
     {
-      "name": "Kyle Monangai",
-      "position": "RB",
-      "team": "Chi",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 1.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 10
-        }
-      ]
-    },
-    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -391,6 +377,24 @@
         {
           "stat": "RUSH YD",
           "value": 7
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 0.4,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 60
+        },
+        {
+          "stat": "INT",
+          "value": 1
         }
       ]
     },
