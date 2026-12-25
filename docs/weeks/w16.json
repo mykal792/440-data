@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T23:45:49Z",
+  "updated": "2026-12-25T23:50:43Z",
   "matchups": [
     {
       "home": {
@@ -15,10 +15,10 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 29.6,
+        "score": 30.6,
         "projected": 105.31,
         "left": 8,
-        "live_projected": 107.98
+        "live_projected": 108.11
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 46.4,
         "projected": 119.91,
         "left": 6,
-        "live_projected": 120.31
+        "live_projected": 119.73
       },
       "away": {
         "name": "GRAHAM",
@@ -51,20 +51,20 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 14.16,
+        "score": 15.52,
         "projected": 132.59,
         "left": 9,
-        "live_projected": 128.69
+        "live_projected": 128.98
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 31.76,
+        "score": 35.46,
         "projected": 96.75,
         "left": 7,
-        "live_projected": 85.56
+        "live_projected": 88.49
       },
       "away": {
         "name": "GANGUS",
@@ -123,17 +123,17 @@
         },
         {
           "rank": 2,
+          "manager": "GREG",
+          "face": "greg",
+          "value": "35.46",
+          "detail": "7 to play"
+        },
+        {
+          "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
           "value": "34.00",
           "detail": "6 to play"
-        },
-        {
-          "rank": 3,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "31.76",
-          "detail": "7 to play"
         }
       ]
     }
@@ -214,6 +214,28 @@
       ]
     },
     {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 15.52,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 173
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 26
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
@@ -228,28 +250,6 @@
         {
           "stat": "REC",
           "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 14.16,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 139
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 26
         },
         {
           "stat": "TD",
@@ -293,20 +293,42 @@
       "stats": []
     },
     {
-      "name": "Bears",
-      "position": "DEF",
-      "team": "Chi",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 9.0,
-      "stats": []
-    },
-    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
       "manager": "anthony",
       "manager_display": "ANTHONY",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "James Cook III",
+      "position": "RB",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 9.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 43
+        },
+        {
+          "stat": "REC YD",
+          "value": 35
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Bears",
+      "position": "DEF",
+      "team": "Chi",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
       "points": 9.0,
       "stats": []
     },
@@ -440,28 +462,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "James Cook III",
-      "position": "RB",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 5.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 38
-        },
-        {
-          "stat": "REC YD",
-          "value": 13
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
