@@ -1,16 +1,16 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T21:00:46Z",
+  "updated": "2026-12-25T21:05:33Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 15.16,
+        "score": 16.36,
         "projected": 133.66,
         "left": 9,
-        "live_projected": 107.67
+        "live_projected": 108.36
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 14.5,
         "projected": 105.24,
         "left": 9,
-        "live_projected": 107.89
+        "live_projected": 107.74
       }
     },
     {
@@ -28,15 +28,15 @@
         "score": 39.3,
         "projected": 110.74,
         "left": 8,
-        "live_projected": 117.51
+        "live_projected": 117.21
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 27.4,
+        "score": 25.4,
         "projected": 117.95,
         "left": 8,
-        "live_projected": 109.16
+        "live_projected": 106.89
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 26.2,
+        "score": 34.0,
         "projected": 115.17,
         "left": 8,
-        "live_projected": 100.07
+        "live_projected": 107.46
       }
     }
   ],
@@ -123,16 +123,16 @@
         },
         {
           "rank": 2,
-          "manager": "GRAHAM",
-          "face": "graham",
-          "value": "27.40",
+          "manager": "GANGUS",
+          "face": "gangus",
+          "value": "34.00",
           "detail": "8 to play"
         },
         {
           "rank": 3,
-          "manager": "GANGUS",
-          "face": "gangus",
-          "value": "26.20",
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "25.40",
           "detail": "8 to play"
         }
       ]
@@ -161,6 +161,32 @@
         },
         {
           "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 19.2,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 270
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        },
+        {
+          "stat": "INT",
           "value": 2
         }
       ]
@@ -236,32 +262,6 @@
       ]
     },
     {
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 11.4,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 225
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 4
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Texans",
       "position": "DEF",
       "team": "Hou",
@@ -276,7 +276,7 @@
       "team": "Chi",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 11.0,
+      "points": 9.0,
       "stats": []
     },
     {
@@ -302,6 +302,28 @@
       ]
     },
     {
+      "name": "Christian Watson",
+      "position": "WR",
+      "team": "GB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 8.06,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 9
+        },
+        {
+          "stat": "REC YD",
+          "value": 57
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Kyle Monangai",
       "position": "RB",
       "team": "Chi",
@@ -320,28 +342,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Christian Watson",
-      "position": "WR",
-      "team": "GB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 6.86,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 9
-        },
-        {
-          "stat": "REC YD",
-          "value": 50
-        },
-        {
-          "stat": "REC",
-          "value": 3
         }
       ]
     },
