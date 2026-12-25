@@ -1,24 +1,24 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T19:25:34Z",
+  "updated": "2026-12-25T19:30:35Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
         "score": 10.0,
-        "projected": 133.69,
+        "projected": 133.7,
         "left": 9,
-        "live_projected": 123.17
+        "live_projected": 122.42
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 10.4,
+        "score": 12.3,
         "projected": 113.1,
         "left": 9,
-        "live_projected": 117.15
+        "live_projected": 118.81
       }
     },
     {
@@ -28,15 +28,15 @@
         "score": 18.9,
         "projected": 122.42,
         "left": 8,
-        "live_projected": 118.63
+        "live_projected": 118.14
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
         "score": 19.7,
-        "projected": 117.86,
+        "projected": 117.88,
         "left": 8,
-        "live_projected": 112.5
+        "live_projected": 112.1
       }
     },
     {
@@ -52,9 +52,9 @@
         "name": "SCARPITTI",
         "face": "scarpitti",
         "score": 0.0,
-        "projected": 132.53,
+        "projected": 132.48,
         "left": 9,
-        "live_projected": 132.53
+        "live_projected": 132.48
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 21.84,
-        "projected": 115.17,
+        "score": 22.4,
+        "projected": 115.16,
         "left": 8,
-        "live_projected": 112.29
+        "live_projected": 112.22
       }
     }
   ],
@@ -118,7 +118,7 @@
           "rank": 1,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "21.84",
+          "value": "22.40",
           "detail": "8 to play"
         },
         {
@@ -188,6 +188,28 @@
       ]
     },
     {
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 12.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 48
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Texans",
       "position": "DEF",
       "team": "Hou",
@@ -197,38 +219,16 @@
       "stats": []
     },
     {
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 10.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 34
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Jordan Love",
       "position": "QB",
       "team": "GB",
       "manager": "gangus",
       "manager_display": "GANGUS",
-      "points": 9.04,
+      "points": 9.6,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 116
+          "value": 130
         },
         {
           "stat": "RUSH YD",
