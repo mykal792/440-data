@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T01:30:44Z",
+  "updated": "2026-12-25T01:35:28Z",
   "matchups": [
     {
       "home": {
@@ -28,7 +28,7 @@
         "score": 10.0,
         "projected": 122.18,
         "left": 9,
-        "live_projected": 130.94
+        "live_projected": 130.48
       },
       "away": {
         "name": "GRAHAM",
@@ -36,7 +36,7 @@
         "score": 0.4,
         "projected": 117.65,
         "left": 9,
-        "live_projected": 116.21
+        "live_projected": 115.54
       }
     },
     {
@@ -61,18 +61,18 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 1.36,
+        "score": 9.5,
         "projected": 102.82,
         "left": 9,
-        "live_projected": 100.02
+        "live_projected": 106.64
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 0.0,
+        "score": 1.0,
         "projected": 117.18,
         "left": 9,
-        "live_projected": 116.08
+        "live_projected": 116.68
       }
     }
   ],
@@ -125,14 +125,14 @@
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "1.36",
+          "value": "9.50",
           "detail": "9 to play"
         },
         {
           "rank": 3,
-          "manager": "GRAHAM",
-          "face": "graham",
-          "value": "0.40",
+          "manager": "GANGUS",
+          "face": "gangus",
+          "value": "1.00",
           "detail": "9 to play"
         }
       ]
@@ -149,36 +149,53 @@
       "stats": []
     },
     {
-      "name": "Nico Collins",
-      "position": "WR",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 3
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "Hou",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 0.56,
+      "points": 7.7,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 14
+          "value": 35
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
         }
       ]
+    },
+    {
+      "name": "Nico Collins",
+      "position": "WR",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 1.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Ka'imi Fairbairn",
+      "position": "K",
+      "team": "Hou",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 1.0,
+      "stats": []
     },
     {
       "name": "Tank Bigsby",
@@ -638,15 +655,6 @@
       "name": "Rome Odunze",
       "position": "WR",
       "team": "Chi",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Ka'imi Fairbairn",
-      "position": "K",
-      "team": "Hou",
       "manager": "gangus",
       "manager_display": "GANGUS",
       "points": 0.0,
