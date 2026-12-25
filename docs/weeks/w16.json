@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-25T01:20:33Z",
+  "updated": "2026-12-25T01:25:31Z",
   "matchups": [
     {
       "home": {
@@ -28,7 +28,7 @@
         "score": 10.0,
         "projected": 122.24,
         "left": 9,
-        "live_projected": 131.88
+        "live_projected": 131.3
       },
       "away": {
         "name": "GRAHAM",
@@ -36,7 +36,7 @@
         "score": 0.1,
         "projected": 117.65,
         "left": 9,
-        "live_projected": 117.22
+        "live_projected": 116.36
       }
     },
     {
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 0.0,
+        "score": 1.36,
         "projected": 102.82,
         "left": 9,
-        "live_projected": 101.61
+        "live_projected": 101.04
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 0.0,
         "projected": 117.2,
         "left": 9,
-        "live_projected": 116.88
+        "live_projected": 116.37
       }
     }
   ],
@@ -123,16 +123,16 @@
         },
         {
           "rank": 2,
-          "manager": "GRAHAM",
-          "face": "graham",
-          "value": "0.10",
+          "manager": "GREG",
+          "face": "greg",
+          "value": "1.36",
           "detail": "9 to play"
         },
         {
           "rank": 3,
-          "manager": "SCHILLING",
-          "face": "schilling",
-          "value": "0.00",
+          "manager": "GRAHAM",
+          "face": "graham",
+          "value": "0.10",
           "detail": "9 to play"
         }
       ]
@@ -147,6 +147,38 @@
       "manager_display": "GARRETT",
       "points": 10.0,
       "stats": []
+    },
+    {
+      "name": "Nico Collins",
+      "position": "WR",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "C.J. Stroud",
+      "position": "QB",
+      "team": "Hou",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.56,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 14
+        }
+      ]
     },
     {
       "name": "Tank Bigsby",
@@ -405,15 +437,6 @@
       "stats": []
     },
     {
-      "name": "C.J. Stroud",
-      "position": "QB",
-      "team": "Hou",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -426,15 +449,6 @@
       "name": "Chase Brown",
       "position": "RB",
       "team": "Cin",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Nico Collins",
-      "position": "WR",
-      "team": "Hou",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
