@@ -1,22 +1,22 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-26T02:55:35Z",
+  "updated": "2026-12-26T03:00:59Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
         "score": 16.36,
-        "projected": 134.65,
+        "projected": 134.58,
         "left": 6,
-        "live_projected": 108.14
+        "live_projected": 108.09
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
         "score": 30.2,
-        "projected": 105.76,
+        "projected": 105.77,
         "left": 6,
         "live_projected": 102.84
       }
@@ -26,17 +26,17 @@
         "name": "GARRETT",
         "face": "garrett",
         "score": 61.1,
-        "projected": 119.99,
+        "projected": 119.95,
         "left": 5,
-        "live_projected": 130.98
+        "live_projected": 130.96
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
         "score": 27.7,
-        "projected": 115.03,
+        "projected": 115.02,
         "left": 6,
-        "live_projected": 100.7
+        "live_projected": 100.02
       }
     },
     {
@@ -44,17 +44,17 @@
         "name": "HAYDEN",
         "face": "hayden",
         "score": 0.0,
-        "projected": 132.55,
+        "projected": 132.57,
         "left": 9,
-        "live_projected": 132.55
+        "live_projected": 132.57
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 54.04,
-        "projected": 133.13,
+        "score": 55.64,
+        "projected": 133.14,
         "left": 8,
-        "live_projected": 140.71
+        "live_projected": 139.98
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 41.5,
-        "projected": 115.29,
+        "score": 43.8,
+        "projected": 115.27,
         "left": 6,
-        "live_projected": 107.45
+        "live_projected": 108.97
       }
     }
   ],
@@ -125,14 +125,14 @@
           "rank": 2,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "54.04",
+          "value": "55.64",
           "detail": "8 to play"
         },
         {
           "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "41.50",
+          "value": "43.80",
           "detail": "6 to play"
         }
       ]
@@ -363,6 +363,28 @@
       "stats": []
     },
     {
+      "name": "Emanuel Wilson",
+      "position": "RB",
+      "team": "Sea",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 9.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 86
+        },
+        {
+          "stat": "REC YD",
+          "value": 7
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Bears",
       "position": "DEF",
       "team": "Chi",
@@ -421,28 +443,6 @@
         {
           "stat": "REC",
           "value": 4
-        }
-      ]
-    },
-    {
-      "name": "Emanuel Wilson",
-      "position": "RB",
-      "team": "Sea",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 7.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 63
-        },
-        {
-          "stat": "REC YD",
-          "value": 7
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -545,6 +545,28 @@
       "stats": []
     },
     {
+      "name": "Jaxon Smith-Njigba",
+      "position": "WR",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 5.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "REC YD",
+          "value": 37
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -581,28 +603,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Jaxon Smith-Njigba",
-      "position": "WR",
-      "team": "Sea",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 3.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "REC YD",
-          "value": 26
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -647,6 +647,20 @@
       ]
     },
     {
+      "name": "Sam Darnold",
+      "position": "QB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 2.52,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 63
+        }
+      ]
+    },
+    {
       "name": "Kyren Williams",
       "position": "RB",
       "team": "LAR",
@@ -665,20 +679,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Sam Darnold",
-      "position": "QB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 2.08,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 52
         }
       ]
     },
