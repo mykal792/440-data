@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-26T01:15:36Z",
+  "updated": "2026-12-26T01:20:36Z",
   "matchups": [
     {
       "home": {
@@ -36,7 +36,7 @@
         "score": 25.4,
         "projected": 115.03,
         "left": 6,
-        "live_projected": 104.4
+        "live_projected": 104.11
       }
     },
     {
@@ -51,10 +51,10 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 32.14,
+        "score": 43.94,
         "projected": 133.15,
         "left": 8,
-        "live_projected": 139.67
+        "live_projected": 150.47
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 34.0,
         "projected": 115.27,
         "left": 6,
-        "live_projected": 106.8
+        "live_projected": 106.47
       }
     }
   ],
@@ -123,17 +123,17 @@
         },
         {
           "rank": 2,
+          "manager": "SCARPITTI",
+          "face": "scarpitti",
+          "value": "43.94",
+          "detail": "8 to play"
+        },
+        {
+          "rank": 3,
           "manager": "GREG",
           "face": "greg",
           "value": "37.76",
           "detail": "5 to play"
-        },
-        {
-          "rank": 3,
-          "manager": "GANGUS",
-          "face": "gangus",
-          "value": "34.00",
-          "detail": "6 to play"
         }
       ]
     }
@@ -334,6 +334,15 @@
       "manager": "garrett",
       "manager_display": "GARRETT",
       "points": 11.0,
+      "stats": []
+    },
+    {
+      "name": "Seahawks",
+      "position": "DEF",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 10.0,
       "stats": []
     },
     {
@@ -555,6 +564,28 @@
         {
           "stat": "REC",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Blake Corum",
+      "position": "RB",
+      "team": "LAR",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 1.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 9
+        },
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -784,15 +815,6 @@
       "stats": []
     },
     {
-      "name": "Blake Corum",
-      "position": "RB",
-      "team": "LAR",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Bhayshul Tuten",
       "position": "RB",
       "team": "Jax",
@@ -841,15 +863,6 @@
       "name": "Will Reichard",
       "position": "K",
       "team": "Min",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Seahawks",
-      "position": "DEF",
-      "team": "Sea",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
       "points": 0.0,
