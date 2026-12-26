@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-26T00:15:39Z",
+  "updated": "2026-12-26T00:20:50Z",
   "matchups": [
     {
       "home": {
@@ -15,20 +15,20 @@
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 31.6,
+        "score": 29.6,
         "projected": 105.38,
         "left": 8,
-        "live_projected": 105.49
+        "live_projected": 103.22
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 51.9,
+        "score": 61.1,
         "projected": 119.91,
         "left": 6,
-        "live_projected": 122.76
+        "live_projected": 131.77
       },
       "away": {
         "name": "GRAHAM",
@@ -51,20 +51,20 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 17.64,
+        "score": 23.92,
         "projected": 132.68,
         "left": 9,
-        "live_projected": 126.65
+        "live_projected": 132.6
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 35.76,
+        "score": 36.76,
         "projected": 96.8,
         "left": 7,
-        "live_projected": 85.55
+        "live_projected": 86.31
       },
       "away": {
         "name": "GANGUS",
@@ -118,14 +118,14 @@
           "rank": 1,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "51.90",
+          "value": "61.10",
           "detail": "6 to play"
         },
         {
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "35.76",
+          "value": "36.76",
           "detail": "7 to play"
         },
         {
@@ -139,6 +139,50 @@
     }
   },
   "top_players": [
+    {
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": "Buf",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 23.92,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 233
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 26
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Khalil Shakir",
+      "position": "WR",
+      "team": "Buf",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 21.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 103
+        },
+        {
+          "stat": "REC",
+          "value": 7
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
     {
       "name": "D'Andre Swift",
       "position": "RB",
@@ -214,28 +258,6 @@
       ]
     },
     {
-      "name": "Josh Allen",
-      "position": "QB",
-      "team": "Buf",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 17.64,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 226
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 26
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
@@ -284,24 +306,6 @@
       ]
     },
     {
-      "name": "Khalil Shakir",
-      "position": "WR",
-      "team": "Buf",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 12.6,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 96
-        },
-        {
-          "stat": "REC",
-          "value": 6
-        }
-      ]
-    },
-    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -333,20 +337,20 @@
       "stats": []
     },
     {
-      "name": "Broncos",
-      "position": "DEF",
-      "team": "Den",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 11.0,
-      "stats": []
-    },
-    {
       "name": "Bears",
       "position": "DEF",
       "team": "Chi",
       "manager": "graham",
       "manager_display": "GRAHAM",
+      "points": 9.0,
+      "stats": []
+    },
+    {
+      "name": "Broncos",
+      "position": "DEF",
+      "team": "Den",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
       "points": 9.0,
       "stats": []
     },
@@ -488,6 +492,15 @@
       ]
     },
     {
+      "name": "Tyler Bass",
+      "position": "K",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 4.3,
+      "stats": []
+    },
+    {
       "name": "Colston Loveland",
       "position": "TE",
       "team": "Chi",
@@ -522,15 +535,6 @@
           "value": 3
         }
       ]
-    },
-    {
-      "name": "Tyler Bass",
-      "position": "K",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 3.3,
-      "stats": []
     },
     {
       "name": "Nico Collins",
