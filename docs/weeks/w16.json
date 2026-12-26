@@ -1,24 +1,24 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-26T03:55:28Z",
+  "updated": "2026-12-26T04:00:42Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
         "score": 16.36,
-        "projected": 134.57,
+        "projected": 134.46,
         "left": 6,
-        "live_projected": 108.09
+        "live_projected": 108.01
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
         "score": 30.2,
-        "projected": 105.75,
+        "projected": 105.62,
         "left": 6,
-        "live_projected": 102.83
+        "live_projected": 102.74
       }
     },
     {
@@ -36,7 +36,7 @@
         "score": 30.6,
         "projected": 115.02,
         "left": 6,
-        "live_projected": 98.94
+        "live_projected": 98.21
       }
     },
     {
@@ -51,10 +51,10 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 75.14,
+        "score": 80.84,
         "projected": 133.14,
         "left": 8,
-        "live_projected": 145.68
+        "live_projected": 148.83
       }
     },
     {
@@ -62,17 +62,17 @@
         "name": "GREG",
         "face": "greg",
         "score": 37.76,
-        "projected": 95.51,
+        "projected": 95.53,
         "left": 5,
-        "live_projected": 85.56
+        "live_projected": 85.57
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 49.0,
+        "score": 48.9,
         "projected": 115.27,
         "left": 6,
-        "live_projected": 109.63
+        "live_projected": 108.69
       }
     }
   ],
@@ -118,7 +118,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "75.14",
+          "value": "80.84",
           "detail": "8 to play"
         },
         {
@@ -132,7 +132,7 @@
           "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "49.00",
+          "value": "48.90",
           "detail": "6 to play"
         }
       ]
@@ -158,6 +158,32 @@
         {
           "stat": "TD",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Jaxon Smith-Njigba",
+      "position": "WR",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 24.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "REC YD",
+          "value": 121
+        },
+        {
+          "stat": "REC",
+          "value": 9
+        },
+        {
+          "stat": "TD",
+          "value": 1
         }
       ]
     },
@@ -236,32 +262,6 @@
       ]
     },
     {
-      "name": "Jaxon Smith-Njigba",
-      "position": "WR",
-      "team": "Sea",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 19.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "REC YD",
-          "value": 94
-        },
-        {
-          "stat": "REC",
-          "value": 7
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "Hou",
@@ -289,11 +289,11 @@
       "team": "Sea",
       "manager": "gangus",
       "manager_display": "GANGUS",
-      "points": 15.0,
+      "points": 14.9,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 114
+          "value": 113
         },
         {
           "stat": "REC YD",
@@ -354,6 +354,28 @@
       ]
     },
     {
+      "name": "Sam Darnold",
+      "position": "QB",
+      "team": "Sea",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 13.32,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 173
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Tank Bigsby",
       "position": "RB",
       "team": "Phi",
@@ -372,28 +394,6 @@
         {
           "stat": "REC",
           "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Sam Darnold",
-      "position": "QB",
-      "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 11.76,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 134
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 4
         },
         {
           "stat": "TD",
