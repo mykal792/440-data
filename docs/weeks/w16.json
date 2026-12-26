@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-26T02:15:54Z",
+  "updated": "2026-12-26T02:20:44Z",
   "matchups": [
     {
       "home": {
@@ -36,7 +36,7 @@
         "score": 26.1,
         "projected": 115.03,
         "left": 6,
-        "live_projected": 100.25
+        "live_projected": 99.49
       }
     },
     {
@@ -51,10 +51,10 @@
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 53.04,
+        "score": 53.14,
         "projected": 133.15,
         "left": 8,
-        "live_projected": 143.72
+        "live_projected": 141.2
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 38.3,
+        "score": 41.5,
         "projected": 115.27,
         "left": 6,
-        "live_projected": 105.56
+        "live_projected": 107.89
       }
     }
   ],
@@ -125,14 +125,14 @@
           "rank": 2,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "53.04",
+          "value": "53.14",
           "detail": "8 to play"
         },
         {
           "rank": 3,
           "manager": "GANGUS",
           "face": "gangus",
-          "value": "38.30",
+          "value": "41.50",
           "detail": "6 to play"
         }
       ]
@@ -425,6 +425,28 @@
       ]
     },
     {
+      "name": "Emanuel Wilson",
+      "position": "RB",
+      "team": "Sea",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 7.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 63
+        },
+        {
+          "stat": "REC YD",
+          "value": 7
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Kyle Monangai",
       "position": "RB",
       "team": "Chi",
@@ -545,28 +567,6 @@
       ]
     },
     {
-      "name": "Emanuel Wilson",
-      "position": "RB",
-      "team": "Sea",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 4.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 31
-        },
-        {
-          "stat": "REC YD",
-          "value": 7
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Colston Loveland",
       "position": "TE",
       "team": "Chi",
@@ -585,6 +585,28 @@
       ]
     },
     {
+      "name": "Jaxon Smith-Njigba",
+      "position": "WR",
+      "team": "Sea",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 3.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "REC YD",
+          "value": 26
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -599,24 +621,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Jaxon Smith-Njigba",
-      "position": "WR",
-      "team": "Sea",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 3.6,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 26
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
