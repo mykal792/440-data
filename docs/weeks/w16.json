@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T22:05:32Z",
+  "updated": "2026-12-27T22:10:32Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 81.44,
         "projected": 136.95,
         "left": 2,
-        "live_projected": 108.82
+        "live_projected": 108.59
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 82.76,
+        "score": 83.96,
         "projected": 119.04,
         "left": 2,
-        "live_projected": 103.89
+        "live_projected": 103.07
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 71.7,
         "projected": 121.05,
         "left": 4,
-        "live_projected": 128.69
+        "live_projected": 128.19
       },
       "away": {
         "name": "GRAHAM",
@@ -36,7 +36,7 @@
         "score": 64.7,
         "projected": 115.21,
         "left": 3,
-        "live_projected": 101.81
+        "live_projected": 101.67
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 49.8,
         "projected": 132.79,
         "left": 5,
-        "live_projected": 116.62
+        "live_projected": 115.8
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 88.34,
         "projected": 133.51,
         "left": 4,
-        "live_projected": 141.48
+        "live_projected": 141.32
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 82.8,
+        "score": 79.8,
         "projected": 114.79,
         "left": 3,
-        "live_projected": 116.09
+        "live_projected": 112.96
       }
     }
   ],
@@ -130,10 +130,10 @@
         },
         {
           "rank": 3,
-          "manager": "GANGUS",
-          "face": "gangus",
-          "value": "82.80",
-          "detail": "3 to play"
+          "manager": "ANTHONY",
+          "face": "anthony",
+          "value": "83.96",
+          "detail": "2 to play"
         }
       ]
     }
@@ -726,15 +726,6 @@
       ]
     },
     {
-      "name": "49ers",
-      "position": "DEF",
-      "team": "SF",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 12.0,
-      "stats": []
-    },
-    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -851,6 +842,15 @@
       "team": "Min",
       "manager": "schilling",
       "manager_display": "SCHILLING",
+      "points": 9.0,
+      "stats": []
+    },
+    {
+      "name": "49ers",
+      "position": "DEF",
+      "team": "SF",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
       "points": 9.0,
       "stats": []
     },
@@ -1340,20 +1340,6 @@
       ]
     },
     {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 24
-        }
-      ]
-    },
-    {
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
@@ -1383,6 +1369,38 @@
       "manager_display": "GARRETT",
       "points": 2.2,
       "stats": []
+    },
+    {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 2.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 22
+        }
+      ]
+    },
+    {
+      "name": "Cam Ward",
+      "position": "QB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 2.16,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 34
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 8
+        }
+      ]
     },
     {
       "name": "Kenneth Walker III",
@@ -1431,20 +1449,6 @@
         {
           "stat": "INT",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.76,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 19
         }
       ]
     },
@@ -2348,6 +2352,23 @@
       ]
     },
     {
+      "name": "Rashee Rice",
+      "position": "WR",
+      "team": "KC",
+      "manager": "garrett",
+      "points": 3.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Cairo Santos",
       "position": "K",
       "team": "Chi",
@@ -2377,28 +2398,11 @@
       "position": "QB",
       "team": "KC",
       "manager": "greg",
-      "points": 1.84,
+      "points": 2.16,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 46
-        }
-      ]
-    },
-    {
-      "name": "Rashee Rice",
-      "position": "WR",
-      "team": "KC",
-      "manager": "garrett",
-      "points": 1.7,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 7
-        },
-        {
-          "stat": "REC",
-          "value": 2
+          "value": 54
         }
       ]
     },
