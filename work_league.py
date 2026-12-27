@@ -102,7 +102,7 @@ def winners_for(rows, ascending, team_scores, tiebreak=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("league_id")
-    ap.add_argument("--weeks", default="1-14")
+    ap.add_argument("--weeks", default="1-15")
     ap.add_argument("--game", default=None, help="Yahoo game key, e.g. 470")
     a = ap.parse_args()
     lo, _, hi = a.weeks.partition("-")
@@ -115,9 +115,14 @@ def main():
         key, yc.clean(meta.get("name", "")), len(display), ", ".join(slots)))
 
     cats = yc.load_categories()
+    st = yc.fetch("league/%s/settings" % key, token)["fantasy_content"]["league"]
+    st = yc.find_key(st[1:], "settings")
+    st = st[0] if isinstance(st, list) else st
+    playoff_start = int(yc.fnum((st or {}).get("playoff_start_week"), 99))
+    print("Playoffs start week %s" % playoff_start)
     out = {"league_key": key, "league_name": yc.clean(meta.get("name", "")),
            "season": meta.get("season"), "current_week": meta.get("current_week"),
-           "slots": slots, "updated": yc.now_iso(),
+           "slots": slots, "playoff_start_week": playoff_start, "updated": yc.now_iso(),
            "teams": {k: {"name": v, "manager": managers.get(k, "")}
                      for k, v in display.items()},
            "weeks": []}
@@ -139,7 +144,21 @@ def main():
         cat = cats["_by_week"].get(w)
         calc = yc.CALCULATORS.get(w)
         b_top, b_board = [], []
-        if calc and w not in yc.STANDINGS_WEEKS:
+        if calc and w in yc.STANDINGS_WEEKS:
+            standings = yc.parse_standings(yc.fetch_standings(token))
+            out["standings"] = standings
+            # Same number summed from the weekly scoreboards, as a check.
+            pa = {}
+            for wk in out["weeks"]:
+                if wk["week"] >= playoff_start:
+                    continue
+                for m in wk["matchups"]:
+                    pa[m["home"][0]] = pa.get(m["home"][0], 0) + m["away"][1]
+                    pa[m["away"][0]] = pa.get(m["away"][0], 0) + m["home"][1]
+            out["pa_from_scoreboards"] = {k: round(v, 2) for k, v in pa.items()}
+            rows = calc(rosters, matchups, standings, status="final")
+            b_top, b_board = winners_for(rows, w in yc.ASCENDING, scores)
+        elif calc:
             rows = calc(rosters, matchups, None, status="final")
             b_top, b_board = winners_for(rows, w in yc.ASCENDING, scores)
 

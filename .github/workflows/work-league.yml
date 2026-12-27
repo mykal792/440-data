@@ -1,7 +1,7 @@
 name: Work league bonuses
 
 # One-off for the owner's work league: High Score + weekly bonus winners
-# (440 schedule) for weeks 1-14. Read-only on Yahoo; writes only work-league/.
+# (440 schedule) for weeks 1-15. Read-only on Yahoo; writes only work-league/.
 # Runs on a push that changes it (branch only) or by hand.
 
 permissions:
@@ -19,7 +19,7 @@ on:
         default: '63527'
       weeks:
         description: 'Weeks, e.g. 1-14'
-        default: '1-14'
+        default: '1-15'
 
 jobs:
   run:
@@ -38,7 +38,7 @@ jobs:
         run: echo "$YAHOO_TOKEN_B64" | tr -d '[:space:]' | base64 -d > "$GITHUB_WORKSPACE/.yahoofantasy"
       - name: Pull
         run: |
-          python work_league.py "${{ inputs.league || '63527' }}" --weeks "${{ inputs.weeks || '1-14' }}" 2>&1 | tee work-league-log.txt
+          python work_league.py "${{ inputs.league || '63527' }}" --weeks "${{ inputs.weeks || '1-15' }}" 2>&1 | tee work-league-log.txt
       - name: Commit results
         if: always()
         run: |
