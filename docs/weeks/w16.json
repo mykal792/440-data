@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T23:45:36Z",
+  "updated": "2026-12-27T23:50:51Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 83.84,
         "projected": 136.98,
         "left": 2,
-        "live_projected": 101.95
+        "live_projected": 100.92
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 106.1,
         "projected": 119.04,
         "left": 2,
-        "live_projected": 108.86
+        "live_projected": 107.83
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 79.2,
         "projected": 121.14,
         "left": 4,
-        "live_projected": 131.72
+        "live_projected": 131.47
       },
       "away": {
         "name": "GRAHAM",
@@ -36,17 +36,17 @@
         "score": 69.6,
         "projected": 115.21,
         "left": 3,
-        "live_projected": 101.28
+        "live_projected": 100.68
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 62.8,
+        "score": 70.0,
         "projected": 132.87,
         "left": 5,
-        "live_projected": 116.05
+        "live_projected": 122.05
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 91.04,
         "projected": 133.57,
         "left": 4,
-        "live_projected": 137.91
+        "live_projected": 137.21
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 79.8,
+        "score": 77.8,
         "projected": 114.82,
         "left": 3,
-        "live_projected": 108.02
+        "live_projected": 105.46
       }
     }
   ],
@@ -236,6 +236,36 @@
       ]
     },
     {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 22.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 94
+        },
+        {
+          "stat": "REC YD",
+          "value": 56
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Khalil Shakir",
       "position": "WR",
       "team": "Buf",
@@ -280,36 +310,6 @@
         {
           "stat": "TD",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 20.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 83
-        },
-        {
-          "stat": "REC YD",
-          "value": 56
-        },
-        {
-          "stat": "REC",
-          "value": 6
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "FUM",
-          "value": 1
         }
       ]
     },
@@ -516,6 +516,32 @@
         {
           "stat": "REC",
           "value": 7
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Kenneth Walker III",
+      "position": "RB",
+      "team": "KC",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 15.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 66
+        },
+        {
+          "stat": "REC YD",
+          "value": 16
+        },
+        {
+          "stat": "REC",
+          "value": 3
         },
         {
           "stat": "TD",
@@ -907,15 +933,6 @@
       "stats": []
     },
     {
-      "name": "49ers",
-      "position": "DEF",
-      "team": "SF",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 9.0,
-      "stats": []
-    },
-    {
       "name": "Travis Kelce",
       "position": "TE",
       "team": "KC",
@@ -988,28 +1005,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Kenneth Walker III",
-      "position": "RB",
-      "team": "KC",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 8.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 62
-        },
-        {
-          "stat": "REC YD",
-          "value": 13
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -1154,6 +1149,15 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "49ers",
+      "position": "DEF",
+      "team": "SF",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 7.0,
+      "stats": []
     },
     {
       "name": "Tee Higgins",
@@ -1838,6 +1842,31 @@
       ]
     },
     {
+      "name": "Patrick Mahomes",
+      "position": "QB",
+      "team": "KC",
+      "manager": "greg",
+      "points": 17.62,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 188
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Shedeur Sanders",
       "position": "QB",
       "team": "Cle",
@@ -1922,6 +1951,27 @@
       ]
     },
     {
+      "name": "Rashee Rice",
+      "position": "WR",
+      "team": "KC",
+      "manager": "garrett",
+      "points": 14.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 48
+        },
+        {
+          "stat": "REC",
+          "value": 7
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Ollie Gordon II",
       "position": "RB",
       "team": "Mia",
@@ -1939,27 +1989,6 @@
         {
           "stat": "REC",
           "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Rashee Rice",
-      "position": "WR",
-      "team": "KC",
-      "manager": "garrett",
-      "points": 14.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 50
-        },
-        {
-          "stat": "REC",
-          "value": 6
         },
         {
           "stat": "TD",
@@ -2039,31 +2068,6 @@
         {
           "stat": "REC",
           "value": 6
-        }
-      ]
-    },
-    {
-      "name": "Patrick Mahomes",
-      "position": "QB",
-      "team": "KC",
-      "manager": "greg",
-      "points": 11.34,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 181
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
-          "value": 1
         }
       ]
     },
