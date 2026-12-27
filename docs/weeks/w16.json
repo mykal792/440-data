@@ -1,42 +1,42 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T21:10:37Z",
+  "updated": "2026-12-27T21:15:32Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
         "score": 79.14,
-        "projected": 136.94,
+        "projected": 137.0,
         "left": 2,
-        "live_projected": 111.4
+        "live_projected": 111.41
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 79.6,
-        "projected": 119.05,
+        "score": 79.76,
+        "projected": 119.04,
         "left": 2,
-        "live_projected": 112.85
+        "live_projected": 112.19
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 69.5,
-        "projected": 120.88,
-        "left": 4,
-        "live_projected": 129.38
+        "score": 68.5,
+        "projected": 121.05,
+        "left": 5,
+        "live_projected": 129.77
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
         "score": 60.6,
-        "projected": 115.23,
-        "left": 4,
-        "live_projected": 100.64
+        "projected": 115.22,
+        "left": 3,
+        "live_projected": 100.56
       }
     },
     {
@@ -44,35 +44,35 @@
         "name": "HAYDEN",
         "face": "hayden",
         "score": 42.2,
-        "projected": 132.63,
-        "left": 5,
-        "live_projected": 116.85
+        "projected": 132.77,
+        "left": 7,
+        "live_projected": 121.37
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
         "score": 87.34,
-        "projected": 133.41,
+        "projected": 133.54,
         "left": 4,
-        "live_projected": 143.74
+        "live_projected": 143.8
       }
     },
     {
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 100.06,
+        "score": 101.06,
         "projected": 102.72,
-        "left": 0,
-        "live_projected": 100.06
+        "left": 2,
+        "live_projected": 104.09
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
         "score": 70.8,
-        "projected": 114.79,
-        "left": 4,
-        "live_projected": 106.82
+        "projected": 114.81,
+        "left": 3,
+        "live_projected": 106.76
       }
     }
   ],
@@ -118,8 +118,8 @@
           "rank": 1,
           "manager": "GREG",
           "face": "greg",
-          "value": "100.06",
-          "detail": "All played"
+          "value": "101.06",
+          "detail": "2 to play"
         },
         {
           "rank": 2,
@@ -132,7 +132,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "79.60",
+          "value": "79.76",
           "detail": "2 to play"
         }
       ]
@@ -284,6 +284,15 @@
       ]
     },
     {
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 20.0,
+      "stats": []
+    },
+    {
       "name": "Jordan Love",
       "position": "QB",
       "team": "GB",
@@ -308,15 +317,6 @@
           "value": 2
         }
       ]
-    },
-    {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 19.0,
-      "stats": []
     },
     {
       "name": "Emeka Egbuka",
@@ -1269,6 +1269,28 @@
       ]
     },
     {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 14
+        },
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Brock Bowers",
       "position": "TE",
       "team": "LV",
@@ -1287,16 +1309,16 @@
       ]
     },
     {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 1.5,
+      "name": "Cam Ward",
+      "position": "QB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.16,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 15
+          "stat": "PASS YD",
+          "value": 4
         }
       ]
     },
@@ -1340,15 +1362,6 @@
       "name": "Jakobi Meyers",
       "position": "WR",
       "team": "Jax",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Matt Gay",
-      "position": "K",
-      "team": "LV",
       "manager": "garrett",
       "manager_display": "GARRETT",
       "points": 0.0,
@@ -1526,15 +1539,6 @@
       "stats": []
     },
     {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
@@ -1560,6 +1564,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Matt Gay",
+      "position": "K",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": -1.0,
+      "stats": []
     }
   ],
   "bench": [
@@ -1777,7 +1790,7 @@
       "position": "QB",
       "team": "Car",
       "manager": "hayden",
-      "points": 15.38,
+      "points": 15.28,
       "stats": [
         {
           "stat": "PASS YD",
@@ -1785,7 +1798,7 @@
         },
         {
           "stat": "RUSH YD",
-          "value": 25
+          "value": 24
         },
         {
           "stat": "TD",
