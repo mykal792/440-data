@@ -44,7 +44,7 @@ skipping a week whose starters don't match. Weeks 1-12 of 2026 were filled this 
 ## Touchdown Syndicate
 `pull_td.py` (a step in live-update.yml) writes `docs/td/` - the week's Sunday-only player board
 (nflverse), FanDuel anytime-TD odds (The Odds API, `ODDS_API_KEY` secret, throttled to ~6 pulls a
-week) and live rushing + receiving TDs (ESPN box scores). Picks are in Supabase (`td_picks`), not here.
+week) and live rushing + receiving TDs (Yahoo). Which games are on comes from Yahoo too (`game_states`; it has no game status, so: stats showing = on, nothing moved for 25 min and 2 h 40 past kickoff = over). No ESPN in this script: it answers 403. Picks are in Supabase (`td_picks`), not here.
 The pick board ranks weeks 1-4 on last season's points + touchdowns with the current nflverse roster (`opening_board`, `td_season` in the file), then this season's.
 
 ## Weekly update (commish's inbox)
