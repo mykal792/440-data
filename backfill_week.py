@@ -104,6 +104,12 @@ def add_bonus_all(args):
         print("  wrote %s" % target)
 
 
+def plain(name):
+    """'Kenneth Walker III' and 'Kenneth Walker' are the same guy: Yahoo adds suffixes mid-season."""
+    words = name.replace(".", "").split()
+    return " ".join(w for w in words if w.lower() not in ("jr", "sr", "ii", "iii", "iv", "v"))
+
+
 def add_bench(args):
     """Add `bench` (every bench player's points) to snapshots that don't have it.
 
@@ -120,9 +126,9 @@ def add_bench(args):
         if snap.get("bench") and not args.force:
             print("week %d: already has the bench, skipped" % week); continue
         rosters = yc.parse_rosters(fetch_rosters_as_they_were(token, week))
-        mine = {(m, p["name"]) for m, t in rosters.items() for p in t["players"]
+        mine = {(m, plain(p["name"])) for m, t in rosters.items() for p in t["players"]
                 if p["slot"] in yc.STARTING_SLOTS}
-        saved = {(p["manager"], p["name"]) for p in snap.get("top_players") or []}
+        saved = {(p["manager"], plain(p["name"])) for p in snap.get("top_players") or []}
         bench = pl.build_bench(rosters, buckets)
         print("week %d: %d bench players, %d teams, best %s"
               % (week, len(bench), len({b["manager"] for b in bench}),
