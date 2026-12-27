@@ -1,16 +1,16 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T19:05:28Z",
+  "updated": "2026-12-27T19:10:53Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 66.74,
+        "score": 66.64,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 113.92
+        "live_projected": 112.94
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 71.6,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 123.58
+        "live_projected": 123.05
       }
     },
     {
@@ -28,25 +28,25 @@
         "score": 63.5,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 130.04
+        "live_projected": 129.78
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 49.0,
+        "score": 49.1,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 97.25
+        "live_projected": 96.8
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 14.5,
+        "score": 18.8,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 123.91
+        "live_projected": 126.01
       },
       "away": {
         "name": "SCARPITTI",
@@ -64,7 +64,7 @@
         "score": 75.96,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 94.54
+        "live_projected": 93.45
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 55.1,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 105.29
+        "live_projected": 104.52
       }
     }
   ],
@@ -619,6 +619,15 @@
       "stats": []
     },
     {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 9.0,
+      "stats": []
+    },
+    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
@@ -699,20 +708,33 @@
       ]
     },
     {
+      "name": "Sean Tucker",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 68
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 8.0,
-      "stats": []
-    },
-    {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
       "points": 8.0,
       "stats": []
     },
@@ -766,11 +788,11 @@
       "team": "Car",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 7.1,
+      "points": 7.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 23
+          "value": 24
         },
         {
           "stat": "REC YD",
@@ -933,6 +955,28 @@
       "stats": []
     },
     {
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 4.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -947,28 +991,6 @@
         {
           "stat": "REC YD",
           "value": 7
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 4.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 25
-        },
-        {
-          "stat": "REC YD",
-          "value": 8
         },
         {
           "stat": "REC",
@@ -1031,28 +1053,6 @@
       ]
     },
     {
-      "name": "Sean Tucker",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 3.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 25
-        },
-        {
-          "stat": "REC YD",
-          "value": 2
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -1089,16 +1089,34 @@
       ]
     },
     {
+      "name": "Jalen Coker",
+      "position": "WR",
+      "team": "Car",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 3.6,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 21
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Travis Etienne Jr.",
       "position": "RB",
       "team": "NO",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 3.0,
+      "points": 2.9,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 23
+          "value": 22
         },
         {
           "stat": "REC YD",
@@ -1156,24 +1174,6 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 2.3,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 13
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Jalen Coker",
-      "position": "WR",
-      "team": "Car",
-      "manager": "coyne",
-      "manager_display": "COYNE",
       "points": 2.3,
       "stats": [
         {
@@ -1743,11 +1743,11 @@
       "position": "RB",
       "team": "Mia",
       "manager": "anthony",
-      "points": 11.1,
+      "points": 11.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 33
+          "value": 34
         },
         {
           "stat": "REC YD",
@@ -1852,7 +1852,7 @@
       "position": "DEF",
       "team": "Pit",
       "manager": "scarpitti",
-      "points": 8.0,
+      "points": 9.0,
       "stats": []
     },
     {
@@ -1919,15 +1919,28 @@
       "position": "QB",
       "team": "Car",
       "manager": "hayden",
-      "points": 3.98,
+      "points": 4.3,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 47
+          "value": 55
         },
         {
           "stat": "RUSH YD",
           "value": 21
+        }
+      ]
+    },
+    {
+      "name": "Shedeur Sanders",
+      "position": "QB",
+      "team": "Cle",
+      "manager": "garrett",
+      "points": 3.84,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 96
         }
       ]
     },
@@ -1962,19 +1975,6 @@
         {
           "stat": "INT",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Shedeur Sanders",
-      "position": "QB",
-      "team": "Cle",
-      "manager": "garrett",
-      "points": 3.36,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 84
         }
       ]
     },
@@ -2080,6 +2080,23 @@
         {
           "stat": "RUSH YD",
           "value": 25
+        }
+      ]
+    },
+    {
+      "name": "DK Metcalf",
+      "position": "WR",
+      "team": "Pit",
+      "manager": "anthony",
+      "points": 2.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 20
+        },
+        {
+          "stat": "REC",
+          "value": 1
         }
       ]
     },
@@ -2365,14 +2382,6 @@
       "name": "Joe Milton",
       "position": "QB",
       "team": "Phi",
-      "manager": "anthony",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "DK Metcalf",
-      "position": "WR",
-      "team": "Pit",
       "manager": "anthony",
       "points": 0.0,
       "stats": []
