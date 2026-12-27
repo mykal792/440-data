@@ -2,7 +2,7 @@
   "league_key": "470.l.63527",
   "league_name": "Hill Holliday FF",
   "season": "2026",
-  "current_week": 14,
+  "current_week": 16,
   "slots": [
     "DEF",
     "K",
@@ -12,7 +12,8 @@
     "W/R/T",
     "WR"
   ],
-  "updated": "2026-12-15T03:11:05Z",
+  "playoff_start_week": 16,
+  "updated": "2026-12-27T13:14:03Z",
   "teams": {
     "t1": {
       "name": "Schill the Thrill",
@@ -1716,7 +1717,7 @@
     },
     {
       "week": 14,
-      "status": "live",
+      "status": "final",
       "matchups": [
         {
           "home": [
@@ -1735,13 +1736,13 @@
           ],
           "away": [
             "t5",
-            91.44
+            93.44
           ]
         },
         {
           "home": [
             "t3",
-            140.38
+            142.68
           ],
           "away": [
             "t9",
@@ -1761,7 +1762,7 @@
         {
           "home": [
             "t7",
-            82.04
+            86.04
           ],
           "away": [
             "t8",
@@ -1775,7 +1776,7 @@
             "rank": 1,
             "manager": "Louis Lipps Lives",
             "face": "t3",
-            "value": "140.38",
+            "value": "142.68",
             "detail": ""
           }
         ],
@@ -1784,7 +1785,7 @@
             "rank": 1,
             "manager": "Louis Lipps Lives",
             "face": "t3",
-            "value": "140.38",
+            "value": "142.68",
             "detail": ""
           },
           {
@@ -1840,8 +1841,229 @@
           }
         ]
       }
+    },
+    {
+      "week": 15,
+      "status": "final",
+      "matchups": [
+        {
+          "home": [
+            "t1",
+            136.7
+          ],
+          "away": [
+            "t10",
+            113.3
+          ]
+        },
+        {
+          "home": [
+            "t2",
+            119.1
+          ],
+          "away": [
+            "t7",
+            126.06
+          ]
+        },
+        {
+          "home": [
+            "t3",
+            79.48
+          ],
+          "away": [
+            "t4",
+            120.98
+          ]
+        },
+        {
+          "home": [
+            "t5",
+            91.46
+          ],
+          "away": [
+            "t6",
+            84.38
+          ]
+        },
+        {
+          "home": [
+            "t8",
+            109.54
+          ],
+          "away": [
+            "t9",
+            148.74
+          ]
+        }
+      ],
+      "high_score": {
+        "winners": [
+          {
+            "rank": 1,
+            "manager": "SKOL",
+            "face": "t9",
+            "value": "148.74",
+            "detail": ""
+          }
+        ],
+        "top3": [
+          {
+            "rank": 1,
+            "manager": "SKOL",
+            "face": "t9",
+            "value": "148.74",
+            "detail": ""
+          },
+          {
+            "rank": 2,
+            "manager": "Schill the Thrill",
+            "face": "t1",
+            "value": "136.70",
+            "detail": ""
+          },
+          {
+            "rank": 3,
+            "manager": "Prime Stein",
+            "face": "t7",
+            "value": "126.06",
+            "detail": ""
+          }
+        ]
+      },
+      "bonus": {
+        "key": "points-against",
+        "label": "Points Against",
+        "description": "Highest season total points against.",
+        "winners": [
+          {
+            "rank": 1,
+            "manager": "Louis Lipps Lives",
+            "face": "t3",
+            "value": "1840.70",
+            "detail": "season total"
+          }
+        ],
+        "top3": [
+          {
+            "rank": 1,
+            "manager": "Louis Lipps Lives",
+            "face": "t3",
+            "value": "1840.70",
+            "detail": "season total"
+          },
+          {
+            "rank": 2,
+            "manager": "Nico & Rico",
+            "face": "t5",
+            "value": "1763.64",
+            "detail": "season total"
+          },
+          {
+            "rank": 3,
+            "manager": "Schill the Thrill",
+            "face": "t1",
+            "value": "1763.22",
+            "detail": "season total"
+          }
+        ]
+      }
     }
   ],
+  "standings": {
+    "t8": {
+      "rank": 1,
+      "wins": 11,
+      "losses": 4,
+      "ties": 0,
+      "points_for": 1910.4,
+      "points_against": 1637.1199999999997
+    },
+    "t4": {
+      "rank": 2,
+      "wins": 9,
+      "losses": 6,
+      "ties": 0,
+      "points_for": 1714.12,
+      "points_against": 1602.2200000000003
+    },
+    "t3": {
+      "rank": 3,
+      "wins": 9,
+      "losses": 6,
+      "ties": 0,
+      "points_for": 1709.3,
+      "points_against": 1840.6999999999998
+    },
+    "t2": {
+      "rank": 4,
+      "wins": 8,
+      "losses": 7,
+      "ties": 0,
+      "points_for": 1863.88,
+      "points_against": 1692.16
+    },
+    "t6": {
+      "rank": 5,
+      "wins": 8,
+      "losses": 7,
+      "ties": 0,
+      "points_for": 1707.92,
+      "points_against": 1738.8200000000002
+    },
+    "t7": {
+      "rank": 6,
+      "wins": 8,
+      "losses": 7,
+      "ties": 0,
+      "points_for": 1619.34,
+      "points_against": 1613.68
+    },
+    "t9": {
+      "rank": 7,
+      "wins": 7,
+      "losses": 8,
+      "ties": 0,
+      "points_for": 1692.08,
+      "points_against": 1651.1200000000001
+    },
+    "t1": {
+      "rank": 8,
+      "wins": 6,
+      "losses": 9,
+      "ties": 0,
+      "points_for": 1685.44,
+      "points_against": 1763.2199999999998
+    },
+    "t5": {
+      "rank": 9,
+      "wins": 5,
+      "losses": 10,
+      "ties": 0,
+      "points_for": 1552.48,
+      "points_against": 1763.6399999999999
+    },
+    "t10": {
+      "rank": 10,
+      "wins": 4,
+      "losses": 11,
+      "ties": 0,
+      "points_for": 1581.12,
+      "points_against": 1733.4
+    }
+  },
+  "pa_from_scoreboards": {
+    "t1": 1649.92,
+    "t5": 1679.26,
+    "t2": 1566.1,
+    "t10": 1596.7,
+    "t3": 1719.72,
+    "t8": 1488.38,
+    "t4": 1522.74,
+    "t7": 1494.58,
+    "t6": 1647.36,
+    "t9": 1541.58
+  },
   "tally": {
     "t1": {
       "high_scores": 0,
@@ -1853,7 +2075,7 @@
     },
     "t3": {
       "high_scores": 2.0,
-      "bonuses": 2.0
+      "bonuses": 3.0
     },
     "t4": {
       "high_scores": 2.0,
@@ -1876,7 +2098,7 @@
       "bonuses": 0
     },
     "t9": {
-      "high_scores": 1.0,
+      "high_scores": 2.0,
       "bonuses": 1.0
     },
     "t10": {
