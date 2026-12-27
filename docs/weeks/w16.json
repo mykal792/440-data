@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T19:25:36Z",
+  "updated": "2026-12-27T19:30:39Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 68.74,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 113.23
+        "live_projected": 113.1
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 71.6,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 121.15
+        "live_projected": 120.87
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 64.9,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 130.31
+        "live_projected": 130.28
       },
       "away": {
         "name": "GRAHAM",
@@ -36,7 +36,7 @@
         "score": 49.8,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 96.72
+        "live_projected": 96.62
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 27.2,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 131.26
+        "live_projected": 131.11
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 76.06,
+        "score": 77.26,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 91.61
+        "live_projected": 92.73
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 56.2,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 103.77
+        "live_projected": 103.6
       }
     }
   ],
@@ -125,7 +125,7 @@
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "76.06",
+          "value": "77.26",
           "detail": "3 to play"
         },
         {
@@ -600,6 +600,50 @@
       "stats": []
     },
     {
+      "name": "Justice Hill",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 10.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 44
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Tyler Allgeier",
+      "position": "RB",
+      "team": "Ari",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 10.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 32
+        },
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
@@ -616,42 +660,6 @@
       "manager_display": "SCHILLING",
       "points": 9.9,
       "stats": []
-    },
-    {
-      "name": "Justice Hill",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 9.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 32
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Tyler Allgeier",
-      "position": "RB",
-      "team": "Ari",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 9.2,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 32
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Vikings",
@@ -2008,31 +2016,6 @@
       ]
     },
     {
-      "name": "Breece Hall",
-      "position": "RB",
-      "team": "NYJ",
-      "manager": "scarpitti",
-      "points": 3.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 42
-        },
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "FUM",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Quinshon Judkins",
       "position": "RB",
       "team": "Cle",
@@ -2049,6 +2032,31 @@
         },
         {
           "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Breece Hall",
+      "position": "RB",
+      "team": "NYJ",
+      "manager": "scarpitti",
+      "points": 3.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 41
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
           "value": 1
         }
       ]
