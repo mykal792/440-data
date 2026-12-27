@@ -1,16 +1,16 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T18:00:39Z",
+  "updated": "2026-12-27T18:05:35Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 54.84,
+        "score": 56.24,
         "projected": 136.92,
         "left": 4,
-        "live_projected": 111.19
+        "live_projected": 112.06
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 62.1,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 125.37
+        "live_projected": 124.72
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 61.1,
         "projected": 120.72,
         "left": 5,
-        "live_projected": 131.41
+        "live_projected": 131.26
       },
       "away": {
         "name": "GRAHAM",
@@ -36,17 +36,17 @@
         "score": 41.9,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 95.58
+        "live_projected": 95.3
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 0.0,
+        "score": 10.4,
         "projected": 132.4,
         "left": 9,
-        "live_projected": 132.4
+        "live_projected": 141.71
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 48.16,
+        "score": 59.66,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 79.09
+        "live_projected": 90.03
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 48.9,
         "projected": 114.7,
         "left": 5,
-        "live_projected": 107.68
+        "live_projected": 107.2
       }
     }
   ],
@@ -543,11 +543,47 @@
       "stats": []
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
       "manager": "scarpitti",
       "manager_display": "SCARPITTI",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Jets",
+      "position": "DEF",
+      "team": "NYJ",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
       "points": 10.0,
       "stats": []
     },
@@ -894,6 +930,74 @@
       ]
     },
     {
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 1.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 19
+        }
+      ]
+    },
+    {
+      "name": "Emeka Egbuka",
+      "position": "WR",
+      "team": "TB",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 1.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 10
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Travis Etienne Jr.",
+      "position": "RB",
+      "team": "NO",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 1.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 7
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Sean Tucker",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 0.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
@@ -906,15 +1010,6 @@
       "name": "CeeDee Lamb",
       "position": "WR",
       "team": "Dal",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Travis Etienne Jr.",
-      "position": "RB",
-      "team": "NO",
       "manager": "schilling",
       "manager_display": "SCHILLING",
       "points": 0.0,
@@ -993,15 +1088,6 @@
       "stats": []
     },
     {
-      "name": "Sean Tucker",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Jameson Williams",
       "position": "WR",
       "team": "Det",
@@ -1047,36 +1133,9 @@
       "stats": []
     },
     {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Justice Hill",
       "position": "RB",
       "team": "Bal",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Emeka Egbuka",
-      "position": "WR",
-      "team": "TB",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
@@ -1245,27 +1304,9 @@
       "stats": []
     },
     {
-      "name": "Jets",
-      "position": "DEF",
-      "team": "NYJ",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Zach Charbonnet",
       "position": "RB",
       "team": "Sea",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
       "manager": "scotty",
       "manager_display": "SCOTTY",
       "points": 0.0,
@@ -1293,15 +1334,6 @@
       "name": "Brandon Aubrey",
       "position": "K",
       "team": "Dal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
       "manager": "scotty",
       "manager_display": "SCOTTY",
       "points": 0.0,
@@ -1618,6 +1650,14 @@
       ]
     },
     {
+      "name": "Steelers",
+      "position": "DEF",
+      "team": "Pit",
+      "manager": "scarpitti",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Caleb Williams",
       "position": "QB",
       "team": "Chi",
@@ -1744,6 +1784,49 @@
       ]
     },
     {
+      "name": "Quinshon Judkins",
+      "position": "RB",
+      "team": "Cle",
+      "manager": "gangus",
+      "points": 0.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Shedeur Sanders",
+      "position": "QB",
+      "team": "Cle",
+      "manager": "garrett",
+      "points": 0.16,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "name": "Jaylen Warren",
+      "position": "RB",
+      "team": "Pit",
+      "manager": "garrett",
+      "points": 0.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Cade Otton",
       "position": "TE",
       "team": "TB",
@@ -1784,25 +1867,9 @@
       "stats": []
     },
     {
-      "name": "Jaylen Warren",
-      "position": "RB",
-      "team": "Pit",
-      "manager": "garrett",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Isiah Pacheco",
       "position": "RB",
       "team": "Det",
-      "manager": "garrett",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Shedeur Sanders",
-      "position": "QB",
-      "team": "Cle",
       "manager": "garrett",
       "points": 0.0,
       "stats": []
@@ -1928,25 +1995,9 @@
       "stats": []
     },
     {
-      "name": "Steelers",
-      "position": "DEF",
-      "team": "Pit",
-      "manager": "scarpitti",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Isaiah Likely",
       "position": "TE",
       "team": "NYG",
-      "manager": "gangus",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Quinshon Judkins",
-      "position": "RB",
-      "team": "Cle",
       "manager": "gangus",
       "points": 0.0,
       "stats": []
