@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T20:25:31Z",
+  "updated": "2026-12-27T20:30:39Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 73.54,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 111.63
+        "live_projected": 111.05
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 78.5,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 119.74
+        "live_projected": 118.9
       }
     },
     {
@@ -28,25 +28,25 @@
         "score": 66.3,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 128.65
+        "live_projected": 128.29
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 57.6,
+        "score": 59.4,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 101.02
+        "live_projected": 102.49
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 31.9,
+        "score": 33.2,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 119.34
+        "live_projected": 118.76
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 89.86,
+        "score": 89.76,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 96.33
+        "live_projected": 95.19
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 63.6,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 105.28
+        "live_projected": 104.76
       }
     }
   ],
@@ -118,7 +118,7 @@
           "rank": 1,
           "manager": "GREG",
           "face": "greg",
-          "value": "89.86",
+          "value": "89.76",
           "detail": "3 to play"
         },
         {
@@ -350,16 +350,46 @@
       ]
     },
     {
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 17.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 112
+        },
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Sean Tucker",
       "position": "RB",
       "team": "TB",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 16.1,
+      "points": 16.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 82
+          "value": 83
         },
         {
           "stat": "REC YD",
@@ -372,36 +402,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 15.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 109
-        },
-        {
-          "stat": "REC YD",
-          "value": 3
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "FUM",
-          "value": 2
         }
       ]
     },
@@ -508,11 +508,11 @@
       "team": "Bal",
       "manager": "greg",
       "manager_display": "GREG",
-      "points": 13.8,
+      "points": 13.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 72
+          "value": 71
         },
         {
           "stat": "REC YD",
@@ -577,6 +577,15 @@
       ]
     },
     {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 13.0,
+      "stats": []
+    },
+    {
       "name": "Tank Bigsby",
       "position": "RB",
       "team": "Phi",
@@ -601,15 +610,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 12.0,
-      "stats": []
     },
     {
       "name": "James Cook III",
@@ -869,6 +869,15 @@
       ]
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.0,
+      "stats": []
+    },
+    {
       "name": "Ladd McConkey",
       "position": "WR",
       "team": "LAC",
@@ -947,15 +956,6 @@
           "value": 4
         }
       ]
-    },
-    {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 7.0,
-      "stats": []
     },
     {
       "name": "Tee Higgins",
@@ -1270,11 +1270,11 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 1.8,
+      "points": 2.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 18
+          "value": 20
         }
       ]
     },
@@ -1751,37 +1751,37 @@
       ]
     },
     {
-      "name": "Steelers",
-      "position": "DEF",
-      "team": "Pit",
-      "manager": "scarpitti",
-      "points": 14.0,
-      "stats": []
-    },
-    {
       "name": "Ollie Gordon II",
       "position": "RB",
       "team": "Mia",
       "manager": "anthony",
-      "points": 13.7,
+      "points": 14.1,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 59
+          "value": 60
         },
         {
           "stat": "REC YD",
-          "value": 8
+          "value": 6
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 3
         },
         {
           "stat": "TD",
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Steelers",
+      "position": "DEF",
+      "team": "Pit",
+      "manager": "scarpitti",
+      "points": 14.0,
+      "stats": []
     },
     {
       "name": "Kirk Cousins",
@@ -1935,6 +1935,23 @@
       ]
     },
     {
+      "name": "Bryce Young",
+      "position": "QB",
+      "team": "Car",
+      "manager": "hayden",
+      "points": 7.74,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 131
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        }
+      ]
+    },
+    {
       "name": "Jordan Mason",
       "position": "RB",
       "team": "Min",
@@ -1973,19 +1990,27 @@
       ]
     },
     {
-      "name": "Bryce Young",
-      "position": "QB",
-      "team": "Car",
-      "manager": "hayden",
-      "points": 7.34,
+      "name": "Breece Hall",
+      "position": "RB",
+      "team": "NYJ",
+      "manager": "scarpitti",
+      "points": 5.8,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 121
+          "stat": "RUSH YD",
+          "value": 53
         },
         {
-          "stat": "RUSH YD",
-          "value": 25
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "FUM",
+          "value": 1
         }
       ]
     },
@@ -2117,31 +2142,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Breece Hall",
-      "position": "RB",
-      "team": "NYJ",
-      "manager": "scarpitti",
-      "points": 3.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 46
-        },
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "FUM",
-          "value": 1
         }
       ]
     },
