@@ -1,16 +1,16 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T20:45:32Z",
+  "updated": "2026-12-27T20:50:35Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 73.54,
+        "score": 73.64,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 109.23
+        "live_projected": 108.56
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 78.7,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 116.3
+        "live_projected": 114.9
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 69.5,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 130.45
+        "live_projected": 130.24
       },
       "away": {
         "name": "GRAHAM",
@@ -36,17 +36,17 @@
         "score": 59.4,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 101.27
+        "live_projected": 100.52
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 38.9,
+        "score": 39.7,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 118.37
+        "live_projected": 117.68
       },
       "away": {
         "name": "SCARPITTI",
@@ -64,7 +64,7 @@
         "score": 90.76,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 92.92
+        "live_projected": 92.15
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 66.4,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 105.87
+        "live_projected": 104.83
       }
     }
   ],
@@ -232,6 +232,32 @@
       ]
     },
     {
+      "name": "Sean Tucker",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 21.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 118
+        },
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "D'Andre Swift",
       "position": "RB",
       "team": "Chi",
@@ -254,32 +280,6 @@
         {
           "stat": "TD",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Sean Tucker",
-      "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 20.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 110
-        },
-        {
-          "stat": "REC YD",
-          "value": 4
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -534,15 +534,6 @@
       ]
     },
     {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 14.0,
-      "stats": []
-    },
-    {
       "name": "Chase McLaughlin",
       "position": "K",
       "team": "TB",
@@ -674,6 +665,15 @@
       ]
     },
     {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 12.0,
+      "stats": []
+    },
+    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -741,7 +741,7 @@
       "team": "Ari",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 10.2,
+      "points": 10.8,
       "stats": [
         {
           "stat": "RUSH YD",
@@ -749,11 +749,11 @@
         },
         {
           "stat": "REC YD",
-          "value": 3
+          "value": 4
         },
         {
           "stat": "REC",
-          "value": 1
+          "value": 2
         },
         {
           "stat": "TD",
@@ -1136,11 +1136,11 @@
       "team": "NO",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 4.9,
+      "points": 5.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 42
+          "value": 43
         },
         {
           "stat": "REC YD",
@@ -1713,6 +1713,27 @@
       ]
     },
     {
+      "name": "Shedeur Sanders",
+      "position": "QB",
+      "team": "Cle",
+      "manager": "garrett",
+      "points": 15.46,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 219
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 7
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jayden Daniels",
       "position": "QB",
       "team": "Was",
@@ -1780,11 +1801,11 @@
       "position": "RB",
       "team": "Mia",
       "manager": "anthony",
-      "points": 14.1,
+      "points": 14.3,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 60
+          "value": 62
         },
         {
           "stat": "REC YD",
@@ -1960,23 +1981,6 @@
       ]
     },
     {
-      "name": "Shedeur Sanders",
-      "position": "QB",
-      "team": "Cle",
-      "manager": "garrett",
-      "points": 9.26,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 214
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 7
-        }
-      ]
-    },
-    {
       "name": "Jordan Mason",
       "position": "RB",
       "team": "Min",
@@ -2040,11 +2044,11 @@
       "position": "RB",
       "team": "NYJ",
       "manager": "scarpitti",
-      "points": 6.1,
+      "points": 7.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 56
+          "value": 65
         },
         {
           "stat": "REC YD",
@@ -2065,15 +2069,15 @@
       "position": "WR",
       "team": "Pit",
       "manager": "anthony",
-      "points": 4.8,
+      "points": 6.7,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 33
+          "value": 47
         },
         {
           "stat": "REC",
-          "value": 3
+          "value": 4
         }
       ]
     },
@@ -2192,6 +2196,27 @@
       ]
     },
     {
+      "name": "Rico Dowdle",
+      "position": "RB",
+      "team": "Pit",
+      "manager": "schilling",
+      "points": 3.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 20
+        },
+        {
+          "stat": "REC YD",
+          "value": 11
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jaylen Warren",
       "position": "RB",
       "team": "Pit",
@@ -2251,19 +2276,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Rico Dowdle",
-      "position": "RB",
-      "team": "Pit",
-      "manager": "schilling",
-      "points": 2.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 20
         }
       ]
     },
