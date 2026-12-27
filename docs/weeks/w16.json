@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T23:10:34Z",
+  "updated": "2026-12-27T23:15:34Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 82.44,
         "projected": 136.95,
         "left": 2,
-        "live_projected": 103.94
+        "live_projected": 103.37
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 90.48,
+        "score": 91.18,
         "projected": 119.04,
         "left": 2,
-        "live_projected": 101.04
+        "live_projected": 100.54
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 79.2,
         "projected": 121.05,
         "left": 4,
-        "live_projected": 133.6
+        "live_projected": 133.3
       },
       "away": {
         "name": "GRAHAM",
@@ -36,7 +36,7 @@
         "score": 69.6,
         "projected": 115.21,
         "left": 3,
-        "live_projected": 103.26
+        "live_projected": 102.93
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 55.9,
         "projected": 132.79,
         "left": 5,
-        "live_projected": 114.43
+        "live_projected": 113.57
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 88.34,
         "projected": 133.51,
         "left": 4,
-        "live_projected": 137.49
+        "live_projected": 137.1
       }
     },
     {
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 77.8,
+        "score": 79.8,
         "projected": 114.79,
         "left": 3,
-        "live_projected": 107.87
+        "live_projected": 109.56
       }
     }
   ],
@@ -125,7 +125,7 @@
           "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "90.48",
+          "value": "91.18",
           "detail": "2 to play"
         },
         {
@@ -859,6 +859,15 @@
       "stats": []
     },
     {
+      "name": "49ers",
+      "position": "DEF",
+      "team": "SF",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 9.0,
+      "stats": []
+    },
+    {
       "name": "Travis Kelce",
       "position": "TE",
       "team": "KC",
@@ -1077,15 +1086,6 @@
       ]
     },
     {
-      "name": "49ers",
-      "position": "DEF",
-      "team": "SF",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 7.0,
-      "stats": []
-    },
-    {
       "name": "Tee Higgins",
       "position": "WR",
       "team": "Cin",
@@ -1285,6 +1285,24 @@
       "stats": []
     },
     {
+      "name": "Cam Ward",
+      "position": "QB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 5.18,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 92
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 15
+        }
+      ]
+    },
+    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -1303,24 +1321,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 4.48,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 92
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 8
         }
       ]
     },
@@ -1989,27 +1989,6 @@
       ]
     },
     {
-      "name": "Patrick Mahomes",
-      "position": "QB",
-      "team": "KC",
-      "manager": "greg",
-      "points": 12.3,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 155
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -2094,6 +2073,31 @@
         {
           "stat": "REC",
           "value": 5
+        }
+      ]
+    },
+    {
+      "name": "Patrick Mahomes",
+      "position": "QB",
+      "team": "KC",
+      "manager": "greg",
+      "points": 10.3,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 155
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
         }
       ]
     },
@@ -2308,6 +2312,27 @@
       ]
     },
     {
+      "name": "Emmett Johnson",
+      "position": "RB",
+      "team": "KC",
+      "manager": "hayden",
+      "points": 4.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 24
+        },
+        {
+          "stat": "REC YD",
+          "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Brian Robinson Jr.",
       "position": "RB",
       "team": "Atl",
@@ -2445,27 +2470,6 @@
       "manager": "scotty",
       "points": 3.0,
       "stats": []
-    },
-    {
-      "name": "Emmett Johnson",
-      "position": "RB",
-      "team": "KC",
-      "manager": "hayden",
-      "points": 2.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 8
-        },
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
     },
     {
       "name": "Hunter Henry",
