@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T23:30:42Z",
+  "updated": "2026-12-27T23:35:29Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 82.44,
         "projected": 136.98,
         "left": 2,
-        "live_projected": 102.47
+        "live_projected": 101.72
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 93.34,
         "projected": 119.04,
         "left": 2,
-        "live_projected": 100.16
+        "live_projected": 99.59
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 79.2,
         "projected": 121.14,
         "left": 4,
-        "live_projected": 132.72
+        "live_projected": 132.58
       },
       "away": {
         "name": "GRAHAM",
@@ -36,17 +36,17 @@
         "score": 69.6,
         "projected": 115.21,
         "left": 3,
-        "live_projected": 102.4
+        "live_projected": 101.96
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 55.9,
+        "score": 61.0,
         "projected": 132.87,
         "left": 5,
-        "live_projected": 112.05
+        "live_projected": 116.33
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 91.04,
         "projected": 133.57,
         "left": 4,
-        "live_projected": 139.21
+        "live_projected": 138.7
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 79.8,
         "projected": 114.82,
         "left": 3,
-        "live_projected": 109.07
+        "live_projected": 108.66
       }
     }
   ],
@@ -730,6 +730,28 @@
       ]
     },
     {
+      "name": "Brock Bowers",
+      "position": "TE",
+      "team": "LV",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 12.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        },
+        {
+          "stat": "REC YD",
+          "value": 85
+        },
+        {
+          "stat": "REC",
+          "value": 7
+        }
+      ]
+    },
+    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -1086,28 +1108,6 @@
       ]
     },
     {
-      "name": "Brock Bowers",
-      "position": "TE",
-      "team": "LV",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 7.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        },
-        {
-          "stat": "REC YD",
-          "value": 44
-        },
-        {
-          "stat": "REC",
-          "value": 5
-        }
-      ]
-    },
-    {
       "name": "Tee Higgins",
       "position": "WR",
       "team": "Cin",
@@ -1276,25 +1276,16 @@
       ]
     },
     {
-      "name": "Tyler Bass",
-      "position": "K",
-      "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 5.3,
-      "stats": []
-    },
-    {
       "name": "Brock Purdy",
       "position": "QB",
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 5.16,
+      "points": 5.64,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 169
+          "value": 181
         },
         {
           "stat": "RUSH YD",
@@ -1305,6 +1296,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Tyler Bass",
+      "position": "K",
+      "team": "Buf",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 5.3,
+      "stats": []
     },
     {
       "name": "Cam Ward",
@@ -2510,6 +2510,19 @@
       ]
     },
     {
+      "name": "Kaelon Black",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "points": 1.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 10
+        }
+      ]
+    },
+    {
       "name": "Xavier Worthy",
       "position": "WR",
       "team": "KC",
@@ -2519,19 +2532,6 @@
         {
           "stat": "RUSH YD",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Kaelon Black",
-      "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "points": 0.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 1
         }
       ]
     },
