@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T22:40:33Z",
+  "updated": "2026-12-27T22:45:33Z",
   "matchups": [
     {
       "home": {
@@ -18,7 +18,7 @@
         "score": 84.54,
         "projected": 119.04,
         "left": 2,
-        "live_projected": 101.32
+        "live_projected": 100.19
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 76.5,
         "projected": 121.05,
         "left": 4,
-        "live_projected": 132.42
+        "live_projected": 132.14
       },
       "away": {
         "name": "GRAHAM",
@@ -46,7 +46,7 @@
         "score": 50.2,
         "projected": 132.79,
         "left": 5,
-        "live_projected": 112.88
+        "live_projected": 112.53
       },
       "away": {
         "name": "SCARPITTI",
@@ -415,6 +415,32 @@
       "stats": []
     },
     {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 18.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 69
+        },
+        {
+          "stat": "REC YD",
+          "value": 32
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "Hou",
@@ -460,32 +486,6 @@
         {
           "stat": "REC",
           "value": 7
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 17.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 63
-        },
-        {
-          "stat": "REC YD",
-          "value": 32
-        },
-        {
-          "stat": "REC",
-          "value": 4
         },
         {
           "stat": "TD",
@@ -1371,28 +1371,6 @@
       ]
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 2.52,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 98
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 6
-        },
-        {
-          "stat": "INT",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
@@ -1421,6 +1399,28 @@
         {
           "stat": "RUSH YD",
           "value": 8
+        }
+      ]
+    },
+    {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.32,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 98
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 4
+        },
+        {
+          "stat": "INT",
+          "value": 1
         }
       ]
     },
