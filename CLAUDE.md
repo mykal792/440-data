@@ -103,7 +103,7 @@ Each drawing's parts are named in DOTS (in drawing order). Motion: hops with lag
 (cocked brow look, surprised double take, mirrored look with an eyebrow wiggle, a laugh where the mouth opens and closes, a look up).
 Mouths now change size (owner, Dec 2026: the big smile grows and shrinks as he laughs). The body color is `var(--dc)`. Re-run after
 adding or changing a drawing.
-`pull_race_stats.py` (stand-alone, run by hand) writes `docs/history/race.json`: the season going on's top 8 drafted players per
+`pull_race_stats.py` (a live-update.yml step, `--every 60`; no Yahoo calls; games stop at the last fantasy week like the points) writes `docs/history/race.json`: the season going on's top 8 drafted players per
 position with nflverse season stats + their NFL player library drawing (the Dot Pot page's Big Dots race cards + race list).
 
 ## Future: a multi-league platform (owner's goal)

@@ -111,6 +111,14 @@ jobs:
         # about 8 Yahoo calls. The Dot Pot page's Big Dots race reads them.
         continue-on-error: true
         run: python pull_drafts.py --points --every 30
+      - name: Big Dots race stats
+        # docs/history/race.json: games played + season stats for the race cards
+        # (nflverse, no Yahoo calls), about once an hour. The cards divide the
+        # points the step above just pulled by these games, so a stale file
+        # makes the points per game read too high.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python pull_race_stats.py --every 60
       - name: Build player profiles
         # No Yahoo calls. Runs last because it reads history, standings,
         # dots and the bank. Only rewrites files whose numbers changed.
