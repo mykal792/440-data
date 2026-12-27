@@ -1,24 +1,24 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T20:50:35Z",
+  "updated": "2026-12-27T20:55:40Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 73.64,
+        "score": 77.94,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 108.56
+        "live_projected": 112.46
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 78.7,
+        "score": 79.1,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 114.9
+        "live_projected": 115.21
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 69.5,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 130.24
+        "live_projected": 130.19
       },
       "away": {
         "name": "GRAHAM",
@@ -36,17 +36,17 @@
         "score": 59.4,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 100.52
+        "live_projected": 100.48
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 39.7,
+        "score": 39.6,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 117.68
+        "live_projected": 117.27
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 90.76,
+        "score": 91.06,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 92.15
+        "live_projected": 92.29
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 66.4,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 104.83
+        "live_projected": 104.57
       }
     }
   ],
@@ -118,7 +118,7 @@
           "rank": 1,
           "manager": "GREG",
           "face": "greg",
-          "value": "90.76",
+          "value": "91.06",
           "detail": "3 to play"
         },
         {
@@ -132,7 +132,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "78.70",
+          "value": "79.10",
           "detail": "4 to play"
         }
       ]
@@ -332,6 +332,15 @@
       ]
     },
     {
+      "name": "Chase McLaughlin",
+      "position": "K",
+      "team": "TB",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 18.1,
+      "stats": []
+    },
+    {
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "Hou",
@@ -508,6 +517,32 @@
       "stats": []
     },
     {
+      "name": "Justice Hill",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 14.0,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 74
+        },
+        {
+          "stat": "REC YD",
+          "value": 1
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Blake Corum",
       "position": "RB",
       "team": "LAR",
@@ -526,41 +561,6 @@
         {
           "stat": "REC",
           "value": 3
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Chase McLaughlin",
-      "position": "K",
-      "team": "TB",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 13.8,
-      "stats": []
-    },
-    {
-      "name": "Justice Hill",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 13.7,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 71
-        },
-        {
-          "stat": "REC YD",
-          "value": 1
-        },
-        {
-          "stat": "REC",
-          "value": 1
         },
         {
           "stat": "TD",
@@ -780,6 +780,28 @@
       "stats": []
     },
     {
+      "name": "Omarion Hampton",
+      "position": "RB",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 9.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 68
+        },
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Vikings",
       "position": "DEF",
       "team": "Min",
@@ -830,28 +852,6 @@
         {
           "stat": "REC",
           "value": 6
-        }
-      ]
-    },
-    {
-      "name": "Omarion Hampton",
-      "position": "RB",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 8.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 64
-        },
-        {
-          "stat": "REC YD",
-          "value": 15
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -1274,11 +1274,11 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 2.0,
+      "points": 1.9,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 20
+          "value": 19
         }
       ]
     },
