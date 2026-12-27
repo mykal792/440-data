@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T19:00:41Z",
+  "updated": "2026-12-27T19:05:28Z",
   "players": [
     {
       "name": "Josh Allen",
@@ -563,6 +563,15 @@
       ]
     },
     {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.0,
+      "stats": []
+    },
+    {
       "name": "Ravens",
       "position": "DEF",
       "team": "Bal",
@@ -646,11 +655,11 @@
       ]
     },
     {
-      "name": "Buccaneers",
+      "name": "Browns",
       "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
       "points": 7.0,
       "stats": []
     },
@@ -736,15 +745,6 @@
       "manager": "gangus",
       "manager_display": "GANGUS",
       "points": 6.2,
-      "stats": []
-    },
-    {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 6.0,
       "stats": []
     },
     {
@@ -895,6 +895,28 @@
       ]
     },
     {
+      "name": "Sean Tucker",
+      "position": "RB",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 3.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Luther Burden III",
       "position": "WR",
       "team": "Chi",
@@ -931,16 +953,16 @@
       ]
     },
     {
-      "name": "Sean Tucker",
+      "name": "Travis Etienne Jr.",
       "position": "RB",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 3.2,
+      "team": "NO",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 20
+          "value": 23
         },
         {
           "stat": "REC YD",
@@ -948,7 +970,7 @@
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 1
         }
       ]
     },
@@ -993,24 +1015,20 @@
       ]
     },
     {
-      "name": "Travis Etienne Jr.",
-      "position": "RB",
-      "team": "NO",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
+      "name": "Zay Flowers",
+      "position": "WR",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
       "points": 2.3,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 16
-        },
-        {
           "stat": "REC YD",
-          "value": 2
+          "value": 13
         },
         {
           "stat": "REC",
-          "value": 1
+          "value": 2
         }
       ]
     },
@@ -1061,24 +1079,6 @@
         {
           "stat": "RUSH YD",
           "value": 15
-        }
-      ]
-    },
-    {
-      "name": "Zay Flowers",
-      "position": "WR",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 1.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
