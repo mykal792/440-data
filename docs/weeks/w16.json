@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T20:10:36Z",
+  "updated": "2026-12-27T20:15:35Z",
   "matchups": [
     {
       "home": {
@@ -10,43 +10,43 @@
         "score": 73.04,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 113.09
+        "live_projected": 112.3
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 76.8,
+        "score": 78.5,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 120.27
+        "live_projected": 120.94
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 64.9,
+        "score": 66.3,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 128.35
+        "live_projected": 129.18
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 51.4,
+        "score": 57.4,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 95.66
+        "live_projected": 101.01
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 30.3,
+        "score": 30.9,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 122.86
+        "live_projected": 120.48
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 85.96,
+        "score": 87.16,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 95.34
+        "live_projected": 94.89
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 63.6,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 106.97
+        "live_projected": 106.11
       }
     }
   ],
@@ -125,14 +125,14 @@
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "85.96",
+          "value": "87.16",
           "detail": "3 to play"
         },
         {
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "76.80",
+          "value": "78.50",
           "detail": "4 to play"
         }
       ]
@@ -284,6 +284,28 @@
       ]
     },
     {
+      "name": "Emeka Egbuka",
+      "position": "WR",
+      "team": "TB",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 19.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 90
+        },
+        {
+          "stat": "REC",
+          "value": 8
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "C.J. Stroud",
       "position": "QB",
       "team": "Hou",
@@ -302,28 +324,6 @@
         {
           "stat": "TD",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Emeka Egbuka",
-      "position": "WR",
-      "team": "TB",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 17.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 83
-        },
-        {
-          "stat": "REC",
-          "value": 7
-        },
-        {
-          "stat": "TD",
-          "value": 1
         }
       ]
     },
@@ -372,6 +372,36 @@
         {
           "stat": "TD",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 15.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 107
+        },
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 2
         }
       ]
     },
@@ -565,6 +595,15 @@
       ]
     },
     {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 12.0,
+      "stats": []
+    },
+    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -645,15 +684,6 @@
       "stats": []
     },
     {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 11.0,
-      "stats": []
-    },
-    {
       "name": "Tyler Allgeier",
       "position": "RB",
       "team": "Ari",
@@ -687,36 +717,6 @@
       "manager_display": "SCARPITTI",
       "points": 10.0,
       "stats": []
-    },
-    {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 9.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 47
-        },
-        {
-          "stat": "REC YD",
-          "value": 3
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "FUM",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Vikings",
@@ -859,6 +859,24 @@
       "manager_display": "GREG",
       "points": 8.0,
       "stats": []
+    },
+    {
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 7.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 52
+        },
+        {
+          "stat": "REC",
+          "value": 5
+        }
+      ]
     },
     {
       "name": "Kyren Williams",
@@ -1038,24 +1056,6 @@
       "stats": []
     },
     {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 6.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 40
-        },
-        {
-          "stat": "REC",
-          "value": 4
-        }
-      ]
-    },
-    {
       "name": "DeVonta Smith",
       "position": "WR",
       "team": "Phi",
@@ -1101,6 +1101,24 @@
       "stats": []
     },
     {
+      "name": "Harold Fannin Jr.",
+      "position": "TE",
+      "team": "Cle",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 5.2,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 37
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        }
+      ]
+    },
+    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -1141,24 +1159,6 @@
         {
           "stat": "REC",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Harold Fannin Jr.",
-      "position": "TE",
-      "team": "Cle",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 3.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 28
-        },
-        {
-          "stat": "REC",
-          "value": 2
         }
       ]
     },
@@ -1262,11 +1262,11 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 1.2,
+      "points": 1.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 12
+          "value": 18
         }
       ]
     },
@@ -1680,11 +1680,11 @@
       "position": "RB",
       "team": "NYJ",
       "manager": "scarpitti",
-      "points": 17.0,
+      "points": 17.3,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 80
+          "value": 83
         },
         {
           "stat": "REC YD",
@@ -1793,6 +1793,14 @@
       ]
     },
     {
+      "name": "Steelers",
+      "position": "DEF",
+      "team": "Pit",
+      "manager": "scarpitti",
+      "points": 12.0,
+      "stats": []
+    },
+    {
       "name": "Ollie Gordon II",
       "position": "RB",
       "team": "Mia",
@@ -1875,14 +1883,6 @@
           "value": 6
         }
       ]
-    },
-    {
-      "name": "Steelers",
-      "position": "DEF",
-      "team": "Pit",
-      "manager": "scarpitti",
-      "points": 10.0,
-      "stats": []
     },
     {
       "name": "Jordyn Tyson",
@@ -2007,11 +2007,11 @@
       "position": "QB",
       "team": "Cle",
       "manager": "garrett",
-      "points": 4.92,
+      "points": 5.28,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 123
+          "value": 132
         }
       ]
     },
@@ -2058,11 +2058,11 @@
       "position": "RB",
       "team": "Cle",
       "manager": "gangus",
-      "points": 3.8,
+      "points": 3.9,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 29
+          "value": 30
         },
         {
           "stat": "REC YD",
