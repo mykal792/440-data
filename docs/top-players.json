@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T21:30:34Z",
+  "updated": "2026-12-27T21:35:32Z",
   "players": [
     {
       "name": "Josh Allen",
@@ -146,15 +146,6 @@
           "value": 2
         }
       ]
-    },
-    {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 20.0,
-      "stats": []
     },
     {
       "name": "Jordan Love",
@@ -308,6 +299,15 @@
           "value": 2
         }
       ]
+    },
+    {
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 18.0,
+      "stats": []
     },
     {
       "name": "Tyler Warren",
@@ -1187,13 +1187,44 @@
       "team": "SF",
       "manager": "coyne",
       "manager_display": "COYNE",
-      "points": 1.96,
+      "points": 2.28,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 49
+          "value": 57
         }
       ]
+    },
+    {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 1.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 5
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Matt Gay",
+      "position": "K",
+      "team": "LV",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 1.2,
+      "stats": []
     },
     {
       "name": "George Kittle",
@@ -1214,16 +1245,34 @@
       ]
     },
     {
-      "name": "Christian McCaffrey",
+      "name": "Derrick Henry",
       "position": "RB",
-      "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.3,
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 0.4,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 3
+          "value": 24
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 0.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 4
         }
       ]
     },
@@ -1419,42 +1468,6 @@
       "manager": "scotty",
       "manager_display": "SCOTTY",
       "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Derrick Henry",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": -0.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 19
-        },
-        {
-          "stat": "FUM",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Matt Gay",
-      "position": "K",
-      "team": "LV",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": -1.0,
       "stats": []
     }
   ]
