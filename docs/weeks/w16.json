@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T18:55:31Z",
+  "updated": "2026-12-27T19:00:41Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 66.04,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 114.75
+        "live_projected": 113.5
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 68.1,
+        "score": 71.6,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 121.9
+        "live_projected": 123.78
       }
     },
     {
@@ -28,25 +28,25 @@
         "score": 63.5,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 130.55
+        "live_projected": 130.31
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 41.4,
+        "score": 49.0,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 90.46
+        "live_projected": 97.66
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 11.6,
+        "score": 12.1,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 124.09
+        "live_projected": 122.95
       },
       "away": {
         "name": "SCARPITTI",
@@ -64,7 +64,7 @@
         "score": 74.96,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 95.18
+        "live_projected": 94.33
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 55.1,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 106.73
+        "live_projected": 105.73
       }
     }
   ],
@@ -132,7 +132,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "68.10",
+          "value": "71.60",
           "detail": "4 to play"
         }
       ]
@@ -752,6 +752,36 @@
       ]
     },
     {
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "Car",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 7.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 23
+        },
+        {
+          "stat": "REC YD",
+          "value": 3
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Buccaneers",
       "position": "DEF",
       "team": "TB",
@@ -872,6 +902,28 @@
       ]
     },
     {
+      "name": "Omarion Hampton",
+      "position": "RB",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 5.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 43
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Tyler Bass",
       "position": "K",
       "team": "Buf",
@@ -943,16 +995,20 @@
       ]
     },
     {
-      "name": "Omarion Hampton",
-      "position": "RB",
+      "name": "Ladd McConkey",
+      "position": "WR",
       "team": "LAC",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 3.8,
+      "points": 3.9,
       "stats": [
         {
-          "stat": "RUSH YD",
-          "value": 38
+          "stat": "REC YD",
+          "value": 29
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -1113,24 +1169,6 @@
       ]
     },
     {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 17
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Trey McBride",
       "position": "TE",
       "team": "Ari",
@@ -1177,6 +1215,20 @@
         {
           "stat": "REC",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Derrick Henry",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 0.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 5
         }
       ]
     },
@@ -1238,15 +1290,6 @@
       "name": "Trevor Lawrence",
       "position": "QB",
       "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Derrick Henry",
-      "position": "RB",
-      "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
       "points": 0.0,
@@ -1458,24 +1501,6 @@
       "manager_display": "ANTHONY",
       "points": 0.0,
       "stats": []
-    },
-    {
-      "name": "Chuba Hubbard",
-      "position": "RB",
-      "team": "Car",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": -0.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 15
-        },
-        {
-          "stat": "FUM",
-          "value": 1
-        }
-      ]
     }
   ],
   "bench": [
@@ -1668,14 +1693,6 @@
       ]
     },
     {
-      "name": "Steelers",
-      "position": "DEF",
-      "team": "Pit",
-      "manager": "scarpitti",
-      "points": 13.0,
-      "stats": []
-    },
-    {
       "name": "DJ Moore",
       "position": "WR",
       "team": "Buf",
@@ -1810,6 +1827,14 @@
       ]
     },
     {
+      "name": "Steelers",
+      "position": "DEF",
+      "team": "Pit",
+      "manager": "scarpitti",
+      "points": 8.0,
+      "stats": []
+    },
+    {
       "name": "Jordan Mason",
       "position": "RB",
       "team": "Min",
@@ -1848,6 +1873,23 @@
       ]
     },
     {
+      "name": "Garrett Wilson",
+      "position": "WR",
+      "team": "NYJ",
+      "manager": "coyne",
+      "points": 5.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 44
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Jordan Addison",
       "position": "WR",
       "team": "Min",
@@ -1873,15 +1915,32 @@
       "position": "QB",
       "team": "Car",
       "manager": "hayden",
-      "points": 3.86,
+      "points": 3.98,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 44
+          "value": 47
         },
         {
           "stat": "RUSH YD",
           "value": 21
+        }
+      ]
+    },
+    {
+      "name": "Harrison Wallace III",
+      "position": "WR",
+      "team": "Ari",
+      "manager": "hayden",
+      "points": 3.7,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 27
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -1987,6 +2046,19 @@
       "stats": []
     },
     {
+      "name": "Brian Robinson Jr.",
+      "position": "RB",
+      "team": "Atl",
+      "manager": "scarpitti",
+      "points": 2.5,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 25
+        }
+      ]
+    },
+    {
       "name": "Jaylen Warren",
       "position": "RB",
       "team": "Pit",
@@ -2000,36 +2072,6 @@
         {
           "stat": "REC YD",
           "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Brian Robinson Jr.",
-      "position": "RB",
-      "team": "Atl",
-      "manager": "scarpitti",
-      "points": 2.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 24
-        }
-      ]
-    },
-    {
-      "name": "Garrett Wilson",
-      "position": "WR",
-      "team": "NYJ",
-      "manager": "coyne",
-      "points": 2.2,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 17
         },
         {
           "stat": "REC",
@@ -2124,23 +2166,6 @@
         {
           "stat": "REC YD",
           "value": 7
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Harrison Wallace III",
-      "position": "WR",
-      "team": "Ari",
-      "manager": "hayden",
-      "points": 1.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 6
         },
         {
           "stat": "REC",
