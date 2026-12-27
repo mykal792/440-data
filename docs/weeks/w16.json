@@ -1,16 +1,16 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T20:15:35Z",
+  "updated": "2026-12-27T20:20:33Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 73.04,
+        "score": 73.54,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 112.3
+        "live_projected": 112.31
       },
       "away": {
         "name": "ANTHONY",
@@ -18,7 +18,7 @@
         "score": 78.5,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 120.94
+        "live_projected": 120.77
       }
     },
     {
@@ -28,15 +28,15 @@
         "score": 66.3,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 129.18
+        "live_projected": 128.92
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 57.4,
+        "score": 57.6,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 101.01
+        "live_projected": 101.21
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 30.9,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 120.48
+        "live_projected": 119.59
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 87.16,
+        "score": 88.96,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 94.89
+        "live_projected": 96.14
       },
       "away": {
         "name": "GANGUS",
@@ -72,7 +72,7 @@
         "score": 63.6,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 106.11
+        "live_projected": 105.81
       }
     }
   ],
@@ -116,17 +116,17 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "GREG",
+          "face": "greg",
+          "value": "88.96",
+          "detail": "3 to play"
+        },
+        {
+          "rank": 2,
           "manager": "SCARPITTI",
           "face": "scarpitti",
           "value": "87.34",
           "detail": "4 to play"
-        },
-        {
-          "rank": 2,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "87.16",
-          "detail": "3 to play"
         },
         {
           "rank": 3,
@@ -381,11 +381,11 @@
       "team": "Car",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 15.5,
+      "points": 15.7,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 107
+          "value": 109
         },
         {
           "stat": "REC YD",
@@ -503,6 +503,32 @@
       "stats": []
     },
     {
+      "name": "Justice Hill",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 13.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 72
+        },
+        {
+          "stat": "REC YD",
+          "value": 1
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Sam Darnold",
       "position": "QB",
       "team": "Sea",
@@ -569,24 +595,6 @@
         {
           "stat": "REC",
           "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Justice Hill",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 12.0,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 60
         },
         {
           "stat": "TD",
@@ -1119,6 +1127,28 @@
       ]
     },
     {
+      "name": "Travis Etienne Jr.",
+      "position": "RB",
+      "team": "NO",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 4.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 42
+        },
+        {
+          "stat": "REC YD",
+          "value": 2
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -1137,28 +1167,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Travis Etienne Jr.",
-      "position": "RB",
-      "team": "NO",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 4.4,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 37
-        },
-        {
-          "stat": "REC YD",
-          "value": 2
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -1743,6 +1751,14 @@
       ]
     },
     {
+      "name": "Steelers",
+      "position": "DEF",
+      "team": "Pit",
+      "manager": "scarpitti",
+      "points": 14.0,
+      "stats": []
+    },
+    {
       "name": "Kirk Cousins",
       "position": "QB",
       "team": "Min",
@@ -1793,23 +1809,15 @@
       ]
     },
     {
-      "name": "Steelers",
-      "position": "DEF",
-      "team": "Pit",
-      "manager": "scarpitti",
-      "points": 12.0,
-      "stats": []
-    },
-    {
       "name": "Ollie Gordon II",
       "position": "RB",
       "team": "Mia",
       "manager": "anthony",
-      "points": 11.7,
+      "points": 11.9,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 39
+          "value": 41
         },
         {
           "stat": "REC YD",
@@ -1822,6 +1830,23 @@
         {
           "stat": "TD",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jordyn Tyson",
+      "position": "WR",
+      "team": "NO",
+      "manager": "hayden",
+      "points": 11.6,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 86
+        },
+        {
+          "stat": "REC",
+          "value": 6
         }
       ]
     },
@@ -1881,23 +1906,6 @@
         {
           "stat": "REC",
           "value": 6
-        }
-      ]
-    },
-    {
-      "name": "Jordyn Tyson",
-      "position": "WR",
-      "team": "NO",
-      "manager": "hayden",
-      "points": 9.6,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 71
-        },
-        {
-          "stat": "REC",
-          "value": 5
         }
       ]
     },
@@ -1969,11 +1977,11 @@
       "position": "QB",
       "team": "Car",
       "manager": "hayden",
-      "points": 7.18,
+      "points": 7.34,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 117
+          "value": 121
         },
         {
           "stat": "RUSH YD",
