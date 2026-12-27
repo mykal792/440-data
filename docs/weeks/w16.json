@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T22:55:32Z",
+  "updated": "2026-12-27T23:00:45Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 81.74,
         "projected": 136.95,
         "left": 2,
-        "live_projected": 105.63
+        "live_projected": 104.44
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 84.54,
+        "score": 86.26,
         "projected": 119.04,
         "left": 2,
-        "live_projected": 98.81
+        "live_projected": 99.58
       }
     },
     {
@@ -28,25 +28,25 @@
         "score": 79.2,
         "projected": 121.05,
         "left": 4,
-        "live_projected": 134.51
+        "live_projected": 134.27
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 68.3,
+        "score": 69.6,
         "projected": 115.21,
         "left": 3,
-        "live_projected": 103.37
+        "live_projected": 103.97
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 51.6,
+        "score": 54.7,
         "projected": 132.79,
         "left": 5,
-        "live_projected": 113.32
+        "live_projected": 115.11
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 88.34,
         "projected": 133.51,
         "left": 4,
-        "live_projected": 139.11
+        "live_projected": 138.3
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 79.8,
         "projected": 114.79,
         "left": 3,
-        "live_projected": 111.18
+        "live_projected": 110.53
       }
     }
   ],
@@ -132,7 +132,7 @@
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "84.54",
+          "value": "86.26",
           "detail": "2 to play"
         }
       ]
@@ -864,6 +864,24 @@
       "stats": []
     },
     {
+      "name": "Travis Kelce",
+      "position": "TE",
+      "team": "KC",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 9.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 60
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        }
+      ]
+    },
+    {
       "name": "Bears",
       "position": "DEF",
       "team": "Chi",
@@ -980,24 +998,6 @@
       ]
     },
     {
-      "name": "Travis Kelce",
-      "position": "TE",
-      "team": "KC",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 7.7,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 52
-        },
-        {
-          "stat": "REC",
-          "value": 5
-        }
-      ]
-    },
-    {
       "name": "Ladd McConkey",
       "position": "WR",
       "team": "LAC",
@@ -1078,6 +1078,28 @@
         {
           "stat": "TD",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Kenneth Walker III",
+      "position": "RB",
+      "team": "KC",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 6.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 44
+        },
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -1255,6 +1277,28 @@
       ]
     },
     {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 3.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 26
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Colston Loveland",
       "position": "TE",
       "team": "Chi",
@@ -1287,20 +1331,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Kenneth Walker III",
-      "position": "RB",
-      "team": "KC",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 3.6,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 36
         }
       ]
     },
@@ -1363,6 +1393,24 @@
       ]
     },
     {
+      "name": "Cam Ward",
+      "position": "QB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 2.76,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 49
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 8
+        }
+      ]
+    },
+    {
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
@@ -1381,38 +1429,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Tony Pollard",
-      "position": "RB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 25
-        }
-      ]
-    },
-    {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.44,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 41
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 8
         }
       ]
     },
@@ -2183,6 +2199,23 @@
       ]
     },
     {
+      "name": "Patrick Mahomes",
+      "position": "QB",
+      "team": "KC",
+      "manager": "greg",
+      "points": 6.14,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 151
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
@@ -2280,23 +2313,6 @@
       ]
     },
     {
-      "name": "Patrick Mahomes",
-      "position": "QB",
-      "team": "KC",
-      "manager": "greg",
-      "points": 4.1,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 100
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "KC Concepcion Jr.",
       "position": "WR",
       "team": "Cle",
@@ -2390,12 +2406,50 @@
       ]
     },
     {
+      "name": "Josh Downs",
+      "position": "WR",
+      "team": "KC",
+      "manager": "schilling",
+      "points": 3.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Cairo Santos",
       "position": "K",
       "team": "Chi",
       "manager": "scotty",
       "points": 3.0,
       "stats": []
+    },
+    {
+      "name": "Emmett Johnson",
+      "position": "RB",
+      "team": "KC",
+      "manager": "hayden",
+      "points": 2.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 8
+        },
+        {
+          "stat": "REC YD",
+          "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
     },
     {
       "name": "Hunter Henry",
@@ -2407,23 +2461,6 @@
         {
           "stat": "REC YD",
           "value": 17
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Emmett Johnson",
-      "position": "RB",
-      "team": "KC",
-      "manager": "hayden",
-      "points": 1.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 9
         },
         {
           "stat": "REC",
@@ -2473,14 +2510,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Josh Downs",
-      "position": "WR",
-      "team": "KC",
-      "manager": "schilling",
-      "points": 0.0,
-      "stats": []
     },
     {
       "name": "Drake London",
