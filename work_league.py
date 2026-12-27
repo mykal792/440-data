@@ -166,6 +166,7 @@ def main():
             "week": w, "status": status,
             "matchups": [{"home": list(m["home"]), "away": list(m["away"])}
                          for m in matchups],
+            "rosters": rosters,
             "high_score": {"winners": hs_top, "top3": hs_board},
             "bonus": {"key": (cat or {}).get("key"),
                       "label": (cat or {}).get("label"),
