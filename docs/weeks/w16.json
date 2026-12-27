@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T20:35:45Z",
+  "updated": "2026-12-27T20:40:40Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 73.54,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 110.64
+        "live_projected": 110.04
       },
       "away": {
         "name": "ANTHONY",
@@ -18,17 +18,17 @@
         "score": 78.8,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 118.22
+        "live_projected": 117.38
       }
     },
     {
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 68.1,
+        "score": 69.5,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 129.76
+        "live_projected": 130.59
       },
       "away": {
         "name": "GRAHAM",
@@ -36,17 +36,17 @@
         "score": 59.4,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 102.12
+        "live_projected": 101.63
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 34.2,
+        "score": 35.0,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 118.18
+        "live_projected": 116.47
       },
       "away": {
         "name": "SCARPITTI",
@@ -64,15 +64,15 @@
         "score": 90.76,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 95.3
+        "live_projected": 93.84
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 65.0,
+        "score": 66.4,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 105.66
+        "live_projected": 106.36
       }
     }
   ],
@@ -385,15 +385,37 @@
       "team": "TB",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 16.2,
+      "points": 17.0,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 83
+          "value": 91
         },
         {
           "stat": "REC YD",
           "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 3
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Chris Olave",
+      "position": "WR",
+      "team": "NO",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 15.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 79
         },
         {
           "stat": "REC",
@@ -459,6 +481,24 @@
       ]
     },
     {
+      "name": "Tetairoa McMillan",
+      "position": "WR",
+      "team": "Car",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 14.3,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 98
+        },
+        {
+          "stat": "REC",
+          "value": 9
+        }
+      ]
+    },
+    {
       "name": "Evan McPherson",
       "position": "K",
       "team": "Cin",
@@ -492,6 +532,15 @@
           "value": 1
         }
       ]
+    },
+    {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 14.0,
+      "stats": []
     },
     {
       "name": "Chase McLaughlin",
@@ -573,33 +622,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 13.0,
-      "stats": []
-    },
-    {
-      "name": "Tetairoa McMillan",
-      "position": "WR",
-      "team": "Car",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 12.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 89
-        },
-        {
-          "stat": "REC",
-          "value": 8
         }
       ]
     },
@@ -834,24 +856,20 @@
       ]
     },
     {
-      "name": "Chris Olave",
-      "position": "WR",
-      "team": "NO",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 8.5,
+      "name": "Harold Fannin Jr.",
+      "position": "TE",
+      "team": "Cle",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 8.4,
       "stats": [
         {
           "stat": "REC YD",
-          "value": 15
+          "value": 59
         },
         {
           "stat": "REC",
-          "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
+          "value": 5
         }
       ]
     },
@@ -936,24 +954,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "Harold Fannin Jr.",
-      "position": "TE",
-      "team": "Cle",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 7.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 50
-        },
-        {
-          "stat": "REC",
-          "value": 4
         }
       ]
     },
@@ -1634,6 +1634,31 @@
       ]
     },
     {
+      "name": "Braelon Allen",
+      "position": "RB",
+      "team": "NYJ",
+      "manager": "scarpitti",
+      "points": 18.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 96
+        },
+        {
+          "stat": "REC YD",
+          "value": 25
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Anthony Richardson Sr.",
       "position": "QB",
       "team": "Ind",
@@ -1676,31 +1701,6 @@
         {
           "stat": "REC",
           "value": 6
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Braelon Allen",
-      "position": "RB",
-      "team": "NYJ",
-      "manager": "scarpitti",
-      "points": 18.1,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 91
-        },
-        {
-          "stat": "REC YD",
-          "value": 25
-        },
-        {
-          "stat": "REC",
-          "value": 1
         },
         {
           "stat": "TD",
@@ -1939,15 +1939,32 @@
       "position": "QB",
       "team": "Car",
       "manager": "hayden",
-      "points": 8.1,
+      "points": 8.46,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 140
+          "value": 149
         },
         {
           "stat": "RUSH YD",
           "value": 25
+        }
+      ]
+    },
+    {
+      "name": "Shedeur Sanders",
+      "position": "QB",
+      "team": "Cle",
+      "manager": "garrett",
+      "points": 8.4,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 195
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 6
         }
       ]
     },
@@ -1986,19 +2003,6 @@
         {
           "stat": "REC",
           "value": 5
-        }
-      ]
-    },
-    {
-      "name": "Shedeur Sanders",
-      "position": "QB",
-      "team": "Cle",
-      "manager": "garrett",
-      "points": 5.8,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 145
         }
       ]
     },
