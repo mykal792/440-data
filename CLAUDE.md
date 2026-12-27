@@ -37,7 +37,9 @@ site timer skipped 9 hours once) through the `SITE_DEPLOY_TOKEN` secret (set Dec
 `pull_live.py` keeps each week's snapshot in `docs/weeks/w<N>.json` (the home scoreboard's and the site's Bonus / Dot Pot
 arrows read them). `backfill_week.py` (manual workflow backfill-week.yml) rebuilds a missing week from Yahoo; with
 `bonus_all` ticked and a range (`1-12`) it only adds `category.all` (every team's category number) to existing weeks,
-skipping any week whose #1 doesn't match the saved one. Weeks 1-12 of 2026 were filled this way.
+skipping any week whose #1 doesn't match the saved one. With `bench` ticked it only adds
+`bench` (every bench player's points, no IR; pull_live.py saves it from Dec 2026 on; the site's match-up page works out optimal lineups from it),
+skipping a week whose starters don't match. Weeks 1-12 of 2026 were filled this way.
 
 ## Touchdown Syndicate
 `pull_td.py` (a step in live-update.yml) writes `docs/td/` - the week's Sunday-only player board

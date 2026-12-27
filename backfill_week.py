@@ -104,11 +104,46 @@ def add_bonus_all(args):
         print("  wrote %s" % target)
 
 
+def add_bench(args):
+    """Add `bench` (every bench player's points) to snapshots that don't have it.
+
+    Changes nothing else in the snapshot. The starters Yahoo gives back have to
+    be the ones already saved; a team that doesn't match skips the week.
+    """
+    token = yc.get_token(args.yf_dir)
+    buckets = yc.resolve_stat_buckets(yc.load_stat_categories(token=token))
+    for week in weeks_from(args.week):
+        target = Path(args.out_dir) / "weeks" / ("w%d.json" % week)
+        if not target.exists():
+            print("week %d: no snapshot, skipped" % week); continue
+        snap = json.loads(target.read_text(encoding="utf-8"))
+        if snap.get("bench") and not args.force:
+            print("week %d: already has the bench, skipped" % week); continue
+        rosters = yc.parse_rosters(fetch_rosters_as_they_were(token, week))
+        mine = {(m, p["name"]) for m, t in rosters.items() for p in t["players"]
+                if p["slot"] in yc.STARTING_SLOTS}
+        saved = {(p["manager"], p["name"]) for p in snap.get("top_players") or []}
+        bench = pl.build_bench(rosters, buckets)
+        print("week %d: %d bench players, %d teams, best %s"
+              % (week, len(bench), len({b["manager"] for b in bench}),
+                 "%s %.2f" % (bench[0]["name"], bench[0]["points"]) if bench else "-"))
+        if not bench or mine != saved:
+            print("  ! starters don't match the saved ones - left alone: %s"
+                  % sorted(mine ^ saved)[:6]); continue
+        if args.dry_run:
+            continue
+        snap["bench"] = bench
+        target.write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
+        print("  wrote %s" % target)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("week", help="week number to rebuild (a range like 1-12 with --bonus-all)")
+    ap.add_argument("week", help="week number to rebuild (a range like 1-12 with --bonus-all / --bench)")
     ap.add_argument("--bonus-all", action="store_true",
                     help="only add every team's category number to existing snapshots")
+    ap.add_argument("--bench", action="store_true",
+                    help="only add the bench players' points to existing snapshots")
     ap.add_argument("--out-dir", default="docs")
     ap.add_argument("--categories", default="bonus-categories.json")
     ap.add_argument("--yf-dir")
@@ -119,6 +154,9 @@ def main():
 
     if args.bonus_all:
         add_bonus_all(args)
+        return
+    if args.bench:
+        add_bench(args)
         return
     week = int(args.week)
     out_dir = Path(args.out_dir)
@@ -185,7 +223,7 @@ def main():
         pass
 
     pl.update_week_archive(out_dir, week, scoreboard, bonus, top_players,
-                           args.dry_run)
+                           args.dry_run, pl.build_bench(rosters, stat_buckets))
 
     if real_current is not None and real_current != week and not args.dry_run:
         idx = json.loads(index_path.read_text())

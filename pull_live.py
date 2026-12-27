@@ -211,6 +211,29 @@ def build_top_players(week, status, rosters, stat_buckets):
     }
 
 
+def build_bench(rosters, stat_buckets):
+    """Every bench player's points this week, highest to lowest (no IR).
+
+    Only for weeks/wN.json, where the site's match-up page works out each
+    team's optimal lineup. top-players.json stays starters only.
+    """
+    rows = []
+    for manager, team in rosters.items():
+        for p in team["players"]:
+            if p["slot"] != yc.BENCH_SLOT:
+                continue
+            rows.append({
+                "name": p["name"],
+                "position": p["display_position"],
+                "team": p.get("team", ""),
+                "manager": manager,
+                "points": round(p["points"], 2),
+                "stats": yc.summarize_stats(p.get("raw_stats"), stat_buckets),
+            })
+    rows.sort(key=lambda r: -r["points"])
+    return rows
+
+
 def write_json(path, payload, dry_run):
     text = json.dumps(payload, indent=2) + "\n"
     if dry_run:
@@ -224,7 +247,8 @@ def write_json(path, payload, dry_run):
     print("wrote %s" % path)
 
 
-def update_week_archive(out_dir, week, scoreboard_payload, bonus_payload, top_players_payload, dry_run):
+def update_week_archive(out_dir, week, scoreboard_payload, bonus_payload, top_players_payload, dry_run,
+                        bench=None):
     """Permanent per-week snapshot, read by the scoreboard's and the Dot Pot
     board's "previous weeks" browsing (see their WEEKS_INDEX/WEEK_SOURCE).
 
@@ -247,6 +271,7 @@ def update_week_archive(out_dir, week, scoreboard_payload, bonus_payload, top_pl
         "bonus": {"category": bonus_payload["live"]["category"],
                   "high": bonus_payload["live"]["high"]},
         "top_players": top_players_payload["players"],
+        "bench": bench or [],
     }
     write_json(weeks_dir / ("w%d.json" % week), snapshot, dry_run)
 
@@ -357,7 +382,8 @@ def main():
     write_json(out_dir / "top-players.json", top_players_payload, args.dry_run)
 
     update_week_archive(out_dir, week, scoreboard_payload, bonus_payload,
-                         top_players_payload, args.dry_run)
+                         top_players_payload, args.dry_run,
+                         build_bench(rosters, stat_buckets))
 
 
 if __name__ == "__main__":
