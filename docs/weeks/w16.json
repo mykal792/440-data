@@ -1,24 +1,24 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T23:05:31Z",
+  "updated": "2026-12-27T23:10:34Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 82.24,
+        "score": 82.44,
         "projected": 136.95,
         "left": 2,
-        "live_projected": 104.76
+        "live_projected": 103.94
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 86.26,
+        "score": 90.48,
         "projected": 119.04,
         "left": 2,
-        "live_projected": 97.64
+        "live_projected": 101.04
       }
     },
     {
@@ -28,7 +28,7 @@
         "score": 79.2,
         "projected": 121.05,
         "left": 4,
-        "live_projected": 133.8
+        "live_projected": 133.6
       },
       "away": {
         "name": "GRAHAM",
@@ -36,7 +36,7 @@
         "score": 69.6,
         "projected": 115.21,
         "left": 3,
-        "live_projected": 103.86
+        "live_projected": 103.26
       }
     },
     {
@@ -46,7 +46,7 @@
         "score": 55.9,
         "projected": 132.79,
         "left": 5,
-        "live_projected": 115.56
+        "live_projected": 114.43
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 88.34,
         "projected": 133.51,
         "left": 4,
-        "live_projected": 138.18
+        "live_projected": 137.49
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 77.8,
         "projected": 114.79,
         "left": 3,
-        "live_projected": 108.43
+        "live_projected": 107.87
       }
     }
   ],
@@ -123,17 +123,17 @@
         },
         {
           "rank": 2,
+          "manager": "ANTHONY",
+          "face": "anthony",
+          "value": "90.48",
+          "detail": "2 to play"
+        },
+        {
+          "rank": 3,
           "manager": "SCARPITTI",
           "face": "scarpitti",
           "value": "88.34",
           "detail": "4 to play"
-        },
-        {
-          "rank": 3,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "86.26",
-          "detail": "2 to play"
         }
       ]
     }
@@ -236,32 +236,6 @@
       ]
     },
     {
-      "name": "Ashton Jeanty",
-      "position": "RB",
-      "team": "LV",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 22.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 77
-        },
-        {
-          "stat": "REC YD",
-          "value": 56
-        },
-        {
-          "stat": "REC",
-          "value": 6
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Khalil Shakir",
       "position": "WR",
       "team": "Buf",
@@ -306,6 +280,36 @@
         {
           "stat": "TD",
           "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Ashton Jeanty",
+      "position": "RB",
+      "team": "LV",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 20.8,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 82
+        },
+        {
+          "stat": "REC YD",
+          "value": 56
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "FUM",
+          "value": 1
         }
       ]
     },
@@ -1201,6 +1205,28 @@
       ]
     },
     {
+      "name": "Tony Pollard",
+      "position": "RB",
+      "team": "Ten",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 6.4,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 30
+        },
+        {
+          "stat": "REC YD",
+          "value": 24
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Travis Etienne Jr.",
       "position": "RB",
       "team": "NO",
@@ -1281,24 +1307,20 @@
       ]
     },
     {
-      "name": "Tony Pollard",
-      "position": "RB",
+      "name": "Cam Ward",
+      "position": "QB",
       "team": "Ten",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 3.9,
+      "points": 4.48,
       "stats": [
         {
+          "stat": "PASS YD",
+          "value": 92
+        },
+        {
           "stat": "RUSH YD",
-          "value": 26
-        },
-        {
-          "stat": "REC YD",
           "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
         }
       ]
     },
@@ -1357,6 +1379,28 @@
       ]
     },
     {
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": "SF",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 3.3,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 15
+        },
+        {
+          "stat": "REC YD",
+          "value": 8
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Trey McBride",
       "position": "TE",
       "team": "Ari",
@@ -1375,24 +1419,24 @@
       ]
     },
     {
-      "name": "Christian McCaffrey",
-      "position": "RB",
+      "name": "Brock Purdy",
+      "position": "QB",
       "team": "SF",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 3.1,
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 3.16,
       "stats": [
         {
+          "stat": "PASS YD",
+          "value": 119
+        },
+        {
           "stat": "RUSH YD",
-          "value": 13
+          "value": 4
         },
         {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 2
+          "stat": "INT",
+          "value": 1
         }
       ]
     },
@@ -1415,46 +1459,6 @@
         {
           "stat": "REC",
           "value": 3
-        }
-      ]
-    },
-    {
-      "name": "Cam Ward",
-      "position": "QB",
-      "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 2.76,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 49
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 8
-        }
-      ]
-    },
-    {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 2.32,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 98
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 4
-        },
-        {
-          "stat": "INT",
-          "value": 1
         }
       ]
     },
@@ -2111,6 +2115,14 @@
       ]
     },
     {
+      "name": "Chiefs",
+      "position": "DEF",
+      "team": "KC",
+      "manager": "graham",
+      "points": 10.0,
+      "stats": []
+    },
+    {
       "name": "Caleb Williams",
       "position": "QB",
       "team": "Chi",
@@ -2134,14 +2146,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Chiefs",
-      "position": "DEF",
-      "team": "KC",
-      "manager": "graham",
-      "points": 9.0,
-      "stats": []
     },
     {
       "name": "Jordan Mason",
