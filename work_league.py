@@ -174,6 +174,34 @@ def main():
                       "winners": b_top, "top3": b_board},
         })
 
+    # Playoff field: settings + the first playoff week's matchups.
+    out["playoff_settings"] = {k: (st or {}).get(k) for k in (
+        "num_playoff_teams", "playoff_start_week", "has_playoff_consolation_games",
+        "num_playoff_consolation_teams", "uses_playoff_reseeding", "uses_playoff")}
+    if not out.get("standings"):
+        out["standings"] = yc.parse_standings(yc.fetch_standings(token))
+    po = fetch_ok("league/%s/scoreboard;week=%d" % (key, playoff_start), token)
+    games = []
+    if po:
+        lg = po["fantasy_content"]["league"]
+        sbx = yc.find_key(lg[1:], "scoreboard") or {}
+        mc = (sbx.get("0", {}).get("matchups") or sbx.get("matchups") or {})
+        for mw in yc.numbered(mc):
+            m = mw.get("matchup")
+            mm = yc.merge_meta(m) if isinstance(m, list) else m
+            sides = []
+            for tw in yc.numbered(mm.get("0", {}).get("teams") or {}):
+                t = tw.get("team")
+                tm = yc.merge_meta(t[0] if isinstance(t[0], list) else t)
+                pts = yc.find_key(t[1:], "team_points") or {}
+                sides.append([display.get("t" + str(tm.get("team_id")), ""),
+                              yc.fnum(pts.get("total"))])
+            games.append({"teams": sides, "status": mm.get("status"),
+                          "is_playoffs": mm.get("is_playoffs"),
+                          "is_consolation": mm.get("is_consolation")})
+    out["playoff_week"] = {"week": playoff_start, "matchups": games}
+    print(json.dumps(out["playoff_settings"]), json.dumps(games))
+
     # Tallies
     tally = {k: {"high_scores": 0, "bonuses": 0} for k in display}
     for wk in out["weeks"]:
