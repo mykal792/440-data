@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-27T20:05:32Z",
+  "updated": "2026-12-27T20:10:36Z",
   "matchups": [
     {
       "home": {
@@ -10,15 +10,15 @@
         "score": 73.04,
         "projected": 136.96,
         "left": 4,
-        "live_projected": 113.81
+        "live_projected": 113.09
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 73.5,
+        "score": 76.8,
         "projected": 118.84,
         "left": 4,
-        "live_projected": 118.74
+        "live_projected": 120.27
       }
     },
     {
@@ -28,25 +28,25 @@
         "score": 64.9,
         "projected": 120.85,
         "left": 5,
-        "live_projected": 128.59
+        "live_projected": 128.35
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 51.5,
+        "score": 51.4,
         "projected": 115.22,
         "left": 4,
-        "live_projected": 95.85
+        "live_projected": 95.66
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 29.7,
+        "score": 30.3,
         "projected": 132.56,
         "left": 9,
-        "live_projected": 123.4
+        "live_projected": 122.86
       },
       "away": {
         "name": "SCARPITTI",
@@ -61,18 +61,18 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 83.96,
+        "score": 85.96,
         "projected": 102.72,
         "left": 3,
-        "live_projected": 93.98
+        "live_projected": 95.34
       },
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 63.5,
+        "score": 63.6,
         "projected": 114.73,
         "left": 5,
-        "live_projected": 107.34
+        "live_projected": 106.97
       }
     }
   ],
@@ -125,14 +125,14 @@
           "rank": 2,
           "manager": "GREG",
           "face": "greg",
-          "value": "83.96",
+          "value": "85.96",
           "detail": "3 to play"
         },
         {
           "rank": 3,
           "manager": "ANTHONY",
           "face": "anthony",
-          "value": "73.50",
+          "value": "76.80",
           "detail": "4 to play"
         }
       ]
@@ -355,19 +355,19 @@
       "team": "TB",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 15.2,
+      "points": 16.1,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 80
+          "value": 82
         },
         {
           "stat": "REC YD",
-          "value": 2
+          "value": 4
         },
         {
           "stat": "REC",
-          "value": 2
+          "value": 3
         },
         {
           "stat": "TD",
@@ -596,6 +596,24 @@
       "stats": []
     },
     {
+      "name": "Tetairoa McMillan",
+      "position": "WR",
+      "team": "Car",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 11.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 80
+        },
+        {
+          "stat": "REC",
+          "value": 7
+        }
+      ]
+    },
+    {
       "name": "Ja'Marr Chase",
       "position": "WR",
       "team": "Cin",
@@ -614,24 +632,6 @@
         {
           "stat": "TD",
           "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Tetairoa McMillan",
-      "position": "WR",
-      "team": "Car",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 11.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 79
-        },
-        {
-          "stat": "REC",
-          "value": 7
         }
       ]
     },
@@ -694,11 +694,11 @@
       "team": "Car",
       "manager": "graham",
       "manager_display": "GRAHAM",
-      "points": 9.6,
+      "points": 9.5,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 48
+          "value": 47
         },
         {
           "stat": "REC YD",
@@ -764,6 +764,28 @@
       ]
     },
     {
+      "name": "Omarion Hampton",
+      "position": "RB",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 8.7,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 62
+        },
+        {
+          "stat": "REC YD",
+          "value": 15
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "Rome Odunze",
       "position": "WR",
       "team": "Chi",
@@ -774,6 +796,28 @@
         {
           "stat": "REC YD",
           "value": 16
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Chris Olave",
+      "position": "WR",
+      "team": "NO",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 8.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 15
         },
         {
           "stat": "REC",
@@ -806,6 +850,15 @@
           "value": 4
         }
       ]
+    },
+    {
+      "name": "Browns",
+      "position": "DEF",
+      "team": "Cle",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 8.0,
+      "stats": []
     },
     {
       "name": "Kyren Williams",
@@ -923,28 +976,6 @@
       "stats": []
     },
     {
-      "name": "Omarion Hampton",
-      "position": "RB",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 6.5,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 52
-        },
-        {
-          "stat": "REC YD",
-          "value": 8
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Rhamondre Stevenson",
       "position": "RB",
       "team": "NE",
@@ -1007,13 +1038,22 @@
       "stats": []
     },
     {
-      "name": "Browns",
-      "position": "DEF",
-      "team": "Cle",
-      "manager": "greg",
-      "manager_display": "GREG",
+      "name": "Ladd McConkey",
+      "position": "WR",
+      "team": "LAC",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
       "points": 6.0,
-      "stats": []
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 40
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
     },
     {
       "name": "DeVonta Smith",
@@ -1059,24 +1099,6 @@
       "manager_display": "GREG",
       "points": 5.3,
       "stats": []
-    },
-    {
-      "name": "Ladd McConkey",
-      "position": "WR",
-      "team": "LAC",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 4.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 34
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
     },
     {
       "name": "Josh Jacobs",
@@ -1240,29 +1262,11 @@
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 1.5,
+      "points": 1.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 15
-        }
-      ]
-    },
-    {
-      "name": "Chris Olave",
-      "position": "WR",
-      "team": "NO",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 1.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 9
-        },
-        {
-          "stat": "REC",
-          "value": 1
+          "value": 12
         }
       ]
     },
@@ -1651,6 +1655,27 @@
       ]
     },
     {
+      "name": "Garrett Wilson",
+      "position": "WR",
+      "team": "NYJ",
+      "manager": "coyne",
+      "points": 18.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 94
+        },
+        {
+          "stat": "REC",
+          "value": 6
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Braelon Allen",
       "position": "RB",
       "team": "NYJ",
@@ -1710,27 +1735,6 @@
         {
           "stat": "REC",
           "value": 7
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Garrett Wilson",
-      "position": "WR",
-      "team": "NYJ",
-      "manager": "coyne",
-      "points": 13.8,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 58
-        },
-        {
-          "stat": "REC",
-          "value": 4
         },
         {
           "stat": "TD",
@@ -1965,11 +1969,11 @@
       "position": "QB",
       "team": "Car",
       "manager": "hayden",
-      "points": 7.14,
+      "points": 7.18,
       "stats": [
         {
           "stat": "PASS YD",
-          "value": 116
+          "value": 117
         },
         {
           "stat": "RUSH YD",
@@ -1999,6 +2003,19 @@
       ]
     },
     {
+      "name": "Shedeur Sanders",
+      "position": "QB",
+      "team": "Cle",
+      "manager": "garrett",
+      "points": 4.92,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 123
+        }
+      ]
+    },
+    {
       "name": "Jordan Addison",
       "position": "WR",
       "team": "Min",
@@ -2020,15 +2037,19 @@
       ]
     },
     {
-      "name": "Shedeur Sanders",
-      "position": "QB",
+      "name": "KC Concepcion Jr.",
+      "position": "WR",
       "team": "Cle",
-      "manager": "garrett",
-      "points": 4.36,
+      "manager": "scotty",
+      "points": 4.0,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 109
+          "stat": "REC YD",
+          "value": 25
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -2092,11 +2113,11 @@
       "position": "RB",
       "team": "NYJ",
       "manager": "scarpitti",
-      "points": 3.4,
+      "points": 3.6,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 41
+          "value": 43
         },
         {
           "stat": "REC YD",
@@ -2206,23 +2227,6 @@
         {
           "stat": "REC YD",
           "value": 16
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
-      "name": "KC Concepcion Jr.",
-      "position": "WR",
-      "team": "Cle",
-      "manager": "scotty",
-      "points": 2.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 11
         },
         {
           "stat": "REC",
