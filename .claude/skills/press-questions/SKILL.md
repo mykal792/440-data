@@ -6,13 +6,14 @@ description: Suggest who's up for the week's 440 & Friends press conference and 
 # Who's up in the Press Room
 
 Once a week a member answers made-up reporters' questions out loud and his avatar says it at a press table. You suggest three
-members and write a set of questions for each. The commish (Schilling) picks one, changes whatever he wants and sends it himself
+members and write a set of questions for each. The commish (Schilling) picks one (or two, some weeks), changes whatever he wants and sends it himself
 from Setup on the site. You never send anything to a member.
 
 ## Which run is this?
 
 Pull `mykal792/440-data` and `mykal792/440andfriends` fresh. In 440-data run `python3 press_inbox.py waiting`. It prints:
-- `waiting`: `status: "changes"` = he wants something different: do **Redo**. `status: "sent"` = he sent it: do **Learn**.
+- `waiting`: `status: "changes"` = he wants something different: do **Redo**. Anything in `sent` = he sent it: do **Learn** (a plan can need both:
+  he sent one man his and wants another).
 - `plans`: the weeks already done. If the week just played is there, don't write another.
 - `turns`: who has gone, who hasn't answered yet, who never answered.
 
@@ -31,6 +32,10 @@ First read his style notes: `python3 update_inbox.py style`. The "Press question
 **2. Pick three, best first.**
 - Nobody goes twice until every active member has had a turn. Someone who was asked and never answered still needs his turn. With
   everyone done, start over, longest wait first. If fewer than three are left in this round, suggest fewer.
+- Two men can go in one week, each with his own press conference. The week before the championship is always one: once the semifinals are
+  final, the two finalists are your first two picks (`--pair`), whoever has already gone, and a third is optional. Ask about the semifinal
+  he just won and the man across from him, and don't ask both the same thing. Any other week, use `--pair` only when one story needs both
+  sides, like a bet or a trade that blew up.
 - Skip anyone with questions waiting on him now.
 - Among the rest, the best story wins: a blowout, a loss by a point, a bench that would have won it, a streak, a title game, a bet,
   a season falling apart. Mix it up: not three winners, not three losers.
@@ -64,18 +69,18 @@ What makes a good one:
 
 **4. Send it.** Write plan.json outside the repos (e.g. `/tmp/press/plan.json`, format at the top of `press_inbox.py`), then
 `python3 press_inbox.py check /tmp/press/plan.json` and
-`python3 press_inbox.py put /tmp/press/plan.json --week <week just played> --note "..."`. The note is one or two plain sentences:
+`python3 press_inbox.py put /tmp/press/plan.json --week <week just played> --note "..."` (add `--pair` in a two-man week). The note is one or two plain sentences:
 your top pick and why, and anything he should check. He gets the bell notice from the site.
 
 ## Redo
 
 Start from the `picks` in `waiting` and do what `notes` asks, nothing more. "Write a set for Coyne" = make Coyne the first pick, with his own
-`why` and `topic`, and keep the best two others; that request beats the turn order. Then `put` it again with the same week; the note
+`why` and `topic`, and keep the best two others (always anyone in `sent`); that request beats the turn order. Then `put` it again with the same week; the note
 says what changed.
 
 ## Learn
 
-`sent` holds the topic and questions as he sent them, `picks` holds yours, `sent_to` is who he chose. Compare: what he cut, reworded
+`sent` holds each man he chose (`to`) with the topic and questions as he sent them; `picks` holds yours. Compare: what he cut, reworded
 or added. Turn it into a short lasting rule or two under a "Press questions" heading in the style notes
 (`python3 update_inbox.py style > /tmp/style.txt`, edit, `python3 update_inbox.py style-set /tmp/style.txt`), and leave the rest of
 those notes as they are. Nothing worth keeping? Write nothing. Then `python3 press_inbox.py done <id>` either way.
