@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-28T02:40:40Z",
+  "updated": "2026-12-28T02:45:35Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 92.54,
         "projected": 137.08,
         "left": 1,
-        "live_projected": 101.05
+        "live_projected": 100.95
       },
       "away": {
         "name": "ANTHONY",
@@ -28,7 +28,7 @@
         "score": 99.46,
         "projected": 121.29,
         "left": 3,
-        "live_projected": 133.87
+        "live_projected": 133.65
       },
       "away": {
         "name": "GRAHAM",
@@ -43,18 +43,18 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 83.78,
+        "score": 89.28,
         "projected": 133.07,
         "left": 3,
-        "live_projected": 118.01
+        "live_projected": 123.3
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 112.24,
+        "score": 112.54,
         "projected": 133.96,
         "left": 3,
-        "live_projected": 136.51
+        "live_projected": 136.54
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 79.0,
         "projected": 114.85,
         "left": 2,
-        "live_projected": 99.67
+        "live_projected": 99.58
       }
     }
   ],
@@ -118,7 +118,7 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "112.24",
+          "value": "112.54",
           "detail": "3 to play"
         },
         {
@@ -968,6 +968,24 @@
       "stats": []
     },
     {
+      "name": "Bhayshul Tuten",
+      "position": "RB",
+      "team": "Jax",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 9.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 36
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Trevor Lawrence",
       "position": "QB",
       "team": "Jax",
@@ -982,24 +1000,6 @@
         {
           "stat": "RUSH YD",
           "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Bhayshul Tuten",
-      "position": "RB",
-      "team": "Jax",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 9.3,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 33
         },
         {
           "stat": "TD",
@@ -1233,6 +1233,15 @@
           "value": 6
         }
       ]
+    },
+    {
+      "name": "Cam Little",
+      "position": "K",
+      "team": "Jax",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 7.5,
+      "stats": []
     },
     {
       "name": "Kyle Monangai",
@@ -1628,15 +1637,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Cam Little",
-      "position": "K",
-      "team": "Jax",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 2.0,
-      "stats": []
     },
     {
       "name": "Javonte Williams",
