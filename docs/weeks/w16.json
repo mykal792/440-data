@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-28T02:25:35Z",
+  "updated": "2026-12-28T02:30:39Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 92.54,
         "projected": 137.08,
         "left": 1,
-        "live_projected": 102.57
+        "live_projected": 102.34
       },
       "away": {
         "name": "ANTHONY",
@@ -25,10 +25,10 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 90.6,
+        "score": 96.76,
         "projected": 121.29,
         "left": 3,
-        "live_projected": 128.57
+        "live_projected": 134.21
       },
       "away": {
         "name": "GRAHAM",
@@ -46,15 +46,15 @@
         "score": 83.1,
         "projected": 133.07,
         "left": 3,
-        "live_projected": 120.66
+        "live_projected": 120.17
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 104.24,
+        "score": 111.14,
         "projected": 133.96,
         "left": 3,
-        "live_projected": 132.84
+        "live_projected": 139.1
       }
     },
     {
@@ -69,7 +69,7 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 78.8,
+        "score": 79.0,
         "projected": 114.85,
         "left": 2,
         "live_projected": 100.77
@@ -116,17 +116,17 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "SCARPITTI",
+          "face": "scarpitti",
+          "value": "111.14",
+          "detail": "3 to play"
+        },
+        {
+          "rank": 2,
           "manager": "ANTHONY",
           "face": "anthony",
           "value": "106.10",
           "detail": "All played"
-        },
-        {
-          "rank": 2,
-          "manager": "SCARPITTI",
-          "face": "scarpitti",
-          "value": "104.24",
-          "detail": "3 to play"
         },
         {
           "rank": 3,
@@ -875,6 +875,28 @@
       "stats": []
     },
     {
+      "name": "George Pickens",
+      "position": "WR",
+      "team": "Dal",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 11.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
@@ -1129,6 +1151,28 @@
       ]
     },
     {
+      "name": "Dak Prescott",
+      "position": "QB",
+      "team": "Dal",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 8.16,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 104
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        },
+        {
+          "stat": "INT",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Christian Watson",
       "position": "WR",
       "team": "GB",
@@ -1341,6 +1385,15 @@
       ]
     },
     {
+      "name": "Brandon Aubrey",
+      "position": "K",
+      "team": "Dal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 6.3,
+      "stats": []
+    },
+    {
       "name": "CeeDee Lamb",
       "position": "WR",
       "team": "Dal",
@@ -1417,15 +1470,6 @@
       "stats": []
     },
     {
-      "name": "Brandon Aubrey",
-      "position": "K",
-      "team": "Dal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 5.3,
-      "stats": []
-    },
-    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -1444,24 +1488,6 @@
         {
           "stat": "REC",
           "value": 2
-        }
-      ]
-    },
-    {
-      "name": "George Pickens",
-      "position": "WR",
-      "team": "Dal",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 4.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 26
-        },
-        {
-          "stat": "REC",
-          "value": 3
         }
       ]
     },
@@ -1604,24 +1630,6 @@
       ]
     },
     {
-      "name": "Dak Prescott",
-      "position": "QB",
-      "team": "Dal",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 2.0,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 100
-        },
-        {
-          "stat": "INT",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Cam Little",
       "position": "K",
       "team": "Jax",
@@ -1636,11 +1644,11 @@
       "team": "Dal",
       "manager": "gangus",
       "manager_display": "GANGUS",
-      "points": 1.0,
+      "points": 1.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 10
+          "value": 12
         }
       ]
     },
