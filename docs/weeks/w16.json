@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-28T02:50:36Z",
+  "updated": "2026-12-28T02:55:53Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 94.34,
         "projected": 137.08,
         "left": 1,
-        "live_projected": 102.47
+        "live_projected": 102.42
       },
       "away": {
         "name": "ANTHONY",
@@ -25,10 +25,10 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 100.22,
+        "score": 106.74,
         "projected": 121.29,
         "left": 3,
-        "live_projected": 133.73
+        "live_projected": 140.14
       },
       "away": {
         "name": "GRAHAM",
@@ -46,15 +46,15 @@
         "score": 89.28,
         "projected": 133.07,
         "left": 3,
-        "live_projected": 122.66
+        "live_projected": 122.56
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
-        "score": 113.64,
+        "score": 121.44,
         "projected": 133.96,
         "left": 3,
-        "live_projected": 136.82
+        "live_projected": 144.48
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 80.8,
         "projected": 114.85,
         "left": 2,
-        "live_projected": 101.14
+        "live_projected": 101.1
       }
     }
   ],
@@ -118,21 +118,21 @@
           "rank": 1,
           "manager": "SCARPITTI",
           "face": "scarpitti",
-          "value": "113.64",
+          "value": "121.44",
           "detail": "3 to play"
         },
         {
           "rank": 2,
-          "manager": "ANTHONY",
-          "face": "anthony",
-          "value": "106.10",
-          "detail": "All played"
+          "manager": "GARRETT",
+          "face": "garrett",
+          "value": "106.74",
+          "detail": "3 to play"
         },
         {
           "rank": 3,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "103.86",
+          "manager": "ANTHONY",
+          "face": "anthony",
+          "value": "106.10",
           "detail": "All played"
         }
       ]
@@ -306,6 +306,28 @@
         {
           "stat": "REC",
           "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "George Pickens",
+      "position": "WR",
+      "team": "Dal",
+      "manager": "scarpitti",
+      "manager_display": "SCARPITTI",
+      "points": 19.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 49
+        },
+        {
+          "stat": "REC",
+          "value": 6
         },
         {
           "stat": "TD",
@@ -545,6 +567,28 @@
         },
         {
           "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Dak Prescott",
+      "position": "QB",
+      "team": "Dal",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 15.44,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 136
+        },
+        {
+          "stat": "TD",
+          "value": 2
+        },
+        {
+          "stat": "INT",
           "value": 1
         }
       ]
@@ -826,28 +870,6 @@
       ]
     },
     {
-      "name": "George Pickens",
-      "position": "WR",
-      "team": "Dal",
-      "manager": "scarpitti",
-      "manager_display": "SCARPITTI",
-      "points": 12.1,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 36
-        },
-        {
-          "stat": "REC",
-          "value": 5
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
@@ -1051,28 +1073,6 @@
       "manager_display": "ANTHONY",
       "points": 9.0,
       "stats": []
-    },
-    {
-      "name": "Dak Prescott",
-      "position": "QB",
-      "team": "Dal",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 8.92,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 123
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        },
-        {
-          "stat": "INT",
-          "value": 1
-        }
-      ]
     },
     {
       "name": "Justin Jefferson",
@@ -1284,6 +1284,15 @@
       ]
     },
     {
+      "name": "Brandon Aubrey",
+      "position": "K",
+      "team": "Dal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 7.3,
+      "stats": []
+    },
+    {
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
@@ -1410,15 +1419,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Brandon Aubrey",
-      "position": "K",
-      "team": "Dal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 6.3,
-      "stats": []
     },
     {
       "name": "Travis Etienne Jr.",
