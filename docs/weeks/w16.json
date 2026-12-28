@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-28T00:15:38Z",
+  "updated": "2026-12-28T00:20:33Z",
   "matchups": [
     {
       "home": {
@@ -9,8 +9,8 @@
         "face": "schilling",
         "score": 86.34,
         "projected": 136.98,
-        "left": 2,
-        "live_projected": 102.82
+        "left": 1,
+        "live_projected": 102.3
       },
       "away": {
         "name": "ANTHONY",
@@ -35,8 +35,8 @@
         "face": "graham",
         "score": 69.6,
         "projected": 115.21,
-        "left": 3,
-        "live_projected": 100.32
+        "left": 2,
+        "live_projected": 100.02
       }
     },
     {
@@ -45,16 +45,16 @@
         "face": "hayden",
         "score": 72.3,
         "projected": 132.87,
-        "left": 4,
-        "live_projected": 123.3
+        "left": 3,
+        "live_projected": 122.86
       },
       "away": {
         "name": "SCARPITTI",
         "face": "scarpitti",
         "score": 91.04,
         "projected": 133.57,
-        "left": 4,
-        "live_projected": 136.8
+        "left": 3,
+        "live_projected": 136.45
       }
     },
     {
@@ -71,8 +71,8 @@
         "face": "gangus",
         "score": 77.8,
         "projected": 114.82,
-        "left": 3,
-        "live_projected": 105.13
+        "left": 2,
+        "live_projected": 104.85
       }
     }
   ],
@@ -133,7 +133,7 @@
           "manager": "SCARPITTI",
           "face": "scarpitti",
           "value": "91.04",
-          "detail": "4 to play"
+          "detail": "3 to play"
         }
       ]
     }
@@ -1337,28 +1337,6 @@
       "stats": []
     },
     {
-      "name": "Brock Purdy",
-      "position": "QB",
-      "team": "SF",
-      "manager": "coyne",
-      "manager_display": "COYNE",
-      "points": 4.64,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 206
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 4
-        },
-        {
-          "stat": "INT",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
@@ -1489,6 +1467,32 @@
         {
           "stat": "REC",
           "value": 3
+        }
+      ]
+    },
+    {
+      "name": "Brock Purdy",
+      "position": "QB",
+      "team": "SF",
+      "manager": "coyne",
+      "manager_display": "COYNE",
+      "points": 2.64,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 206
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 4
+        },
+        {
+          "stat": "INT",
+          "value": 2
+        },
+        {
+          "stat": "FUM",
+          "value": 1
         }
       ]
     },
@@ -1846,15 +1850,11 @@
       "position": "QB",
       "team": "KC",
       "manager": "greg",
-      "points": 18.14,
+      "points": 17.84,
       "stats": [
         {
           "stat": "PASS YD",
           "value": 196
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 3
         },
         {
           "stat": "TD",
@@ -1951,6 +1951,14 @@
       ]
     },
     {
+      "name": "Chiefs",
+      "position": "DEF",
+      "team": "KC",
+      "manager": "graham",
+      "points": 15.0,
+      "stats": []
+    },
+    {
       "name": "Dalton Kincaid",
       "position": "TE",
       "team": "Buf",
@@ -2020,14 +2028,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Chiefs",
-      "position": "DEF",
-      "team": "KC",
-      "manager": "graham",
-      "points": 13.0,
-      "stats": []
     },
     {
       "name": "DJ Moore",
