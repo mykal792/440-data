@@ -54,6 +54,11 @@ Commissioner > Inbox). He edits / sends back / publishes there; after he publish
 learns from his edits and marks the draft `done`. No more Wix copies in `docs/updates/` (owner, Dec 2026); the files there stay for old links. How to write it: `.claude/skills/weekly-league-update/SKILL.md` (the scheduled
 runs read this copy; keep it in step with the owner's account skill). Drafts are never committed here (public site).
 
+## Press Room picks (commish's inbox)
+On Tuesday mornings Claude suggests who's up for the week's press conference (three members, a reason and 4-5 questions each) with `press_inbox.py
+waiting|check|put|done` (same INBOX_BOT_KEY; 440andfriends migration 085, `press_plans`). The commish changes and sends them on the site
+(/podium/?setup); Claude never sends anything to a member. How to pick and write: `.claude/skills/press-questions/SKILL.md`.
+
 ## Drafts
 `pull_drafts.py` (manual workflow pull-drafts.yml) writes `docs/history/drafts.json`: every pick of every
 season (manager, player, position, NFL team, season points) plus each season's medalists = top scorer
