@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-28T03:20:37Z",
+  "updated": "2026-12-28T03:25:42Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 94.34,
         "projected": 137.08,
         "left": 1,
-        "live_projected": 101.48
+        "live_projected": 101.27
       },
       "away": {
         "name": "ANTHONY",
@@ -25,10 +25,10 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 108.74,
+        "score": 114.94,
         "projected": 121.32,
         "left": 3,
-        "live_projected": 139.94
+        "live_projected": 145.65
       },
       "away": {
         "name": "GRAHAM",
@@ -46,7 +46,7 @@
         "score": 95.4,
         "projected": 133.08,
         "left": 3,
-        "live_projected": 126.61
+        "live_projected": 126.15
       },
       "away": {
         "name": "SCARPITTI",
@@ -54,7 +54,7 @@
         "score": 123.84,
         "projected": 133.96,
         "left": 3,
-        "live_projected": 144.2
+        "live_projected": 143.6
       }
     },
     {
@@ -72,7 +72,7 @@
         "score": 81.4,
         "projected": 114.86,
         "left": 2,
-        "live_projected": 100.89
+        "live_projected": 100.71
       }
     }
   ],
@@ -125,7 +125,7 @@
           "rank": 2,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "108.74",
+          "value": "114.94",
           "detail": "3 to play"
         },
         {
@@ -235,6 +235,28 @@
         },
         {
           "stat": "FUM",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Dak Prescott",
+      "position": "QB",
+      "team": "Dal",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 23.64,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 191
+        },
+        {
+          "stat": "TD",
+          "value": 3
+        },
+        {
+          "stat": "INT",
           "value": 1
         }
       ]
@@ -541,28 +563,6 @@
         },
         {
           "stat": "TD",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Dak Prescott",
-      "position": "QB",
-      "team": "Dal",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 17.44,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 186
-        },
-        {
-          "stat": "TD",
-          "value": 2
-        },
-        {
-          "stat": "INT",
           "value": 1
         }
       ]
@@ -1182,6 +1182,15 @@
       ]
     },
     {
+      "name": "Brandon Aubrey",
+      "position": "K",
+      "team": "Dal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 8.3,
+      "stats": []
+    },
+    {
       "name": "Christian Watson",
       "position": "WR",
       "team": "GB",
@@ -1282,15 +1291,6 @@
           "value": 2
         }
       ]
-    },
-    {
-      "name": "Brandon Aubrey",
-      "position": "K",
-      "team": "Dal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 7.3,
-      "stats": []
     },
     {
       "name": "Christian McCaffrey",
