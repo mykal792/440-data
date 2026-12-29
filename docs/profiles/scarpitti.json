@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-26T00:10:37Z",
+ "updated": "2026-12-29T12:01:21Z",
  "through": {
   "season": 2026,
-  "week": 15
+  "week": 16
  },
  "rules": {
   "ppr_from": 2018
@@ -457,7 +457,7 @@
    "wins": 11,
    "losses": 4,
    "ties": 0,
-   "playoffs": false,
+   "playoffs": true,
    "avg": 135.17,
    "avg_against": 118.15,
    "finish": 1,
@@ -639,6 +639,16 @@
      "opp_points": 142.7,
      "result": "W",
      "high_score": true
+    },
+    {
+     "week": 16,
+     "type": "playoff",
+     "opponent": "hayden",
+     "opponent_name": "HAYDEN",
+     "points": 129.74,
+     "opp_points": 121.84,
+     "result": "W",
+     "high_score": false
     }
    ]
   },
@@ -3401,10 +3411,10 @@
   }
  ],
  "playoffs": {
-  "appearances": 3,
-  "wins": 4,
+  "appearances": 4,
+  "wins": 5,
   "losses": 2,
-  "avg": 113.56,
+  "avg": 115.87,
   "high": {
    "value": 152.22,
    "season": 2018,
@@ -3992,10 +4002,20 @@
   {
    "opponent": "hayden",
    "opponent_name": "HAYDEN",
-   "wins": 10,
+   "wins": 11,
    "losses": 8,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 16,
+     "type": "playoff",
+     "result": "W",
+     "champ": false,
+     "round": "third",
+     "points": 129.74,
+     "opp_points": 121.84
+    },
     {
      "season": 2026,
      "week": 15,
@@ -4177,11 +4197,11 @@
      "opp_points": 97.44
     }
    ],
-   "points_for": 2084.58,
-   "points_against": 2071.24,
-   "avg_for": 115.81,
-   "avg_against": 115.07,
-   "diff": 13.34,
+   "points_for": 2214.32,
+   "points_against": 2193.08,
+   "avg_for": 116.54,
+   "avg_against": 115.43,
+   "diff": 21.24,
    "biggest_win": {
     "season": 2024,
     "week": 8,
@@ -4222,7 +4242,7 @@
     "points": 168.2,
     "opp_points": 156.14
    },
-   "streak": "W4"
+   "streak": "W5"
   },
   {
    "opponent": "greg",

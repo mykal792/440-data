@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-23T12:00:54Z",
+ "updated": "2026-12-29T12:01:21Z",
  "through": {
   "season": 2026,
-  "week": 15
+  "week": 16
  },
  "rules": {
   "ppr_from": 2018
@@ -486,7 +486,7 @@
    "wins": 8,
    "losses": 7,
    "ties": 0,
-   "playoffs": false,
+   "playoffs": true,
    "avg": 129.24,
    "avg_against": 121.29,
    "finish": 4,
@@ -666,6 +666,16 @@
      "opponent_name": "SCARPITTI",
      "points": 142.7,
      "opp_points": 158.74,
+     "result": "L",
+     "high_score": false
+    },
+    {
+     "week": 16,
+     "type": "playoff",
+     "opponent": "scarpitti",
+     "opponent_name": "SCARPITTI",
+     "points": 121.84,
+     "opp_points": 129.74,
      "result": "L",
      "high_score": false
     }
@@ -3095,10 +3105,10 @@
   }
  ],
  "playoffs": {
-  "appearances": 5,
+  "appearances": 6,
   "wins": 4,
-  "losses": 6,
-  "avg": 124.85,
+  "losses": 7,
+  "avg": 124.57,
   "high": {
    "value": 161.64,
    "season": 2024,
@@ -3982,9 +3992,19 @@
    "opponent": "scarpitti",
    "opponent_name": "SCARPITTI",
    "wins": 8,
-   "losses": 10,
+   "losses": 11,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 16,
+     "type": "playoff",
+     "result": "L",
+     "champ": false,
+     "round": "third",
+     "points": 121.84,
+     "opp_points": 129.74
+    },
     {
      "season": 2026,
      "week": 15,
@@ -4166,11 +4186,11 @@
      "opp_points": 83.6
     }
    ],
-   "points_for": 2071.24,
-   "points_against": 2084.58,
-   "avg_for": 115.07,
-   "avg_against": 115.81,
-   "diff": -13.34,
+   "points_for": 2193.08,
+   "points_against": 2214.32,
+   "avg_for": 115.43,
+   "avg_against": 116.54,
+   "diff": -21.24,
    "biggest_win": {
     "season": 2019,
     "week": 8,
@@ -4211,7 +4231,7 @@
     "points": 163.68,
     "opp_points": 84.5
    },
-   "streak": "L4"
+   "streak": "L5"
   },
   {
    "opponent": "gangus",

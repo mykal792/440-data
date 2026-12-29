@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-22T12:01:09Z",
+ "updated": "2026-12-29T12:01:21Z",
  "through": {
   "season": 2026,
-  "week": 15
+  "week": 16
  },
  "rules": {
   "ppr_from": 2018
@@ -528,6 +528,16 @@
      "points": 101.86,
      "opp_points": 122.78,
      "result": "L",
+     "high_score": false
+    },
+    {
+     "week": 16,
+     "type": "consolation",
+     "opponent": "schilling",
+     "opponent_name": "SCHILLING",
+     "points": 106.1,
+     "opp_points": 95.54,
+     "result": "W",
      "high_score": false
     }
    ]
@@ -3389,10 +3399,20 @@
   {
    "opponent": "schilling",
    "opponent_name": "SCHILLING",
-   "wins": 7,
+   "wins": 8,
    "losses": 12,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 16,
+     "type": "consolation",
+     "result": "W",
+     "champ": false,
+     "round": null,
+     "points": 106.1,
+     "opp_points": 95.54
+    },
     {
      "season": 2026,
      "week": 9,
@@ -3584,11 +3604,11 @@
      "opp_points": 139.3
     }
    ],
-   "points_for": 2148.22,
-   "points_against": 2366.52,
-   "avg_for": 113.06,
-   "avg_against": 124.55,
-   "diff": -218.3,
+   "points_for": 2254.32,
+   "points_against": 2462.06,
+   "avg_for": 112.72,
+   "avg_against": 123.1,
+   "diff": -207.74,
    "biggest_win": {
     "season": 2015,
     "week": 8,
@@ -3629,7 +3649,7 @@
     "points": 141.32,
     "opp_points": 118.84
    },
-   "streak": "L1"
+   "streak": "W1"
   },
   {
    "opponent": "garrett",

@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-24T13:40:42Z",
+ "updated": "2026-12-29T12:01:21Z",
  "through": {
   "season": 2026,
-  "week": 15
+  "week": 16
  },
  "rules": {
   "ppr_from": 2018
@@ -381,7 +381,7 @@
    "wins": 10,
    "losses": 5,
    "ties": 0,
-   "playoffs": false,
+   "playoffs": true,
    "avg": 121.58,
    "avg_against": 117.61,
    "finish": 3,
@@ -562,6 +562,16 @@
      "points": 122.78,
      "opp_points": 101.86,
      "result": "W",
+     "high_score": false
+    },
+    {
+     "week": 16,
+     "type": "playoff",
+     "opponent": "garrett",
+     "opponent_name": "GARRETT",
+     "points": 89.3,
+     "opp_points": 141.08,
+     "result": "L",
      "high_score": false
     }
    ]
@@ -3304,10 +3314,10 @@
   }
  ],
  "playoffs": {
-  "appearances": 3,
+  "appearances": 4,
   "wins": 1,
-  "losses": 5,
-  "avg": 127.82,
+  "losses": 6,
+  "avg": 122.31,
   "high": {
    "value": 193.16,
    "season": 2025,
@@ -3316,11 +3326,11 @@
    "opponent_name": "ANTHONY"
   },
   "low": {
-   "value": 95.62,
-   "season": 2025,
-   "week": 17,
-   "opponent": "greg",
-   "opponent_name": "GREG"
+   "value": 89.3,
+   "season": 2026,
+   "week": 16,
+   "opponent": "garrett",
+   "opponent_name": "GARRETT"
   },
   "trophies": {
    "first": 0,
@@ -3589,9 +3599,19 @@
    "opponent": "garrett",
    "opponent_name": "GARRETT",
    "wins": 9,
-   "losses": 13,
+   "losses": 14,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 16,
+     "type": "playoff",
+     "result": "L",
+     "champ": false,
+     "round": "third",
+     "points": 89.3,
+     "opp_points": 141.08
+    },
     {
      "season": 2026,
      "week": 7,
@@ -3813,11 +3833,11 @@
      "opp_points": 93.18
     }
    ],
-   "points_for": 2378.96,
-   "points_against": 2316.88,
-   "avg_for": 108.13,
-   "avg_against": 105.31,
-   "diff": 62.08,
+   "points_for": 2468.26,
+   "points_against": 2457.96,
+   "avg_for": 107.32,
+   "avg_against": 106.87,
+   "diff": 10.3,
    "biggest_win": {
     "season": 2018,
     "week": 9,
@@ -3858,7 +3878,7 @@
     "points": 165.94,
     "opp_points": 53.04
    },
-   "streak": "L2"
+   "streak": "L3"
   },
   {
    "opponent": "hayden",

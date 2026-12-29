@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-23T17:55:41Z",
+ "updated": "2026-12-29T12:01:21Z",
  "through": {
   "season": 2026,
-  "week": 15
+  "week": 16
  },
  "rules": {
   "ppr_from": 2018
@@ -395,7 +395,7 @@
    "wins": 11,
    "losses": 4,
    "ties": 0,
-   "playoffs": false,
+   "playoffs": true,
    "avg": 123.81,
    "avg_against": 115.35,
    "finish": 2,
@@ -575,6 +575,16 @@
      "opponent_name": "GANGUS",
      "points": 150.64,
      "opp_points": 129.9,
+     "result": "W",
+     "high_score": false
+    },
+    {
+     "week": 16,
+     "type": "playoff",
+     "opponent": "graham",
+     "opponent_name": "GRAHAM",
+     "points": 141.08,
+     "opp_points": 89.3,
      "result": "W",
      "high_score": false
     }
@@ -3407,10 +3417,10 @@
   }
  ],
  "playoffs": {
-  "appearances": 3,
-  "wins": 5,
+  "appearances": 4,
+  "wins": 6,
   "losses": 1,
-  "avg": 114.78,
+  "avg": 118.53,
   "high": {
    "value": 141.1,
    "season": 2023,
@@ -4934,10 +4944,20 @@
   {
    "opponent": "graham",
    "opponent_name": "GRAHAM",
-   "wins": 13,
+   "wins": 14,
    "losses": 9,
    "ties": 0,
    "games": [
+    {
+     "season": 2026,
+     "week": 16,
+     "type": "playoff",
+     "result": "W",
+     "champ": false,
+     "round": "third",
+     "points": 141.08,
+     "opp_points": 89.3
+    },
     {
      "season": 2026,
      "week": 7,
@@ -5159,11 +5179,11 @@
      "opp_points": 60.9
     }
    ],
-   "points_for": 2316.88,
-   "points_against": 2378.96,
-   "avg_for": 105.31,
-   "avg_against": 108.13,
-   "diff": -62.08,
+   "points_for": 2457.96,
+   "points_against": 2468.26,
+   "avg_for": 106.87,
+   "avg_against": 107.32,
+   "diff": -10.3,
    "biggest_win": {
     "season": 2024,
     "week": 2,
@@ -5204,7 +5224,7 @@
     "points": 173.74,
     "opp_points": 105.9
    },
-   "streak": "W2"
+   "streak": "W3"
   },
   {
    "opponent": "coyne",
