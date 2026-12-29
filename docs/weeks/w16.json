@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-29T02:25:31Z",
+  "updated": "2026-12-29T02:30:41Z",
   "matchups": [
     {
       "home": {
@@ -25,28 +25,28 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 129.38,
+        "score": 129.88,
         "projected": 121.89,
         "left": 1,
-        "live_projected": 137.43
+        "live_projected": 137.62
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 80.16,
+        "score": 81.96,
         "projected": 115.75,
         "left": 2,
-        "live_projected": 97.12
+        "live_projected": 98.25
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 115.74,
+        "score": 117.74,
         "projected": 133.78,
         "left": 1,
-        "live_projected": 124.39
+        "live_projected": 126.05
       },
       "away": {
         "name": "SCARPITTI",
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 88.2,
+        "score": 91.7,
         "projected": 114.95,
         "left": 1,
-        "live_projected": 95.63
+        "live_projected": 98.84
       }
     }
   ],
@@ -116,23 +116,23 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "GARRETT",
+          "face": "garrett",
+          "value": "129.88",
+          "detail": "1 to play"
+        },
+        {
+          "rank": 2,
           "manager": "SCARPITTI",
           "face": "scarpitti",
           "value": "129.74",
           "detail": "All played"
         },
         {
-          "rank": 2,
-          "manager": "GARRETT",
-          "face": "garrett",
-          "value": "129.38",
-          "detail": "1 to play"
-        },
-        {
           "rank": 3,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "115.74",
+          "value": "117.74",
           "detail": "1 to play"
         }
       ]
@@ -891,6 +891,24 @@
       ]
     },
     {
+      "name": "Jared Goff",
+      "position": "QB",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 12.36,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 159
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Jalen Coker",
       "position": "WR",
       "team": "Car",
@@ -984,34 +1002,16 @@
       ]
     },
     {
-      "name": "Texans",
-      "position": "DEF",
-      "team": "Hou",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 11.0,
-      "stats": []
-    },
-    {
-      "name": "Buccaneers",
-      "position": "DEF",
-      "team": "TB",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 11.0,
-      "stats": []
-    },
-    {
       "name": "Jahmyr Gibbs",
       "position": "RB",
       "team": "Det",
       "manager": "garrett",
       "manager_display": "GARRETT",
-      "points": 10.7,
+      "points": 11.2,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 30
+          "value": 35
         },
         {
           "stat": "REC YD",
@@ -1028,22 +1028,22 @@
       ]
     },
     {
-      "name": "Jared Goff",
-      "position": "QB",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 10.56,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 114
-        },
-        {
-          "stat": "TD",
-          "value": 1
-        }
-      ]
+      "name": "Texans",
+      "position": "DEF",
+      "team": "Hou",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 11.0,
+      "stats": []
+    },
+    {
+      "name": "Buccaneers",
+      "position": "DEF",
+      "team": "TB",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 11.0,
+      "stats": []
     },
     {
       "name": "Seahawks",
@@ -1158,6 +1158,24 @@
       "stats": []
     },
     {
+      "name": "Jameson Williams",
+      "position": "WR",
+      "team": "Det",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 8.9,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 69
+        },
+        {
+          "stat": "REC",
+          "value": 4
+        }
+      ]
+    },
+    {
       "name": "Justin Jefferson",
       "position": "WR",
       "team": "Min",
@@ -1194,6 +1212,24 @@
         {
           "stat": "TD",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Amon-Ra St. Brown",
+      "position": "WR",
+      "team": "Det",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 8.5,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 70
+        },
+        {
+          "stat": "REC",
+          "value": 3
         }
       ]
     },
@@ -1380,24 +1416,6 @@
       "stats": []
     },
     {
-      "name": "Jameson Williams",
-      "position": "WR",
-      "team": "Det",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 6.9,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 54
-        },
-        {
-          "stat": "REC",
-          "value": 3
-        }
-      ]
-    },
-    {
       "name": "Tee Higgins",
       "position": "WR",
       "team": "Cin",
@@ -1573,24 +1591,6 @@
       "manager_display": "GREG",
       "points": 5.3,
       "stats": []
-    },
-    {
-      "name": "Amon-Ra St. Brown",
-      "position": "WR",
-      "team": "Det",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 5.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 40
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
     },
     {
       "name": "Josh Jacobs",
