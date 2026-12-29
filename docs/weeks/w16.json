@@ -1,7 +1,7 @@
 {
   "week": 16,
   "status": "live",
-  "updated": "2026-12-29T01:55:29Z",
+  "updated": "2026-12-29T02:05:32Z",
   "matchups": [
     {
       "home": {
@@ -25,28 +25,28 @@
       "home": {
         "name": "GARRETT",
         "face": "garrett",
-        "score": 121.58,
+        "score": 128.78,
         "projected": 121.89,
         "left": 1,
-        "live_projected": 132.25
+        "live_projected": 138.78
       },
       "away": {
         "name": "GRAHAM",
         "face": "graham",
-        "score": 70.08,
+        "score": 80.12,
         "projected": 115.75,
         "left": 2,
-        "live_projected": 92.54
+        "live_projected": 101.18
       }
     },
     {
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 110.24,
+        "score": 114.94,
         "projected": 133.78,
         "left": 1,
-        "live_projected": 121.69
+        "live_projected": 125.68
       },
       "away": {
         "name": "SCARPITTI",
@@ -69,10 +69,10 @@
       "away": {
         "name": "GANGUS",
         "face": "gangus",
-        "score": 84.7,
+        "score": 88.2,
         "projected": 114.95,
         "left": 1,
-        "live_projected": 94.54
+        "live_projected": 97.43
       }
     }
   ],
@@ -125,14 +125,14 @@
           "rank": 2,
           "manager": "GARRETT",
           "face": "garrett",
-          "value": "121.58",
+          "value": "128.78",
           "detail": "1 to play"
         },
         {
           "rank": 3,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "110.24",
+          "value": "114.94",
           "detail": "1 to play"
         }
       ]
@@ -1002,6 +1002,50 @@
       "stats": []
     },
     {
+      "name": "Jared Goff",
+      "position": "QB",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 10.52,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 113
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Jahmyr Gibbs",
+      "position": "RB",
+      "team": "Det",
+      "manager": "garrett",
+      "manager_display": "GARRETT",
+      "points": 10.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 27
+        },
+        {
+          "stat": "REC YD",
+          "value": 4
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Seahawks",
       "position": "DEF",
       "team": "Sea",
@@ -1464,6 +1508,24 @@
       "stats": []
     },
     {
+      "name": "Jameson Williams",
+      "position": "WR",
+      "team": "Det",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 6.1,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 51
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
+    },
+    {
       "name": "DeVonta Smith",
       "position": "WR",
       "team": "Phi",
@@ -1511,6 +1573,24 @@
       "manager_display": "GREG",
       "points": 5.3,
       "stats": []
+    },
+    {
+      "name": "Amon-Ra St. Brown",
+      "position": "WR",
+      "team": "Det",
+      "manager": "gangus",
+      "manager_display": "GANGUS",
+      "points": 5.0,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 40
+        },
+        {
+          "stat": "REC",
+          "value": 2
+        }
+      ]
     },
     {
       "name": "Josh Jacobs",
@@ -1625,24 +1705,6 @@
       ]
     },
     {
-      "name": "Jahmyr Gibbs",
-      "position": "RB",
-      "team": "Det",
-      "manager": "garrett",
-      "manager_display": "GARRETT",
-      "points": 2.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 24
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Nico Collins",
       "position": "WR",
       "team": "Hou",
@@ -1709,24 +1771,6 @@
       ]
     },
     {
-      "name": "Amon-Ra St. Brown",
-      "position": "WR",
-      "team": "Det",
-      "manager": "gangus",
-      "manager_display": "GANGUS",
-      "points": 1.5,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 10
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
       "name": "Malik Nabers",
       "position": "WR",
       "team": "NYG",
@@ -1737,38 +1781,6 @@
         {
           "stat": "REC YD",
           "value": 10
-        },
-        {
-          "stat": "REC",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "name": "Jared Goff",
-      "position": "QB",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": 1.48,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 37
-        }
-      ]
-    },
-    {
-      "name": "Jameson Williams",
-      "position": "WR",
-      "team": "Det",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 1.4,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 9
         },
         {
           "stat": "REC",
@@ -1813,21 +1825,21 @@
       ]
     },
     {
+      "name": "Jake Bates",
+      "position": "K",
+      "team": "Det",
+      "manager": "graham",
+      "manager_display": "GRAHAM",
+      "points": 0.0,
+      "stats": []
+    },
+    {
       "name": "Zach Charbonnet",
       "position": "RB",
       "team": "Sea",
       "manager": "scotty",
       "manager_display": "SCOTTY",
       "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Jake Bates",
-      "position": "K",
-      "team": "Det",
-      "manager": "graham",
-      "manager_display": "GRAHAM",
-      "points": -1.0,
       "stats": []
     }
   ],
