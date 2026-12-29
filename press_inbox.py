@@ -10,6 +10,7 @@ Setup (/podium/?setup); nothing here ever reaches a member. How to choose and wr
     python3 press_inbox.py check plan.json       # check a plan without sending it
     python3 press_inbox.py put plan.json --week 16 --note "Why these three"      # --week = the week just played
                                                  # --pair = a two-man week, the first two go together
+    python3 press_inbox.py add plan.json --week 16  # one more man for a week that's already in (the rest stays; works after some were sent)
     python3 press_inbox.py done <id>             # learned from a sent plan
 
 plan.json = [{"key": "greg", "why": "one line", "topic": "the losing streak",
@@ -69,6 +70,10 @@ def main():
     p.add_argument("--note", default=None, help="a sentence or two to the commish")
     p.add_argument("--pair", action="store_true", help="a two-man week (the title game): the first two picks go together")
     p.add_argument("--season", type=int, default=yc.SEASON)
+    p = sub.add_parser("add")
+    p.add_argument("file")
+    p.add_argument("--week", type=int, required=True)
+    p.add_argument("--season", type=int, default=yc.SEASON)
     sub.add_parser("done").add_argument("id", type=int)
     a = ap.parse_args()
 
@@ -86,6 +91,11 @@ def main():
             sys.exit("A two-man week needs two picks.")
         if a.cmd == "check":
             print("Looks right.")
+            return
+        if a.cmd == "add":
+            if len(plan) != 1:
+                sys.exit("Add one man at a time.")
+            print("Added to plan %s: %s" % (rpc("bot_press_add", {"p_season": a.season, "p_week": a.week, "p_pick": plan[0]}), plan[0]["key"]))
             return
         did = rpc("bot_press_put", {"p_season": a.season, "p_week": a.week, "p_picks": plan, "p_reply": a.note, "p_pair": a.pair})
         print("In the inbox: plan %s (%s)" % (did, ", ".join(p["key"] for p in plan)))

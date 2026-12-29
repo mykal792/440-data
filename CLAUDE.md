@@ -56,7 +56,7 @@ runs read this copy; keep it in step with the owner's account skill). Drafts are
 
 ## Press Room picks (commish's inbox)
 On Tuesday mornings Claude suggests who's up for the week's press conference (three members, a reason and 4-5 questions each) with `press_inbox.py
-waiting|check|put|done` (same INBOX_BOT_KEY; 440andfriends migration 085, `press_plans`). The commish changes and sends them on the site
+waiting|check|put|add|done` (`add` = one more man for a week already in; same INBOX_BOT_KEY; 440andfriends migration 085, `press_plans`). The commish changes and sends them on the site
 (/podium/?setup), one man or two in a week (`put --pair` = the first two go together, always the finalists before the championship); Claude never sends anything to a member. How to pick and write: `.claude/skills/press-questions/SKILL.md`.
 
 ## Drafts

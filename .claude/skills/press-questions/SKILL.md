@@ -78,6 +78,9 @@ Start from the `picks` in `waiting` and do what `notes` asks, nothing more. "Wri
 `why` and `topic`, and keep the best two others (always anyone in `sent`); that request beats the turn order. Then `put` it again with the same week; the note
 says what changed.
 
+He asks in chat for one more man in a week that's already in: write a plan.json with only him and `python3 press_inbox.py add plan.json --week N`.
+The others stay as they are, sent or not.
+
 ## Learn
 
 `sent` holds each man he chose (`to`) with the topic and questions as he sent them; `picks` holds yours. Compare: what he cut, reworded
