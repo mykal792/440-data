@@ -1,15 +1,55 @@
 {
   "week": 17,
   "status": "live",
-  "updated": "2027-01-01T01:25:48Z",
+  "updated": "2027-01-01T01:30:47Z",
   "players": [
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 7.8,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 45
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 7.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
     {
       "name": "Ravens",
       "position": "DEF",
       "team": "Bal",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 10.0,
+      "points": 5.0,
       "stats": []
     },
     {
@@ -49,16 +89,25 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
+      "name": "Evan McPherson",
+      "position": "K",
       "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.8,
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.0,
+      "stats": []
+    },
+    {
+      "name": "Chase Brown",
+      "position": "RB",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.3,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 20
+          "stat": "RUSH YD",
+          "value": 3
         }
       ]
     },
@@ -332,15 +381,6 @@
       "name": "Chig Okonkwo",
       "position": "TE",
       "team": "Was",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Chase Brown",
-      "position": "RB",
-      "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
@@ -716,15 +756,6 @@
       "stats": []
     },
     {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Chris Olave",
       "position": "WR",
       "team": "NO",
@@ -818,15 +849,6 @@
       "name": "Tony Pollard",
       "position": "RB",
       "team": "Ten",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,

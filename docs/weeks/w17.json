@@ -1,16 +1,16 @@
 {
   "week": 17,
   "status": "live",
-  "updated": "2027-01-01T01:25:48Z",
+  "updated": "2027-01-01T01:30:47Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 0.8,
+        "score": 7.8,
         "projected": 116.27,
         "left": 9,
-        "live_projected": 115.3
+        "live_projected": 120.92
       },
       "away": {
         "name": "GANGUS",
@@ -46,7 +46,7 @@
         "score": 1.4,
         "projected": 123.41,
         "left": 9,
-        "live_projected": 123.67
+        "live_projected": 122.78
       },
       "away": {
         "name": "GRAHAM",
@@ -61,18 +61,18 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 2.3,
+        "score": 2.6,
         "projected": 112.06,
         "left": 9,
-        "live_projected": 111.35
+        "live_projected": 109.29
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 0.0,
+        "score": 1.0,
         "projected": 107.29,
         "left": 9,
-        "live_projected": 106.68
+        "live_projected": 107.21
       }
     }
   ],
@@ -116,23 +116,23 @@
       "leaders": [
         {
           "rank": 1,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "2.30",
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "7.80",
           "detail": "9 to play"
         },
         {
           "rank": 2,
-          "manager": "HAYDEN",
-          "face": "hayden",
-          "value": "1.40",
+          "manager": "GREG",
+          "face": "greg",
+          "value": "2.60",
           "detail": "9 to play"
         },
         {
           "rank": 3,
-          "manager": "SCHILLING",
-          "face": "schilling",
-          "value": "0.80",
+          "manager": "HAYDEN",
+          "face": "hayden",
+          "value": "1.40",
           "detail": "9 to play"
         }
       ]
@@ -140,12 +140,52 @@
   },
   "top_players": [
     {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 7.8,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 45
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Ja'Marr Chase",
+      "position": "WR",
+      "team": "Cin",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 7.8,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 13
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        },
+        {
+          "stat": "TD",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Ravens",
       "position": "DEF",
       "team": "Bal",
       "manager": "scotty",
       "manager_display": "SCOTTY",
-      "points": 10.0,
+      "points": 5.0,
       "stats": []
     },
     {
@@ -185,16 +225,25 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
+      "name": "Evan McPherson",
+      "position": "K",
       "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 0.8,
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 1.0,
+      "stats": []
+    },
+    {
+      "name": "Chase Brown",
+      "position": "RB",
+      "team": "Cin",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.3,
       "stats": [
         {
-          "stat": "PASS YD",
-          "value": 20
+          "stat": "RUSH YD",
+          "value": 3
         }
       ]
     },
@@ -468,15 +517,6 @@
       "name": "Chig Okonkwo",
       "position": "TE",
       "team": "Was",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Chase Brown",
-      "position": "RB",
-      "team": "Cin",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
@@ -852,15 +892,6 @@
       "stats": []
     },
     {
-      "name": "Ja'Marr Chase",
-      "position": "WR",
-      "team": "Cin",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Chris Olave",
       "position": "WR",
       "team": "NO",
@@ -960,15 +991,6 @@
       "stats": []
     },
     {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Broncos",
       "position": "DEF",
       "team": "Den",
@@ -997,11 +1019,11 @@
       "position": "RB",
       "team": "Cin",
       "manager": "gangus",
-      "points": 0.2,
+      "points": 0.8,
       "stats": [
         {
           "stat": "RUSH YD",
-          "value": 2
+          "value": 8
         }
       ]
     },
