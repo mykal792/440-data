@@ -8,7 +8,7 @@ name: Probe stats
 # refetching the table every time. Nothing else is ever written.
 
 permissions:
-  contents: write
+  contents: read
 
 on:
   workflow_dispatch:
@@ -44,25 +44,5 @@ jobs:
             echo "::error::YAHOO_TOKEN_B64 secret is not set."; exit 1
           fi
           echo "$YAHOO_TOKEN_B64" | tr -d '[:space:]' | base64 -d > "$GITHUB_WORKSPACE/.yahoofantasy"
-      - name: Probe
-        run: |
-          ARGS=""
-          if [ -n "${{ inputs.week }}" ]; then ARGS="$ARGS --week ${{ inputs.week }}"; fi
-          if [ -n "${{ inputs.team }}" ]; then ARGS="$ARGS --team ${{ inputs.team }}"; fi
-          if [ "${{ inputs.write }}" = "true" ]; then ARGS="$ARGS --write"; fi
-          python probe_stats.py $ARGS
-      - name: Commit stat-categories.json
-        if: ${{ inputs.write == true }}
-        run: |
-          if git diff --quiet -- stat-categories.json; then
-            echo "No change."; exit 0
-          fi
-          git config user.name  "league-bot"
-          git config user.email "league-bot@users.noreply.github.com"
-          git add stat-categories.json
-          git commit -m "Cache Yahoo stat categories"
-          for i in 1 2 3; do
-            git push && exit 0
-            git pull --rebase --autostash
-          done
-          echo "::error::push failed after 3 attempts"; exit 1
+      - name: Time Yahoo
+        run: python time_yahoo.py
