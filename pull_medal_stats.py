@@ -10,18 +10,21 @@ docs/history/medal-teams.json (the commish's call where the medal didn't go to t
 
 how = draft (his drafting team), commish (medal-teams.json) or none (undrafted, no call yet: manager null).
 Finished seasons only. Stand-alone, run by hand after a season ends (or after editing medal-teams.json);
-touches no other file. Stats come from nflverse (CC-BY 4.0) the same way as pull_no1_stats.py.
+also writes docs/history/medal-games.json (each medalist's season game by game, the list under his stats in the profile's
+Big Dots drawer: see games_log). Stats come from nflverse (CC-BY 4.0) the same way as pull_no1_stats.py.
     python pull_medal_stats.py
     python pull_medal_stats.py --art   (only re-link the art: medal tiles + NFL player library faces)
+    python pull_medal_stats.py --games (only the game logs, from medals.json as it is)
 """
 import json
 import re
 from collections import Counter
 
 import nflverse_lines as nv
-from pull_no1_stats import HIST, REPO, bio, end_week, fantasy, stats_for
+from pull_no1_stats import HIST, REPO, bio, end_week, fantasy, num, stats_for
 
 OUT = HIST / "medals.json"
+GAMES = HIST / "medal-games.json"
 TEAMS = HIST / "medal-teams.json"
 POS = ("QB", "RB", "WR", "TE")
 
@@ -84,6 +87,53 @@ def main():
     add_art(res)
     OUT.write_text(json.dumps({"seasons": res}, indent=1) + "\n")
     print("wrote", OUT.relative_to(REPO))
+    games_log(res)
+
+
+COLS = {   # the game log's columns per position, in order (nflverse weekly columns)
+    "QB": ["completions", "attempts", "passing_yards", "passing_tds", "passing_interceptions", "rushing_yards", "rushing_tds"],
+    "RB": ["carries", "rushing_yards", "rushing_tds", "receptions", "receiving_yards", "receiving_tds"],
+    "WR": ["targets", "receptions", "receiving_yards", "receiving_tds"],
+}
+COLS["TE"] = COLS["WR"]
+MOVED = {"LV": "OAK", "LAC": "SD", "LA": "STL"}           # today's code -> the one before the team moved
+
+
+def games_log(res):
+    """docs/history/medal-games.json: {"2025": {"QB": [[week, opponent, home 1/0, his team's score, theirs, league points,
+    [stats in COLS order]], [7, "bye"], [9, "out", opponent, home, score, theirs], ...]}}, the fantasy weeks only."""
+    sched = nv.fetch_csv("schedules/games.csv")
+    short = lambda t: {"LA": "LAR"}.get(t, t)
+    out = {}
+    for y, row in res.items():
+        stats = nv.fetch_csv("stats_player/stats_player_week_%s.csv" % y)
+        weekly = json.loads((HIST / "weekly" / ("%s.json" % y)).read_text())["players"].values()
+        reg = [g for g in sched if g["season"] == y and g["game_type"] == "REG"]
+        for pos, m in row.items():
+            want = nv.norm(m["player"])
+            mine = {int(r["week"]): r for r in stats if r.get("season_type", "REG") == "REG" and r.get("position") == pos
+                    and nv.norm(r.get("player_display_name") or "") == want}
+            pts = next(v["pts"] for v in weekly if nv.norm(v["name"]) == want and v["pos"].split(",")[0] == pos)
+            code = {"LAR": "LA"}.get(m["team"], m["team"])
+            codes = {code, MOVED.get(code)}
+            log = []
+            for w in range(1, m["end_week"] + 1):
+                r = mine.get(w)
+                t = {r["team"], MOVED.get(r["team"])} if r else codes
+                g = next((g for g in reg if int(g["week"]) == w and (g["home_team"] in t or g["away_team"] in t)), None)
+                if not g:
+                    log.append([w, "bye"])
+                    continue
+                home = g["home_team"] in t
+                us, them = ("home", "away") if home else ("away", "home")
+                game = [short(g[them + "_team"]), int(home), int(g[us + "_score"]), int(g[them + "_score"])]
+                log.append([w, *game, round(pts[w - 1] or 0, 2), [int(num(r.get(c))) for c in COLS[pos]]] if r else [w, "out", *game])
+            out.setdefault(y, {})[pos] = log
+            total = round(sum(x[5] for x in log if len(x) == 7), 2)
+            if abs(total - (m.get("pts") or 0)) > .05 or sum(len(x) == 7 for x in log) != m.get("g"):
+                print("check %s %s %s: log %s in %d, medal %s in %s" % (y, pos, m["player"], total, sum(len(x) == 7 for x in log), m.get("pts"), m.get("g")))
+    GAMES.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    print("wrote", GAMES.relative_to(REPO))
 
 
 def slug(name):
@@ -110,5 +160,7 @@ if __name__ == "__main__":
         add_art(d["seasons"])
         OUT.write_text(json.dumps(d, indent=1) + "\n")
         print("art updated in", OUT.relative_to(REPO))
+    elif sys.argv[1:] == ["--games"]:
+        games_log(json.loads(OUT.read_text())["seasons"])
     else:
         main()

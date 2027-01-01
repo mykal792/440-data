@@ -103,6 +103,7 @@ Wix gallery (Dec 2026): `<style>/<key>.jpg` (1800px, what downloads), `thumbs/<s
 README there has the steps to add one.
 
 ## Super Dots / Big Dots
+`pull_medal_stats.py` (by hand once a season ends, after the weekly pull) writes `docs/history/medals.json` and `medal-games.json` (each Big Dot winner's season week by week, the site's Game by game list; `--games` redoes only that one; it prints a "check" line if the weeks don't add up to his season points).
 `animate_super_dots.cjs` (node) turns the owner's flat dot drawings in `docs/super-dots/drawings/<name>.svg` into animated SVGs
 `docs/super-dots/<name>.svg` + `dots.json`. ONE dot per position (owner, Dec 2026): qb (red), rb (blue), wr (green), te (orange);
 dots.json gives each its `pos` and the site uses only that one. The old 12 characters sit in `docs/super-dots/retired-drawings/`, not built.
