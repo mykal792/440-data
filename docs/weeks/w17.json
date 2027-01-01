@@ -1,7 +1,7 @@
 {
   "week": 17,
-  "status": "pregame",
-  "updated": "2027-01-01T01:15:30Z",
+  "status": "live",
+  "updated": "2027-01-01T01:20:32Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 0.0,
         "projected": 116.27,
         "left": 9,
-        "live_projected": 116.27
+        "live_projected": 115.26
       },
       "away": {
         "name": "GANGUS",
@@ -43,10 +43,10 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 0.0,
+        "score": 1.4,
         "projected": 123.41,
         "left": 9,
-        "live_projected": 123.41
+        "live_projected": 124.16
       },
       "away": {
         "name": "GRAHAM",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 0.0,
+        "score": 0.1,
         "projected": 112.06,
         "left": 9,
-        "live_projected": 112.06
+        "live_projected": 110.45
       },
       "away": {
         "name": "ANTHONY",
@@ -72,7 +72,7 @@
         "score": 0.0,
         "projected": 107.29,
         "left": 9,
-        "live_projected": 107.29
+        "live_projected": 106.94
       }
     }
   ],
@@ -116,29 +116,70 @@
       "leaders": [
         {
           "rank": 1,
-          "manager": "TBD",
-          "face": "",
-          "value": "--",
-          "detail": ""
+          "manager": "HAYDEN",
+          "face": "hayden",
+          "value": "1.40",
+          "detail": "9 to play"
         },
         {
           "rank": 2,
-          "manager": "TBD",
-          "face": "",
-          "value": "--",
-          "detail": ""
+          "manager": "GREG",
+          "face": "greg",
+          "value": "0.10",
+          "detail": "9 to play"
         },
         {
           "rank": 3,
-          "manager": "TBD",
-          "face": "",
-          "value": "--",
-          "detail": ""
+          "manager": "SCHILLING",
+          "face": "schilling",
+          "value": "0.00",
+          "detail": "9 to play"
         }
       ]
     }
   },
   "top_players": [
+    {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": 10.0,
+      "stats": []
+    },
+    {
+      "name": "Zay Flowers",
+      "position": "WR",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 1.4,
+      "stats": [
+        {
+          "stat": "REC YD",
+          "value": 9
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Justice Hill",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 0.1,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 1
+        }
+      ]
+    },
     {
       "name": "Joe Burrow",
       "position": "QB",
@@ -338,15 +379,6 @@
       "stats": []
     },
     {
-      "name": "Zay Flowers",
-      "position": "WR",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Brock Bowers",
       "position": "TE",
       "team": "LV",
@@ -395,15 +427,6 @@
       "name": "James Cook III",
       "position": "RB",
       "team": "Buf",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Justice Hill",
-      "position": "RB",
-      "team": "Bal",
       "manager": "greg",
       "manager_display": "GREG",
       "points": 0.0,
@@ -860,15 +883,6 @@
       "stats": []
     },
     {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 0.0,
-      "stats": []
-    },
-    {
       "name": "Cam Ward",
       "position": "QB",
       "team": "Ten",
@@ -951,6 +965,19 @@
     }
   ],
   "bench": [
+    {
+      "name": "Derrick Henry",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "hayden",
+      "points": 1.6,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 16
+        }
+      ]
+    },
     {
       "name": "Christian McCaffrey",
       "position": "RB",
@@ -1044,14 +1071,6 @@
       "position": "QB",
       "team": "LV",
       "manager": "garrett",
-      "points": 0.0,
-      "stats": []
-    },
-    {
-      "name": "Derrick Henry",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "hayden",
       "points": 0.0,
       "stats": []
     },
