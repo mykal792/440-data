@@ -1,7 +1,7 @@
 {
   "week": 17,
   "status": "live",
-  "updated": "2027-01-01T02:05:31Z",
+  "updated": "2027-01-01T02:10:29Z",
   "matchups": [
     {
       "home": {
@@ -10,7 +10,7 @@
         "score": 8.76,
         "projected": 118.76,
         "left": 9,
-        "live_projected": 120.64
+        "live_projected": 119.11
       },
       "away": {
         "name": "GANGUS",
@@ -43,10 +43,10 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 4.0,
+        "score": 7.9,
         "projected": 123.41,
         "left": 9,
-        "live_projected": 123.08
+        "live_projected": 126.02
       },
       "away": {
         "name": "GRAHAM",
@@ -61,10 +61,10 @@
       "home": {
         "name": "GREG",
         "face": "greg",
-        "score": 7.6,
+        "score": 8.9,
         "projected": 112.06,
         "left": 9,
-        "live_projected": 108.19
+        "live_projected": 106.94
       },
       "away": {
         "name": "ANTHONY",
@@ -72,7 +72,7 @@
         "score": 1.0,
         "projected": 107.29,
         "left": 9,
-        "live_projected": 105.98
+        "live_projected": 105.46
       }
     }
   ],
@@ -116,23 +116,23 @@
       "leaders": [
         {
           "rank": 1,
+          "manager": "GREG",
+          "face": "greg",
+          "value": "8.90",
+          "detail": "9 to play"
+        },
+        {
+          "rank": 2,
           "manager": "SCHILLING",
           "face": "schilling",
           "value": "8.76",
           "detail": "9 to play"
         },
         {
-          "rank": 2,
-          "manager": "GREG",
-          "face": "greg",
-          "value": "7.60",
-          "detail": "9 to play"
-        },
-        {
           "rank": 3,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "4.00",
+          "value": "7.90",
           "detail": "9 to play"
         }
       ]
@@ -154,6 +154,28 @@
         {
           "stat": "TD",
           "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Zay Flowers",
+      "position": "WR",
+      "team": "Bal",
+      "manager": "hayden",
+      "manager_display": "HAYDEN",
+      "points": 7.9,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 39
+        },
+        {
+          "stat": "REC YD",
+          "value": 30
+        },
+        {
+          "stat": "REC",
+          "value": 2
         }
       ]
     },
@@ -207,24 +229,6 @@
       ]
     },
     {
-      "name": "Zay Flowers",
-      "position": "WR",
-      "team": "Bal",
-      "manager": "hayden",
-      "manager_display": "HAYDEN",
-      "points": 4.0,
-      "stats": [
-        {
-          "stat": "REC YD",
-          "value": 30
-        },
-        {
-          "stat": "REC",
-          "value": 2
-        }
-      ]
-    },
-    {
       "name": "Chase Brown",
       "position": "RB",
       "team": "Cin",
@@ -247,6 +251,28 @@
       ]
     },
     {
+      "name": "Justice Hill",
+      "position": "RB",
+      "team": "Bal",
+      "manager": "greg",
+      "manager_display": "GREG",
+      "points": 2.2,
+      "stats": [
+        {
+          "stat": "RUSH YD",
+          "value": 18
+        },
+        {
+          "stat": "REC YD",
+          "value": -1
+        },
+        {
+          "stat": "REC",
+          "value": 1
+        }
+      ]
+    },
+    {
       "name": "Evan McPherson",
       "position": "K",
       "team": "Cin",
@@ -254,20 +280,6 @@
       "manager_display": "ANTHONY",
       "points": 1.0,
       "stats": []
-    },
-    {
-      "name": "Justice Hill",
-      "position": "RB",
-      "team": "Bal",
-      "manager": "greg",
-      "manager_display": "GREG",
-      "points": 0.9,
-      "stats": [
-        {
-          "stat": "RUSH YD",
-          "value": 9
-        }
-      ]
     },
     {
       "name": "Josh Jacobs",
