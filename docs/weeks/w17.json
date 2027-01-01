@@ -1,16 +1,16 @@
 {
   "week": 17,
   "status": "live",
-  "updated": "2027-01-01T02:15:52Z",
+  "updated": "2027-01-01T02:20:39Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 9.92,
+        "score": 10.12,
         "projected": 118.76,
         "left": 9,
-        "live_projected": 119.93
+        "live_projected": 119.26
       },
       "away": {
         "name": "GANGUS",
@@ -46,7 +46,7 @@
         "score": 7.9,
         "projected": 123.41,
         "left": 9,
-        "live_projected": 125.8
+        "live_projected": 125.26
       },
       "away": {
         "name": "GRAHAM",
@@ -64,15 +64,15 @@
         "score": 11.6,
         "projected": 112.06,
         "left": 9,
-        "live_projected": 109.07
+        "live_projected": 107.62
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 1.0,
+        "score": 6.3,
         "projected": 107.29,
         "left": 9,
-        "live_projected": 105.35
+        "live_projected": 110.36
       }
     }
   ],
@@ -125,7 +125,7 @@
           "rank": 2,
           "manager": "SCHILLING",
           "face": "schilling",
-          "value": "9.92",
+          "value": "10.12",
           "detail": "9 to play"
         },
         {
@@ -145,11 +145,15 @@
       "team": "Cin",
       "manager": "schilling",
       "manager_display": "SCHILLING",
-      "points": 9.92,
+      "points": 10.12,
       "stats": [
         {
           "stat": "PASS YD",
           "value": 98
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 2
         },
         {
           "stat": "TD",
@@ -220,6 +224,15 @@
       ]
     },
     {
+      "name": "Evan McPherson",
+      "position": "K",
+      "team": "Cin",
+      "manager": "anthony",
+      "manager_display": "ANTHONY",
+      "points": 6.3,
+      "stats": []
+    },
+    {
       "name": "Ravens",
       "position": "DEF",
       "team": "Bal",
@@ -271,15 +284,6 @@
           "value": 1
         }
       ]
-    },
-    {
-      "name": "Evan McPherson",
-      "position": "K",
-      "team": "Cin",
-      "manager": "anthony",
-      "manager_display": "ANTHONY",
-      "points": 1.0,
-      "stats": []
     },
     {
       "name": "Josh Jacobs",
