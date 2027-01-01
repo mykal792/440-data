@@ -1,16 +1,16 @@
 {
   "week": 17,
   "status": "live",
-  "updated": "2027-01-01T04:30:33Z",
+  "updated": "2027-01-01T04:35:28Z",
   "matchups": [
     {
       "home": {
         "name": "SCHILLING",
         "face": "schilling",
-        "score": 38.28,
+        "score": 44.6,
         "projected": 118.71,
         "left": 9,
-        "live_projected": 137.42
+        "live_projected": 143.14
       },
       "away": {
         "name": "GANGUS",
@@ -43,10 +43,10 @@
       "home": {
         "name": "HAYDEN",
         "face": "hayden",
-        "score": 19.2,
+        "score": 21.4,
         "projected": 124.03,
         "left": 9,
-        "live_projected": 130.85
+        "live_projected": 132.67
       },
       "away": {
         "name": "GRAHAM",
@@ -64,15 +64,15 @@
         "score": 34.8,
         "projected": 112.36,
         "left": 9,
-        "live_projected": 114.43
+        "live_projected": 113.43
       },
       "away": {
         "name": "ANTHONY",
         "face": "anthony",
-        "score": 18.2,
+        "score": 19.2,
         "projected": 107.38,
         "left": 9,
-        "live_projected": 118.99
+        "live_projected": 119.79
       }
     }
   ],
@@ -118,7 +118,7 @@
           "rank": 1,
           "manager": "SCHILLING",
           "face": "schilling",
-          "value": "38.28",
+          "value": "44.60",
           "detail": "9 to play"
         },
         {
@@ -132,13 +132,35 @@
           "rank": 3,
           "manager": "HAYDEN",
           "face": "hayden",
-          "value": "19.20",
+          "value": "21.40",
           "detail": "9 to play"
         }
       ]
     }
   },
   "top_players": [
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 44.6,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 410
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 4
+        }
+      ]
+    },
     {
       "name": "Ja'Marr Chase",
       "position": "WR",
@@ -162,34 +184,12 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 38.28,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 402
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 3
-        }
-      ]
-    },
-    {
       "name": "Zay Flowers",
       "position": "WR",
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 19.2,
+      "points": 21.4,
       "stats": [
         {
           "stat": "RUSH YD",
@@ -197,11 +197,11 @@
         },
         {
           "stat": "REC YD",
-          "value": 103
+          "value": 120
         },
         {
           "stat": "REC",
-          "value": 6
+          "value": 7
         }
       ]
     },
@@ -211,7 +211,7 @@
       "team": "Cin",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 18.2,
+      "points": 19.2,
       "stats": []
     },
     {
@@ -275,15 +275,6 @@
           "value": 5
         }
       ]
-    },
-    {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 1.0,
-      "stats": []
     },
     {
       "name": "Josh Jacobs",
@@ -1021,6 +1012,15 @@
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
+      "stats": []
+    },
+    {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": -1.0,
       "stats": []
     }
   ],

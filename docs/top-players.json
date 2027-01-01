@@ -1,8 +1,30 @@
 {
   "week": 17,
   "status": "live",
-  "updated": "2027-01-01T04:30:33Z",
+  "updated": "2027-01-01T04:35:28Z",
   "players": [
+    {
+      "name": "Joe Burrow",
+      "position": "QB",
+      "team": "Cin",
+      "manager": "schilling",
+      "manager_display": "SCHILLING",
+      "points": 44.6,
+      "stats": [
+        {
+          "stat": "PASS YD",
+          "value": 410
+        },
+        {
+          "stat": "RUSH YD",
+          "value": 2
+        },
+        {
+          "stat": "TD",
+          "value": 4
+        }
+      ]
+    },
     {
       "name": "Ja'Marr Chase",
       "position": "WR",
@@ -26,34 +48,12 @@
       ]
     },
     {
-      "name": "Joe Burrow",
-      "position": "QB",
-      "team": "Cin",
-      "manager": "schilling",
-      "manager_display": "SCHILLING",
-      "points": 38.28,
-      "stats": [
-        {
-          "stat": "PASS YD",
-          "value": 402
-        },
-        {
-          "stat": "RUSH YD",
-          "value": 2
-        },
-        {
-          "stat": "TD",
-          "value": 3
-        }
-      ]
-    },
-    {
       "name": "Zay Flowers",
       "position": "WR",
       "team": "Bal",
       "manager": "hayden",
       "manager_display": "HAYDEN",
-      "points": 19.2,
+      "points": 21.4,
       "stats": [
         {
           "stat": "RUSH YD",
@@ -61,11 +61,11 @@
         },
         {
           "stat": "REC YD",
-          "value": 103
+          "value": 120
         },
         {
           "stat": "REC",
-          "value": 6
+          "value": 7
         }
       ]
     },
@@ -75,7 +75,7 @@
       "team": "Cin",
       "manager": "anthony",
       "manager_display": "ANTHONY",
-      "points": 18.2,
+      "points": 19.2,
       "stats": []
     },
     {
@@ -139,15 +139,6 @@
           "value": 5
         }
       ]
-    },
-    {
-      "name": "Ravens",
-      "position": "DEF",
-      "team": "Bal",
-      "manager": "scotty",
-      "manager_display": "SCOTTY",
-      "points": 1.0,
-      "stats": []
     },
     {
       "name": "Josh Jacobs",
@@ -885,6 +876,15 @@
       "manager": "anthony",
       "manager_display": "ANTHONY",
       "points": 0.0,
+      "stats": []
+    },
+    {
+      "name": "Ravens",
+      "position": "DEF",
+      "team": "Bal",
+      "manager": "scotty",
+      "manager_display": "SCOTTY",
+      "points": -1.0,
       "stats": []
     }
   ]
