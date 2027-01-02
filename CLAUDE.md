@@ -86,6 +86,7 @@ Each new season: run the workflow with "weekly" ticked after the season ends. Fu
 The trophy shelf builder's parts (README there): `kit.json` (case box + inside, shelf types with shelf/shadow/light-on/light-off
 pieces, every item with kind shelf/wall/hang, base, foot, tuck; the starting layout; rules step/minGap/overlap) and the SVGs,
 cut from the owner's master Illustrator file. The site's /shelf-lab/ reads it. New item = its SVG in items/ + a line in kit.json.
+Every new piece also shows up in the kids' Playroom shelf on the site: if it isn't for kids, add it to `PLAYROOM.shelf.hide` in 440andfriends `src/data/league.js`.
 Blank trophies/medals carry `label` (where the typed year goes) + `many`; the side lights are `case.lightIds.on`.
 `rules.seat` = how high things stand on a shelf; Stuff items have `sub` (categories in `subs`, missing = random).
 Items with `screen` (the TVs, the monitor, the frames) take a member's photo / GIF behind the glass (path `d` or box in the file's units).
